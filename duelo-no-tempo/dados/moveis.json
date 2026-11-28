@@ -1,0 +1,298 @@
+{
+ "balcao": {
+  "ancora": [
+   45,
+   60
+  ],
+  "w": 2,
+  "d": 1
+ },
+ "sofa": {
+  "ancora": [
+   45,
+   52
+  ],
+  "w": 2,
+  "d": 1
+ },
+ "poltrona": {
+  "ancora": [
+   45,
+   52
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "planta": {
+  "ancora": [
+   45,
+   71
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "luminaria": {
+  "ancora": [
+   45,
+   81
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "mesa_centro": {
+  "ancora": [
+   45,
+   46
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "estatua_infinito": {
+  "ancora": [
+   45,
+   55
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "coluna": {
+  "ancora": [
+   45,
+   105
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "anfora": {
+  "ancora": [
+   45,
+   55
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "oliveira": {
+  "ancora": [
+   45,
+   76
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "banco_marmore": {
+  "ancora": [
+   45,
+   34
+  ],
+  "w": 2,
+  "d": 1
+ },
+ "banheira": {
+  "ancora": [
+   45,
+   41
+  ],
+  "w": 2,
+  "d": 1
+ },
+ "piramide": {
+  "ancora": [
+   45,
+   43
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "mesa_areia": {
+  "ancora": [
+   45,
+   36
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "estante_livros_u": {
+  "ancora": [
+   45,
+   97
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "estante_livros_v": {
+  "ancora": [
+   45,
+   97
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "estante_pergaminhos_u": {
+  "ancora": [
+   45,
+   97
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "estante_pergaminhos_v": {
+  "ancora": [
+   45,
+   97
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "mesa_leitura": {
+  "ancora": [
+   45,
+   52
+  ],
+  "w": 2,
+  "d": 1
+ },
+ "esfera_armilar": {
+  "ancora": [
+   45,
+   60
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "lamparina": {
+  "ancora": [
+   45,
+   69
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "almofada": {
+  "ancora": [
+   45,
+   27
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "mesa_abaco": {
+  "ancora": [
+   45,
+   46
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "lanterna": {
+  "ancora": [
+   45,
+   78
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "vaso": {
+  "ancora": [
+   45,
+   52
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "maquina_analitica": {
+  "ancora": [
+   45,
+   72
+  ],
+  "w": 2,
+  "d": 1
+ },
+ "coelheira": {
+  "ancora": [
+   45,
+   45
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "girassol": {
+  "ancora": [
+   45,
+   78
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "relogio": {
+  "ancora": [
+   45,
+   98
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "mesa_cha": {
+  "ancora": [
+   45,
+   45
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "telescopio": {
+  "ancora": [
+   45,
+   71
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "mesa_globo": {
+  "ancora": [
+   45,
+   59
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "maquina_tempo": {
+  "ancora": [
+   77,
+   90
+  ],
+  "w": 2,
+  "d": 2
+ },
+ "plataforma_tempo": {
+  "ancora": [
+   45,
+   24
+  ],
+  "w": 1,
+  "d": 1
+ },
+ "computador": {
+  "ancora": [
+   45,
+   60
+  ],
+  "w": 2,
+  "d": 1
+ },
+ "cama": {
+  "ancora": [
+   77,
+   55
+  ],
+  "w": 1,
+  "d": 2
+ },
+ "bau": {
+  "ancora": [
+   45,
+   45
+  ],
+  "w": 1,
+  "d": 1
+ }
+}

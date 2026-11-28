@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://x04i1ekfi8hw"
+path="res://.godot/imported/pixel_negrito.fnt-0197320a74a682d25c74c11a4a90e571.fontdata"
+
+[deps]
+
+source_file="res://assets/fontes/pixel_negrito.fnt"
+dest_files=["res://.godot/imported/pixel_negrito.fnt-0197320a74a682d25c74c11a4a90e571.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

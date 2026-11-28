@@ -1,0 +1,945 @@
+{
+ "laboratorio": {
+  "nome": "Laboratório do Aluno",
+  "epoca": "Hoje",
+  "lugar": "Porão da escola",
+  "descricao": "Aqui fica a sua Máquina do Tempo. Clique nela para viajar!",
+  "tam": [
+   9,
+   8
+  ],
+  "piso": "madeira",
+  "parede": "lab",
+  "requisito": 0,
+  "moveis": [
+   {
+    "id": "maquina_tempo",
+    "t": [
+     3,
+     1
+    ]
+   },
+   {
+    "id": "computador",
+    "t": [
+     6,
+     0
+    ]
+   },
+   {
+    "id": "estante_livros_v",
+    "t": [
+     1,
+     0
+    ]
+   },
+   {
+    "id": "estante_livros_u",
+    "t": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "cama",
+    "t": [
+     0,
+     5
+    ]
+   },
+   {
+    "id": "planta",
+    "t": [
+     8,
+     0
+    ]
+   },
+   {
+    "id": "poltrona",
+    "t": [
+     7,
+     2
+    ]
+   },
+   {
+    "id": "bau",
+    "t": [
+     8,
+     7
+    ]
+   },
+   {
+    "id": "luminaria",
+    "t": [
+     0,
+     4
+    ]
+   }
+  ],
+  "parede_itens": [
+   [
+    "janela",
+    "esq",
+    1.0,
+    34
+   ],
+   [
+    "poster_pi",
+    "esq",
+    5.5,
+    40
+   ],
+   [
+    "lousa_lab",
+    "dir",
+    3.0,
+    30
+   ],
+   [
+    "relogio_parede",
+    "dir",
+    8.0,
+    66
+   ]
+  ],
+  "tapetes": [
+   [
+    "tapete_lab",
+    2,
+    3,
+    4,
+    3
+   ]
+  ],
+  "npcs": [],
+  "inicio": [
+   4,
+   5
+  ],
+  "volta": null,
+  "fundo": null,
+  "casca": {
+   "origem": [
+    270,
+    132
+   ],
+   "tam": [
+    9,
+    8
+   ],
+   "img": [
+    572,
+    421
+   ]
+  }
+ },
+ "grecia": {
+  "nome": "Grécia Antiga",
+  "epoca": "séc. VI – III a.C.",
+  "lugar": "Mileto, Samos, Alexandria e Siracusa",
+  "descricao": "Filósofos discutem geometria entre colunas de mármore.",
+  "tam": [
+   12,
+   10
+  ],
+  "piso": "marmore",
+  "parede": "grego",
+  "requisito": 0,
+  "moveis": [
+   {
+    "id": "coluna",
+    "t": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "coluna",
+    "t": [
+     11,
+     0
+    ]
+   },
+   {
+    "id": "coluna",
+    "t": [
+     0,
+     9
+    ]
+   },
+   {
+    "id": "anfora",
+    "t": [
+     2,
+     0
+    ]
+   },
+   {
+    "id": "anfora",
+    "t": [
+     0,
+     4
+    ]
+   },
+   {
+    "id": "oliveira",
+    "t": [
+     11,
+     9
+    ]
+   },
+   {
+    "id": "banco_marmore",
+    "t": [
+     6,
+     0
+    ]
+   },
+   {
+    "id": "banheira",
+    "t": [
+     9,
+     4
+    ]
+   },
+   {
+    "id": "piramide",
+    "t": [
+     1,
+     6
+    ]
+   },
+   {
+    "id": "mesa_areia",
+    "t": [
+     8,
+     8
+    ]
+   },
+   {
+    "id": "plataforma_tempo",
+    "t": [
+     5,
+     8
+    ]
+   }
+  ],
+  "parede_itens": [
+   [
+    "mosaico_pitagoras",
+    "dir",
+    3.0,
+    38
+   ],
+   [
+    "janela_grega",
+    "esq",
+    2.0,
+    30
+   ],
+   [
+    "janela_grega",
+    "esq",
+    6.5,
+    30
+   ],
+   [
+    "mosaico_pi",
+    "dir",
+    8.6,
+    38
+   ]
+  ],
+  "tapetes": [
+   [
+    "mosaico_chao",
+    4,
+    3,
+    4,
+    4
+   ]
+  ],
+  "npcs": [
+   {
+    "id": "tales",
+    "t": [
+     3,
+     6
+    ],
+    "dir": "SE"
+   },
+   {
+    "id": "pitagoras",
+    "t": [
+     4,
+     2
+    ],
+    "dir": "SE"
+   },
+   {
+    "id": "euclides",
+    "t": [
+     8,
+     2
+    ],
+    "dir": "SW"
+   },
+   {
+    "id": "arquimedes",
+    "t": [
+     9,
+     7
+    ],
+    "dir": "SW"
+   }
+  ],
+  "inicio": [
+   5,
+   7
+  ],
+  "volta": [
+   5,
+   8
+  ],
+  "fundo": "grecia",
+  "casca": {
+   "origem": [
+    334,
+    132
+   ],
+   "tam": [
+    12,
+    10
+   ],
+   "img": [
+    732,
+    501
+   ]
+  }
+ },
+ "alexandria": {
+  "nome": "Biblioteca de Alexandria",
+  "epoca": "ano 400",
+  "lugar": "Alexandria, Egito Romano",
+  "descricao": "Milhares de pergaminhos e a maior professora do seu tempo.",
+  "tam": [
+   10,
+   9
+  ],
+  "piso": "arenito",
+  "parede": "egipcio",
+  "requisito": 3,
+  "moveis": [
+   {
+    "id": "estante_pergaminhos_u",
+    "t": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "estante_pergaminhos_u",
+    "t": [
+     0,
+     2
+    ]
+   },
+   {
+    "id": "estante_pergaminhos_u",
+    "t": [
+     0,
+     3
+    ]
+   },
+   {
+    "id": "estante_pergaminhos_v",
+    "t": [
+     2,
+     0
+    ]
+   },
+   {
+    "id": "estante_pergaminhos_v",
+    "t": [
+     3,
+     0
+    ]
+   },
+   {
+    "id": "estante_pergaminhos_v",
+    "t": [
+     4,
+     0
+    ]
+   },
+   {
+    "id": "mesa_leitura",
+    "t": [
+     5,
+     3
+    ]
+   },
+   {
+    "id": "esfera_armilar",
+    "t": [
+     8,
+     1
+    ]
+   },
+   {
+    "id": "lamparina",
+    "t": [
+     9,
+     0
+    ]
+   },
+   {
+    "id": "lamparina",
+    "t": [
+     0,
+     8
+    ]
+   },
+   {
+    "id": "planta",
+    "t": [
+     9,
+     8
+    ]
+   },
+   {
+    "id": "plataforma_tempo",
+    "t": [
+     2,
+     7
+    ]
+   }
+  ],
+  "parede_itens": [
+   [
+    "farol",
+    "dir",
+    7.0,
+    36
+   ],
+   [
+    "janela_egipcia",
+    "esq",
+    6.0,
+    32
+   ]
+  ],
+  "tapetes": [
+   [
+    "tapete_egipcio",
+    3,
+    5,
+    3,
+    2
+   ]
+  ],
+  "npcs": [
+   {
+    "id": "hipatia",
+    "t": [
+     6,
+     6
+    ],
+    "dir": "SW"
+   }
+  ],
+  "inicio": [
+   3,
+   7
+  ],
+  "volta": [
+   2,
+   7
+  ],
+  "fundo": "alexandria",
+  "casca": {
+   "origem": [
+    302,
+    132
+   ],
+   "tam": [
+    10,
+    9
+   ],
+   "img": [
+    636,
+    453
+   ]
+  }
+ },
+ "bagda": {
+  "nome": "Casa da Sabedoria",
+  "epoca": "séc. VII – IX",
+  "lugar": "Índia e Bagdá",
+  "descricao": "Os números indianos (com o zero!) chegam a Bagdá e nasce a álgebra.",
+  "tam": [
+   10,
+   10
+  ],
+  "piso": "mosaico",
+  "parede": "islamico",
+  "requisito": 5,
+  "moveis": [
+   {
+    "id": "estante_livros_v",
+    "t": [
+     4,
+     0
+    ]
+   },
+   {
+    "id": "estante_livros_v",
+    "t": [
+     5,
+     0
+    ]
+   },
+   {
+    "id": "lanterna",
+    "t": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "lanterna",
+    "t": [
+     9,
+     0
+    ]
+   },
+   {
+    "id": "almofada",
+    "t": [
+     2,
+     5
+    ]
+   },
+   {
+    "id": "almofada",
+    "t": [
+     6,
+     6
+    ]
+   },
+   {
+    "id": "almofada",
+    "t": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "mesa_abaco",
+    "t": [
+     4,
+     4
+    ]
+   },
+   {
+    "id": "vaso",
+    "t": [
+     0,
+     9
+    ]
+   },
+   {
+    "id": "planta",
+    "t": [
+     9,
+     9
+    ]
+   },
+   {
+    "id": "plataforma_tempo",
+    "t": [
+     5,
+     8
+    ]
+   }
+  ],
+  "parede_itens": [
+   [
+    "janela_arco",
+    "esq",
+    4.0,
+    26
+   ],
+   [
+    "numerais",
+    "dir",
+    2.0,
+    46
+   ],
+   [
+    "janela_arco",
+    "dir",
+    7.6,
+    26
+   ]
+  ],
+  "tapetes": [
+   [
+    "tapete_persa",
+    2,
+    3,
+    6,
+    4
+   ]
+  ],
+  "npcs": [
+   {
+    "id": "brahmagupta",
+    "t": [
+     3,
+     6
+    ],
+    "dir": "SE"
+   },
+   {
+    "id": "alkhwarizmi",
+    "t": [
+     7,
+     3
+    ],
+    "dir": "SW"
+   }
+  ],
+  "inicio": [
+   5,
+   7
+  ],
+  "volta": [
+   5,
+   8
+  ],
+  "fundo": "bagda",
+  "casca": {
+   "origem": [
+    334,
+    132
+   ],
+   "tam": [
+    10,
+    10
+   ],
+   "img": [
+    668,
+    469
+   ]
+  }
+ },
+ "pisa": {
+  "nome": "Pisa Medieval",
+  "epoca": "1202",
+  "lugar": "Pisa, Itália",
+  "descricao": "Fibonacci escreve o Liber Abaci e conta coelhos.",
+  "tam": [
+   9,
+   9
+  ],
+  "piso": "terracota",
+  "parede": "pedra",
+  "requisito": 7,
+  "moveis": [
+   {
+    "id": "coelheira",
+    "t": [
+     1,
+     0
+    ]
+   },
+   {
+    "id": "girassol",
+    "t": [
+     0,
+     3
+    ]
+   },
+   {
+    "id": "girassol",
+    "t": [
+     7,
+     0
+    ]
+   },
+   {
+    "id": "mesa_leitura",
+    "t": [
+     4,
+     1
+    ]
+   },
+   {
+    "id": "bau",
+    "t": [
+     0,
+     7
+    ]
+   },
+   {
+    "id": "vaso",
+    "t": [
+     8,
+     0
+    ]
+   },
+   {
+    "id": "planta",
+    "t": [
+     8,
+     8
+    ]
+   },
+   {
+    "id": "plataforma_tempo",
+    "t": [
+     2,
+     7
+    ]
+   }
+  ],
+  "parede_itens": [
+   [
+    "estandarte",
+    "esq",
+    5.5,
+    40
+   ],
+   [
+    "lousa_fibo",
+    "dir",
+    4.8,
+    30
+   ],
+   [
+    "janela_arco",
+    "esq",
+    2.6,
+    26
+   ]
+  ],
+  "tapetes": [
+   [
+    "espiral_chao",
+    3,
+    4,
+    3,
+    3
+   ]
+  ],
+  "npcs": [
+   {
+    "id": "fibonacci",
+    "t": [
+     5,
+     5
+    ],
+    "dir": "SW"
+   }
+  ],
+  "inicio": [
+   3,
+   7
+  ],
+  "volta": [
+   2,
+   7
+  ],
+  "fundo": "pisa",
+  "casca": {
+   "origem": [
+    302,
+    132
+   ],
+   "tam": [
+    9,
+    9
+   ],
+   "img": [
+    604,
+    437
+   ]
+  }
+ },
+ "seculo19": {
+  "nome": "Europa do Século XIX",
+  "epoca": "1843 – 1855",
+  "lugar": "Londres e Göttingen",
+  "descricao": "A Máquina Analítica e o Príncipe da Matemática.",
+  "tam": [
+   11,
+   10
+  ],
+  "piso": "parque",
+  "parede": "vitoriano",
+  "requisito": 8,
+  "moveis": [
+   {
+    "id": "maquina_analitica",
+    "t": [
+     2,
+     0
+    ]
+   },
+   {
+    "id": "relogio",
+    "t": [
+     0,
+     3
+    ]
+   },
+   {
+    "id": "mesa_cha",
+    "t": [
+     3,
+     4
+    ]
+   },
+   {
+    "id": "poltrona",
+    "t": [
+     4,
+     2
+    ]
+   },
+   {
+    "id": "telescopio",
+    "t": [
+     9,
+     2
+    ]
+   },
+   {
+    "id": "mesa_globo",
+    "t": [
+     10,
+     4
+    ]
+   },
+   {
+    "id": "estante_livros_u",
+    "t": [
+     0,
+     6
+    ]
+   },
+   {
+    "id": "estante_livros_u",
+    "t": [
+     0,
+     7
+    ]
+   },
+   {
+    "id": "estante_livros_v",
+    "t": [
+     6,
+     0
+    ]
+   },
+   {
+    "id": "estante_livros_v",
+    "t": [
+     7,
+     0
+    ]
+   },
+   {
+    "id": "planta",
+    "t": [
+     10,
+     9
+    ]
+   },
+   {
+    "id": "plataforma_tempo",
+    "t": [
+     5,
+     8
+    ]
+   }
+  ],
+  "parede_itens": [
+   [
+    "cartoes",
+    "dir",
+    2.2,
+    52
+   ],
+   [
+    "curva_gauss",
+    "dir",
+    8.6,
+    40
+   ],
+   [
+    "janela",
+    "esq",
+    2.0,
+    34
+   ],
+   [
+    "retrato",
+    "esq",
+    4.8,
+    46
+   ]
+  ],
+  "tapetes": [
+   [
+    "heptadecagono",
+    6,
+    4,
+    4,
+    4
+   ]
+  ],
+  "npcs": [
+   {
+    "id": "ada",
+    "t": [
+     3,
+     6
+    ],
+    "dir": "SE"
+   },
+   {
+    "id": "gauss",
+    "t": [
+     8,
+     6
+    ],
+    "dir": "SW"
+   }
+  ],
+  "inicio": [
+   5,
+   7
+  ],
+  "volta": [
+   5,
+   8
+  ],
+  "fundo": "seculo19",
+  "casca": {
+   "origem": [
+    334,
+    132
+   ],
+   "tam": [
+    11,
+    10
+   ],
+   "img": [
+    700,
+    485
+   ]
+  }
+ }
+}

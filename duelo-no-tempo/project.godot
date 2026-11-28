@@ -1,0 +1,45 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Duelo no Tempo"
+config/description="Um aluno encontra uma máquina do tempo e viaja por diferentes épocas para duelar com grandes matemáticos da história resolvendo contas."
+run/main_scene="res://cenas/titulo.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+boot_splash/bg_color=Color(0.0588235, 0.0627451, 0.0980392, 1)
+config/icon="res://icon.png"
+
+[autoload]
+
+Jogo="*res://scripts/jogo.gd"
+Som="*res://scripts/som.gd"
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=540
+window/size/window_width_override=1440
+window/size/window_height_override=810
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+
+[gui]
+
+common/drop_mouse_on_gui_input_disabled=true
+theme/custom="res://assets/tema.tres"
+theme/custom_font="res://assets/fontes/pixel.fnt"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.0588235, 0.0627451, 0.0980392, 1)
