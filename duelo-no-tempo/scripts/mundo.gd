@@ -15,7 +15,7 @@ var npcs := {}
 var astar := AStarGrid2D.new()
 var bloqueado := {}
 var maquinas: Array = []        # tiles da máquina do tempo / plataforma
-var ui: CanvasLayer
+var ui: Control
 var janela_atual: Control
 var chat: LineEdit
 var hud_nivel: Label
@@ -428,9 +428,14 @@ func _viajar(sid: String) -> void:
 
 # ================================================================ INTERFACE
 func _montar_ui() -> void:
-	ui = CanvasLayer.new()
-	ui.layer = 10
-	add_child(ui)
+	var camada := CanvasLayer.new()
+	camada.layer = 10
+	add_child(camada)
+	ui = Control.new()
+	ui.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.theme = Jogo.tema
+	camada.add_child(ui)
 	# info da sala (canto superior esquerdo)
 	var info := PanelContainer.new()
 	info.add_theme_stylebox_override("panel", Jogo.estilo(Color(0.08, 0.07, 0.14, 0.82), Color("c9a44a"), 4, 2, Vector4(8, 5, 8, 5)))

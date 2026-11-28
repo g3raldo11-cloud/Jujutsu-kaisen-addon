@@ -10,6 +10,7 @@ var _logo: TextureRect
 
 
 func _ready() -> void:
+	theme = Jogo.tema
 	Som.musica("musica_exploracao")
 	var fundo := TextureRect.new()
 	fundo.texture = load("res://assets/batalha/observatorio.png")

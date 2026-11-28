@@ -30,7 +30,7 @@ var inimigo: Sprite2D
 var jogador: Sprite2D
 var efeitos: Node2D
 var brilhos_olhos: Array = []
-var ui: CanvasLayer
+var ui: Control
 var texto: Label
 var seta: Label
 var menu: GridContainer
@@ -200,9 +200,14 @@ func _painel_escuro(borda := Color("c9a44a")) -> StyleBoxFlat:
 
 
 func _montar_ui() -> void:
-	ui = CanvasLayer.new()
-	ui.layer = 5
-	add_child(ui)
+	var camada := CanvasLayer.new()
+	camada.layer = 5
+	add_child(camada)
+	ui = Control.new()
+	ui.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.theme = Jogo.tema
+	camada.add_child(ui)
 	info_inimigo = _caixa_info(Vector2(18, 16), m.nome.to_upper(), nivel_inimigo, m.tipo, false)
 	info_jogador = _caixa_info(Vector2(612, 300), "VOCÊ", Jogo.nivel, "", true)
 	_atualizar_infos(false)
