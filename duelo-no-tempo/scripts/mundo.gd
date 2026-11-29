@@ -25,6 +25,10 @@ var hud_vitorias: Label
 var baloes: Array = []
 var _acao_id := 0
 var _ambiente_t := 6.0
+var moveis_info: Array = []      # [{id, tiles, no, sprite}]
+var hud_moedas: Label
+var _passeio := {}               # id do matemático -> {casa, t}
+var _luzes := {}
 
 
 func _ready() -> void:
@@ -40,7 +44,8 @@ func _ready() -> void:
 	_montar_ui()
 	Jogo.salvar()
 	await get_tree().create_timer(0.35).timeout
-	_mostrar_mensagens()
+	if is_inside_tree():
+		_mostrar_mensagens()
 
 
 # ================================================================ SALA
@@ -103,13 +108,17 @@ func _colocar_movel(m: Dictionary) -> void:
 	no.add_child(s)
 	objetos.add_child(no)
 	var andavel := mid == "plataforma_tempo"
+	var tiles: Array = []
 	for i in w:
 		for j in d:
 			var tt := Vector2i(int(t[0]) + i, int(t[1]) + j)
+			tiles.append(tt)
 			if mid in ["maquina_tempo", "plataforma_tempo"]:
 				maquinas.append(tt)
 			if not andavel:
 				_bloquear(tt)
+	if Dados.INTERACOES.has(mid):
+		moveis_info.append({"id": mid, "tiles": tiles, "no": no, "sprite": s})
 	if mid == "maquina_tempo":
 		# brilho pulsante no portal
 		var b := Sprite2D.new()
@@ -139,6 +148,8 @@ func _colocar_npc(n: Dictionary) -> void:
 	else:
 		a.definir_marcador("desafio")
 	npcs[n.id] = a
+	_passeio[n.id] = {"casa": t, "t": randf_range(3.0, 8.0)}
+	a.velocidade = 62.0
 	_bloquear(t)
 
 
@@ -217,6 +228,10 @@ func _clique() -> void:
 	if t in maquinas:
 		_ir_ate(maquinas, func(): _abrir_maquina(), true)
 		return
+	var movel := _movel_clicado(p, t)
+	if not movel.is_empty():
+		_ir_ate(movel.tiles, func(): _interagir_movel(movel))
+		return
 	if _livre(t):
 		_acao_id += 1
 		var cam := astar.get_id_path(jogador.tile, t)
@@ -263,6 +278,7 @@ func _ir_ate(alvos: Array, acao: Callable, pode_pisar := false) -> void:
 
 func _process(delta: float) -> void:
 	_atualizar_baloes(delta)
+	_passear(delta)
 	_ambiente_t -= delta
 	if _ambiente_t <= 0.0 and not npcs.is_empty():
 		_ambiente_t = randf_range(9.0, 16.0)
@@ -460,6 +476,9 @@ func _montar_ui() -> void:
 	var botoes := [["maquina", "Máquina do Tempo", func(): _ir_para_maquina()],
 		["album", "Álbum de Matemáticos", func(): _abrir_album()],
 		["mochila", "Mochila", func(): _abrir_mochila()],
+		["loja", "Loja do Tempo", func(): _abrir_loja()],
+		["roupa", "Guarda-roupa", func(): _abrir_loja("roupas")],
+		["trofeu", "Conquistas", func(): _abrir_conquistas()],
 		["ajuda", "Como jogar", func(): _abrir_ajuda()],
 		["som" if Jogo.opcoes.som else "sem_som", "Som liga/desliga", null]]
 	for b in botoes:
@@ -482,13 +501,24 @@ func _montar_ui() -> void:
 		hb.add_child(bt)
 	chat = LineEdit.new()
 	chat.placeholder_text = "Diga algo (Enter)..."
-	chat.custom_minimum_size = Vector2(330, 26)
+	chat.custom_minimum_size = Vector2(230, 26)
 	chat.max_length = 60
 	chat.text_submitted.connect(_enviar_chat)
 	hb.add_child(chat)
 	var espaco := Control.new()
 	espaco.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(espaco)
+	var caixa_moedas := HBoxContainer.new()
+	caixa_moedas.add_theme_constant_override("separation", 2)
+	var ic_moeda := TextureRect.new()
+	ic_moeda.texture = load("res://assets/ui/icone_moeda.png")
+	ic_moeda.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	caixa_moedas.add_child(ic_moeda)
+	hud_moedas = Jogo.rotulo("0", Color("ffd84a"), true, true)
+	caixa_moedas.add_child(hud_moedas)
+	caixa_moedas.tooltip_text = "Moedas do tempo: ganhe vencendo duelos, no Desafio Relâmpago e descobrindo objetos."
+	hb.add_child(caixa_moedas)
+	Jogo.moedas_mudaram.connect(_atualizar_hud)
 	var status := VBoxContainer.new()
 	status.add_theme_constant_override("separation", 2)
 	hb.add_child(status)
@@ -513,6 +543,8 @@ func _atualizar_hud() -> void:
 	hud_vida.definir(Jogo.hp, Jogo.hp_max(), false)
 	hud_xp.definir(Jogo.xp, Jogo.xp_para_subir(), false)
 	hud_vitorias.text = "Matemáticos vencidos: %d/10" % Jogo.derrotados.size()
+	if hud_moedas:
+		hud_moedas.text = str(Jogo.moedas)
 
 
 func _ir_para_maquina() -> void:
@@ -523,11 +555,13 @@ func _ir_para_maquina() -> void:
 
 
 func _abrir_janela(c: Control) -> void:
+	if not is_inside_tree():
+		return
 	_fechar_janela()
 	janela_atual = c
 	ui.add_child(c)
 	await get_tree().process_frame
-	if is_instance_valid(c):
+	if is_inside_tree() and is_instance_valid(c):
 		c.position = (Vector2(960, 500) - c.size) / 2.0
 		c.pivot_offset = c.size / 2.0
 		c.scale = Vector2(0.9, 0.9)
@@ -542,7 +576,7 @@ func _fechar_janela() -> void:
 
 
 func _mostrar_mensagens() -> void:
-	while not Jogo.mensagens.is_empty():
+	while is_inside_tree() and not Jogo.mensagens.is_empty():
 		var texto: String = Jogo.mensagens.pop_front()
 		var j := Jogo.janela("Aviso", Vector2(380, 0), Color("6a3fa0"))
 		var l := Jogo.rotulo(texto, Color("1a1026"))
@@ -721,8 +755,9 @@ func _enviar_chat(texto: String) -> void:
 
 
 func _balao(nome: String, texto: String, quem: Avatar, cor: Color) -> void:
+	var linhas := ceili(float((nome.length() + texto.length()) * 6 + 30) / 320.0)
 	for b in baloes:
-		b.alvo_y -= 24.0
+		b.alvo_y -= 12.0 * linhas + 14.0
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", Jogo.estilo(Color("ffffff"), Color("1a1026"), 5, 2, Vector4(6, 3, 6, 3)))
 	var hb := HBoxContainer.new()
@@ -764,3 +799,451 @@ func _atualizar_baloes(delta: float) -> void:
 		else:
 			vivos.append(b)
 	baloes = vivos
+
+
+# ================================================================ OBJETOS INTERATIVOS
+func _movel_clicado(p: Vector2, t: Vector2i) -> Dictionary:
+	for info in moveis_info:
+		if t in info.tiles:
+			return info
+	if _livre(t):
+		return {}
+	var melhor: Dictionary = {}
+	var melhor_y := -INF
+	for info in moveis_info:
+		var s: Sprite2D = info.sprite
+		var no: Node2D = info.no
+		var r := Rect2(no.position + s.position, s.texture.get_size())
+		if r.has_point(p) and no.position.y > melhor_y:
+			melhor = info
+			melhor_y = no.position.y
+	return melhor
+
+
+func _interagir_movel(info: Dictionary) -> void:
+	var mid: String = info.id
+	var dados_i: Dictionary = Dados.INTERACOES[mid]
+	var efeito: String = dados_i.efeito
+	var textos: Array = dados_i.textos
+	var texto := ""
+	if not textos.is_empty():
+		texto = str(textos[randi() % textos.size()])
+	var t0: Vector2i = info.tiles[0]
+	var chave := "%s:%s:%d,%d" % [sala_id, mid, t0.x, t0.y]
+	var no: Node2D = info.no
+	Som.tocar("clique")
+	match efeito:
+		"computador":
+			_abrir_computador()
+		"guarda_roupa":
+			_abrir_loja("roupas")
+		"dormir":
+			Jogo.curar_tudo()
+			_atualizar_hud()
+			Som.tocar("cura")
+			_zzz(no)
+		"livro":
+			if texto == "":
+				texto = "Você leu: " + str(Dados.CURIOSIDADES_LIVRO[randi() % Dados.CURIOSIDADES_LIVRO.size()])
+			_sacudir(no)
+		"eureka":
+			_particulas(no.position + Vector2(0, -24), Color("7fd8ff"), 40, Vector2(0, -1), 70.0, 380.0, 0.9)
+			Som.tocar("acerto")
+			jogador.pular()
+			Jogo.desbloquear("eureka")
+		"balancar":
+			_sacudir(no)
+		"girar":
+			_girar(no)
+		"abaco":
+			_pergunta_rapida()
+		"luz":
+			_alternar_luz(no)
+		"coelhos":
+			_soltar_coelhos(info)
+			Jogo.desbloquear("coelhos")
+		"brilho":
+			_particulas(no.position + Vector2(0, -50), Color("ffe08a"), 24, Vector2(0, -1), 180.0, 60.0, 1.0)
+			Som.tocar("item", -6.0)
+		"maquina":
+			_sacudir(no, true)
+			_particulas(no.position + Vector2(0, -70), Color("cfd8e0"), 26, Vector2(0, -1), 40.0, -40.0, 1.6, 3.0)
+			Som.tocar("confirmar", -4.0, 0.7)
+		"lanche":
+			Jogo.hp = mini(Jogo.hp_max(), Jogo.hp + 10)
+			_atualizar_hud()
+			Som.tocar("cura")
+	if texto != "" and not (efeito in ["computador", "guarda_roupa", "abaco"]):
+		_balao("Você", texto, jogador, Color("e0832f"))
+		jogador.falar(1.4)
+	if Jogo.descobrir(chave):
+		Jogo.ganhar_moedas(2)
+		_texto_flutuante(no.position + Vector2(0, -70), "+2 moedas!", Color("ffd84a"))
+		Som.tocar("item", -4.0)
+		jogador.pular()
+		Jogo.salvar()
+
+
+func _sacudir(no: Node2D, forte := false) -> void:
+	var a := 0.09 if forte else 0.06
+	var tw := no.create_tween()
+	var vezes := 3 if forte else 1
+	for i in vezes:
+		tw.tween_property(no, "scale", Vector2(1.0 + a, 1.0 - a), 0.07)
+		tw.tween_property(no, "scale", Vector2(1.0 - a * 0.6, 1.0 + a * 0.6), 0.07)
+	tw.tween_property(no, "scale", Vector2.ONE, 0.12)
+
+
+func _girar(no: Node2D) -> void:
+	var tw := no.create_tween()
+	for i in 3:
+		tw.tween_property(no, "scale:x", -1.0, 0.09)
+		tw.tween_property(no, "scale:x", 1.0, 0.09)
+
+
+func _particulas(pos: Vector2, cor: Color, n: int, direcao: Vector2, espalhar: float, gravidade: float,
+		vida: float, escala := 1.5) -> void:
+	var p := CPUParticles2D.new()
+	p.position = pos
+	p.one_shot = true
+	p.amount = n
+	p.lifetime = vida
+	p.explosiveness = 0.85
+	p.direction = direcao
+	p.spread = espalhar
+	p.gravity = Vector2(0, gravidade)
+	p.initial_velocity_min = 50.0
+	p.initial_velocity_max = 140.0
+	p.scale_amount_min = 1.0
+	p.scale_amount_max = escala
+	p.texture = load("res://assets/ui/faisca.png")
+	p.color = cor
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	p.material = mat
+	sala.add_child(p)
+	p.emitting = true
+	p.finished.connect(p.queue_free)
+
+
+func _texto_flutuante(pos: Vector2, texto: String, cor: Color) -> void:
+	var l := Jogo.rotulo(texto, cor, true)
+	l.add_theme_color_override("font_outline_color", Color("1a1026"))
+	l.add_theme_constant_override("outline_size", 3)
+	l.position = pos - Vector2(28, 0)
+	sala.add_child(l)
+	var tw := l.create_tween().set_parallel(true)
+	tw.tween_property(l, "position:y", pos.y - 34.0, 1.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(l, "modulate:a", 0.0, 0.4).set_delay(0.8)
+	tw.chain().tween_callback(l.queue_free)
+
+
+func _zzz(no: Node2D) -> void:
+	for i in 3:
+		_texto_flutuante(no.position + Vector2(10 + i * 8, -40 - i * 6), "Z", Color("cfe6ff"))
+		await get_tree().create_timer(0.35).timeout
+	Jogo.avisar("Energia cheia depois do cochilo!", Color("6dff9e"))
+
+
+func _alternar_luz(no: Node2D) -> void:
+	if _luzes.has(no) and is_instance_valid(_luzes[no]):
+		_luzes[no].queue_free()
+		_luzes.erase(no)
+		return
+	var b := Sprite2D.new()
+	b.texture = load("res://assets/ui/brilho.png")
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	b.material = mat
+	b.modulate = Color(1.0, 0.8, 0.4, 0.75)
+	b.scale = Vector2(1.5, 1.5)
+	b.position = Vector2(0, -52)
+	no.add_child(b)
+	_luzes[no] = b
+	var tw := b.create_tween().set_loops()
+	tw.tween_property(b, "modulate:a", 0.5, 0.5)
+	tw.tween_property(b, "modulate:a", 0.8, 0.4)
+
+
+func _soltar_coelhos(info: Dictionary) -> void:
+	var no: Node2D = info.no
+	var origem: Vector2i = info.tiles[0]
+	var tex: Texture2D = load("res://assets/ui/coelho.png")
+	var ondas := [1, 1, 2, 3, 5]
+	_balao("Fibonacci", "Olha os coelhos! 1, 1, 2, 3, 5... cada mês é a soma dos dois anteriores!", jogador, Color("43d17a"))
+	for k in ondas.size():
+		var n: int = ondas[k]
+		_texto_flutuante(no.position + Vector2(0, -56), str(n), Color("ffffff"))
+		for i in n:
+			var holder := Node2D.new()
+			holder.position = Jogo.tile_para_tela(origem.x + 0.5, origem.y + 1.3) + Vector2(randf_range(-6, 6), 0)
+			var c := Sprite2D.new()
+			c.texture = tex
+			c.hframes = 2
+			c.centered = false
+			c.offset = Vector2(-12, -21)
+			holder.add_child(c)
+			objetos.add_child(holder)
+			_pular_coelho(holder, c)
+		Som.tocar("blip", -4.0, 1.5)
+		await get_tree().create_timer(0.7).timeout
+
+
+func _pular_coelho(holder: Node2D, c: Sprite2D) -> void:
+	for h in randi_range(5, 8):
+		if not is_instance_valid(holder):
+			return
+		var alvo := holder.position + Vector2(randf_range(-42, 42), randf_range(-12, 26))
+		var uv := Jogo.tela_para_tile(alvo)
+		if uv.x < 0.4 or uv.y < 0.4 or uv.x > largura - 0.4 or uv.y > profundidade - 0.4:
+			continue
+		c.frame = 1
+		var tw := holder.create_tween().set_parallel(true)
+		tw.tween_property(holder, "position", alvo, 0.3)
+		tw.tween_property(c, "position:y", -10.0, 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.chain().tween_property(c, "position:y", 0.0, 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		await tw.finished
+		if not is_instance_valid(holder):
+			return
+		c.frame = 0
+		await get_tree().create_timer(randf_range(0.15, 0.5)).timeout
+	if is_instance_valid(holder):
+		var tw2 := holder.create_tween()
+		tw2.tween_property(holder, "modulate:a", 0.0, 0.5)
+		tw2.tween_callback(holder.queue_free)
+
+
+func _pergunta_rapida() -> void:
+	var a := randi_range(3, 15)
+	var b := randi_range(3, 15)
+	var resp := a + b
+	var j := Jogo.janela("ÁBACO", Vector2(360, 0), Color("a3672a"))
+	j.corpo.add_child(Jogo.rotulo("Conta rápida no ábaco:", Color("4a4458")))
+	j.corpo.add_child(Jogo.rotulo("%d + %d = ?" % [a, b], Color("1a1026"), true, true))
+	var grade := HBoxContainer.new()
+	grade.add_theme_constant_override("separation", 6)
+	j.corpo.add_child(grade)
+	var fb := Jogo.rotulo("Acerte para ganhar 1 moeda!", Color("4a4458"))
+	j.corpo.add_child(fb)
+	var botoes: Array = []
+	for o in Problemas.opcoes(resp):
+		var bt := Jogo.botao(str(o), "amarelo", true)
+		bt.custom_minimum_size = Vector2(70, 40)
+		var val := int(o)
+		bt.pressed.connect(func():
+			for x in botoes:
+				x.disabled = true
+			if val == resp:
+				Som.tocar("acerto")
+				fb.text = "Certo! +1 moeda. Clique no ábaco de novo para outra conta."
+				fb.add_theme_color_override("font_color", Color("2f8a4a"))
+				Jogo.ganhar_moedas(1)
+				jogador.pular()
+			else:
+				Som.tocar("erro")
+				fb.text = "Quase! %d + %d = %d." % [a, b, resp]
+				fb.add_theme_color_override("font_color", Color("b03a3a")))
+		grade.add_child(bt)
+		botoes.append(bt)
+	_abrir_janela(j.raiz)
+
+
+# ================================================================ PASSEIO DOS MATEMÁTICOS
+func _passear(delta: float) -> void:
+	if janela_atual and is_instance_valid(janela_atual):
+		return
+	for id in npcs:
+		var a: Avatar = npcs[id]
+		var info: Dictionary = _passeio[id]
+		var perto := Vector2(a.tile).distance_to(Vector2(jogador.tile)) <= 2.5
+		if perto:
+			if not a.andando:
+				a.olhar_para(jogador.tile)
+			continue
+		if a.andando:
+			continue
+		info.t -= delta
+		if info.t > 0.0:
+			continue
+		info.t = randf_range(5.0, 11.0)
+		var casa: Vector2i = info.casa
+		var opcoes: Array = []
+		for dx in range(-2, 3):
+			for dy in range(-2, 3):
+				var c := casa + Vector2i(dx, dy)
+				if c != a.tile and c != jogador.tile and _livre(c):
+					opcoes.append(c)
+		if opcoes.is_empty():
+			continue
+		var destino: Vector2i = opcoes[randi() % opcoes.size()]
+		astar.set_point_solid(a.tile, false)
+		bloqueado.erase(a.tile)
+		var cam := astar.get_id_path(a.tile, destino)
+		if cam.size() < 2 or cam.size() > 5:
+			_bloquear(a.tile)
+			continue
+		cam.remove_at(0)
+		_bloquear(destino)
+		a.seguir(Array(cam))
+
+
+# ================================================================ LOJA, GUARDA-ROUPA, CONQUISTAS, COMPUTADOR
+func _abrir_computador() -> void:
+	var j := Jogo.janela("COMPUTADOR DO LABORATÓRIO", Vector2(400, 0), Color("2f6f8e"))
+	j.corpo.add_child(Jogo.rotulo("DESAFIO RELÂMPAGO", Color("1a1026"), true, true))
+	var l := Jogo.rotulo("Resolva o máximo de contas em 60 segundos! Acertos seguidos valem mais. Cada ponto vira uma moeda.", Color("1a1026"))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(370, 0)
+	j.corpo.add_child(l)
+	j.corpo.add_child(Jogo.rotulo("Seu recorde: %d pontos" % Jogo.recorde_desafio, Color("a3672a"), true))
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 8)
+	j.corpo.add_child(hb)
+	var jogar := Jogo.botao("JOGAR!", "verde", true)
+	jogar.pressed.connect(func():
+		Som.tocar("confirmar")
+		_fechar_janela()
+		Jogo.tile_retorno = jogador.tile
+		Jogo.salvar()
+		Jogo.trocar_cena("res://cenas/desafio.tscn", "fade"))
+	hb.add_child(jogar)
+	var loja := Jogo.botao("Loja do Tempo", "vermelho", true)
+	loja.pressed.connect(func(): _abrir_loja())
+	hb.add_child(loja)
+	_abrir_janela(j.raiz)
+
+
+func _abrir_loja(aba := "itens") -> void:
+	Som.tocar("confirmar")
+	var j := Jogo.janela("LOJA DO TEMPO", Vector2(580, 0), Color("b8312f"))
+	var topo := HBoxContainer.new()
+	topo.add_theme_constant_override("separation", 6)
+	j.corpo.add_child(topo)
+	var b_itens := Jogo.botao("Itens", "amarelo" if aba == "itens" else "cinza")
+	b_itens.pressed.connect(func(): _abrir_loja("itens"))
+	topo.add_child(b_itens)
+	var b_roupas := Jogo.botao("Roupas", "amarelo" if aba == "roupas" else "cinza")
+	b_roupas.pressed.connect(func(): _abrir_loja("roupas"))
+	topo.add_child(b_roupas)
+	var esp := Control.new()
+	esp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	topo.add_child(esp)
+	var ic := TextureRect.new()
+	ic.texture = load("res://assets/ui/icone_moeda.png")
+	topo.add_child(ic)
+	topo.add_child(Jogo.rotulo("%d moedas" % Jogo.moedas, Color("a3672a"), true, true))
+	if aba == "itens":
+		for item in Dados.PRECOS:
+			var d: Dictionary = Dados.ITENS[item]
+			var preco := int(Dados.PRECOS[item])
+			var linha := PanelContainer.new()
+			linha.add_theme_stylebox_override("panel", Jogo.estilo(Color("e6e0d2"), Color("8a8494"), 3, 1, Vector4(6, 4, 6, 4)))
+			var hb := HBoxContainer.new()
+			linha.add_child(hb)
+			var info := Jogo.rotulo("%s  (você tem %d)\n%s" % [d.nome, int(Jogo.itens.get(item, 0)), d.desc], Color("1a1026"))
+			info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			hb.add_child(info)
+			var comprar := Jogo.botao("Comprar: %d" % preco, "verde")
+			comprar.disabled = Jogo.moedas < preco
+			comprar.pressed.connect(func():
+				if Jogo.gastar_moedas(preco):
+					Jogo.itens[item] = int(Jogo.itens.get(item, 0)) + 1
+					Som.tocar("item")
+					Jogo.salvar()
+					_abrir_loja("itens"))
+			hb.add_child(comprar)
+			j.corpo.add_child(linha)
+	else:
+		var grade := GridContainer.new()
+		grade.columns = 3
+		grade.add_theme_constant_override("h_separation", 8)
+		grade.add_theme_constant_override("v_separation", 8)
+		j.corpo.add_child(grade)
+		for rid in Dados.ROUPAS:
+			var r: Dictionary = Dados.ROUPAS[rid]
+			var card := PanelContainer.new()
+			var vestindo: bool = Jogo.roupa_atual == rid
+			card.add_theme_stylebox_override("panel", Jogo.estilo(Color("fff4d2") if vestindo else Color("e6e0d2"), Color("c9a44a") if vestindo else Color("8a8494"), 4, 2, Vector4(6, 4, 6, 6)))
+			var vb := VBoxContainer.new()
+			vb.add_theme_constant_override("separation", 3)
+			card.add_child(vb)
+			var at := AtlasTexture.new()
+			var caminho := "res://assets/personagens/aluno.png" if rid == "classico" else "res://assets/personagens/aluno_%s.png" % rid
+			at.atlas = load(caminho)
+			at.region = Rect2(8, 0, 48, 100)
+			var tr := TextureRect.new()
+			tr.texture = at
+			tr.custom_minimum_size = Vector2(48, 100)
+			tr.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+			tr.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			vb.add_child(tr)
+			var nome := Jogo.rotulo(r.nome, Color("1a1026"), true)
+			nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			vb.add_child(nome)
+			var desc := Jogo.rotulo(r.desc, Color("4a4458"))
+			desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			desc.custom_minimum_size = Vector2(160, 0)
+			desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			vb.add_child(desc)
+			var bt: Button
+			if vestindo:
+				bt = Jogo.botao("Vestindo", "cinza")
+				bt.disabled = true
+			elif Jogo.roupas.has(rid):
+				bt = Jogo.botao("Vestir", "azul")
+				bt.pressed.connect(func(): _vestir(rid))
+			else:
+				var preco := int(r.preco)
+				bt = Jogo.botao("Comprar: %d" % preco, "verde")
+				bt.disabled = Jogo.moedas < preco
+				bt.pressed.connect(func():
+					if Jogo.gastar_moedas(preco):
+						Jogo.roupas.append(rid)
+						Jogo.desbloquear("estilo")
+						_vestir(rid))
+			vb.add_child(bt)
+			grade.add_child(card)
+	_abrir_janela(j.raiz)
+
+
+func _vestir(rid: String) -> void:
+	Jogo.roupa_atual = rid
+	Jogo.salvar()
+	jogador.trocar_textura(Jogo.caminho_sprite_aluno())
+	jogador.pular()
+	Som.tocar("nivel")
+	_particulas(jogador.position + Vector2(0, -50), Color("ffd84a"), 30, Vector2(0, -1), 180.0, 80.0, 1.0)
+	_abrir_loja("roupas")
+
+
+func _abrir_conquistas() -> void:
+	Som.tocar("confirmar")
+	var j := Jogo.janela("CONQUISTAS  (%d/%d)" % [Jogo.conquistas.size(), Dados.CONQUISTAS.size()], Vector2(500, 0), Color("a3672a"))
+	var grade := GridContainer.new()
+	grade.columns = 2
+	grade.add_theme_constant_override("h_separation", 8)
+	grade.add_theme_constant_override("v_separation", 6)
+	j.corpo.add_child(grade)
+	for id in Dados.CONQUISTAS:
+		var c: Dictionary = Dados.CONQUISTAS[id]
+		var tem := Jogo.conquistas.has(id)
+		var p := PanelContainer.new()
+		p.add_theme_stylebox_override("panel", Jogo.estilo(Color("fff4d2") if tem else Color("dcd6c8"), Color("c9a44a") if tem else Color("8a8494"), 4, 2, Vector4(6, 4, 6, 4)))
+		p.custom_minimum_size = Vector2(236, 0)
+		var hb := HBoxContainer.new()
+		hb.add_theme_constant_override("separation", 6)
+		p.add_child(hb)
+		var ic := TextureRect.new()
+		ic.texture = load("res://assets/ui/icone_trofeu.png")
+		ic.modulate = Color(1, 1, 1) if tem else Color(0.2, 0.2, 0.25, 0.6)
+		hb.add_child(ic)
+		var vb := VBoxContainer.new()
+		vb.add_theme_constant_override("separation", 0)
+		hb.add_child(vb)
+		vb.add_child(Jogo.rotulo(c.nome, Color("1a1026") if tem else Color("5a5468"), true))
+		var d := Jogo.rotulo("%s  (+%d)" % [c.desc, int(c.moedas)], Color("4a4458"))
+		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		d.custom_minimum_size = Vector2(190, 0)
+		vb.add_child(d)
+		grade.add_child(p)
+	_abrir_janela(j.raiz)

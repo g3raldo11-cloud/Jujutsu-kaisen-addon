@@ -23,6 +23,16 @@ var golpes: Dictionary = {}
 var sala_atual := "laboratorio"
 var opcoes := {"respostas": "digitar", "cronometro": true, "som": true, "musica": true}
 var jogo_zerado := false
+var moedas := 0
+var roupas: Array = ["classico"]
+var roupa_atual := "classico"
+var conquistas: Array = []
+var recorde_desafio := 0
+var descobertos: Dictionary = {}
+var acertos_quiz := 0
+
+signal moedas_mudaram
+signal conquista_ganha(id: String)
 
 # ---------------------------------------------------------------- comunicação entre cenas
 var inimigo_atual := ""
@@ -32,6 +42,7 @@ var tile_retorno := Vector2i(-1, -1)
 var _transicao: ColorRect
 var _faixas: Control
 var _camada: CanvasLayer
+var _avisos: VBoxContainer
 
 
 func _ready() -> void:
@@ -98,9 +109,79 @@ func novo_jogo() -> void:
 	golpes = Dados.GOLPES_INICIAIS.duplicate()
 	sala_atual = "laboratorio"
 	jogo_zerado = false
+	moedas = 0
+	roupas = ["classico"]
+	roupa_atual = "classico"
+	conquistas = []
+	recorde_desafio = 0
+	descobertos = {}
+	acertos_quiz = 0
 	hp = hp_max()
 	mensagens = []
 	tile_retorno = Vector2i(-1, -1)
+
+
+# ================================================================ moedas, roupas e conquistas
+func ganhar_moedas(n: int) -> void:
+	if n == 0:
+		return
+	moedas = maxi(0, moedas + n)
+	moedas_mudaram.emit()
+
+
+func gastar_moedas(n: int) -> bool:
+	if moedas < n:
+		return false
+	moedas -= n
+	moedas_mudaram.emit()
+	return true
+
+
+func caminho_sprite_aluno() -> String:
+	if roupa_atual == "classico" or not ResourceLoader.exists("res://assets/personagens/aluno_%s.png" % roupa_atual):
+		return "res://assets/personagens/aluno.png"
+	return "res://assets/personagens/aluno_%s.png" % roupa_atual
+
+
+func desbloquear(id: String) -> bool:
+	if conquistas.has(id) or not Dados.CONQUISTAS.has(id):
+		return false
+	conquistas.append(id)
+	var c: Dictionary = Dados.CONQUISTAS[id]
+	ganhar_moedas(int(c.moedas))
+	avisar("CONQUISTA: %s  (+%d moedas)" % [c.nome, int(c.moedas)], Color("ffd84a"))
+	Som.tocar("nivel")
+	conquista_ganha.emit(id)
+	salvar()
+	return true
+
+
+## Marca um objeto como descoberto. Retorna true na primeira vez.
+func descobrir(chave: String) -> bool:
+	if descobertos.has(chave):
+		return false
+	descobertos[chave] = true
+	if descobertos.size() >= 12:
+		desbloquear("curioso")
+	return true
+
+
+## Aviso que desce no topo da tela (funciona em qualquer cena).
+func avisar(texto: String, cor := Color("9fe8ff")) -> void:
+	if _avisos == null:
+		return
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", estilo(Color(0.07, 0.06, 0.13, 0.94), cor, 5, 2, Vector4(12, 6, 12, 6)))
+	var l := rotulo(texto, cor, true)
+	p.add_child(l)
+	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	p.modulate.a = 0.0
+	_avisos.add_child(p)
+	var tw := p.create_tween()
+	tw.tween_property(p, "modulate:a", 1.0, 0.2)
+	tw.tween_interval(2.8)
+	tw.tween_property(p, "modulate:a", 0.0, 0.4)
+	tw.tween_callback(p.queue_free)
 
 
 func sala_liberada(sid: String) -> bool:
@@ -141,6 +222,8 @@ func salvar() -> void:
 	var dados := {
 		"versao": 1, "nivel": nivel, "xp": xp, "hp": hp, "derrotados": derrotados, "itens": itens,
 		"golpes": golpes, "sala": sala_atual, "opcoes": opcoes, "zerado": jogo_zerado,
+		"moedas": moedas, "roupas": roupas, "roupa": roupa_atual, "conquistas": conquistas,
+		"recorde": recorde_desafio, "descobertos": descobertos, "quiz": acertos_quiz,
 	}
 	var f := FileAccess.open(ARQUIVO_SAVE, FileAccess.WRITE)
 	if f:
@@ -168,6 +251,15 @@ func carregar() -> bool:
 	for k in op.keys():
 		opcoes[k] = op[k]
 	jogo_zerado = bool(d.get("zerado", false))
+	moedas = int(d.get("moedas", 0))
+	roupas = d.get("roupas", ["classico"])
+	roupa_atual = str(d.get("roupa", "classico"))
+	if not roupas.has(roupa_atual):
+		roupa_atual = "classico"
+	conquistas = d.get("conquistas", [])
+	recorde_desafio = int(d.get("recorde", 0))
+	descobertos = d.get("descobertos", {})
+	acertos_quiz = int(d.get("quiz", 0))
 	hp = clampi(int(d.get("hp", hp_max())), 1, hp_max())
 	return true
 
@@ -278,6 +370,13 @@ func _criar_camada_transicao() -> void:
 	_faixas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_faixas.set_script(preload("res://scripts/faixas.gd"))
 	_camada.add_child(_faixas)
+	_avisos = VBoxContainer.new()
+	_avisos.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_avisos.position = Vector2(230, 10)
+	_avisos.custom_minimum_size = Vector2(500, 0)
+	_avisos.alignment = BoxContainer.ALIGNMENT_BEGIN
+	_avisos.add_theme_constant_override("separation", 4)
+	_camada.add_child(_avisos)
 
 
 func trocar_cena(caminho: String, efeito := "fade") -> void:

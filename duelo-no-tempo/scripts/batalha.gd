@@ -57,6 +57,22 @@ var _base_jogador := Vector2(238, 606)
 var _esperando_avanco := false
 var _botao_voltar: Button
 
+# diversão: combo, Golpe do Tempo, falas, dica, fase 2
+var combo := 0
+var energia := 0.0
+var _erros := 0
+var _fase2 := false
+var _usou_dica := false
+var _disse_pouca_vida := false
+var _aura: Sprite2D
+var _aura_inimigo: Sprite2D
+var _rotulo_combo: Label
+var _botao_especial: Button
+var _balao_inimigo: PanelContainer
+var _escurecer: ColorRect
+var _dica_callable: Callable
+var _botoes_quiz: Array = []
+
 
 func _ready() -> void:
 	id_inimigo = Jogo.inimigo_atual if Jogo.inimigo_atual != "" else "tales"
@@ -88,6 +104,11 @@ func _montar_palco() -> void:
 	palco.add_child(fundo)
 	_particulas_ambiente()
 	_simbolos_flutuantes()
+	_escurecer = ColorRect.new()
+	_escurecer.color = Color(0.02, 0.0, 0.06, 0.0)
+	_escurecer.size = Vector2(960, 540)
+	_escurecer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	palco.add_child(_escurecer)
 	var plat_i := Sprite2D.new()
 	plat_i.texture = load("res://assets/ui/plataforma_inimigo.png")
 	plat_i.position = _base_inimigo + Vector2(0, 4)
@@ -112,7 +133,7 @@ func _montar_palco() -> void:
 		var s := _brilho(inimigo, Vector2.ZERO, cor_brilho, 0.22, 0.9, false)
 		brilhos_olhos.append(s)
 	jogador = Sprite2D.new()
-	jogador.texture = load("res://assets/personagens/aluno.png")
+	jogador.texture = load(Jogo.caminho_sprite_aluno())
 	jogador.hframes = int(Jogo.personagens["aluno"].quadros)
 	jogador.frame = 7
 	jogador.centered = false
@@ -121,6 +142,10 @@ func _montar_palco() -> void:
 	jogador.position = _base_jogador + Vector2(-420, 0)
 	jogador.material = _material_flash()
 	palco.add_child(jogador)
+	_aura = _brilho(jogador, Vector2(0, -52), Color(1.0, 0.55, 0.15), 1.4, 0.0, false)
+	_aura.show_behind_parent = true
+	_aura_inimigo = _brilho(inimigo, Vector2(0, -50), Color(1.0, 0.82, 0.3), 1.5, 0.0, false)
+	_aura_inimigo.show_behind_parent = true
 	efeitos = Node2D.new()
 	palco.add_child(efeitos)
 
@@ -241,6 +266,18 @@ func _montar_ui() -> void:
 	_botao_voltar.visible = false
 	_botao_voltar.pressed.connect(func(): escolha.emit(""))
 	ui.add_child(_botao_voltar)
+	_botao_especial = Jogo.botao("⚡ GOLPE DO TEMPO! (G)", "azul", true)
+	_botao_especial.position = Vector2(24, 466)
+	_botao_especial.custom_minimum_size = Vector2(330, 40)
+	_botao_especial.visible = false
+	_botao_especial.pressed.connect(func(): escolha.emit("especial"))
+	ui.add_child(_botao_especial)
+	_rotulo_combo = Jogo.rotulo("", Color("ffb43c"), true, true)
+	_rotulo_combo.position = Vector2(300, 292)
+	_rotulo_combo.add_theme_color_override("font_outline_color", Color("1a1026"))
+	_rotulo_combo.add_theme_constant_override("outline_size", 4)
+	_rotulo_combo.visible = false
+	ui.add_child(_rotulo_combo)
 	seta = Jogo.rotulo("▼", Color("ffd84a"), true, true)
 	seta.position = Vector2(920, 500)
 	seta.visible = false
@@ -295,6 +332,17 @@ func _caixa_info(pos: Vector2, nome: String, nivel: int, tipo: String, eh_jogado
 		vb.add_child(xp)
 		d["numeros"] = num
 		d["xp"] = xp
+		var le := HBoxContainer.new()
+		le.add_theme_constant_override("separation", 6)
+		vb.add_child(le)
+		le.add_child(Jogo.rotulo("TEMPO ⚡", Color("6ff3ff"), true))
+		var en := BarraPixel.new()
+		en.usar_cores_vida = false
+		en.cor_fixa = Color("6ff3ff")
+		en.custom_minimum_size = Vector2(230, 7)
+		en.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		le.add_child(en)
+		d["energia"] = en
 	return d
 
 
@@ -304,6 +352,7 @@ func _atualizar_infos(animar := true) -> void:
 	info_jogador.numeros.text = "%d / %d" % [Jogo.hp, Jogo.hp_max()]
 	info_jogador.xp.definir(Jogo.xp, Jogo.xp_para_subir(), animar)
 	info_jogador.nivel.text = "Nv. %d" % Jogo.nivel
+	info_jogador.energia.definir(energia, 100.0, animar)
 
 
 # ================================================================ TEXTO
@@ -342,8 +391,21 @@ func _unhandled_input(ev: InputEvent) -> void:
 	if (clicou or tecla) and _esperando_avanco:
 		_esperando_avanco = false
 		get_viewport().set_input_as_handled()
+	if ev is InputEventKey and ev.pressed and not ev.echo and ev.keycode == KEY_G and _botao_especial.visible:
+		escolha.emit("especial")
+		return
 	if ev is InputEventKey and ev.pressed and not ev.echo and ev.keycode == KEY_ESCAPE and _botao_voltar.visible:
 		escolha.emit("")
+		return
+	if ev is InputEventKey and ev.pressed and not ev.echo and not _botoes_quiz.is_empty():
+		var iq := -1
+		match ev.keycode:
+			KEY_1, KEY_KP_1: iq = 0
+			KEY_2, KEY_KP_2: iq = 1
+			KEY_3, KEY_KP_3: iq = 2
+			KEY_4, KEY_KP_4: iq = 3
+		if iq >= 0 and iq < _botoes_quiz.size():
+			(_botoes_quiz[iq] as Button).pressed.emit()
 		return
 	if ev is InputEventKey and ev.pressed and not ev.echo and menu.visible:
 		var idx := -1
@@ -377,6 +439,8 @@ func _fluxo() -> void:
 			"fugir":
 				await _fugir()
 				return
+			"especial":
+				await _golpe_do_tempo()
 			"voltar":
 				continue
 		if hp_inimigo <= 0:
@@ -411,8 +475,12 @@ func _menu_principal() -> Dictionary:
 		b.pressed.connect(func(): escolha.emit(v))
 		menu.add_child(b)
 	menu.visible = true
+	_botao_especial.visible = energia >= 100.0
 	var r = await escolha
+	_botao_especial.visible = false
 	Som.tocar("clique")
+	if r == "especial":
+		return {"tipo": "especial"}
 	if r == "lutar":
 		var g = await _menu_golpes()
 		if g == "":
@@ -493,11 +561,14 @@ func _turno_jogador(gid: String) -> void:
 		tempo = maxf(18.0, 30.0 - nivel_inimigo)
 	var res: Dictionary = await _resolver(prob, g.nome, Color(Dados.TIPOS[g.tipo].cor), tempo, "ATAQUE")
 	if not res.acertou:
+		_quebrar_combo()
 		await _animar_ataque(jogador, inimigo, Color(Dados.TIPOS[g.tipo].cor), true)
+		_falar_inimigo(_reacao("errou"))
 		await dizer("Errou a conta... o golpe falhou!")
 		return
 	var mult := Dados.multiplicador(g.tipo, m.tipo)
 	var critico: bool = res.rapido
+	_somar_combo(20.0 + (15.0 if critico else 0.0))
 	var dano := (float(g.poder) * float(Jogo.ataque()) / float(def_inimigo)) * 0.45 + 3.0
 	dano *= mult * randf_range(0.9, 1.0)
 	if critico:
@@ -505,18 +576,23 @@ func _turno_jogador(gid: String) -> void:
 	if _cafe:
 		dano *= 1.5
 		_cafe = false
+	dano *= 1.0 + 0.1 * mini(combo - 1, 5)
 	var final := maxi(1, roundi(dano))
 	await _animar_ataque(jogador, inimigo, Color(Dados.TIPOS[g.tipo].cor), false, critico)
 	hp_inimigo = maxi(0, hp_inimigo - final)
 	_numero_dano(inimigo.position + Vector2(0, -150), final, critico)
 	_atualizar_infos()
+	_reagir_ao_dano(critico)
 	await get_tree().create_timer(0.45).timeout
+	if combo >= 3:
+		await dizer("COMBO x%d! Seus acertos seguidos dão +%d%% de dano!" % [combo, 10 * mini(combo - 1, 5)])
 	if critico:
 		await dizer("ACERTO CRÍTICO! Resposta super rápida!")
 	if mult > 1.0:
 		await dizer("É super eficaz! " + Dados.MOTIVO_VANTAGEM[g.tipo])
 	elif mult < 1.0:
 		await dizer("Não é muito eficaz...")
+	await _checar_fase_dois()
 
 
 func _turno_inimigo() -> void:
@@ -530,11 +606,18 @@ func _turno_inimigo() -> void:
 	var tempo := 0.0
 	if Jogo.opcoes.cronometro:
 		tempo = maxf(16.0, 24.0 - nivel_inimigo * 0.5)
+		if _fase2:
+			tempo -= 3.0
 	var res: Dictionary = await _resolver(prob, "contra " + str(golpe[0]), Color("ff6a5a"), tempo, "DEFESA")
 	var dano := (float(golpe[1]) * float(atk_inimigo) / float(Jogo.defesa())) * 0.45 + 3.0
 	dano *= randf_range(0.85, 1.0)
+	if _fase2:
+		dano *= 1.15
 	if res.acertou:
 		dano *= 0.25
+		_somar_combo(10.0)
+	else:
+		_quebrar_combo()
 	var final := maxi(1, roundi(dano))
 	await _animar_ataque(inimigo, jogador, Color(Jogo.personagens[id_inimigo].cor_brilho), false, false)
 	inimigo.frame = 7
@@ -543,8 +626,10 @@ func _turno_inimigo() -> void:
 	_atualizar_infos()
 	await get_tree().create_timer(0.4).timeout
 	if res.acertou:
+		_falar_inimigo(_reacao("defendeu"))
 		await dizer("Você se defendeu! Levou só %d de dano." % final)
 	else:
+		_falar_inimigo(_reacao("acertou_voce"))
 		await dizer("Ai! Você levou %d de dano." % final)
 
 
@@ -602,12 +687,24 @@ func _vitoria() -> void:
 	var subiu := Jogo.ganhar_xp(xp)
 	_atualizar_infos()
 	await dizer("Você ganhou %d de experiência!" % xp)
+	var moedas := (20 + 8 * nivel_inimigo) if not revanche else (6 + 2 * nivel_inimigo)
+	Jogo.ganhar_moedas(moedas)
+	Som.tocar("item")
+	await dizer("Você ganhou %d moedas do tempo!" % moedas)
+	await _pergunta_bonus()
 	if subiu > 0:
 		Som.tocar("nivel")
 		_brilho_flash(Color(1.0, 0.9, 0.4), 0.4)
 		await dizer("Você subiu para o NÍVEL %d! Energia recuperada!" % Jogo.nivel)
+	if _erros == 0:
+		Jogo.desbloquear("perfeito")
 	if not revanche:
 		Jogo.derrotados.append(id_inimigo)
+		Jogo.desbloquear("primeira_vitoria")
+		if ["tales", "pitagoras", "euclides", "arquimedes"].all(func(x): return Jogo.derrotados.has(x)):
+			Jogo.desbloquear("grecia")
+		if Jogo.derrotados.size() >= 10:
+			Jogo.desbloquear("todos")
 		if Jogo.aprender_golpe(m.ensina):
 			Som.tocar("nivel")
 			await dizer("Você aprendeu o golpe %s!" % Dados.GOLPES[m.ensina].nome.to_upper())
@@ -654,6 +751,7 @@ func _resolver(prob: Dictionary, titulo: String, cor: Color, tempo: float, rotul
 	_problema = prob
 	_entrada = ""
 	_botoes_opcao = []
+	_usou_dica = false
 	var alternativas: bool = Jogo.opcoes.respostas == "alternativas" or _regua
 	_regua = false
 	popup = PanelContainer.new()
@@ -670,7 +768,9 @@ func _resolver(prob: Dictionary, titulo: String, cor: Color, tempo: float, rotul
 	t1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	topo.add_child(t1)
 	var dica_topo := "Acerte para se defender!"
-	if rotulo_tipo == "ATAQUE":
+	if rotulo_tipo == "GOLPE DO TEMPO":
+		dica_topo = "Cada acerto é um golpe!"
+	elif rotulo_tipo == "ATAQUE":
 		dica_topo = "Rápido = CRÍTICO!" if tempo > 0.0 else "Acerte para causar dano!"
 	var tempo_l := Jogo.rotulo(dica_topo, Color("ffd84a"), true)
 	topo.add_child(tempo_l)
@@ -687,21 +787,7 @@ func _resolver(prob: Dictionary, titulo: String, cor: Color, tempo: float, rotul
 	feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	feedback.custom_minimum_size = Vector2(620, 0)
 	if alternativas:
-		var grade := GridContainer.new()
-		grade.columns = 2
-		grade.add_theme_constant_override("h_separation", 10)
-		grade.add_theme_constant_override("v_separation", 8)
-		vb.add_child(grade)
-		var i := 0
-		for o in prob.opcoes:
-			i += 1
-			var b := Jogo.botao("%d)  %d" % [i, int(o)], "escuro", true)
-			b.custom_minimum_size = Vector2(300, 44)
-			var val := int(o)
-			b.pressed.connect(func(): _responder(str(val)))
-			grade.add_child(b)
-			_botoes_opcao.append(b)
-		vb.add_child(Jogo.rotulo("Clique na resposta ou aperte 1, 2, 3 ou 4.", Color("9a94aa")))
+		_criar_opcoes(vb, prob)
 	else:
 		var linha := HBoxContainer.new()
 		linha.add_theme_constant_override("separation", 12)
@@ -724,7 +810,26 @@ func _resolver(prob: Dictionary, titulo: String, cor: Color, tempo: float, rotul
 			var kk: String = k
 			b.pressed.connect(func(): _tecla(kk))
 			teclado.add_child(b)
-		vb.add_child(Jogo.rotulo("Digite com o teclado (Enter confirma, − para negativo) ou clique nos botões.", Color("9a94aa")))
+		var linha_dica := HBoxContainer.new()
+		linha_dica.add_theme_constant_override("separation", 10)
+		vb.add_child(linha_dica)
+		var instr := Jogo.rotulo("Digite com o teclado (Enter confirma, − para negativo) ou clique nos botões.", Color("9a94aa"))
+		instr.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		linha_dica.add_child(instr)
+		var dica := Jogo.botao("Dica: 4 opções (H)", "amarelo")
+		dica.tooltip_text = "Mostra 4 alternativas, mas sem acerto crítico."
+		linha_dica.add_child(dica)
+		var usar_dica := func():
+			if not _problema_ativo or _usou_dica:
+				return
+			_usou_dica = true
+			Som.tocar("item")
+			linha.visible = false
+			linha_dica.visible = false
+			_visor = null
+			_criar_opcoes(vb, prob, vb.get_children().find(linha) + 1)
+		dica.pressed.connect(usar_dica)
+		_dica_callable = usar_dica
 	vb.add_child(feedback)
 	popup.pivot_offset = Vector2(330, 120)
 	popup.scale = Vector2(0.85, 0.85)
@@ -741,7 +846,7 @@ func _resolver(prob: Dictionary, titulo: String, cor: Color, tempo: float, rotul
 	var txt := str(resp)
 	if txt != "__tempo__" and txt.is_valid_int():
 		acertou = int(txt) == int(prob.resposta)
-	var rapido := acertou and tempo > 0.0 and (_tempo / _tempo_max) > 0.55
+	var rapido := acertou and tempo > 0.0 and (_tempo / _tempo_max) > 0.55 and not _usou_dica
 	for b in _botoes_opcao:
 		b.disabled = true
 	if acertou:
@@ -764,6 +869,29 @@ func _resolver(prob: Dictionary, titulo: String, cor: Color, tempo: float, rotul
 	return {"acertou": acertou, "rapido": rapido}
 
 
+func _criar_opcoes(vb: VBoxContainer, prob: Dictionary, posicao := -1) -> void:
+	var grade := GridContainer.new()
+	grade.columns = 2
+	grade.add_theme_constant_override("h_separation", 10)
+	grade.add_theme_constant_override("v_separation", 8)
+	vb.add_child(grade)
+	if posicao >= 0:
+		vb.move_child(grade, posicao)
+	var i := 0
+	_botoes_opcao = []
+	for o in prob.opcoes:
+		i += 1
+		var b := Jogo.botao("%d)  %d" % [i, int(o)], "escuro", true)
+		b.custom_minimum_size = Vector2(300, 44)
+		var val := int(o)
+		b.pressed.connect(func(): _responder(str(val)))
+		grade.add_child(b)
+		_botoes_opcao.append(b)
+	var ajuda := Jogo.rotulo("Clique na resposta ou aperte 1, 2, 3 ou 4.", Color("9a94aa"))
+	vb.add_child(ajuda)
+	vb.move_child(ajuda, grade.get_index() + 1)
+
+
 func _tecla(k: String) -> void:
 	if not _problema_ativo:
 		return
@@ -780,7 +908,7 @@ func _tecla(k: String) -> void:
 			_entrada = "-" + _entrada
 	elif _entrada.length() < 7:
 		_entrada += k
-	if _visor:
+	if _visor and is_instance_valid(_visor):
 		_visor.text = (_entrada if _entrada != "" else "") + "_"
 
 
@@ -815,6 +943,8 @@ func _input(ev: InputEvent) -> void:
 		_tecla("⌫")
 	elif k in [KEY_ENTER, KEY_KP_ENTER]:
 		_tecla("OK")
+	elif k == KEY_H and _dica_callable.is_valid():
+		_dica_callable.call()
 	else:
 		return
 	get_viewport().set_input_as_handled()
@@ -956,15 +1086,12 @@ func _faiscas(pos: Vector2, cor: Color, n: int) -> void:
 	p.material = mat
 	efeitos.add_child(p)
 	p.emitting = true
+	p.finished.connect(p.queue_free)
 	var anel := _brilho(efeitos, pos, cor, 0.6, 1.0, false)
 	var tw := anel.create_tween().set_parallel(true)
 	tw.tween_property(anel, "scale", Vector2(3.2, 3.2), 0.35)
 	tw.tween_property(anel, "modulate:a", 0.0, 0.35)
-	get_tree().create_timer(1.2).timeout.connect(func():
-		if is_instance_valid(p):
-			p.queue_free()
-		if is_instance_valid(anel):
-			anel.queue_free())
+	tw.chain().tween_callback(anel.queue_free)
 
 
 func _numero_dano(pos: Vector2, valor: int, critico: bool) -> void:
@@ -992,3 +1119,231 @@ func _derrubar(s: Sprite2D) -> void:
 	tw.tween_property(s, "position:y", s.position.y + 40, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_property(s, "modulate:a", 0.0, 0.6)
 	await tw.finished
+
+
+# ================================================================ DIVERSÃO: combo, falas, Golpe do Tempo
+func _somar_combo(ganho_energia: float) -> void:
+	combo += 1
+	var antes := energia
+	energia = minf(100.0, energia + ganho_energia)
+	_atualizar_combo()
+	_atualizar_infos()
+	if combo >= 5:
+		Jogo.desbloquear("combo5")
+	if antes < 100.0 and energia >= 100.0:
+		Som.tocar("nivel")
+		Jogo.avisar("⚡ GOLPE DO TEMPO PRONTO! Aparece no menu (tecla G).", Color("6ff3ff"))
+
+
+func _quebrar_combo() -> void:
+	_erros += 1
+	if combo >= 3:
+		Jogo.avisar("Combo perdido!", Color("ff8a7a"))
+	combo = 0
+	_atualizar_combo()
+
+
+func _atualizar_combo() -> void:
+	if combo >= 2:
+		_rotulo_combo.text = "COMBO x%d" % combo
+		_rotulo_combo.visible = true
+		var cor := Color("ffd84a") if combo < 4 else (Color("ff9a2a") if combo < 6 else Color("ff4a3a"))
+		_rotulo_combo.add_theme_color_override("font_color", cor)
+		_rotulo_combo.pivot_offset = Vector2(60, 12)
+		_rotulo_combo.scale = Vector2(1.5, 1.5)
+		var tw := _rotulo_combo.create_tween()
+		tw.tween_property(_rotulo_combo, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	else:
+		_rotulo_combo.visible = false
+	var alvo := clampf((combo - 1) * 0.2, 0.0, 0.85)
+	var tw2 := _aura.create_tween()
+	tw2.tween_property(_aura, "modulate:a", alvo, 0.3)
+
+
+func _reacao(tipo: String) -> String:
+	var proprias: Array = Dados.PROVOCACOES.get(id_inimigo, [])
+	if tipo in ["apanhou", "acertou_voce", "pouca_vida"] and not proprias.is_empty() and randf() < 0.45:
+		return str(proprias[randi() % proprias.size()])
+	var lista: Array = Dados.REACOES.get(tipo, ["..."])
+	return str(lista[randi() % lista.size()])
+
+
+func _reagir_ao_dano(critico: bool) -> void:
+	if hp_inimigo <= 0:
+		return
+	if not _disse_pouca_vida and hp_inimigo < hp_max_inimigo * 0.3:
+		_disse_pouca_vida = true
+		_falar_inimigo(_reacao("pouca_vida"))
+	else:
+		_falar_inimigo(_reacao("critico" if critico else "apanhou"))
+
+
+func _falar_inimigo(texto: String) -> void:
+	if _balao_inimigo and is_instance_valid(_balao_inimigo):
+		_balao_inimigo.queue_free()
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", Jogo.estilo(Color("ffffff"), Color("1a1026"), 5, 2, Vector4(6, 3, 6, 3)))
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 4)
+	p.add_child(hb)
+	var faixa := ColorRect.new()
+	faixa.color = Dados.TIPOS[m.tipo].cor
+	faixa.custom_minimum_size = Vector2(6, 10)
+	hb.add_child(faixa)
+	hb.add_child(Jogo.rotulo(m.curto + ":", Color("1a1026"), true))
+	hb.add_child(Jogo.rotulo(texto, Color("1a1026")))
+	ui.add_child(p)
+	_balao_inimigo = p
+	await get_tree().process_frame
+	if not is_instance_valid(p):
+		return
+	p.position = Vector2(clampf(inimigo.position.x - p.size.x / 2.0, 8.0, 952.0 - p.size.x), inimigo.position.y - 236.0)
+	p.pivot_offset = p.size / 2.0
+	p.scale = Vector2(0.6, 0.6)
+	var tw := p.create_tween()
+	tw.tween_property(p, "scale", Vector2.ONE, 0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(2.2)
+	tw.tween_property(p, "modulate:a", 0.0, 0.35)
+	tw.tween_callback(p.queue_free)
+
+
+func _checar_fase_dois() -> void:
+	if not m.chefe or _fase2 or hp_inimigo <= 0 or hp_inimigo > hp_max_inimigo / 2:
+		return
+	_fase2 = true
+	Som.tocar("desafio")
+	_tremer(16.0)
+	_brilho_flash(Color(1.0, 0.85, 0.3), 0.7)
+	var tw := _aura_inimigo.create_tween().set_loops()
+	tw.tween_property(_aura_inimigo, "modulate:a", 0.9, 0.6)
+	tw.tween_property(_aura_inimigo, "modulate:a", 0.45, 0.6)
+	_falar_inimigo("Chega de brincadeira! Agora é sério!")
+	await dizer("%s FICOU SÉRIO! Os ataques dele ficaram mais fortes e o tempo mais curto!" % m.curto.to_upper())
+
+
+func _tipo_vantagem() -> String:
+	for k in Dados.VENCE:
+		if Dados.VENCE[k] == m.tipo:
+			return k
+	return "aritmetica"
+
+
+func _calc_dano(poder: float, mult: float) -> int:
+	var d := (poder * float(Jogo.ataque()) / float(def_inimigo)) * 0.45 + 3.0
+	return maxi(1, roundi(d * mult * randf_range(0.9, 1.0)))
+
+
+func _golpe_do_tempo() -> void:
+	menu.visible = false
+	energia = 0.0
+	_atualizar_infos()
+	Jogo.desbloquear("golpe_tempo")
+	Som.tocar("portal")
+	_brilho_flash(Color(0.5, 1.0, 1.0), 0.65)
+	var tw := create_tween()
+	tw.tween_property(_escurecer, "color:a", 0.6, 0.4)
+	var tw_aura := _aura.create_tween()
+	tw_aura.tween_property(_aura, "modulate", Color(0.45, 1.0, 1.0, 1.0), 0.4)
+	await dizer("GOLPE DO TEMPO! O tempo desacelera... resolva 3 contas seguidas!")
+	var tipo := _tipo_vantagem()
+	var g: Dictionary = Dados.GOLPES[Jogo.golpe_do_tipo(tipo)]
+	var cor: Color = Dados.TIPOS[tipo].cor
+	var mult := Dados.multiplicador(tipo, m.tipo)
+	var restante := 30.0 if Jogo.opcoes.cronometro else 0.0
+	var acertos := 0
+	for i in 3:
+		if hp_inimigo <= 0:
+			break
+		var prob := Problemas.gerar(g.gerador, maxi(1, nivel_inimigo - 2))
+		var res: Dictionary = await _resolver(prob, "Rajada %d de 3" % (i + 1), Color("6ff3ff"), restante, "GOLPE DO TEMPO")
+		if restante > 0.0:
+			restante = maxf(6.0, _tempo)
+		if res.acertou:
+			acertos += 1
+			combo += 1
+			_atualizar_combo()
+			var dano := _calc_dano(float(g.poder) * 0.6, mult)
+			await _animar_ataque(jogador, inimigo, cor, false, true)
+			hp_inimigo = maxi(0, hp_inimigo - dano)
+			_numero_dano(inimigo.position + Vector2(randf_range(-30, 30), -160), dano, true)
+			_atualizar_infos()
+		else:
+			_quebrar_combo()
+			await _animar_ataque(jogador, inimigo, cor, true)
+	if acertos == 3 and hp_inimigo > 0:
+		await dizer("RAJADA PERFEITA! EXPLOSÃO DO TEMPO!", false)
+		var dano_final := _calc_dano(float(g.poder) * 0.9, mult)
+		Som.tocar("critico")
+		_brilho_flash(Color(1, 1, 1), 0.8)
+		_faiscas(inimigo.position + Vector2(0, -110), Color("6ff3ff"), 70)
+		_flash_sprite(inimigo)
+		_tremer(18.0)
+		hp_inimigo = maxi(0, hp_inimigo - dano_final)
+		_numero_dano(inimigo.position + Vector2(0, -190), dano_final, true)
+		_atualizar_infos()
+		await get_tree().create_timer(0.6).timeout
+	var tw2 := create_tween().set_parallel(true)
+	tw2.tween_property(_escurecer, "color:a", 0.0, 0.5)
+	tw2.tween_property(_aura, "modulate", Color(1.0, 0.55, 0.15, clampf((combo - 1) * 0.2, 0.0, 0.85)), 0.5)
+	_reagir_ao_dano(true)
+	await dizer("O Golpe do Tempo acertou %d de 3!" % acertos)
+	await _checar_fase_dois()
+
+
+func _pergunta_bonus() -> void:
+	var q: Array = Dados.QUIZ.get(id_inimigo, [])
+	if q.is_empty():
+		return
+	await dizer("PERGUNTA BÔNUS! Acerte para ganhar mais moedas.")
+	var opcoes: Array = [q[1], q[2], q[3], q[4]]
+	opcoes.shuffle()
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", Jogo.estilo(Color(0.07, 0.06, 0.12, 0.97), Color("ffd84a"), 6, 3, Vector4(14, 10, 14, 12)))
+	p.position = Vector2(170, 60)
+	p.custom_minimum_size = Vector2(620, 0)
+	ui.add_child(p)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 10)
+	p.add_child(vb)
+	vb.add_child(Jogo.rotulo("PERGUNTA BÔNUS sobre " + m.curto, Color("ffd84a"), true))
+	var titulo := Jogo.rotulo(str(q[0]), Color("ffffff"), false, true)
+	titulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	titulo.custom_minimum_size = Vector2(590, 0)
+	vb.add_child(titulo)
+	var grade := GridContainer.new()
+	grade.columns = 2
+	grade.add_theme_constant_override("h_separation", 10)
+	grade.add_theme_constant_override("v_separation", 8)
+	vb.add_child(grade)
+	var botoes: Array = []
+	var idx := 0
+	for o in opcoes:
+		idx += 1
+		var b := Jogo.botao("%d) %s" % [idx, str(o)], "escuro", true)
+		b.custom_minimum_size = Vector2(290, 44)
+		var val := str(o)
+		b.pressed.connect(func(): escolha.emit(val))
+		grade.add_child(b)
+		botoes.append(b)
+	_botoes_quiz = botoes
+	var resp = await escolha
+	_botoes_quiz = []
+	for b in botoes:
+		b.disabled = true
+	var certo := str(resp) == str(q[1])
+	var fb := Jogo.rotulo("", Color("ffffff"), true, true)
+	vb.add_child(fb)
+	if certo:
+		Som.tocar("acerto")
+		fb.text = "CORRETO! +15 moedas"
+		fb.add_theme_color_override("font_color", Color("6dff9e"))
+		Jogo.ganhar_moedas(15)
+		Jogo.acertos_quiz += 1
+		if Jogo.acertos_quiz >= 5:
+			Jogo.desbloquear("historiador")
+	else:
+		Som.tocar("erro")
+		fb.text = "Quase! A resposta era: %s" % str(q[1])
+		fb.add_theme_color_override("font_color", Color("ff8a7a"))
+	await _esperar_avanco(2.5)
+	p.queue_free()

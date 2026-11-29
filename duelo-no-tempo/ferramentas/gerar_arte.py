@@ -100,7 +100,7 @@ def gerar_fundos():
 
 def gerar_ui():
     U.logo().save(caminho('assets', 'ui', 'logo.png'))
-    for ic in ('maquina', 'album', 'mochila', 'ajuda', 'som', 'sem_som', 'sair'):
+    for ic in ('maquina', 'album', 'mochila', 'ajuda', 'som', 'sem_som', 'sair', 'moeda', 'trofeu', 'loja', 'roupa'):
         U.icone(ic).save(caminho('assets', 'ui', 'icone_' + ic + '.png'))
     U.brilho(32).save(caminho('assets', 'ui', 'brilho.png'))
     U.faisca().save(caminho('assets', 'ui', 'faisca.png'))
@@ -128,7 +128,15 @@ def gerar_sons():
     print('  sons ok')
 
 
-ETAPAS = {'personagens': gerar_personagens, 'moveis': gerar_moveis, 'salas': gerar_salas,
+def gerar_roupas():
+    for nome, spec in B.ROUPAS.items():
+        t0 = time.time()
+        B.sheet(B.aluno_frames_spec(spec)).save(caminho('assets', 'personagens', 'aluno_' + nome + '.png'))
+        print('  roupa', nome, round(time.time() - t0, 1), 's')
+    B.coelhinho().save(caminho('assets', 'ui', 'coelho.png'))
+
+
+ETAPAS = {'personagens': gerar_personagens, 'roupas': gerar_roupas, 'moveis': gerar_moveis, 'salas': gerar_salas,
           'fundos': gerar_fundos, 'ui': gerar_ui, 'fontes': gerar_fontes, 'sons': gerar_sons}
 
 if __name__ == '__main__':

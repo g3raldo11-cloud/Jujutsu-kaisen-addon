@@ -33,7 +33,7 @@ func configurar(id_: String, tile_: Vector2i, dir_: String) -> void:
 	eh_jogador = id_ == "aluno"
 	var meta: Dictionary = Jogo.personagens[id]
 	sprite = Sprite2D.new()
-	sprite.texture = load("res://assets/personagens/%s.png" % id)
+	sprite.texture = load(Jogo.caminho_sprite_aluno() if eh_jogador else "res://assets/personagens/%s.png" % id)
 	sprite.hframes = int(meta.quadros)
 	sprite.centered = false
 	sprite.offset = Vector2(-float(meta.pes[0]), -float(meta.pes[1]))
@@ -219,3 +219,14 @@ func definir_marcador(tipo: String) -> void:
 
 func area_clique() -> Rect2:
 	return Rect2(position + Vector2(-16, -92), Vector2(32, 94))
+
+
+func trocar_textura(caminho: String) -> void:
+	sprite.texture = load(caminho)
+
+
+## Pulinho de alegria (quando ganha algo).
+func pular() -> void:
+	var tw := create_tween()
+	tw.tween_property(sprite, "position:y", -12.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(sprite, "position:y", 0.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)

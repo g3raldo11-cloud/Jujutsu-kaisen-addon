@@ -21,7 +21,9 @@ Você é um aluno apaixonado por matemática. Um dia, no porão da escola, encon
 | Laboratório e épocas | Clique no chão para andar (ou setas / WASD). Clique em um matemático para conversar e duelar. Clique na máquina do tempo para viajar. |
 | Barra de baixo | Máquina do Tempo, Álbum de cartas, Mochila, Como jogar, Som. Digite no chat e aperte Enter para falar (balão). |
 | Duelo | Escolha **LUTAR**, **MOCHILA**, **ANALISAR** ou **FUGIR** (mouse ou teclas 1 a 4). |
-| Contas | Digite a resposta no teclado (Enter confirma, − para negativos) ou use o teclado na tela. No modo alternativas, aperte 1 a 4. |
+| Contas | Digite a resposta no teclado (Enter confirma, − para negativos) ou use o teclado na tela. No modo alternativas, aperte 1 a 4. **H** = Dica (mostra 4 opções). |
+| Golpe do Tempo | Quando a barra TEMPO ⚡ enche, aperte **G** (ou o botão azul) no menu do duelo. |
+| Objetos | Clique nos objetos das salas: muitos têm segredos e dão moedas na primeira vez. |
 
 ## Como funciona o duelo
 
@@ -36,6 +38,28 @@ Você é um aluno apaixonado por matemática. Um dia, no porão da escola, encon
 
 ![Duelo contra Pitágoras](docs/batalha.png)
 ![Conta durante o duelo](docs/conta.png)
+
+## Diversão extra
+
+- **Combo:** acertos seguidos aumentam o dano (até +50%) e acendem uma aura de fogo no aluno.
+- **Golpe do Tempo:** cada acerto enche a barra TEMPO ⚡. Cheia, libera uma rajada de 3 contas com o tempo desacelerado. Acertou as 3? EXPLOSÃO DO TEMPO!
+- **Matemáticos falam durante a luta:** provocam, reclamam quando apanham e se surpreendem com acertos críticos.
+- **Gauss tem segunda fase:** com metade da vida ele fica sério, ganha uma aura dourada e ataca mais forte.
+- **Dica:** travou? A dica transforma a conta em 4 alternativas (mas sem acerto crítico).
+- **Pergunta bônus** sobre o matemático no fim de cada vitória, valendo moedas.
+- **Moedas do tempo:** ganhe em duelos, na pergunta bônus, no Desafio Relâmpago, no ábaco e descobrindo objetos.
+- **Loja do Tempo e guarda-roupa:** compre lanches e itens, e 5 roupas novas para o aluno (Gênio Azul, Ninja dos Números, Viajante do Tempo, Cientista e Realeza do π com coroa).
+- **Desafio Relâmpago:** no computador do laboratório, o máximo de contas em 60 segundos, com combo e recorde.
+- **Objetos com segredos:** coelhos de Fibonacci que se multiplicam (1, 1, 2, 3, 5), a banheira do Eureka, a Máquina Analítica que imprime um cartão em binário, o telescópio do Gauss, o ábaco e muito mais.
+- **Matemáticos passeiam** pela sala e se viram para você quando chega perto.
+- **12 conquistas** para desbloquear (troféu na barra de baixo).
+
+![Combo e fala do Pitágoras](docs/combo.png)
+![Golpe do Tempo contra Gauss](docs/golpe_do_tempo.png)
+![Gauss na segunda fase](docs/gauss_fase2.png)
+![Coelhos de Fibonacci](docs/coelhos.png)
+![Loja do Tempo](docs/loja.png)
+![Desafio Relâmpago](docs/desafio.png)
 
 ## As épocas e os 10 matemáticos (versão de teste)
 
@@ -93,7 +117,7 @@ Também dá para gerar só uma parte: `python3 gerar_arte.py personagens moveis 
 
 ### Teste automático (opcional)
 
-Joga o título, todas as salas, um duelo vencido, um duelo perdido e uma viagem no tempo, gerando 5.600 contas para conferir as respostas e tirando fotos de tela:
+Joga o título, a loja, objetos com segredos, duelos (com combo, Golpe do Tempo, pergunta bônus e a fase 2 do Gauss), uma derrota e o Desafio Relâmpago, gera 5.600 contas para conferir as respostas e tira fotos de tela:
 
 ```bash
 godot --path . res://testes/teste.tscn -- /caminho/para/fotos

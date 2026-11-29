@@ -42,7 +42,9 @@ func _ready() -> void:
 	tw.tween_property(brilho, "modulate:a", 0.25, 1.3)
 	tw.tween_property(brilho, "modulate:a", 0.65, 1.3)
 	_aluno = Sprite2D.new()
-	_aluno.texture = load("res://assets/personagens/aluno.png")
+	if Jogo.tem_save():
+		Jogo.carregar()
+	_aluno.texture = load(Jogo.caminho_sprite_aluno())
 	_aluno.hframes = int(Jogo.personagens["aluno"].quadros)
 	_aluno.frame = 0
 	_aluno.centered = false
@@ -166,6 +168,7 @@ func _novo_jogo() -> void:
 			"Este é o seu laboratório no porão da escola. A Máquina do Tempo está ligada!",
 			"Clique na Máquina do Tempo (ou no ícone azul da barra de baixo) para escolher uma época. Comece pela Grécia Antiga!",
 			"Nas épocas, clique em um matemático para conversar e duelar. Resolva as contas para atacar e para se defender!",
+			"Dica: clique nos objetos das salas para descobrir segredos e ganhar moedas. O computador do laboratório tem o Desafio Relâmpago e a Loja do Tempo!",
 		]
 		Jogo.salvar()
 		Jogo.trocar_cena("res://cenas/mundo.tscn", "portal"))

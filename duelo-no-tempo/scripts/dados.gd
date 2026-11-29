@@ -236,5 +236,124 @@ const AJUDA := [
 	["Duelos", "É como uma batalha de monstrinhos: escolha um golpe, resolva a conta e cause dano. Se errar, o golpe falha! No turno do matemático, acerte a conta de defesa para levar bem menos dano."],
 	["Tipos", "Álgebra vence Geometria, Geometria vence Aritmética, Aritmética vence Lógica e Lógica vence Álgebra. Golpe do tipo certo causa dano em dobro!"],
 	["Evoluir", "Vencer dá experiência, sobe seu nível e ensina o golpe especial do matemático. Cada vitória também desbloqueia uma carta no seu Álbum."],
-	["Dica", "Responda rápido para dar um ACERTO CRÍTICO. Prefere sem pressa? Desligue o cronômetro nas opções da tela inicial."],
+	["Combo e Golpe do Tempo", "Acertos seguidos fazem COMBO e aumentam o dano. Cada acerto também enche a barra TEMPO ⚡: cheia, aparece o GOLPE DO TEMPO (tecla G), uma rajada de 3 contas que causa muito dano!"],
+	["Dica", "Travou numa conta? Use o botão Dica (tecla H) para ver 4 alternativas. Responda rápido para dar ACERTO CRÍTICO. Prefere sem pressa? Desligue o cronômetro nas opções."],
+	["Moedas e loja", "Ganhe moedas vencendo duelos, acertando a pergunta bônus, no Desafio Relâmpago (computador do laboratório) e descobrindo objetos. Gaste na Loja do Tempo: itens e roupas novas!"],
+	["Explore", "Clique nos objetos das salas: alguns têm segredos (tente a banheira do Arquimedes e a coelheira do Fibonacci!). Veja suas Conquistas no troféu da barra de baixo."],
 ]
+
+
+# =====================================================================
+#  DIVERSÃO: falas na batalha, perguntas bônus, objetos, conquistas, loja
+# =====================================================================
+
+## Falas genéricas dos matemáticos durante o duelo.
+const REACOES := {
+	"apanhou": ["Ai! Essa doeu!", "Hmm, nada mal!", "Bom cálculo!", "Ei! Calma aí!"],
+	"critico": ["Que rapidez!", "Impossível!", "Como você fez isso tão rápido?!", "Uau!"],
+	"errou": ["Errou! Confira de novo.", "Quase! Mas não.", "Hehe, faltou atenção!", "Conte nos dedos!"],
+	"defendeu": ["Você bloqueou?!", "Boa defesa!", "Hmm, você é esperto.", "Não acredito!"],
+	"acertou_voce": ["Toma essa!", "Essa você não esperava!", "Sinta o poder dos números!"],
+	"pouca_vida": ["Ainda não acabou!", "Estou só aquecendo...", "Você é mais forte do que parece!"],
+}
+
+## Falas próprias de cada matemático (aparecem misturadas com as genéricas).
+const PROVOCACOES := {
+	"tales": ["Minha sombra é maior que a sua!", "Proporção é tudo!"],
+	"pitagoras": ["Meus triângulos são invencíveis!", "Tudo é número, até a sua derrota!"],
+	"euclides": ["Isso é um axioma: eu venço!", "Q.E.D.: está demonstrado!"],
+	"arquimedes": ["Eureka! Achei seu ponto fraco!", "Me dê uma alavanca e eu te derrubo!"],
+	"hipatia": ["As cônicas brilham por mim!", "Observe as estrelas... e perca!"],
+	"brahmagupta": ["Seus pontos viraram dívida!", "Zero chance para você!"],
+	"alkhwarizmi": ["Restaurar e equilibrar!", "Meu algoritmo é perfeito!"],
+	"fibonacci": ["Meus coelhos vão te cercar!", "1, 1, 2, 3... você perde!"],
+	"ada": ["Meu programa não tem bugs!", "A máquina calcula mais rápido!"],
+	"gauss": ["Isso é elementar!", "Um príncipe não perde!"],
+}
+
+## Pergunta bônus depois de vencer: [pergunta, certa, errada, errada, errada]
+const QUIZ := {
+	"tales": ["O que Tales usou para medir a altura das pirâmides?", "A sombra", "Uma corda", "Uma escada", "Um balão"],
+	"pitagoras": ["Qual é o teorema de Pitágoras?", "a² + b² = c²", "a + b = c", "a × b = c²", "a² − b² = c"],
+	"euclides": ["Como se chama o famoso livro de Euclides?", "Os Elementos", "Liber Abaci", "O Livro dos Números", "A Geometria Mágica"],
+	"arquimedes": ["O que Arquimedes gritou na banheira, segundo a lenda?", "Eureka!", "Bingo!", "Socorro!", "Pitágoras!"],
+	"hipatia": ["Em que cidade Hipátia ensinava?", "Alexandria", "Roma", "Atenas", "Bagdá"],
+	"brahmagupta": ["Brahmagupta criou regras para fazer contas com qual número?", "O zero", "O pi", "O infinito", "O sete"],
+	"alkhwarizmi": ["Que palavra vem do NOME de Al-Khwarizmi?", "Algoritmo", "Geometria", "Calculadora", "Ábaco"],
+	"fibonacci": ["Qual número vem depois em 1, 1, 2, 3, 5, 8...?", "13", "11", "12", "16"],
+	"ada": ["Sobre qual máquina Ada Lovelace escreveu suas famosas notas?", "Máquina Analítica", "Máquina a vapor", "Telégrafo", "Calculadora de bolso"],
+	"gauss": ["Quanto é 1 + 2 + 3 + ... + 100?", "5050", "5000", "4950", "10100"],
+}
+
+## Objetos clicáveis do mundo. "efeito" define a animação; "textos" um deles aparece no balão.
+const INTERACOES := {
+	"computador": {"efeito": "computador", "textos": ["O computador do laboratório tem jogos de matemática!"]},
+	"bau": {"efeito": "guarda_roupa", "textos": ["Seu baú de roupas. Que tal trocar de visual?"]},
+	"cama": {"efeito": "dormir", "textos": ["Zzz... Um cochilo rápido! Energia cheia."]},
+	"estante_livros_u": {"efeito": "livro", "textos": []},
+	"estante_livros_v": {"efeito": "livro", "textos": []},
+	"estante_pergaminhos_u": {"efeito": "livro", "textos": ["A Biblioteca de Alexandria guardava dezenas de milhares de rolos de papiro."]},
+	"estante_pergaminhos_v": {"efeito": "livro", "textos": ["Os rolos eram copiados à mão. Livros eram tesouros!"]},
+	"banheira": {"efeito": "eureka", "textos": ["EUREKA! O volume de água que sobe é igual ao volume do que você mergulha!"]},
+	"piramide": {"efeito": "balancar", "textos": ["Quando a sombra de uma vara é do tamanho da vara, a sombra da pirâmide também é do tamanho da pirâmide! (Tales)"]},
+	"mesa_areia": {"efeito": "balancar", "textos": ["Conta-se que Arquimedes disse: \"Não perturbe meus círculos!\""]},
+	"anfora": {"efeito": "balancar", "textos": ["Dentro da ânfora tem um bilhete: \"3, 4 e 5 formam um triângulo retângulo\"."]},
+	"coluna": {"efeito": "balancar", "textos": ["Colunas gregas usam proporções para parecer perfeitas."]},
+	"esfera_armilar": {"efeito": "girar", "textos": ["A esfera armilar mostra os círculos do céu. Hipátia estudava astronomia!"]},
+	"mesa_abaco": {"efeito": "abaco", "textos": ["Um ábaco! Vamos fazer uma conta rápida?"]},
+	"lanterna": {"efeito": "luz", "textos": ["Você acendeu a lanterna."]},
+	"coelheira": {"efeito": "coelhos", "textos": ["Os coelhos de Fibonacci: 1, 1, 2, 3, 5... eles não param!"]},
+	"girassol": {"efeito": "brilho", "textos": ["As sementes do girassol formam espirais. Contando, aparecem números de Fibonacci, como 34 e 55!"]},
+	"maquina_analitica": {"efeito": "maquina", "textos": ["A máquina imprimiu um cartão: 01001111 01001001 = \"OI\" em binário!"]},
+	"telescopio": {"efeito": "brilho", "textos": ["Em 1801, Gauss calculou onde o asteroide Ceres iria reaparecer no céu. E acertou!"]},
+	"mesa_globo": {"efeito": "girar", "textos": ["A Terra gira uma volta a cada 24 horas: 360° ÷ 24 = 15° por hora!"]},
+	"relogio": {"efeito": "balancar", "textos": ["Tic-tac! No relógio, 10 h + 5 h = 3 h. É a aritmética dos restos de Gauss!"]},
+	"mesa_cha": {"efeito": "lanche", "textos": ["Chá com biscoitos! +10 de energia."]},
+	"oliveira": {"efeito": "balancar", "textos": ["Na Grécia Antiga, a oliveira era uma árvore sagrada."]},
+	"planta": {"efeito": "balancar", "textos": ["Uma planta muito bem cuidada."]},
+	"vaso": {"efeito": "balancar", "textos": ["Que vaso bonito! Os desenhos têm simetria."]},
+	"almofada": {"efeito": "balancar", "textos": ["Almofadas para estudar sentado no chão, como na Casa da Sabedoria."]},
+	"lamparina": {"efeito": "luz", "textos": ["A lamparina de óleo ilumina a leitura dos pergaminhos."]},
+	"mesa_leitura": {"efeito": "livro", "textos": []},
+	"poltrona": {"efeito": "balancar", "textos": ["Uma poltrona confortável para pensar em problemas."]},
+	"luminaria": {"efeito": "luz", "textos": ["Luz para estudar até tarde!"]},
+}
+
+const CURIOSIDADES_LIVRO := [
+	"O símbolo = foi criado por Robert Recorde em 1557, porque \"nada é mais igual que duas retas paralelas\".",
+	"O zero como número veio da Índia e chegou à Europa pelos árabes.",
+	"Um googol é 1 seguido de 100 zeros!",
+	"Os egípcios já usavam frações há mais de 3.500 anos.",
+	"Os maias também tinham um símbolo para o zero.",
+	"O símbolo π passou a ser usado para esse número no século XVIII.",
+	"Os babilônios contavam em base 60. Por isso a hora tem 60 minutos!",
+	"Um hexágono regular cabe perfeitamente com outros: as abelhas usam isso nos favos.",
+	"Todo número par maior que 2 parece ser a soma de dois primos (Conjectura de Goldbach, ainda sem prova!).",
+	"O número 1729 é famoso: é o menor que é soma de dois cubos de dois jeitos diferentes.",
+]
+
+const CONQUISTAS := {
+	"primeira_vitoria": {"nome": "Primeira vitória", "desc": "Vença seu primeiro duelo.", "moedas": 10},
+	"combo5": {"nome": "Em chamas!", "desc": "Faça um combo de 5 acertos seguidos.", "moedas": 15},
+	"golpe_tempo": {"nome": "Senhor do Tempo", "desc": "Use o Golpe do Tempo.", "moedas": 15},
+	"perfeito": {"nome": "Sem errar", "desc": "Vença um duelo sem errar nenhuma conta.", "moedas": 25},
+	"grecia": {"nome": "Filósofo grego", "desc": "Vença os 4 matemáticos da Grécia Antiga.", "moedas": 20},
+	"todos": {"nome": "Lenda da Matemática", "desc": "Vença os 10 matemáticos.", "moedas": 100},
+	"coelhos": {"nome": "Coelhos infinitos", "desc": "Solte os coelhos de Fibonacci.", "moedas": 5},
+	"eureka": {"nome": "Eureka!", "desc": "Descubra o segredo da banheira de Arquimedes.", "moedas": 5},
+	"desafio20": {"nome": "Calculadora humana", "desc": "Faça 20 pontos no Desafio Relâmpago.", "moedas": 30},
+	"estilo": {"nome": "Estiloso", "desc": "Compre uma roupa nova na loja.", "moedas": 10},
+	"curioso": {"nome": "Curioso", "desc": "Descubra 12 objetos interativos.", "moedas": 20},
+	"historiador": {"nome": "Historiador", "desc": "Acerte 5 perguntas bônus.", "moedas": 20},
+}
+
+const ROUPAS := {
+	"classico": {"nome": "Clássico", "preco": 0, "desc": "Camiseta do infinito e cachecol vermelho."},
+	"genio_azul": {"nome": "Gênio Azul", "preco": 40, "desc": "Azul, cachecol amarelo e tênis branco."},
+	"ninja": {"nome": "Ninja dos Números", "preco": 60, "desc": "Todo de preto, cachecol vermelho."},
+	"viajante": {"nome": "Viajante do Tempo", "preco": 80, "desc": "Com óculos de aviador e botas."},
+	"cientista": {"nome": "Cientista", "preco": 90, "desc": "Jaleco, óculos e cachecol verde."},
+	"realeza_pi": {"nome": "Realeza do π", "preco": 150, "desc": "Roupa roxa com coroa de ouro!"},
+}
+
+const PRECOS := {"suco": 8, "pao_de_queijo": 20, "regua": 15, "cafe": 18}

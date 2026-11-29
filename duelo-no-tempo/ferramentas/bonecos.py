@@ -418,6 +418,30 @@ def build(spec, rig, mouth='closed'):
             q = [(Cyl(rig.hl((1.0, 14.6, -1.0)), 5.4, 2.6, frame_y((0.15, 1, 0)), rr=0.8), 'quepe'),
                  (Torus(rig.hl((1.0, 12.8, -1.0)), 5.0, 0.8, frame_y((0.15, 1, 0))), 'ouro')]
             sc.add(Group(q, k=0.5, name='quepe'))
+        elif chapeu == 'oculos':
+            # óculos de aviador apoiados na testa (viajante do tempo)
+            pal['tira'] = '#3a2a22'
+            pal['lente'] = '#7fe0ff'
+            pal['aro'] = '#c99a3a'
+            sc.add(Group([(Torus(rig.hl((0, 4.4, -0.4)), 9.0, 0.9, frame_y((0, 1, -0.15))), 'tira')], name='tira'))
+            for s in (-1, 1):
+                c = rig.hl((s * 3.4, 5.4, 7.9))
+                rot = frame_y((s * 0.25, 0.35, 1.0), (0, 1, 0))
+                sc.add(Group([(Cyl(c, 2.5, 1.1, rot, rr=0.4), 'aro')], name='aro'))
+                sc.add(Group([(Cyl(c + rot @ np.array([0, 1.0, 0]), 1.8, 0.4, rot), 'lente')], name='lente'))
+        elif chapeu == 'coroa_rei':
+            pal['coroa'] = '#f2c43c'
+            pal['gema'] = '#d0344a'
+            pal['gema2'] = '#3d7fd6'
+            c = rig.hl((0, 9.5, -0.5))
+            partes = [(Cyl(c, 7.2, 2.0, frame_y((0, 1, 0)), rr=0.5), 'coroa')]
+            for ang in range(0, 360, 45):
+                a = np.radians(ang)
+                p = c + np.array([6.6 * np.sin(a), 2.0, 6.6 * np.cos(a)])
+                partes.append((Capsule(p, p + np.array([0, 3.8, 0]), 1.2, 0.3), 'coroa'))
+            sc.add(Group(partes, k=0.6, cuts=[Cyl(c + np.array([0, 2.6, 0]), 5.6, 3.0, frame_y((0, 1, 0)))], name='coroa'))
+            sc.add(Group([(Sphere(c + np.array([0, 0.3, 7.2]), 1.3), 'gema')], name='gema'))
+            sc.add(Group([(Sphere(c + np.array([5.1, 0.3, 5.1]), 1.0), 'gema2'), (Sphere(c + np.array([-5.1, 0.3, 5.1]), 1.0), 'gema2')], name='gema2'))
 
     # ---------------------------------------------------------------- objeto nas maos
     add_item(sc, pal, spec.get('segura_agora'), rig)
@@ -777,4 +801,66 @@ def sheet(frames):
     sh = Canvas(W * len(frames), H)
     for i, f in enumerate(frames):
         sh.blit_fast(f, i * W, 0)
+    return sh
+
+
+# =====================================================================
+#  ROUPAS DO ALUNO (compradas na Loja do Tempo)
+# =====================================================================
+def _aluno_com(**mud):
+    s = dict(ELENCO['aluno'])
+    roupa = dict(s['roupa'])
+    roupa.update(mud.pop('roupa', {}))
+    s['roupa'] = roupa
+    s.update(mud)
+    return s
+
+
+ROUPAS = {
+    'genio_azul': _aluno_com(roupa=dict(cor='#3f6fd8', manga='#3f6fd8', estampa='#ffd84a'), calca='#262b3a',
+                             sapato='#f2f2f2', mochila='#2f9c8e', capa=dict(tipo='cachecol', cor='#ffd84a')),
+    'ninja': _aluno_com(roupa=dict(cor='#2a2830', manga='#2a2830', estampa='#e0484a'), calca='#1d1c22', sapato='#2a2a2e',
+                        mochila='#3a3440', capa=dict(tipo='cachecol', cor='#d8313b')),
+    'viajante': _aluno_com(roupa=dict(cor='#2f6f6a', manga='#2f6f6a', estampa='#e8c25a'), calca='#6a4a32',
+                           sapato='#4a2e1e', tenis=False, mochila='#8a5a32', capa=dict(tipo='cachecol', cor='#d9a441'),
+                           chapeus=['oculos']),
+    'cientista': _aluno_com(roupa=dict(tipo='casaco', cor='#f0f0ec', camisa='#3a8fd8', manga='#f0f0ec', manga_curta=False),
+                            calca='#3a4a6a', sapato='#2a2a2e', tenis=False, mochila=None,
+                            capa=dict(tipo='cachecol', cor='#3aa55a'), chapeus=['oculos']),
+    'realeza_pi': _aluno_com(roupa=dict(cor='#6a3fa0', manga='#6a3fa0', estampa='#ffd84a'), calca='#2f2448',
+                             sapato='#ffd84a', mochila='#c9a44a', capa=dict(tipo='cachecol', cor='#ffd84a'),
+                             chapeus=['coroa_rei']),
+}
+
+
+def aluno_frames_spec(s):
+    """Mesmos quadros do aluno, para outra roupa."""
+    fr = [sprite(s, 'SE'), sprite(s, 'SE', eyes='closed'), sprite(s, 'SE', mouth='open')]
+    fr += [sprite(s, 'SE', k) for k in (1, 2, 3, 4)]
+    for d in ('NE', 'SW', 'NW'):
+        fr += [sprite(s, d)] + [sprite(s, d, k) for k in (1, 2, 3, 4)]
+    fr.append(sprite(s, 'NE', pose='ataque'))
+    return fr
+
+
+def coelhinho():
+    """Coelho pequeno (2 quadros: sentado e pulando) para a coelheira de Fibonacci."""
+    from render3d import Scene, Group, Sphere, Ellipsoid, Capsule, Camera, render
+    quadros = []
+    for pulo in (0.0, 4.0):
+        sc = Scene()
+        c = np.array([0, 4.0 + pulo, 0])
+        esticado = 1.25 if pulo else 1.0
+        sc.add(Group([(Ellipsoid(c, (3.6, 3.2, 4.4 * esticado)), 'pelo'), (Sphere(c + np.array([0, 2.8, 3.4]), 2.6), 'pelo'),
+                      (Capsule(c + np.array([-1.0, 4.6, 2.6]), c + np.array([-1.6, 10.0, 1.4]), 0.9, 0.6), 'pelo'),
+                      (Capsule(c + np.array([1.0, 4.6, 2.6]), c + np.array([1.8, 10.0, 1.4]), 0.9, 0.6), 'pelo'),
+                      (Sphere(c + np.array([0, 0.6, -4.4]), 1.4), 'rabo')], k=1.2))
+        cam = Camera(24, 24, 12, 21, PITCH, 45.0)
+        cv, info = render(sc, cam, {'pelo': '#f4f2ee', 'rabo': '#ffffff'})
+        x, y, _ = cam.project(c + np.array([0.6, 3.3, 5.6]))
+        cv.put(int(x), int(y), hexc('#2a1d1a'))
+        quadros.append(cv)
+    sh = Canvas(48, 24)
+    sh.blit_fast(quadros[0], 0, 0)
+    sh.blit_fast(quadros[1], 24, 0)
     return sh

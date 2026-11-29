@@ -87,6 +87,30 @@ def icone(nome):
         c.rect(4, 4, 13, 20, hexc('#7a5a3a'))
         c.put(11, 12, hexc('#f2d27a'))
         c.poly([(14, 10), (19, 10), (19, 7), (23, 12), (19, 17), (19, 14), (14, 14)], hexc('#6dff9e'))
+    elif nome == 'moeda':
+        c.ellipse(2, 2, 21, 21, hexc('#8a5a12'))
+        c.ellipse(3, 3, 20, 20, hexc('#f2c43c'))
+        c.ellipse(6, 6, 17, 17, hexc('#d9a12a'))
+        F.draw_text(c, 9, 3, '∞'[:0] + 'π', '#fff2a0', bold=True)
+        c.put(7, 5, hexc('#ffffff'))
+        c.put(6, 6, hexc('#ffffff'))
+    elif nome == 'trofeu':
+        c.poly([(5, 3), (18, 3), (17, 11), (14, 14), (9, 14), (6, 11)], hexc('#f2c43c'))
+        c.rect(10, 14, 13, 17, hexc('#d9a12a'))
+        c.rect(7, 18, 16, 21, hexc('#8a5a12'))
+        c.line([(5, 5), (2, 6), (3, 9), (6, 10)], hexc('#f2c43c'))
+        c.line([(18, 5), (21, 6), (20, 9), (17, 10)], hexc('#f2c43c'))
+        c.put(8, 5, hexc('#fff6c0'))
+        c.put(8, 6, hexc('#fff6c0'))
+    elif nome == 'loja':
+        c.poly([(3, 7), (20, 7), (18, 20), (5, 20)], hexc('#e0483a'))
+        c.rect(5, 10, 18, 11, hexc('#ffffff'))
+        c.line([(8, 7), (8, 3), (15, 3), (15, 7)], hexc('#f2f2f2'), 2)
+        F.draw_text(c, 9, 9, '$', '#ffd84a', bold=True)
+    elif nome == 'roupa':
+        c.poly([(7, 3), (16, 3), (21, 7), (18, 11), (16, 9), (16, 21), (7, 21), (7, 9), (5, 11), (2, 7)], hexc('#3f6fd8'))
+        c.poly([(10, 3), (13, 3), (11, 6)], hexc('#ffd84a'))
+        F.draw_text(c, 9, 10, '∞', '#ffd84a')
     c.outline(hexc('#151022'))
     return c
 
