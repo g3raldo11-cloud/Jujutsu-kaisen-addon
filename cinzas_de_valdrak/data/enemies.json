@@ -1,0 +1,120 @@
+[
+  {
+    "id": "goblin_raider",
+    "nome": "Goblin Saqueador",
+    "familia": "goblin",
+    "nivel_nativo": 2,
+    "vida": 60,
+    "postura": 30,
+    "defesa": 10,
+    "resistencias": { "fogo": -0.25, "sombra": -0.1 },
+    "velocidade": { "andar": 3.0, "correr": 6.5 },
+    "percepcao": { "visao_dia_m": 25, "visao_noite_m": 15, "cone_graus": 110 },
+    "pontos_fracos": [ { "parte": "cabeca", "mult": 2.0 } ],
+    "ataques": [
+      { "id": "faca", "nome": "Golpe de Faca", "dano": 18, "tipo": "corte", "aviso_s": 0.35, "golpe_s": 0.15, "recuperacao_s": 0.45, "alcance_m": 1.7, "angulo_graus": 90, "postura": 8, "bloqueavel": true, "som_aviso": "goblin_hiss" },
+      { "id": "pulo_selvagem", "nome": "Pulo Selvagem", "dano": 22, "tipo": "corte", "aviso_s": 0.5, "golpe_s": 0.45, "recuperacao_s": 0.6, "alcance_m": 4.5, "alcance_min_m": 2.5, "salto_m": 4.0, "postura": 14, "bloqueavel": true, "som_aviso": "goblin_growl" },
+      { "id": "arremesso_lixo", "nome": "Arremesso de Lixo", "dano": 8, "tipo": "impacto", "aviso_s": 0.4, "golpe_s": 0.1, "recuperacao_s": 0.6, "alcance_m": 12.0, "alcance_min_m": 5.0, "postura": 4, "bloqueavel": true, "projetil": "lixo", "som_aviso": "goblin_chatter" }
+    ],
+    "comportamento": {
+      "grupo": true,
+      "foge_abaixo_vida_pct": 20,
+      "chance_fuga": 0.3,
+      "rouba_moedas_chance": 0.05,
+      "rouba_moedas": [10, 30],
+      "recua_apos_golpe_m": 2.5,
+      "distancia_cerco_m": 3.6
+    },
+    "noite": { "dano_mult": 1.15, "chance_fuga": 0.1 },
+    "xp": 25,
+    "saque": [
+      { "item": "couro_gasto", "chance": 0.4 },
+      { "item": "trapo_velho", "chance": 0.5 },
+      { "item": "presa_goblin", "chance": 0.3 },
+      { "item": "orelha_goblin", "chance": 0.6 },
+      { "item": "moedas", "min": 5, "max": 15 }
+    ],
+    "visual": { "altura_m": 1.15, "pele": "#5E6B4A", "olhos": "#F2B544", "sangue": "#2F3A1E", "chapeu": "panela" },
+    "sons": { "alerta": "goblin_alert", "dor": "goblin_hurt", "morte": "goblin_death", "ocioso": "goblin_chatter", "riso": "goblin_laugh" }
+  },
+  {
+    "id": "goblin_archer",
+    "nome": "Goblin Arqueiro",
+    "familia": "goblin",
+    "nivel_nativo": 3,
+    "vida": 45,
+    "postura": 20,
+    "defesa": 5,
+    "resistencias": { "fogo": -0.25 },
+    "velocidade": { "andar": 3.0, "correr": 6.0 },
+    "percepcao": { "visao_dia_m": 30, "visao_noite_m": 15, "cone_graus": 110 },
+    "pontos_fracos": [ { "parte": "cabeca", "mult": 2.0 } ],
+    "ataques": [
+      { "id": "flecha", "nome": "Flecha", "dano": 16, "tipo": "perfuracao", "aviso_s": 0.8, "golpe_s": 0.1, "recuperacao_s": 0.7, "alcance_m": 30.0, "alcance_min_m": 2.5, "postura": 6, "bloqueavel": true, "projetil": "flecha", "som_aviso": "archer_whistle" },
+      { "id": "flecha_incendiaria", "nome": "Flecha Incendiária", "dano": 12, "tipo": "fogo", "aviso_s": 0.8, "golpe_s": 0.1, "recuperacao_s": 0.7, "alcance_m": 30.0, "alcance_min_m": 2.5, "postura": 6, "bloqueavel": true, "projetil": "flecha_fogo", "acumulo": { "queimadura": 20 }, "requer_fogueira_m": 7.0, "som_aviso": "archer_whistle" },
+      { "id": "facada_panico", "nome": "Facada de Pânico", "dano": 12, "tipo": "corte", "aviso_s": 0.3, "golpe_s": 0.12, "recuperacao_s": 0.4, "alcance_m": 2.0, "angulo_graus": 90, "postura": 6, "bloqueavel": true, "som_aviso": "goblin_hiss" }
+    ],
+    "comportamento": {
+      "grupo": true,
+      "distancia_min_m": 12,
+      "distancia_max_m": 25,
+      "disparos_antes_de_mudar": 3,
+      "panico_m": 2.0,
+      "noite_ataca_dentro_m": 15
+    },
+    "xp": 28,
+    "saque": [
+      { "item": "flecha_comum", "chance": 0.7, "min": 5, "max": 10 },
+      { "item": "pena_cinzenta", "chance": 0.4 },
+      { "item": "madeira_morta", "chance": 0.3 },
+      { "item": "moedas", "min": 5, "max": 12 }
+    ],
+    "visual": { "altura_m": 1.1, "pele": "#5E6B4A", "olhos": "#F2B544", "sangue": "#2F3A1E", "chapeu": "capuz", "rosto_pintado": true },
+    "sons": { "alerta": "goblin_alert", "dor": "goblin_hurt", "morte": "goblin_death", "ocioso": "goblin_chatter", "riso": "goblin_laugh" }
+  },
+  {
+    "id": "ogre_chained",
+    "nome": "Ogro Acorrentado do Clã dos Trapos",
+    "titulo": "Elite",
+    "familia": "ogro",
+    "elite": true,
+    "unico": true,
+    "valores_fixos": true,
+    "nivel_nativo": 9,
+    "vida": 620,
+    "postura": 150,
+    "defesa": 40,
+    "resistencias": { "impacto": 0.2, "gelo": -0.3, "raio": -0.1 },
+    "velocidade": { "andar": 2.2, "correr": 5.0, "giro_graus_s": 70 },
+    "percepcao": { "visao_dia_m": 25, "visao_noite_m": 15, "cone_graus": 110 },
+    "corrente_raio_m": 4.5,
+    "pontos_fracos": [
+      { "parte": "cabeca", "mult": 1.75 },
+      { "parte": "costas", "mult": 1.5 },
+      { "parte": "joelho", "mult": 1.3, "postura_mult": 2.0 }
+    ],
+    "ataques": [
+      { "id": "porretada", "nome": "Porretada", "dano": 70, "tipo": "impacto", "aviso_s": 0.9, "golpe_s": 0.18, "recuperacao_s": 0.8, "alcance_m": 3.6, "angulo_graus": 80, "postura": 30, "bloqueavel": true, "pesado": true, "som_aviso": "ogre_grunt" },
+      { "id": "golpe_duplo", "nome": "Golpe Duplo", "dano": 58, "dano_2": 78, "tipo": "impacto", "aviso_s": 1.1, "golpe_s": 0.95, "intervalo_2_s": 0.65, "recuperacao_s": 0.9, "alcance_m": 3.6, "angulo_graus": 90, "postura": 30, "bloqueavel": true, "pesado": true, "som_aviso": "ogre_grunt" },
+      { "id": "pisao", "nome": "Pisão", "dano": 47, "tipo": "impacto", "aviso_s": 0.7, "golpe_s": 0.12, "recuperacao_s": 0.9, "alcance_m": 4.0, "area": true, "derruba": true, "postura": 40, "bloqueavel": false, "pesado": true, "som_aviso": "ground_rumble" },
+      { "id": "agarrao", "nome": "Agarrão", "dano": 86, "tipo": "impacto", "aviso_s": 1.0, "golpe_s": 0.25, "recuperacao_s": 1.0, "alcance_m": 3.2, "angulo_graus": 50, "imbloqueavel": true, "bloqueavel": false, "derruba": true, "postura": 60, "pesado": true, "som_aviso": "ogre_roar_short" },
+      { "id": "investida", "nome": "Investida", "dano": 78, "tipo": "impacto", "aviso_s": 1.5, "golpe_s": 1.36, "recuperacao_s": 1.2, "alcance_m": 15.0, "alcance_min_m": 6.0, "velocidade_m_s": 11.0, "derruba": true, "postura": 50, "bloqueavel": true, "pesado": true, "som_aviso": "foot_scrape" }
+    ],
+    "comportamento": {
+      "ataques_antes_de_cansar": 3,
+      "cansado_s": 2.0,
+      "ignora_golpes_leves": true
+    },
+    "xp_base_brutamontes": 900,
+    "xp": 957,
+    "moedas_mult_elite": 3,
+    "saque": [
+      { "item": "pele_ogro", "chance": 0.7 },
+      { "item": "osso_ogro", "chance": 0.6 },
+      { "item": "gordura_ogro", "chance": 0.6 },
+      { "item": "moedas", "min": 25, "max": 50 }
+    ],
+    "visual": { "altura_m": 3.4, "pele": "#6E6A55", "olhos": "#C23030", "sangue": "#5A1414" },
+    "sons": { "alerta": "ogre_roar", "dor": "ogre_hurt", "morte": "ogre_death", "ocioso": "ogre_breath", "passo": "ogre_step" }
+  }
+]

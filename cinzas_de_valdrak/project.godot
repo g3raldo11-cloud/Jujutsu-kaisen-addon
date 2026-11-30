@@ -1,0 +1,67 @@
+; Engine configuration file.
+; Cinzas de Valdrak — Marco 1 (fatia vertical do combate).
+; O mapa de entradas (teclado, mouse e controle) é criado em código por
+; scripts/autoload/settings.gd, para permitir remapeamento e salvar as teclas.
+
+config_version=5
+
+[application]
+
+config/name="Cinzas de Valdrak"
+config/description="RPG de ação em primeira pessoa, dark fantasy com cel shading. Marco 1: fatia vertical do combate (Guerreiro, Goblins e Ogro Acorrentado)."
+config/version="0.1.0-marco1"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.3", "Forward Plus")
+boot_splash/bg_color=Color(0.0705882, 0.054902, 0.0705882, 1)
+boot_splash/show_image=false
+config/icon="res://icon.svg"
+
+[autoload]
+
+Events="*res://scripts/autoload/events.gd"
+Settings="*res://scripts/autoload/settings.gd"
+DataDB="*res://scripts/autoload/data_db.gd"
+Balance="*res://scripts/autoload/balance.gd"
+Loc="*res://scripts/autoload/loc.gd"
+Game="*res://scripts/autoload/game.gd"
+AIDirector="*res://scripts/autoload/ai_director.gd"
+Audio="*res://scripts/autoload/audio_manager.gd"
+SaveSystem="*res://scripts/autoload/save_system.gd"
+DebugConsole="*res://scripts/autoload/debug_console.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1600
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom_font="res://assets/fonts/Alegreya.ttf"
+theme/default_font_antialiasing=1
+
+[layer_names]
+
+3d_physics/layer_1="mundo"
+3d_physics/layer_2="jogador"
+3d_physics/layer_3="inimigos"
+3d_physics/layer_4="hurtbox"
+3d_physics/layer_5="interacao"
+3d_physics/layer_6="gatilhos"
+
+[physics]
+
+common/physics_ticks_per_second=60
+common/max_physics_steps_per_frame=6
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=0
+environment/defaults/default_clear_color=Color(0.07, 0.07, 0.09, 1)
+anti_aliasing/quality/msaa_3d=0

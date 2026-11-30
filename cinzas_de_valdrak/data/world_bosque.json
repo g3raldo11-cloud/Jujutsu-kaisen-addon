@@ -1,0 +1,110 @@
+{
+  "id": "bosque_dos_enforcados",
+  "nome": "Bosque dos Enforcados",
+  "tamanho_m": 200,
+  "nivel_recomendado": [1, 10],
+  "jogador_inicio": { "pos": [1.0, 88.0], "yaw": 0.0 },
+  "vala_comum": { "pos": [0.0, 88.0], "comprimento": 11.0, "largura": 3.6, "profundidade": 1.25 },
+  "corpo_com_arma": { "pos": [2.6, 85.4] },
+  "osvin": { "de": [-4.0, 97.0], "para": [-34.0, 99.0], "duracao_s": 26.0 },
+  "estrada": [
+    [0, 96], [1, 86], [2, 80], [-1, 70], [1, 56], [4, 44], [3, 32], [-2, 20], [-8, 10],
+    [-11, 2], [-9, -8], [-4, -20], [-4, -32], [-6, -44], [-10, -56], [-20, -64], [-28, -70]
+  ],
+  "riacho": { "z_base": 0.0, "amplitude": 4.0, "comprimento_onda": 25.0, "largura": 9.0, "profundidade": 2.6 },
+  "clareiras": [
+    { "id": "clareira_fogueira", "pos": [12, 28], "raio": 11 },
+    { "id": "clareira_das_forcas", "pos": [10, -44], "raio": 17 },
+    { "id": "arvore_mae", "pos": [-34, -74], "raio": 16 },
+    { "id": "lanterna_estrada", "pos": [5, 44], "raio": 6 },
+    { "id": "cabana", "pos": [-36, 20], "raio": 8 },
+    { "id": "torre", "pos": [34, -20], "raio": 8 }
+  ],
+  "lanternas": [
+    { "id": "lanterna_estrada", "nome": "Lanterna da Estrada do Rei", "pos": [6.5, 44.0] },
+    { "id": "lanterna_arvore_mae", "nome": "Lanterna da Árvore-Mãe", "pos": [-20.0, -60.0] }
+  ],
+  "marcos": {
+    "arvore_mae": [-34.0, -76.0],
+    "torre_queimada": [34.0, -20.0],
+    "ponte_caida": [-11.0, 1.0]
+  },
+  "acampamento": {
+    "centro": [10.0, -44.0],
+    "fogueira": [10.0, -44.0],
+    "gongo": [-1.5, -45.0],
+    "poste_ogro": [12.0, -58.0],
+    "plataforma_arqueiro": [23.0, -47.0],
+    "forca": [1.0, -35.0],
+    "barracas": [[2.0, -52.0, 30.0], [17.0, -53.0, -20.0], [21.0, -38.0, 80.0]]
+  },
+  "encontros": [
+    { "id": "goblin_do_rato", "inimigos": [
+      { "tipo": "goblin_raider", "nivel": 1, "pos": [3.0, 61.0], "yaw": 0.0, "atividade": "comer" }
+    ]},
+    { "id": "goblins_da_estrada", "inimigos": [
+      { "tipo": "goblin_raider", "nivel": 1, "pos": [-9.0, 54.0], "yaw": 90.0, "atividade": "afiar" },
+      { "tipo": "goblin_raider", "nivel": 2, "pos": [10.0, 50.0], "yaw": -90.0, "atividade": "ocioso" }
+    ]},
+    { "id": "clareira_fogueira", "inimigos": [
+      { "tipo": "goblin_raider", "nivel": 2, "pos": [10.0, 25.0], "yaw": 0.0, "atividade": "aquecer" },
+      { "tipo": "goblin_raider", "nivel": 2, "pos": [15.0, 29.0], "yaw": 90.0, "atividade": "aquecer" },
+      { "tipo": "goblin_raider", "nivel": 3, "pos": [9.0, 31.0], "yaw": 200.0, "atividade": "aquecer" }
+    ]},
+    { "id": "guardas_da_ponte", "inimigos": [
+      { "tipo": "goblin_raider", "nivel": 3, "pos": [-5.0, -9.0], "yaw": 180.0, "atividade": "vigia" },
+      { "tipo": "goblin_raider", "nivel": 3, "pos": [-12.0, -11.0], "yaw": 170.0, "atividade": "vigia" }
+    ]},
+    { "id": "torre_queimada", "inimigos": [
+      { "tipo": "goblin_archer", "nivel": 3, "pos": [34.0, -20.0], "altura": 6.2, "yaw": 200.0, "atividade": "vigia", "posto_alto": true },
+      { "tipo": "goblin_raider", "nivel": 3, "pos": [28.0, -14.0], "yaw": 0.0, "atividade": "patrulha",
+        "rota": [[28.0, -14.0], [20.0, -26.0], [12.0, -30.0], [24.0, -22.0]] }
+    ]},
+    { "id": "rocha_do_vigia", "inimigos": [
+      { "tipo": "goblin_archer", "nivel": 4, "pos": [-42.0, -24.0], "altura": 3.4, "yaw": 120.0, "atividade": "vigia", "posto_alto": true }
+    ]},
+    { "id": "clareira_das_forcas", "acampamento": true, "inimigos": [
+      { "tipo": "goblin_raider", "nivel": 4, "pos": [7.0, -42.0], "yaw": 90.0, "atividade": "aquecer" },
+      { "tipo": "goblin_raider", "nivel": 4, "pos": [13.0, -41.0], "yaw": -90.0, "atividade": "aquecer" },
+      { "tipo": "goblin_raider", "nivel": 5, "pos": [5.0, -50.0], "yaw": 0.0, "atividade": "dormir" },
+      { "tipo": "goblin_raider", "nivel": 4, "pos": [0.0, -38.0], "yaw": 180.0, "atividade": "patrulha",
+        "rota": [[0.0, -38.0], [-4.0, -48.0], [6.0, -56.0], [18.0, -48.0], [14.0, -34.0]] },
+      { "tipo": "goblin_archer", "nivel": 4, "pos": [23.0, -47.0], "altura": 2.6, "yaw": 180.0, "atividade": "vigia", "posto_alto": true },
+      { "tipo": "ogre_chained", "nivel": 9, "pos": [12.0, -56.0], "yaw": 180.0, "atividade": "acorrentado", "elite_id": "ogro_acorrentado_trapos" }
+    ]},
+    { "id": "guardas_da_arvore", "inimigos": [
+      { "tipo": "goblin_raider", "nivel": 5, "pos": [-26.0, -48.0], "yaw": 160.0, "atividade": "patrulha",
+        "rota": [[-26.0, -48.0], [-34.0, -58.0], [-44.0, -64.0], [-30.0, -54.0]] },
+      { "tipo": "goblin_raider", "nivel": 6, "pos": [-40.0, -66.0], "yaw": 90.0, "atividade": "afiar" },
+      { "tipo": "goblin_archer", "nivel": 5, "pos": [-46.0, -78.0], "altura": 0.0, "yaw": 60.0, "atividade": "vigia" }
+    ]}
+  ],
+  "notas": [
+    { "id": "nota_bilhete_carroca", "pos": [7.2, -13.0], "titulo": "Bilhete na carroça",
+      "texto": "Mãe, se você ler isso, fomos pela Estrada do Rei. O Tomás tossiu a noite toda. A Lia não quer soltar o boneco. Dizem que em Brumavale ainda tem portão fechado e pão. Se não chegarmos, foi o frio. Não foi culpa sua. Não foi culpa de ninguém." },
+    { "id": "nota_diario_lenhador", "pos": [-35.0, 21.0], "titulo": "Diário do Lenhador, página 3",
+      "texto": "As cordas nas árvores não são de enforcamento. Eu sei, porque eu as amarrei. Eram para secar a caça, no tempo do rei. Agora os goblins penduram outras coisas nelas. Ontem vi uma bota que era minha. Não lembro de ter perdido aquela bota." },
+    { "id": "nota_ordem_trapos", "pos": [3.5, -40.0], "titulo": "Ordem do Clã dos Trapos",
+      "texto": "GRIZZIK MANDA. Tudo que brilha é de Grizzik. Tudo que come é de Grizzik. Quem pegar brilho e não dar a Grizzik vira comida do Bolota. Bolota está com fome. Bolota sempre está com fome." },
+    { "id": "nota_carta_soldado_1", "pos": [-15.0, 7.0], "titulo": "Carta de soldado (1 de 8)",
+      "texto": "Pai, aqui no posto da ponte faz frio, mas o capitão é bom. Comemos pouco e dormimos menos. Ontem matei meu primeiro goblin. Ele chorou. Eu não sabia que eles choravam. Não conte isso à mãe. Conte que estou bem. Estou bem." }
+  ],
+  "dicas": [
+    { "id": "hint_climb", "pos": [1.0, 86.6], "raio": 2.6, "chave": "HINT_CLIMB" },
+    { "id": "hint_crouch", "pos": [-1.0, 78.0], "raio": 4.0, "chave": "HINT_CROUCH" },
+    { "id": "hint_assassinate", "pos": [2.0, 69.0], "raio": 6.0, "chave": "HINT_ASSASSINATE" },
+    { "id": "hint_ability_q", "pos": [5.0, 37.0], "raio": 5.0, "chave": "HINT_ABILITY_Q" },
+    { "id": "hint_stone", "pos": [-9.0, 9.0], "raio": 6.0, "chave": "HINT_STONE" },
+    { "id": "hint_ogre", "pos": [6.0, -28.0], "raio": 8.0, "chave": "HINT_OGRE" },
+    { "id": "hint_lock", "pos": [8.0, -32.0], "raio": 5.0, "chave": "HINT_LOCK" }
+  ],
+  "cenas": [
+    { "tipo": "barricada_garras", "pos": [-2.0, 17.0], "yaw": 10.0 },
+    { "tipo": "goblin_boneco", "pos": [21.0, 9.0], "yaw": 40.0 },
+    { "tipo": "carroca_familia", "pos": [8.0, -14.0], "yaw": 70.0 },
+    { "tipo": "carroca_tombada", "pos": [-0.8, 74.0], "yaw": 0.0 },
+    { "tipo": "carroca", "pos": [4.5, 66.0], "yaw": 15.0 },
+    { "tipo": "carroca", "pos": [-6.0, -24.0], "yaw": -20.0 },
+    { "tipo": "cabana_lenhador", "pos": [-36.0, 20.0], "yaw": 20.0 }
+  ]
+}

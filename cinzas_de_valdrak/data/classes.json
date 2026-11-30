@@ -1,0 +1,52 @@
+{
+  "guerreiro": {
+    "id": "guerreiro",
+    "nome": "Guerreiro",
+    "disponivel": true,
+    "origem": "Ex-soldado da guarda real, sobrevivente da Queda.",
+    "cor": "#8E1B1B",
+    "atributos_iniciais": { "FOR": 14, "DES": 8, "INT": 5, "VIT": 12, "RES": 12, "SOR": 6 },
+    "recurso_secundario": "furia",
+    "habilidades": [
+      "warrior_brutal_charge",
+      "warrior_war_cry",
+      "warrior_seismic_slam",
+      "warrior_steel_whirlwind",
+      "warrior_blood_fury"
+    ],
+    "equipamento_inicial": {
+      "arma": "espada_enferrujada",
+      "mao_secundaria": "escudo_tabuas",
+      "peito": "gibao_couro_gasto",
+      "pernas": "calcas_la_grossa",
+      "pes": "botas_remendadas"
+    },
+    "itens_iniciais": [
+      { "item": "pocao_vida_menor", "quantidade": 3 },
+      { "item": "pao_duro", "quantidade": 2 },
+      { "item": "tocha", "quantidade": 1 }
+    ],
+    "moedas_iniciais": 50,
+    "cinto_inicial": ["frasco_vigilante", "pocao_vida_menor", "pao_duro", "tocha"]
+  },
+  "mago": {
+    "id": "mago",
+    "nome": "Mago",
+    "disponivel": false,
+    "origem": "Ex-aprendiz da Torre Cinzenta, que fugiu na Noite da Fenda.",
+    "cor": "#6FA8C9",
+    "atributos_iniciais": { "FOR": 5, "DES": 8, "INT": 16, "VIT": 9, "RES": 9, "SOR": 10 },
+    "recurso_secundario": "mana",
+    "habilidades": []
+  },
+  "arqueiro": {
+    "id": "arqueiro",
+    "nome": "Arqueiro",
+    "disponivel": false,
+    "origem": "Caçador das fronteiras, que perdeu a família para os goblins.",
+    "cor": "#D4A23A",
+    "atributos_iniciais": { "FOR": 7, "DES": 15, "INT": 6, "VIT": 9, "RES": 11, "SOR": 9 },
+    "recurso_secundario": "foco",
+    "habilidades": []
+  }
+}

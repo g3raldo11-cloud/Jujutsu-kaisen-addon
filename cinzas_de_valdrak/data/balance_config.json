@@ -1,0 +1,226 @@
+{
+  "atributos": {
+    "soft_cap_1": 40,
+    "soft_cap_1_rendimento": 0.5,
+    "soft_cap_2": 60,
+    "soft_cap_2_rendimento": 0.25,
+    "maximo": 99
+  },
+  "derivados": {
+    "vida": { "base": 100, "por_vit": 12, "por_nivel": 5 },
+    "mana": { "base": 40, "por_int": 8, "por_nivel": 2 },
+    "stamina": { "base": 80, "por_res": 4 },
+    "regen_stamina": { "base": 30, "por_res": 0.5, "atraso_s": 0.8 },
+    "regen_mana": { "base": 1.5, "por_int": 0.12, "fora_de_combate_mult": 2 },
+    "regen_vida_fora_combate": { "por_segundo_pct": 1, "limite_pct": 30, "atraso_s": 6 },
+    "carga": { "base": 40, "por_for": 1.5, "por_res": 1.0 },
+    "postura": { "base": 20, "por_res": 1.0 },
+    "critico": { "base_pct": 5, "por_des_pct": 0.2, "por_sor_pct": 0.3, "maximo_pct": 60 },
+    "dano_critico": { "base_pct": 150, "por_sor_pct": 0.5 },
+    "resistencia_status": { "por_vit_pct": 0.8, "maximo_pct": 50 },
+    "resistencia_macula": { "por_vit_pct": 0.5, "maximo_pct": 75 }
+  },
+  "dano": {
+    "defesa_constante": 50,
+    "defesa_por_nivel_atacante": 10,
+    "reducao_maxima": 0.75,
+    "perfuracao_ignora_def": 0.2,
+    "variacao": [0.95, 1.05]
+  },
+  "escala_armas": {
+    "S": 1.0, "A": 0.8, "B": 0.6, "C": 0.4, "D": 0.2, "E": 0.1,
+    "limiar_atributo": 10,
+    "bonus_por_ponto": 0.025
+  },
+  "xp": {
+    "base": 100,
+    "expoente": 1.5,
+    "linear": 60,
+    "nivel_maximo": 50,
+    "pontos_atributo_por_nivel": 3,
+    "pontos_habilidade_por_nivel": 1,
+    "modificador_diferenca": [
+      { "min_dif": 5, "mult": 1.5 },
+      { "min_dif": 3, "mult": 1.25 },
+      { "min_dif": -2, "mult": 1.0 },
+      { "min_dif": -4, "mult": 0.6 },
+      { "min_dif": -7, "mult": 0.3 },
+      { "min_dif": -999, "mult": 0.05 }
+    ],
+    "lanterna_primeira_vez": 100,
+    "nota_primeira_vez": 15,
+    "local_descoberto": 50
+  },
+  "morte": {
+    "perda_xp_nivel_atual": 0.25,
+    "perda_durabilidade": 10
+  },
+  "inimigos": {
+    "vida": [1, 0.1, 0.0018],
+    "dano": [1, 0.07, 0.0005],
+    "xp_expoente": 1.1,
+    "elite": { "vida_mult": 2.5, "dano_mult": 1.3, "postura_mult": 1.5, "xp_mult": 4, "moedas_mult": 3 },
+    "noite": { "dano_mult": 1.15, "vida_mult": 1.10 },
+    "postura_regen_por_s": 10,
+    "postura_regen_atraso_s": 3,
+    "atordoamento_quebra_postura_s": 1.2,
+    "ajoelhado_quebra_postura_s": 3.0,
+    "leash_m": 40,
+    "retorno_regen_pct_por_s": 2,
+    "busca_s": 15,
+    "grito_alerta_raio_m": 15,
+    "corpo_permanece_s": 30
+  },
+  "postura_ataques": {
+    "leve": 10,
+    "pesado": 25,
+    "mult_impacto": 1.5,
+    "mult_duas_maos": 1.3,
+    "bonus_por_for_pct": 1.0
+  },
+  "postura_jogador": {
+    "cambaleio_s": 0.8,
+    "derrubada_s": 1.5,
+    "regen_por_s": 10,
+    "regen_atraso_s": 3
+  },
+  "aparar": {
+    "janela_s": 0.15,
+    "janela_escudo_pequeno_s": 0.20,
+    "dano_postura_inimigo": 50,
+    "aberto_s": 1.0,
+    "bonus_dano_aberto": 0.5,
+    "penalidade_erro_s": 0.3,
+    "hitstop_s": 0.12
+  },
+  "bloqueio": {
+    "angulo_graus": 120,
+    "mult_custo_stamina": 1.5,
+    "quebra_guarda_s": 1.2,
+    "bloqueio_com_arma_reducao": 0.4
+  },
+  "hitstop": { "leve": 0.04, "pesado": 0.08, "critico": 0.10 },
+  "tremor": {
+    "golpe_leve": [0.05, 0.1],
+    "golpe_pesado": [0.15, 0.2],
+    "dano_leve": [0.1, 0.15],
+    "dano_pesado": [0.35, 0.35],
+    "passo_ogro": [0.04, 0.12],
+    "sismico": [0.4, 0.4]
+  },
+  "movimento": {
+    "andar": 3.5,
+    "correr": 6.0,
+    "agachado": 1.8,
+    "tras_mult": 0.7,
+    "lado_mult": 0.85,
+    "aceleracao_s": 0.15,
+    "desaceleracao_s": 0.1,
+    "controle_ar": 0.3,
+    "bloqueando_mult": 0.5,
+    "usando_item_mult": 0.5,
+    "gravidade": 18.0,
+    "altura_salto": 1.1,
+    "coyote_s": 0.12,
+    "borda_max_m": 1.8,
+    "subir_borda_s": 0.6,
+    "queda_sem_dano_m": 4.0,
+    "queda_morte_m": 12.0,
+    "queda_dano_pct_por_m": 8.0,
+    "altura_olhos": 1.70,
+    "altura_olhos_agachado": 1.05
+  },
+  "stamina": {
+    "correr_por_s": 8,
+    "salto": 10,
+    "esquiva": 20,
+    "exausto_s": 1.5,
+    "exausto_lentidao_ataque": 0.3
+  },
+  "esquiva": {
+    "leve": { "distancia": 4.0, "invulneravel_s": 0.35 },
+    "media": { "distancia": 3.5, "invulneravel_s": 0.30 },
+    "pesada": { "distancia": 2.5, "invulneravel_s": 0.25 },
+    "duracao_s": 0.5,
+    "ataque_apos_s": 0.35,
+    "buffer_s": 0.2
+  },
+  "carga_faixas": { "leve": 0.30, "media": 0.70, "pesada": 1.0 },
+  "furtividade": {
+    "em_pe": 1.0,
+    "agachado": 0.5,
+    "correndo": 2.5,
+    "iluminado": 2.0,
+    "armadura_pesada": 1.3,
+    "noite": 0.7,
+    "neblina_densa": 0.8,
+    "vegetacao": 0.4,
+    "multiplicador_furtivo": { "guerreiro": 2.0, "mago": 2.0, "arqueiro": 3.0 },
+    "audicao": { "andar": 6, "correr": 12, "combate": 20, "explosao": 35, "sino": 30, "pedra": 10 },
+    "deteccao_min_s": 0.5,
+    "deteccao_max_s": 1.5,
+    "decaimento_por_s": 0.35
+  },
+  "percepcao": {
+    "visao_dia_m": 25,
+    "visao_noite_m": 15,
+    "cone_graus": 110,
+    "periferia_graus": 160,
+    "periferia_m": 8
+  },
+  "fichas_ataque": {
+    "corpo_a_corpo": { "peregrino": 1, "portador": 2, "martir": 3 },
+    "distancia": 2,
+    "atras_frequencia_mult": 0.8
+  },
+  "furia": {
+    "maximo": 100,
+    "por_golpe": 5,
+    "por_golpe_pesado": 8,
+    "por_dano_recebido": 8,
+    "dano_recebido_min_pct": 5,
+    "por_bloqueio_pesado": 12,
+    "por_abate": 15,
+    "decaimento_atraso_s": 5,
+    "decaimento_por_s": 3,
+    "limiar_bonus": 50,
+    "bonus_dano_leve": 0.10
+  },
+  "passivas_guerreiro": {
+    "couro_curtido_reducao": 0.10,
+    "couro_curtido_pecas": 3,
+    "ultimo_folego_recarga_s": 120,
+    "ultimo_folego_invulneravel_s": 1.5,
+    "ultimo_folego_furia": 50,
+    "treinamento_militar_postura": 0.20
+  },
+  "finalizacao": {
+    "dano_pct_poder": 400,
+    "vida_limite_pct": 10,
+    "assassinato_ogro_pct_vida": 30,
+    "furia_gerada": 25
+  },
+  "status": {
+    "decaimento_atraso_s": 2,
+    "decaimento_por_s": 10,
+    "sangramento": { "imediato_pct": 15, "max_chefe": 400, "dot_pct": 5, "dot_s": 5 },
+    "queimadura": { "pct_por_s": 4, "duracao_s": 4, "panico_s": 1.5 },
+    "veneno": { "pct_por_s": 2, "duracao_s": 10 },
+    "derrubado_bonus_dano": 0.25
+  },
+  "dificuldade": {
+    "peregrino": { "dano_inimigo": 0.7, "vida_inimigo": 0.8, "perda_xp": 0.0, "janela_mult": 1.3, "reacao_mult": 1.0 },
+    "portador": { "dano_inimigo": 1.0, "vida_inimigo": 1.0, "perda_xp": 0.25, "janela_mult": 1.0, "reacao_mult": 1.0 },
+    "martir": { "dano_inimigo": 1.3, "vida_inimigo": 1.25, "perda_xp": 0.5, "janela_mult": 1.0, "reacao_mult": 0.8 }
+  },
+  "dia_noite": {
+    "minutos_reais_por_dia": 48,
+    "hora_inicial": 7.0,
+    "amanhecer": [5.0, 7.0],
+    "dia": [7.0, 16.0],
+    "entardecer": [16.0, 18.0],
+    "noite": [18.0, 5.0],
+    "neblina_manha": 0.025,
+    "neblina_tarde": 0.012
+  }
+}

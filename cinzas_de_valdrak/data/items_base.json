@@ -1,0 +1,59 @@
+{
+  "espada_enferrujada": {
+    "nome": "Espada Enferrujada", "tipo": "arma", "subtipo": "espada", "faixa": 1, "raridade": "comum",
+    "dano_base": 22, "tipo_dano": "corte", "escala": { "FOR": "B", "DES": "C" },
+    "stamina_leve": 12, "stamina_pesado": 25, "peso": 3.0, "alcance_m": 2.3, "requisito": { "FOR": 10 },
+    "valor": 15,
+    "descricao": "A ferrugem come o fio, mas ainda corta. Quem a carregava antes não teve a mesma sorte."
+  },
+  "escudo_tabuas": {
+    "nome": "Escudo de Tábuas", "tipo": "escudo", "subtipo": "medio", "faixa": 1, "raridade": "comum",
+    "defesa": 22, "estabilidade": 55, "reducao_fisica": 0.9, "peso": 5.0, "valor": 12,
+    "descricao": "Feito às pressas com a porta de uma casa vazia. Ainda tem a marca da fechadura."
+  },
+  "gibao_couro_gasto": {
+    "nome": "Gibão de Couro Gasto", "tipo": "armadura", "slot": "peito", "material": "couro", "faixa": 1, "raridade": "comum",
+    "defesa": 17.5, "postura": 1.75, "peso": 2.8, "valor": 10,
+    "descricao": "O couro rachou nos ombros. Alguém costurou os rasgos com linha de pesca."
+  },
+  "calcas_la_grossa": {
+    "nome": "Calças de Lã Grossa", "tipo": "armadura", "slot": "pernas", "material": "tecido", "faixa": 1, "raridade": "comum",
+    "defesa": 6.0, "postura": 0.0, "peso": 0.8, "valor": 6,
+    "descricao": "Esquentam pouco e coçam muito. Melhor do que nada."
+  },
+  "botas_remendadas": {
+    "nome": "Botas Remendadas", "tipo": "armadura", "slot": "pes", "material": "couro", "faixa": 1, "raridade": "comum",
+    "defesa": 7.5, "postura": 0.75, "peso": 1.2, "valor": 6,
+    "descricao": "Cada remendo é de uma bota diferente. Nenhuma das donas voltou para buscar."
+  },
+  "frasco_vigilante": {
+    "nome": "Frasco Vigilante", "tipo": "consumivel", "subtipo": "frasco", "empilha": 1,
+    "cura_pct_vida": 35, "duracao_cura_s": 1.5, "uso_s": 0.9, "cargas_iniciais": 3, "cargas_max": 8,
+    "descricao": "Recarrega em toda Lanterna de Vigília. O vidro é morno, como se guardasse uma brasa."
+  },
+  "pocao_vida_menor": {
+    "nome": "Poção de Vida Menor", "tipo": "consumivel", "subtipo": "pocao", "empilha": 20,
+    "cura": 120, "duracao_cura_s": 1.0, "uso_s": 0.9, "valor": 30,
+    "descricao": "Erva-Cinza fervida até perder o gosto de cinza. Quase."
+  },
+  "pao_duro": {
+    "nome": "Pão Duro", "tipo": "consumivel", "subtipo": "comida", "empilha": 10,
+    "cura": 40, "duracao_cura_s": 10.0, "uso_s": 1.2, "valor": 5,
+    "descricao": "Dá para quebrar uma janela com ele. Também dá para comer, com paciência."
+  },
+  "tocha": {
+    "nome": "Tocha", "tipo": "ferramenta", "subtipo": "tocha", "empilha": 1,
+    "raio_luz_m": 8.0, "descricao": "Ilumina 8 m e assusta lobos. Na mão, o escudo fica de lado."
+  },
+  "couro_gasto": { "nome": "Couro Gasto", "tipo": "material", "empilha": 99, "valor": 2, "descricao": "Pedaços de couro de algo que já foi um cinto, uma sela ou uma bota." },
+  "trapo_velho": { "nome": "Trapo Velho", "tipo": "material", "empilha": 99, "valor": 1, "descricao": "Cheira a fumaça e a goblin. Principalmente a goblin." },
+  "presa_goblin": { "nome": "Presa de Goblin", "tipo": "material", "empilha": 99, "valor": 3, "descricao": "Amarelada, torta e ainda afiada." },
+  "orelha_goblin": { "nome": "Orelha de Goblin", "tipo": "material", "empilha": 99, "valor": 2, "descricao": "O Quadro de Recompensas de Brumavale paga por elas. Ninguém pergunta o motivo." },
+  "flecha_comum": { "nome": "Flecha Comum", "tipo": "municao", "empilha": 99, "valor": 1, "descricao": "Haste torta, pena de corvo. Serve." },
+  "pena_cinzenta": { "nome": "Pena Cinzenta", "tipo": "material", "empilha": 99, "valor": 2, "descricao": "Os corvos do Bosque perderam a cor junto com as árvores." },
+  "madeira_morta": { "nome": "Madeira Morta", "tipo": "material", "empilha": 99, "valor": 1, "descricao": "Seca, leve e quebradiça. Queima rápido demais." },
+  "pele_ogro": { "nome": "Pele de Ogro", "tipo": "material", "empilha": 99, "valor": 25, "descricao": "Grossa como a sola de uma bota. Cheia de cicatrizes antigas." },
+  "osso_ogro": { "nome": "Osso de Ogro", "tipo": "material", "empilha": 99, "valor": 20, "descricao": "Pesado demais para ser só osso." },
+  "gordura_ogro": { "nome": "Gordura de Ogro", "tipo": "material", "empilha": 99, "valor": 15, "descricao": "Arde devagar e fede por dias. Boa para óleo de lanterna." },
+  "moedas": { "nome": "Moedas", "tipo": "moeda", "empilha": 999999, "valor": 1, "descricao": "Coroas de cobre de um reino que não existe mais." }
+}

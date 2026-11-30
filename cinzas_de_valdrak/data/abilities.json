@@ -1,0 +1,142 @@
+[
+  {
+    "id": "warrior_brutal_charge",
+    "classe": "guerreiro",
+    "nome": "Investida Brutal",
+    "slot": 1,
+    "tecla_padrao": "Q",
+    "nivel_desbloqueio": 1,
+    "tipo": ["movimento", "ataque", "impacto"],
+    "custo": { "stamina": 25 },
+    "recarga_s": 8,
+    "descricao": "Abaixa o ombro e dispara para frente por até 8 m em 0,5 s, golpeando o primeiro inimigo no caminho. Empurra e atordoa. Contra uma parede, o atordoamento dobra.",
+    "distancia_m": 8.0,
+    "duracao_s": 0.5,
+    "empurrao_m": 3.0,
+    "graus": [
+      { "grau": 1, "dano_pct_pf": 140, "atordoa_s": 1.0, "recarga_s": 8.0 },
+      { "grau": 2, "dano_pct_pf": 160, "atordoa_s": 1.1, "recarga_s": 7.5 },
+      { "grau": 3, "dano_pct_pf": 180, "atordoa_s": 1.2, "recarga_s": 7.0, "modificador": "atravessa_3_goblins" },
+      { "grau": 4, "dano_pct_pf": 200, "atordoa_s": 1.35, "recarga_s": 6.5 },
+      { "grau": 5, "dano_pct_pf": 230, "atordoa_s": 1.5, "recarga_s": 6.0, "modificador": "recupera_20_stamina_empurra_ogros" }
+    ],
+    "efeitos": [
+      { "tipo": "empurrao", "metros": 3.0, "alvos": ["goblin", "lobo", "humano"] },
+      { "tipo": "atordoamento", "mult_ogro": 0.5 },
+      { "tipo": "parede_dobra_atordoamento" }
+    ],
+    "vfx": "vfx_charge_dust",
+    "sfx": "ability_charge",
+    "animacao_1p": "anim_fp_warrior_charge"
+  },
+  {
+    "id": "warrior_war_cry",
+    "classe": "guerreiro",
+    "nome": "Grito de Guerra",
+    "slot": 2,
+    "tecla_padrao": "F",
+    "nivel_desbloqueio": 3,
+    "tipo": ["buff", "controle"],
+    "custo": { "stamina": 20 },
+    "recarga_s": 20,
+    "descricao": "Bate a arma no escudo e solta um grito que ecoa. Gera Fúria, aumenta o dano físico e a Postura. Goblins feridos entram em Medo; os demais inimigos são provocados.",
+    "raio_m": 8.0,
+    "furia": 30,
+    "postura_bonus": 0.20,
+    "medo_s": 3.0,
+    "provocacao_s": 4.0,
+    "graus": [
+      { "grau": 1, "dano_bonus": 0.15, "duracao_s": 8, "medo_limite_vida": 0.5 },
+      { "grau": 2, "dano_bonus": 0.18, "duracao_s": 9, "medo_limite_vida": 0.5 },
+      { "grau": 3, "dano_bonus": 0.21, "duracao_s": 10, "medo_limite_vida": 0.5, "reducao_dano": 0.10, "modificador": "reduz_dano_recebido_10" },
+      { "grau": 4, "dano_bonus": 0.24, "duracao_s": 11, "medo_limite_vida": 0.5, "reducao_dano": 0.10 },
+      { "grau": 5, "dano_bonus": 0.30, "duracao_s": 12, "medo_limite_vida": 0.7, "reducao_dano": 0.10, "cura_pct": 10, "modificador": "cura_10_medo_70" }
+    ],
+    "vfx": "vfx_war_cry_wave",
+    "sfx": "ability_war_cry",
+    "animacao_1p": "anim_fp_warrior_war_cry"
+  },
+  {
+    "id": "warrior_seismic_slam",
+    "classe": "guerreiro",
+    "nome": "Golpe Sísmico",
+    "slot": 3,
+    "tecla_padrao": "Z",
+    "nivel_desbloqueio": 7,
+    "tipo": ["area", "impacto", "controle"],
+    "custo": { "stamina": 35 },
+    "recarga_s": 12,
+    "descricao": "Salta e golpeia o chão com toda a força, criando uma onda de choque. Derruba goblins; ogros perdem Postura. Inimigos no chão recebem mais dano.",
+    "graus": [
+      { "grau": 1, "dano_pct_pf": 180, "raio_m": 5.0 },
+      { "grau": 2, "dano_pct_pf": 205, "raio_m": 5.5 },
+      { "grau": 3, "dano_pct_pf": 230, "raio_m": 6.0, "modificador": "rachaduras_lentidao_30_3s" },
+      { "grau": 4, "dano_pct_pf": 255, "raio_m": 6.5 },
+      { "grau": 5, "dano_pct_pf": 290, "raio_m": 7.0, "modificador": "dano_dobrado_apos_queda_3m" }
+    ],
+    "efeitos": [
+      { "tipo": "derrubada", "duracao_s": 1.5, "alvos": ["goblin", "lobo", "humano"] },
+      { "tipo": "dano_postura", "valor": 40, "alvos": ["ogro", "chefe"] },
+      { "tipo": "vulneravel_no_chao", "dano_extra_pct": 25 }
+    ],
+    "invulneravel_s": 0.2,
+    "duracao_total_s": 0.9,
+    "vfx": "vfx_seismic_crack",
+    "sfx": "ability_seismic",
+    "animacao_1p": "anim_fp_warrior_seismic"
+  },
+  {
+    "id": "warrior_steel_whirlwind",
+    "classe": "guerreiro",
+    "nome": "Redemoinho de Aço",
+    "slot": 4,
+    "tecla_padrao": "X",
+    "nivel_desbloqueio": 12,
+    "tipo": ["area", "canalizada", "corte", "sangramento"],
+    "custo": { "stamina_por_s": 15 },
+    "recarga_s": 10,
+    "descricao": "Gira com a arma estendida por até 3 s (segure a tecla), golpeando tudo ao redor 4 vezes por segundo e acumulando Sangramento. A câmera não gira junto.",
+    "raio_m": 3.0,
+    "golpes_por_s": 4,
+    "sangramento_por_golpe": 8,
+    "velocidade_mult": 0.6,
+    "duracao_max_s": 3.0,
+    "graus": [
+      { "grau": 1, "dano_pct_pf": 45 },
+      { "grau": 2, "dano_pct_pf": 50 },
+      { "grau": 3, "dano_pct_pf": 55, "modificador": "puxa_inimigos" },
+      { "grau": 4, "dano_pct_pf": 62 },
+      { "grau": 5, "dano_pct_pf": 70, "duracao_max_s": 5.0, "stamina_por_acerto": 2, "modificador": "devolve_stamina" }
+    ],
+    "vfx": "vfx_whirlwind_trail",
+    "sfx": "ability_whirlwind",
+    "animacao_1p": "anim_fp_warrior_whirlwind"
+  },
+  {
+    "id": "warrior_blood_fury",
+    "classe": "guerreiro",
+    "nome": "Fúria de Sangue",
+    "slot": 5,
+    "tecla_padrao": "V",
+    "nivel_desbloqueio": 20,
+    "suprema": true,
+    "tipo": ["transformacao"],
+    "custo": { "furia": 100 },
+    "recarga_s": 0,
+    "descricao": "Deixa a dor tomar conta: velocidade de ataque, roubo de vida, imunidade a controle e ataques mais baratos. Só com a Fúria cheia.",
+    "velocidade_ataque_bonus": 0.25,
+    "custo_stamina_mult": 0.5,
+    "cansaco_s": 2.0,
+    "cansaco_lentidao": 0.2,
+    "graus": [
+      { "grau": 1, "roubo_vida": 0.15, "duracao_s": 12 },
+      { "grau": 2, "roubo_vida": 0.18, "duracao_s": 13 },
+      { "grau": 3, "roubo_vida": 0.21, "duracao_s": 14, "modificador": "abate_estende_1s_max_6" },
+      { "grau": 4, "roubo_vida": 0.24, "duracao_s": 15 },
+      { "grau": 5, "roubo_vida": 0.28, "duracao_s": 17, "explosao_pct_pf": 250, "explosao_raio_m": 5.0, "modificador": "explosao_de_sangue" }
+    ],
+    "vfx": "vfx_blood_fury",
+    "sfx": "ability_blood_fury",
+    "animacao_1p": "anim_fp_warrior_blood_fury"
+  }
+]
