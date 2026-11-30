@@ -14,11 +14,19 @@ Todos os modelos, texturas, sons e músicas são **gerados por código**, sem as
 externos. As únicas exceções são as fontes (todas com licença SIL OFL, em `LICENSES/`):
 Cinzel e Alegreya no estilo moderno; Jacquard 24 e Jersey 10, 15 e 20 no retrô.
 
+**Estilo retrô (padrão)**
+
+| Goblins na fogueira | Acampamento visto do mato alto | Noite, com a tocha |
+|---|---|---|
+| ![Goblins, retrô](docs/prints/retro_goblins.jpg) | ![Acampamento, retrô](docs/prints/retro_acampamento.jpg) | ![Noite, retrô](docs/prints/retro_noite.jpg) |
+
+**Estilo moderno (cel shading)**
+
 | Goblins na fogueira | Acampamento visto do mato alto | Noite, com a tocha |
 |---|---|---|
 | ![Goblins](docs/prints/goblins_fogueira.jpg) | ![Acampamento](docs/prints/acampamento.jpg) | ![Noite](docs/prints/noite_tocha.jpg) |
 
-*(Prints tirados com renderização por software, a 1280 × 720.)*
+*(Prints tirados com renderização por software: os retrô a 1600 × 900, os modernos a 1280 × 720.)*
 
 ## Estilo retrô (padrão)
 
