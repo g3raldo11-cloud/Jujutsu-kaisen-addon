@@ -20,7 +20,7 @@ const ICONES := "♥♪★"
 const RAIZES: Array[String] = ["prologo_inicio", "demo_inicio"]
 const SISTEMA: Array[String] = ["dia", "rota", "mel", "cida", "geraldo", "stef", "edilaine", "ciume", "flertes_fora",
 	"pego_no_flagra", "bilhete_vencedor", "defeito", "usuario", "pontual", "trocadilhos", "pressa", "tem_muda",
-	"muda_regada", "nome_espantalho", "lado_bolacha"]
+	"muda_regada", "nome_espantalho", "lado_bolacha", "mostrar_ciumetro"]
 const PREFIXOS_SISTEMA: Array[String] = ["visitas_", "visitou_", "bilhetes_", "achou_ingrediente_", "p_"]
 
 ## Metas por bloco (bíblia 15): [nome, falas, escolhas]
@@ -538,6 +538,9 @@ func _simulacoes() -> void:
 	if not parser.nos.has("prologo_inicio"):
 		print("  bots do jogo: pendente (o prólogo ainda não foi escrito)")
 		return
+	if not parser.nos.has("checagem_final"):
+		_simulacoes_parciais()
+		return
 	var esperado := {"mel": 1, "cida": 2, "geraldo": 3, "stef": 4, "edilaine": 5}
 	for id in Elenco.PRETENDENTES:
 		var r := simular("prologo_inicio", politica_pontuada(id), 7)
@@ -562,6 +565,46 @@ func _simulacoes() -> void:
 	if parser.nos.has("final7_inicio"):
 		var persist := {"finais_vistos": [1, 2, 3, 4, 5], "ingredientes": ["mel", "cida", "geraldo", "stef", "edilaine"]}
 		_conferir("secreto", simular("prologo_inicio", bot_aleatorio, 1, persist), 7)
+
+
+## Enquanto os finais não existem, a história termina num "@final 0 continua". Os bots conferem
+## que tudo roda até lá e que os afetos batem com a bíblia (5.2: antes da quadrilha).
+func _simulacoes_parciais() -> void:
+	print("  (conteúdo parcial: os bots vão até o fim do que já foi escrito)")
+	for id in Elenco.PRETENDENTES:
+		var r := simular("prologo_inicio", politica_pontuada(id), 7)
+		_conferir("apaixonado_%s" % id, r, 0)
+		if r.has("vars"):
+			var v: Dictionary = r["vars"]
+			var limite_ciume := 35 if id == "cida" else 75
+			print("    afeto %s=%s, ciúme=%s, dia=%s" % [id, v.get(id), v.get("ciume"), v.get("dia")])
+			if int(v.get("dia", 0)) >= 6 and int(v.get(id, 0)) < 60:
+				avisos.append("bot apaixonado_%s terminou o Ato 1 com afeto %s (esperado 60 ou mais)" % [id, v.get(id)])
+			if int(v.get("ciume", 0)) > limite_ciume:
+				avisos.append("bot apaixonado_%s terminou com ciúme %s (limite %d)" % [id, v.get("ciume"), limite_ciume])
+	var r_g := simular("prologo_inicio", politica_pontuada("", true), 7)
+	_conferir("galinha", r_g, 0)
+	if r_g.has("vars"):
+		var vg: Dictionary = r_g["vars"]
+		print("    galinha: mel=%s cida=%s geraldo=%s stef=%s edilaine=%s ciúme=%s" % [vg.get("mel"), vg.get("cida"),
+			vg.get("geraldo"), vg.get("stef"), vg.get("edilaine"), vg.get("ciume")])
+	var falhas := 0
+	var soma := {}
+	var n := 0
+	for semente in range(1, 1001):
+		var r := simular("prologo_inicio", bot_aleatorio, semente)
+		if r.has("erro"):
+			falhas += 1
+			if falhas <= 3:
+				erros.append("aleatório (semente %d): %s" % [semente, r["erro"]])
+			continue
+		n += 1
+		for k in ["mel", "cida", "geraldo", "stef", "edilaine", "ciume"]:
+			soma[k] = soma.get(k, 0) + int(r["vars"].get(k, 0))
+	var medias := []
+	for k in ["mel", "cida", "geraldo", "stef", "edilaine", "ciume"]:
+		medias.append("%s=%d" % [k, soma.get(k, 0) / max(1, n)])
+	print("  aleatório, 1000 partidas: %d falha(s); médias no fim: %s" % [falhas, ", ".join(medias)])
 
 
 func _conferir(nome: String, r: Dictionary, final_esperado: int) -> void:

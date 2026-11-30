@@ -170,7 +170,8 @@ func _seguir() -> void:
 
 func _process(delta: float) -> void:
 	_ciumetro.definir(int(GameState.obter("ciume")))
-	_ciumetro.visible = int(GameState.obter("dia")) >= 1 and not _ui_escondida
+	var mostrar := int(GameState.obter("dia")) >= 1 or bool(GameState.obter("mostrar_ciumetro"))
+	_ciumetro.visible = mostrar and not _ui_escondida
 	var pular := (_pulando or Input.is_key_pressed(KEY_CTRL)) and _overlay == null
 	if _esperando != "fala":
 		return
@@ -579,7 +580,7 @@ func _abrir_bilhete() -> void:
 
 func _ir_final(ev: Dictionary) -> void:
 	var n := int(ev["numero"])
-	if not Roteiro.modo_demo:
+	if not Roteiro.modo_demo and n > 0:  # final 0 = fim da demo ou do conteúdo escrito até agora
 		SaveSystem.registrar_final(n, str(ev["variacao"]))
 	Roteiro.set_meta("final", {"numero": n, "variacao": ev["variacao"], "demo": Roteiro.modo_demo})
 	Transicao.trocar_cena("res://cenas/tela_de_final.tscn")

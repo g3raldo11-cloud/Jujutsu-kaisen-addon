@@ -1,0 +1,417 @@
+# Prólogo · sábado, 6 de junho (bíblia, seção 9). Meta: 300 falas, 15 escolhas.
+# Apresenta o B3nny, os 5 pretendentes, o Seu Juvenal, o Ciúmetro e a tradição do bilhete.
+# NPCs sem arte (Seu Juvenal, a mãe) falam só com a plaquinha, sem boneco na tela.
+
+== prologo_inicio
+@dia 0
+@bg casa_b3nny_manha
+@musica tranquila
+> Sábado, seis e meia da manhã. Primeiro dia na casa nova.
+> "Casa" é exagero. É uma kitnet. "Kitnet" também é exagero, mas a imobiliária insistiu.
+> Meu nome é B3nny. Sim, com 3. Erro do cartório que a minha mãe achou moderno.
+> Tenho 24 anos, um colchão no chão e onze caixas de mudança. Três dizem "COZINHA". Eu não tenho cozinha.
+> Trabalho escrevendo descrição de produto pra loja online. De casa. De pijama.
+> Sabe "chinelo confortável, ideal para o verão"? Fui eu. Tenho muito orgulho.
+> Também escrevi "chinelo resistente, ideal para o inverno". Era o mesmo chinelo. Tenho menos orgulho.
+> Kitnet do B3nny: compacta, aconchegante, vista privilegiada para o poste. Não acompanha móveis.
+> Meu estômago fez um barulho que eu nem sabia que estômago fazia.
+> Abri a geladeira com fé.
+@sfx porta
+> Lá dentro: um ketchup. E um eco.
+b3nny: Bom dia, ketchup.
+> O ketchup não respondeu. Pelo menos alguém nesta casa tem limites.
+> No freezer, uma forminha de gelo. Vazia. Alguém, um dia, teve esperança aqui.
+? (Café da manhã do primeiro dia. E agora?)
+* Fritar um ovo. Todo mundo frita ovo. Deve ser fácil. {queimou_ovo_d0 = true}
+    > Achei um ovo perdido na caixa escrita "LIVROS". Não me pergunte.
+    > Liguei o fogareiro, joguei o ovo na frigideira e fui procurar o sal.
+    > Voltei em quarenta segundos. O ovo tinha virado carvão vegetal.
+    b3nny: Ovo extra crocante. Ideal para quem gosta de desafios.
+* Ketchup de colher. Tecnicamente, é fruta. {comeu_ketchup_d0 = true}
+    > Tomate é fruta. Ketchup é tomate. Logo, ketchup é salada de fruta. A ciência é clara.
+    > Comi três colheres em pé, na frente da geladeira aberta, olhando pro nada.
+    b3nny: Nutritivo. Refrescante. Levemente vergonhoso.
+* Sair pra caçar comida. Deve ter uma padaria por aqui. {saiu_com_fome_d0 = true}
+    > Vesti a primeira camiseta da caixa "ROUPAS (LIMPAS?)" e calcei o chinelo.
+    > O chinelo confortável, ideal para o verão. Estamos em junho. Sou um homem de fé.
+@sfx celular
+> O celular tocou. Nem precisei olhar quem era.
+mae: Filhooo! Bom dia! Dormiu bem? Tá passando frio? Já comeu?
+b3nny: Bom dia, mãe. Calma. Uma pergunta de cada vez.
+mae: Tá bom. Já comeu, filho?
+? (O que eu digo pra minha mãe?)
+* A verdade: a geladeira só tem ketchup. {contou_verdade_mae_d0 = true}
+    b3nny: Mãe, a geladeira só tem um ketchup. E ele tá me julgando.
+    mae: EU SABIA! Eu falei pra levar a marmita! Vou mandar pelo correio!
+    b3nny: Mãe, marmita não vai pelo correio.
+    mae: Vai, se eu embalar direito!
+    mae: E compra uma fruta. Ketchup não é fruta, filho.
+    b3nny: Tecnicamente...
+    mae: NÃO é fruta.
+* "Fiz omelete!" {mentiu_pra_mae_d0 = true}
+    b3nny: Fiz omelete, mãe. Com ervas finas.
+    mae: Ervas finas? Você nem sabe o que é erva fina, filho.
+    b3nny: É uma erva... que é fina.
+    mae: Hum. Vou fingir que acredito. Mas eu sou mãe. Mãe sabe das coisas.
+* Fingir que a ligação caiu. {desligou_mae_d0 = true}
+    b3nny: Mãe? Mãe? Tá cortando... túnel... kitnet... chhhhh...
+    > Desliguei. Eu moro num térreo. Não tem túnel nenhum.
+    > Ela ligou de novo em três segundos. Deixei tocar. Sou um filho terrível.
+mae: Tá bom. Te amo, filho. Me liga de noite. E agasalha esse pescoço.
+b3nny: Também te amo, mãe.
+> Dona Rosângela: modelo protetor, bateria infinita. Liga todo dia no mesmo horário. Às vezes duas.
+[se queimou_ovo_d0] > A kitnet ainda cheirava a ovo queimado. Abri a janela pra rua.
+[se comeu_ketchup_d0] > O gosto de ketchup ia me acompanhar a manhã inteira. Eu precisava de pão. Com urgência.
+> Lá fora, a Rua do Fermento já tinha acordado. E tinha um cheiro...
+> Cheiro de pão quentinho. Desses que puxam a gente pelo nariz, igual em desenho animado.
+b3nny: Tá decidido. Hoje eu conheço o bairro.
+-> prologo_rua
+
+== prologo_rua
+@bg rua_manha
+@musica manha_padaria
+> Rua do Fermento. Paralelepípedo, fio de poste pra todo lado e um cachorro dormindo na calçada.
+> Bem do lado da minha kitnet, duas vitrines encostadas uma na outra.
+> Uma padaria, a Doce Destino. E uma floricultura, a Flores da Edi.
+> Na janela da frente, uma senhora regava samambaia de camisola. Ela me deu tchau como se me conhecesse.
+> A floricultura estava abrindo. Uma mulher puxava baldes de flor pra calçada, cantarolando um forró.
+@mostrar edilaine sorriso centro
+edilaine [sorriso]: Bom dia, meu amor! Bom diaaa!
+> Olhei pra trás. Não tinha ninguém. O "meu amor" era eu.
+? (Uma desconhecida acabou de me chamar de "meu amor". Eu...)
+* Respondo um "bom dia" bem alto. {edilaine += 2; deu_bom_dia_edi_d0 = true}
+    b3nny: BOM DIA!
+    edilaine [gargalhada]: HAHAHA! Isso! Assim que se fala! Bom-dia é de graça, meu amor!
+* Faço um aceno tímido. {edilaine += 1}
+    > Levantei a mão até a altura do ombro. Um aceno de quem pede licença pra existir.
+    edilaine [sorriso]: Ai, que fofo! Tímido! Igualzinho o meu sobrinho.
+* Finjo que estou no celular. {edilaine -= 2}
+    > Olhei pro celular com toda a concentração do mundo. Ele estava desligado.
+    edilaine [seria]: Hum. Bom dia mesmo assim, viu? Não custa nada, meu amor.
+edilaine [neutra]: Você é o moço novo do 42, né? A Dona Cida já me contou.
+b3nny: Eu cheguei ontem à noite. Como é que a Dona Cida já sabe?
+edilaine [gargalhada]: Meu amor, a Dona Cida sabe até o que você vai almoçar semana que vem!
+edilaine [sorriso]: Eu sou a Edilaine. Edi pros íntimos. E aqui todo mundo é íntimo!
+edilaine [gargalhada]: Igualzinho a minha tia Lurdinha falava. Ela casou com o moço do gás, sabia? Depois eu te conto!
+> Eu não perguntei nada. Mas, pelo brilho no olho dela, eu ia saber da Tia Lurdinha de qualquer jeito.
+> Edilaine Santos: modelo solar, acabamento em argola dourada. Abraço incluso, quer você queira, quer não.
+edilaine [sorriso]: Espera aí, espera aí! Ninguém chega na Rua do Fermento sem ganhar flor.
+> Ela tirou uma margarida do balde, sacudiu a água e estendeu pra mim.
+edilaine [encabulada]: É de boas-vindas. Pra dar sorte na casa nova.
+? (Uma flor de boas-vindas...)
+* Aceito e cheiro, igual gente de filme. {edilaine += 2; aceitou_flor_d0 = true}
+    > Cheirei. Tinha cheiro de manhã, de terra molhada e de alguém sendo legal comigo.
+    b3nny: Obrigado, Edi. É a primeira coisa que eu ganho nessa rua.
+    edilaine [emocionada]: Ai, para, que eu choro antes das oito! Vai, vai!
+* "Quanto custa?" {edilaine += 1}
+    edilaine [gargalhada]: HAHAHA! Custa um sorriso e um bom-dia amanhã! É presente, meu amor!
+    b3nny: Então eu tô devendo.
+    edilaine [sorriso]: Tá anotado. Mas o meu caderninho não cobra juros.
+* "Ah... eu sou alérgico a flor." (Não sou.) {edilaine -= 1; mentiu_alergia_d0 = true}
+    edilaine [surpresa]: Alérgico? Coitadinho! Então eu guardo ela aqui no balcão pra você, tá?
+    > Ela acreditou. Eu me senti péssimo. Espirrei de nervoso, o que ajudou na mentira.
+edilaine [sorriso]: Agora vai lá na padaria, que o pão das sete acabou de sair. Diz que a Edi mandou!
+edilaine [orgulhosa]: Daqui a pouco eu passo lá pra deixar as flores das mesas. Todo santo dia.
+@esconder edilaine
+> Ela voltou pros baldes, cantando. Eu fiquei parado na calçada sem saber o que fazer com tanto carinho.
+> Aí o cheiro de pão me pegou pelo braço e me levou.
+-> prologo_padaria
+
+== prologo_padaria
+@bg padaria_manha
+@sfx sino_porta
+> Panificadora Doce Destino. Desde 1986, diz a placa. Cheiro de pão, de café e de lugar que conhece todo mundo.
+[se saiu_com_fome_d0] > Cheguei tão cedo que a fila ainda era pequena: eu, um senhor de boina e o sol nascendo.
+[se not saiu_com_fome_d0] > A fila já virava a porta. Sábado de manhã: o bairro inteiro querendo pão quentinho.
+juvenal (Senhor de boina) [neutro]: Moço novo, hein? Do 42?
+b3nny: ...Como é que todo mundo sabe que eu moro no 42?
+juvenal (Senhor de boina) [fofocando]: Juvenal, muito prazer. Setenta e quatro anos de bairro. Aqui nada passa batido.
+juvenal [fofocando]: A Cida já sabe que você chegou às 23h14 com onze caixas. Mas não fui eu que contei, hein!
+> Seu Juvenal: modelo vintage, edição de colecionador. Movido a fofoca e pão com manteiga.
+juvenal [fofocando]: E se a Cida perguntar alguma coisa, fala a verdade. Ela descobre tudo mesmo.
+> Atrás do vidro, a vitrine parecia um desenho: sonho, cupcake, bolo de pote, brigadeiro e pão de queijo em fila.
+> Lá na frente, atrás do balcão de vidro, uma moça atendia a fila como quem dança.
+@mostrar mel feliz centro
+mel [feliz]: Bom diiia! Próximo! Vai um pãozinho quentinho? Acabou de sair, ó!
+> A moça do balcão tinha um coque meio desmontado, uma presilha rosa e o sorriso mais rápido do bairro.
+juvenal [rindo]: Essa é a Mel. Trabalha aqui faz três anos. Faz os doces mais bonitos da cidade.
+juvenal [fofocando]: E tá solteira. Não fui eu que contei.
+mel [surpresa]: Seu Juvenal! Eu tô ouvindo, viu?
+juvenal [rindo]: Eu sei, minha filha. Por isso que eu falei alto.
+> A fila andava devagar. Na minha frente, o Seu Juvenal contava moedas, uma por uma. Duas vezes.
+? (A fila. A fome. O cheiro. O que eu faço?)
+* Espero a minha vez, como um cidadão de bem. {mel += 1}
+    > Esperei. Contei as moedas do Seu Juvenal junto com ele. Deu quatro e cinquenta. Duas vezes.
+* "Licença, é só um pãozinho!" e passo na frente. {mel -= 3; cida -= 1; furou_fila_d0 = true}
+    > Fui de lado, de fininho, com cara de quem tem uma emergência de pão.
+    juvenal [neutro]: Eita.
+    mel [brava]: Ô, moço! Fila é fila, viu? Até pra pãozinho. Volta lá pro fim, por favor.
+    > A fila inteira me olhou. Uma senhora fez "tsc". Voltei pro fim com a dignidade no chão.
+    > Lá do caixa, alguém anotou alguma coisa num caderninho. Senti um arrepio.
+* Deixo o Seu Juvenal passar na frente. {mel += 1; cida += 1; cedeu_vez_juvenal_d0 = true}
+    b3nny: Pode ir, Seu Juvenal. O senhor chegou primeiro no bairro.
+    juvenal [rindo]: Ô, rapaz educado! Isso tá em falta! Vou contar pra todo mundo!
+    mel [feliz]: Que gentileza! Viu, Seu Juvenal? Ainda existe gente boa.
+mel [feliz]: Bom dia! O que vai ser hoje?
+> Mel: modelo doce, recheio cremoso, acabamento em presilha rosa. Atenção: derrete com elogio.
+> Ela tinha um crachá escrito "MEL", com um morango desenhado do lado.
+? (O pedido.)
+* "Um pão francês, por favor." {cida += 1}
+    mel [neutra]: Um pão francês! Clássico. A Dona Cida vai gostar de saber.
+    > O nome "Dona Cida" saiu no tom de quem fala de uma rainha. Ou do chefão final de um jogo.
+* "O que você recomenda?" {mel += 2; pediu_recomendacao_d0 = true}
+    mel [surpresa]: E-eu? Recomendar?
+    mel [corada]: B-bom... o sonho. O sonho é meu. Digo, eu que faço. É receita da minha vó.
+    mel [feliz]: Tem creme de baunilha e uma geleia de morango que eu mesma faço! Leva um?
+    b3nny: Levo dois. Um pra agora e um pra daqui a cinco minutos.
+* "Tem pão sem glúten, sem lactose e sem carboidrato?" {mel -= 1; geraldo += 1; stef += 1}
+    mel [surpresa]: S-sem carboidrato? Moço, isso aqui é uma padaria...
+    > Da cozinha, alguém gargalhou tão alto que um pão de forma caiu da prateleira.
+    > Lá do fundo da fila, uma moça de óculos riu baixinho também.
+    mel [emburrada]: Tem pão de ar, então. É de graça. Próximo?
+    b3nny: Brincadeira! Um pão francês e um sonho, por favor.
+mel [neutra]: São... são quatro e cinquenta. Aqui o seu troco, é... é...
+> Ela contou as moedas três vezes. As bochechas foram ficando da cor da presilha.
+mel [corada]: Desculpa! É que quase ninguém olha pra mim enquanto eu conto troco. Eu me perco.
+? (Ela se enrolou no troco...)
+* "Que sorriso bonito, Mel." {mel += 2; ciume += 3}
+    mel [corada]: B-bonito? Eu? N-não, é o vapor do forno que deixa o rosto assim...
+    > Lá do caixa veio um barulho seco. Tipo um rolo de macarrão encostando no balcão.
+* "Obrigado, Mel." (Li no crachá.) {mel += 1}
+    mel [feliz]: De nada! Ah, você leu o crachá! Quase ninguém lê o crachá.
+* "Atendimento cinco estrelas. Recomendo." (Voz de anúncio.) {mel += 2}
+    b3nny: Atendimento ágil, sorriso garantido. Nota cinco. Voltaria com certeza.
+    mel [feliz]: Hihi! Você fala igual propaganda de rádio! Faz de novo!
+    > Fiz de novo. Ela riu de novo. Foi a melhor avaliação que eu já escrevi na vida.
+-> prologo_cozinha
+
+== prologo_cozinha
+> Eu ia procurar uma mesinha quando a cozinha começou a cantar.
+geraldo (Voz da cozinha): ♪ Sova, sova, coração, que a massa sente a emoção! ♪
+geraldo (Voz da cozinha): ♪ Fermento, fermento, me faz crescer por dentro! ♪
+mel [feliz]: Ai, começou. É o Geraldo, o nosso padeiro. Ele canta pra massa crescer.
+b3nny: E isso funciona?
+mel [pensativa]: Ninguém nunca teve coragem de testar sem a música.
+@mostrar mel neutra esquerda
+@mostrar geraldo animado direita desliza
+> A porta da cozinha abriu com tudo. Saiu um moço de camiseta preta com uma bandeja de pão de queijo e o peito cheio de música.
+geraldo [gargalhada]: ♪ ...E o pão de queijo sai dourado de paixããão! ♪ Bom dia, Doce Destino!
+? (A plateia sou eu. Eu...)
+* Canto junto. Que se dane. {geraldo += 3; cantou_junto_d0 = true}
+    b3nny: ♪ Dourado de paixãããão! ♪
+    geraldo [surpreso]: GENTE. Ele sabe a letra.
+    b3nny: Eu não sei a letra. Eu só repeti o final.
+    geraldo [apaixonado]: Repetiu o final com SENTIMENTO! Isso é dom, meu bem! É dom!
+* Aplaudo. {geraldo += 2}
+    > Bati palma. A fila inteira bateu palma junto, por educação ou por fome.
+    geraldo [orgulhoso]: Obrigado, obrigado! Turnê mundial em breve! Primeira parada: a próxima fornada.
+* "Essa música existe?" {geraldo += 1}
+    geraldo [animado]: Existe agora, meu bem! Faixa 3 do meu álbum imaginário, "Massa Madre, Coração de Pai".
+    b3nny: E quantas faixas tem esse álbum?
+    geraldo [orgulhoso]: Quarenta e duas. Todas sobre pão. Algumas sobre amor. A maioria sobre pão.
+geraldo [animado]: Mas olha só! Cliente novo! Fresquinho igual pão das seis!
+> Ele falou isso olhando pra mim, segurando a bandeja feito um troféu.
+? ("Fresquinho igual pão das seis." Isso foi...)
+* Devolvo um trocadilho. {geraldo += 3; trocadilhos += 1}
+    b3nny: E você é quentinho igual pão de queijo saindo do forno.
+    geraldo [surpreso]: ...
+    geraldo [gargalhada]: AH, NÃO! Ele devolveu! Mel, ele DEVOLVEU! Eu tô apaixonado pelo nível desse bairro!
+* Fico sem graça e rio. {geraldo += 2}
+    > Fiquei vermelho até a orelha. Ri aquele riso de quem não sabe onde enfia a mão.
+    geraldo [envergonhado]: Ai, deixei o moço sem graça. Desculpa, meu bem. É o calor do forno que me deixa assim.
+* "Isso foi uma cantada?" {geraldo += 1; ciume += 2}
+    geraldo [orgulhoso]: Foi um elogio de padaria, meu bem. Se fosse cantada, eu cantava.
+    > E ele cantou. Um "lá" bem comprido, olhando pra mim. A fila riu. Lá do caixa, alguém pigarreou.
+geraldo [neutro]: Geraldo, muito prazer. Padeiro-chefe. Cantor nas horas vagas e nas ocupadas também.
+> Geraldo: modelo premium, aquecimento instantâneo. Vem com trilha sonora embutida. Não tem botão de desligar.
+geraldo [animado]: Toma, prova. Pão de queijo da receita da minha mãe, com o queijo da minha tia lá de Minas.
+> Mordi. O mundo parou. Uma pequena orquestra tocou dentro da minha boca.
+b3nny: Isso devia ser patrimônio da humanidade.
+geraldo [apaixonado]: Ouviu, Mel? Patrimônio! Vou mandar áudio pra minha mãe agora mesmo!
+mel [feliz]: Ele manda áudio pra mãe dele toda vez que alguém elogia. Ela coleciona.
+geraldo [apaixonado]: "Mãe, um moço novo disse que o seu pão de queijo é patrimônio. Tô chorando. Beijo."
+geraldo [neutro]: Prontinho. Daqui a dez segundos ela responde com quinze corações.
+> O celular dele vibrou quinze vezes seguidas. A Mel e eu nos olhamos e rimos ao mesmo tempo.
+@esconder geraldo
+-> prologo_stef
+
+== prologo_stef
+@sfx sino_porta
+> O sino da porta tocou. Entrou uma moça de óculos, mochila nas costas e um caderno com um gatinho na capa.
+@mostrar stef seria direita desliza
+stef [seria]: Café preto. Sem açúcar. Grande.
+mel [neutra]: Bom dia, Stef! O de sempre, né?
+stef [convencida]: O de sempre. Porque eu não sou como as outras garotas.
+> Ela disse isso olhando pra Mel. A Mel fingiu que não ouviu. Eu fingi que não vi a Mel fingindo.
+stef [pensativa]: ...Ei. Essa camiseta. É de "Masmorra Infinita"?
+> Era a camiseta do jogo que eu mais joguei na vida. A primeira pessoa que reconhecia.
+stef [seria]: É a edição de lançamento. Com o erro de digitação no logo. "Masmora", com um R só.
+b3nny: Comprei no evento de lançamento. Chorei quando vi o erro.
+stef [empolgada]: Eu também! Quer dizer. Eu achei interessante. Do ponto de vista histórico.
+? (Ela reconheceu a camiseta. Eu...)
+* Puxo papo nerd: build, chefão secreto, tudo. {stef += 3; discutiu_games_d0 = true}
+    b3nny: Você passou do chefão do andar 40? O da frigideira gigante?
+    stef [empolgada]: O Rei Torresmo? Matei com build de veneno, sem tomar dano!
+    stef [convencida]: Sem tomar dano. Repete comigo: SEM. TOMAR. DANO.
+    b3nny: Eu morri pra ele 63 vezes. Tenho uma planilha.
+    stef [surpresa]: ...Uma planilha de mortes. Isso é muito triste. E muito legal.
+* "Eu também tomo café sem açúcar." (Eu boto três colheres.) {stef += 1; mentiu_cafe_d0 = true}
+    stef [convencida]: Ah, é? Então você entende. Açúcar é coisa de fraco.
+    b3nny: Total. Açúcar é... pra criança. E pra fraco.
+    > Eu odeio café sem açúcar. Ela também deve odiar, porque fez careta no primeiro gole.
+* "Quais outras garotas?" {stef -= 1; mel += 1}
+    stef [irritada]: As outras. Todas as outras. É uma expressão, não uma lista.
+    mel [pensativa]: Acho que ela fala de mim. Mas eu não sou "as outras". Eu sou a Mel.
+    stef [irritada]: Viu? Nem ela sabe.
+mel [feliz]: Ah, Stef! Hoje tem cupcake novo! De morango, com granulado rosa!
+stef [convencida]: Cupcake ROSA. Dá pra acreditar? É o doce mais básico do universo.
+mel [triste]: ...É de morango.
+stef [seria]: Exatamente. Morango é a configuração de fábrica dos doces.
+> A Mel apertou o avental com as duas mãos. A Stef tomou o café amargo como quem ganha uma discussão.
+? (O clima esquentou mais que o forno...)
+* Defendo o cupcake. Cupcake rosa é arte. {mel += 2; stef -= 1}
+    b3nny: Cupcake rosa é clássico. E clássico não é básico. Clássico é jogo zerado.
+    mel [feliz]: Obrigada! Viu, Stef? Ele zerou.
+    stef [irritada]: Ninguém fala "zerado" desse jeito. Tsc.
+* Rio da piada da Stef. {stef += 2; mel -= 2}
+    > Ri. Foi engraçado na hora. Depois eu vi a cara da Mel, e deixou de ser.
+    stef [convencida]: Finalmente alguém com senso crítico nessa padaria.
+    mel [triste]: ...Vou repor a vitrine.
+* "Eu gosto de rosa E de café preto. Dá pra ter os dois." {mel += 1; stef += 1}
+    stef [pensativa]: ...Isso é uma build híbrida. É arriscado. Mas eu respeito.
+    mel [feliz]: Tem cupcake de café também! Ninguém compra, mas tem!
+stef [neutra]: Stef. Programadora. Conserto sistema de boleto e os PCs da lan house da praça.
+> Stef: modelo compacto, alto desempenho. Sarcasmo de fábrica. Não aceita açúcar (segundo ela).
+stef [seria]: A Pixel Point fica do outro lado da praça. Se você jogar alguma coisa, aparece lá.
+stef [convencida]: Mas não chora quando perder. Eu não dou lencinho.
+stef [seria]: Tenho que ir. A internet de casa caiu de novo e o PC 07 sente a minha falta.
+@esconder stef
+mel [pensativa]: Ela é assim, mas é legal. Eu acho. Eu queria que ela me achasse legal também.
+mel [neutra]: Bom! Agora passa no caixa, que a Dona Cida tá te esperando. Faz tempo.
+b3nny: Ela tá me esperando? Ela nem me conhece.
+mel [feliz]: Ela conhece todo mundo. Ela só não te conheceu pessoalmente ainda.
+@esconder mel
+> Peguei o meu pão e fui pagar. Alguma coisa me dizia que o caixa era a parte mais perigosa da manhã.
+-> prologo_caixa
+
+== prologo_caixa
+@bg caixa_manha
+@musica comedia
+> O caixa ficava num canto alto, tipo um trono, com uma TV pequena passando reprise de novela.
+> Atrás dele, uma senhora de óculos me olhava por cima das lentes. Fazia tempo, pelo jeito.
+@mostrar cida desconfiada centro
+cida [desconfiada]: Hum. Então você é o menino do 42.
+b3nny: B-bom dia. Sou eu. B3nny.
+cida [neutra]: Aparecida Moreira. Dona Cida. Dona desta padaria há quarenta anos.
+cida [desconfiada]: Chegou ontem às 23h14 com onze caixas. Não fez barulho. Ponto pra você.
+> Dona Cida: modelo clássico, acabamento em tricô roxo. Resistente a impacto. Não acompanha paciência.
+[se furou_fila_d0] cida [bronca]: Agora, furar a fila da minha padaria no primeiro dia? Ô, criatura...
+[se furou_fila_d0] cida [bronca]: Tá anotado. Tudo que acontece aqui eu anoto.
+[se cedeu_vez_juvenal_d0] cida [neutra]: Deixou o Juvenal passar na frente. Educado. Gosto de gente educada.
+cida [pensativa]: Trabalha com quê?
+? (Ela me olha como quem lê o meu boletim da quinta série.)
+* "Escrevo descrição de chinelo, sim senhora." (Com orgulho.) {cida += 1}
+    b3nny: Escrevo descrição de produto pra loja online. Principalmente chinelo.
+    cida [pensativa]: Chinelo. Hum. Trabalho honesto. Chinelo é coisa séria.
+* "Sou escritor." (É quase verdade.) {cida -= 1; disse_escritor_d0 = true}
+    b3nny: Sou escritor. Escrevo prosa comercial. Curta. Sobre calçados.
+    cida [desconfiada]: Escritor. Hum. Conheço escritor. Nunca paga a conta em dia.
+    > Ela me olhou como quem decide me chamar de "o escritor" pelo resto da vida.
+* Faço uma piada. {cida += 1; ciume -= 1}
+    b3nny: Trabalho com o que aparecer. Se pagar em pão, eu aceito.
+    cida [rindo]: Hah! Se pagasse em pão, você era o homem mais rico da rua.
+    > Ela riu. Rapidinho, igual um soluço. Pelo silêncio da fila, aquilo era raro.
+cida [neutra]: E o pão? Já provou? Tá bom ou não tá?
+> Ela perguntou sem olhar pra mim, olhando pra TV. Mas as orelhas estavam viradas pra cá.
+? (A pergunta mais importante da manhã.)
+* "É o melhor pão francês que eu já comi na vida." {cida += 2; ciume -= 4; elogiou_pao_frances_d0 = true}
+    cida [encabulada]: Hum. Quarenta anos de receita. Claro que é o melhor.
+    cida [neutra]: ...Mas obrigada. Faz tempo que ninguém fala do pão francês. Só do sonho.
+* "É bom! Mas aquele sonho da Mel..." {mel += 2; cida -= 2; ciume += 4}
+    cida [ciumenta]: O sonho. Sempre o sonho. Quarenta anos fazendo pão e o povo só fala do sonho.
+    > A palavra "sonho" saiu da boca dela como quem cospe um caroço de azeitona.
+* "Pão é pão, né?" {cida -= 3}
+    cida [brava]: PÃO É PÃO?! Ô, criatura! O pão francês é a alma de uma padaria!
+    cida [bronca]: No meu tempo, quem falasse isso ia lavar forma na cozinha!
+@efeito {mostrar_ciumetro = true}
+> Foi aí que eu senti. Sabe quando tem um medidor invisível em cima da cabeça de alguém? E ele tá enchendo?
+> Juro que vi um rolo de macarrão no cantinho da tela. Esquentando.
+cida [ciumenta]: Escuta aqui, menino do 42. Eu vi você conversando com todo mundo.
+cida [ciumenta]: Com a Mel do balcão. Com o Geraldo da cozinha. Com a menina do café amargo.
+cida [desconfiada]: E aposto que a Edilaine já te deu flor.
+[se aceitou_flor_d0] > Eu estava segurando a flor. Escondi atrás das costas. Tarde demais.
+cida [ciumenta]: Eu vejo tudo daqui do caixa. TUDO.
+> Anotei mentalmente: o Ciúmetro dela esquenta quando eu dou atenção pros outros perto da padaria.
+> E esfria quando eu dou atenção pra ela. Simples. Assustador, mas simples.
+cida [bronca]: Aqui na Doce Destino, você é MEU cliente. Entendeu?
+? ("MEU cliente." Do lado do caixa tinha um rolo de macarrão. Por quê? Ninguém sabia.)
+* "Sim, senhora." {cida += 2; ciume -= 2}
+    cida [neutra]: Hum. Obediente. Gosto.
+* "Juro fidelidade eterna ao pão francês." {cida += 2; ciume -= 3}
+    > Pus a mão no peito. Ela tentou não rir. Falhou por um segundo.
+    cida [rindo]: Ô, criatura besta. Tá bom. Jurado.
+* "Depende do preço." {cida -= 2; ciume += 2}
+    cida [brava]: DEPENDE DO PREÇO?! O preço é o mesmo há três anos! Quase três!
+    cida [ciumenta]: Hum. Vou ficar de olho em você, menino do 42.
+cida [neutra]: Sabe por que eu sento aqui no alto? Daqui eu vejo a porta, o balcão, a cozinha e a vitrine da Edilaine.
+cida [desconfiada]: Quarenta anos. Ninguém nunca saiu daqui sem pagar. E ninguém nunca me enganou.
+cida [neutra]: Quatro e cinquenta.
+> Paguei. Ela guardou o dinheiro numa gavetinha e anotou meu nome num caderninho.
+> Escreveu "B3NNY (42)". Com 3. A primeira pessoa que acertou de primeira.
+-> prologo_convite
+
+== prologo_convite
+@bg padaria_manha
+@musica tranquila
+@esconder todos
+@sfx sino_porta
+> O sino tocou de novo. A Edi entrou com um balde de flores pras mesinhas.
+@mostrar edilaine sorriso direita
+edilaine [sorriso]: Bom dia, Doce Destino! Florzinha nova em todas as mesas!
+@mostrar cida neutra centro
+cida [neutra]: Edilaine, põe a amarela perto da foto. O Arlindo gostava de amarela.
+> Na parede, uma foto antiga: um casal na porta da padaria. Ela de vestido florido. Ele de bigode.
+cida [pensativa]: Sabe o saquinho de pão? O Arlindo, meu marido, botava um bilhete dentro de cada um.
+cida [emocionada]: Uma frase. Escrita à mão. Todo santo dia. Durante trinta e cinco anos.
+edilaine [encabulada]: Eu guardo os meus até hoje. Tenho uma caixa de sapato cheia, meu amor.
+cida [emocionada]: Depois que ele se foi, ninguém mais escreveu. Faz cinco anos que o saquinho vai vazio.
+> A fila ficou em silêncio. Até a TV do caixa pareceu baixar o volume.
+@mostrar mel neutra esquerda
+mel [pensativa]: Dona Cida... e se o moço do 42 escrevesse? Ele escreve.
+[se disse_escritor_d0] cida [desconfiada]: O escritor. Hum.
+cida [pensativa]: Você escreve, né? Escreve chinelo. Bilhete é parecido: é curto e tem que caber num pé.
+cida [neutra]: Toda noite você escreve uma frase. Eu imprimo e boto nos saquinhos do dia seguinte. Topa?
+? (Escrever os bilhetes da padaria. Pro bairro inteiro ler.)
+* "Topo! Vai ser o melhor bilhete da história dos saquinhos!" {cida += 2; bilhete_animado_d0 = true}
+    cida [rindo]: Hah! Empolgado. O Arlindo também era assim no começo.
+* "Topo, se tiver pão de graça." {cida += 1; geraldo += 1}
+    cida [desconfiada]: Um pão por bilhete. Francês. Sonho não, nem começa.
+    geraldo (Voz da cozinha): Eu dou um pão de queijo por fora!
+* "Eu? Eu escrevo sobre chinelo!" {mel += 1; edilaine += 2; inseguro_d0 = true}
+    edilaine [sorriso]: Ai, meu amor, quem escreve sobre chinelo escreve sobre qualquer coisa. Chinelo é a vida!
+    mel [feliz]: Você vai escrever lindo, eu sei! Eu leio todos, prometo!
+    cida [neutra]: Pronto. Duas fãs antes de começar. Tá contratado.
+cida [neutra]: Ah. E sábado que vem tem o Arraiá da Doce Destino. Dia de Santo Antônio.
+cida [pensativa]: Tem quadrilha. E na quadrilha cada um dança com o seu par. Pensa bem com quem.
+mel [corada]: A-a quadrilha é a parte mais bonita. Eu já tô costurando as bandeirinhas.
+edilaine [orgulhosa]: E as flores são minhas! Esse ano vai ter girassol até no banheiro, meu amor!
+geraldo (Voz da cozinha): E eu canto! Ninguém pediu, mas eu canto!
+> Quando ela disse "par", a Mel olhou pro chão, a Edi olhou pra mim e o rádio da cozinha aumentou sozinho.
+-> prologo_noite
+
+== prologo_noite
+@esconder todos
+@bg casa_b3nny_noite
+@musica noite_em_casa
+> À noite, deitado no colchão, fiquei olhando o teto da kitnet por um bom tempo.
+[se aceitou_flor_d0] > A margarida da Edi estava num copo d'água, em cima da caixa "LIVROS". A primeira coisa viva da casa.
+> Hoje eu conheci uma moça que faz sonhos, um padeiro que canta e uma programadora que odeia cupcake rosa.
+> E uma florista que dá bom-dia pra rua inteira. E a dona de uma padaria que me vigia do caixa.
+> E um senhor de boina que contou pro bairro inteiro que eu sou educado. Ou que furei a fila. Depende do dia.
+@sfx mensagem
+> O celular apitou. Mensagem da minha mãe: "Comeu de verdade hoje? Responde com foto."
+> Mandei a foto do pão francês. Ela respondeu: "Que pão bonito. Quem fez?"
+b3nny: A Dona Cida. A dona da padaria. Ela é... intensa.
+> A partir de segunda, toda noite eu escrevo um bilhete. E alguém vai ler.
+> Vila Fermento. Acho que vou gostar daqui.
+-> dia01_manha

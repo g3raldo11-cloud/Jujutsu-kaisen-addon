@@ -10,7 +10,9 @@ func _ready() -> void:
 	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fundo)
 	var n := int(info["numero"])
-	var titulo := "Fim da demonstração" if n == 0 else "Final %d/7 — %s" % [n, Elenco.FINAIS.get(n, "?")]
+	var titulo := "Final %d/7 — %s" % [n, Elenco.FINAIS.get(n, "?")]
+	if n == 0:
+		titulo = "Continua no Arraiá..." if str(info.get("variacao", "")) == "continua" else "Fim da demonstração"
 	var l := Tema.rotulo(titulo, 32, Tema.ROSA_CLARO, true)
 	l.set_anchors_preset(Control.PRESET_FULL_RECT)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -27,4 +29,5 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if (event is InputEventMouseButton and event.pressed) or event.is_action_pressed("avancar"):
 		var info: Dictionary = Roteiro.get_meta("final", {"demo": true})
-		Transicao.trocar_cena("res://cenas/menu_principal.tscn" if info.get("demo", true) else "res://cenas/creditos.tscn")
+		var so_menu: bool = info.get("demo", true) or int(info.get("numero", 0)) == 0
+		Transicao.trocar_cena("res://cenas/menu_principal.tscn" if so_menu else "res://cenas/creditos.tscn")

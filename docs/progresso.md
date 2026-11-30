@@ -9,7 +9,7 @@
 |---|---|---|
 | 1 | Bíblia: personagens, variáveis, flags, cronograma, rotas, ★, finais, plano de falas | ✅ concluída (v1.1) |
 | 2 | Motor: projeto, autoloads, parser, palco, menus, save/load, opções, debug, validador, demo | ✅ concluída (esperando o "ok" pra Fase 3) |
-| 3 | Prólogo, Ato 1 e minigame do bilhete (lotes de até ~400 falas) | ⏳ |
+| 3 | Prólogo, Ato 1 e minigame do bilhete (lotes de até ~400 falas) | 🚧 em andamento (lote 1: prólogo ✅) |
 | 4 | Arraiá e Atos 2 e 3, uma rota por vez | ⏳ |
 | 5 | Os 7 finais, galeria e final secreto | ⏳ |
 | 6 | Polimento, balanceamento com bots, revisão e exportação | ⏳ |
@@ -18,7 +18,7 @@
 
 | Arquivo | Meta falas | Escritas | Meta escolhas | Escritas | Status |
 |---|---|---|---|---|---|
-| `roteiro/prologo.dlg` | 300 | 0 | 15 | 0 | 📝 |
+| `roteiro/prologo.dlg` | 300 | 296 | 15 | 15 | ✅ |
 | `roteiro/ato1/dia01.dlg` | 200 | 0 | 15 | 0 | 📝 |
 | `roteiro/ato1/dia02.dlg` | 200 | 0 | 15 | 0 | 📝 |
 | `roteiro/ato1/dia03.dlg` | 200 | 0 | 15 | 0 | 📝 |
@@ -82,4 +82,5 @@ Prólogo (`roteiro/prologo.dlg`), Ato 1 (`roteiro/ato1/dia01–06.dlg`) e as rea
 |---|---|---|---|
 | 30/11/2026 | Fase 1 | `docs/biblia.md` v1.0 e este arquivo | — (ainda sem código) |
 | 30/11/2026 | Fase 2 (arte) | Fonte Pixel Operator; sprites estilo VN anime dos 5 pretendentes (Geraldo a partir de foto de referência); bíblia v1.1 | — (Godot bloqueado) |
+| 30/11/2026 | Fase 3, lote 1 | Prólogo completo (8 cenas, 15 escolhas, flags do 6.1); fim provisório "Continua no Arraiá..." (`@final 0 continua`); bots parciais no validador | 0 erros; avisos: flags do prólogo ainda sem callback (entram no Ato 1 e nas rotas) |
 | 30/11/2026 | Fase 2 (motor) | Motor completo, telas, demo de 60 falas, validador, teste de fumaça e prints; sprites trocados pela arte do dono do projeto (30 expressões + 5 chibis); bíblia v1.2 | Godot 4.7.2: 0 erros, 13 avisos (só assets provisórios); demo 200/200 partidas ok; fumaça ok |
