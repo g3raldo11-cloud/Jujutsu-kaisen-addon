@@ -8,7 +8,7 @@
 | Fase | Conteúdo | Status |
 |---|---|---|
 | 1 | Bíblia: personagens, variáveis, flags, cronograma, rotas, ★, finais, plano de falas | ✅ concluída (v1.1) |
-| 2 | Motor: projeto, autoloads, parser, palco, menus, save/load, opções, debug, validador, demo | 🚧 em andamento: arte dos 5 pretendentes e fonte prontas; motor a seguir |
+| 2 | Motor: projeto, autoloads, parser, palco, menus, save/load, opções, debug, validador, demo | ✅ concluída (esperando o "ok" pra Fase 3) |
 | 3 | Prólogo, Ato 1 e minigame do bilhete (lotes de até ~400 falas) | ⏳ |
 | 4 | Arraiá e Atos 2 e 3, uma rota por vez | ⏳ |
 | 5 | Os 7 finais, galeria e final secreto | ⏳ |
@@ -47,27 +47,33 @@
 | `roteiro/extras/reacoes_bilhete.dlg` | 135 | 0 | 25 | 0 | 📝 |
 | `roteiro/extras/extras.dlg` | 15 | 0 | 7 | 0 | 📝 |
 | **Total** | **5.000** | **0** | **300** | **0** | |
-| `roteiro/demo.dlg` (fora da contagem) | ~60 | 0 | ~4 | 0 | 📝 Fase 2 |
+| `roteiro/demo.dlg` (fora da contagem) | ~60 | 60 | ~2 | 2 | ✅ Fase 2 |
 
-## Próximo passo: Fase 2 (motor)
+## Fase 2 (motor): o que ficou pronto
 
-- [ ] `project.godot`: 640×360, stretch `viewport`, aspect `keep`, scale `integer`, filtro `Nearest`, janela 1280×720, tela cheia nas opções
-- [ ] Autoloads: `GameState`, `Roteiro`, `SaveSystem`, `Audio`, `Transicao`
-- [ ] Parser `.dlg` (`class_name`, sem depender de autoload) + executor, com as extensões da bíblia 7.2
-- [ ] Cenas: MenuPrincipal, Palco, MapaDoBairro, Bilhete, TelaDeFinal, Galeria (+ Opções, Créditos, Histórico, Salvar/Carregar)
-- [ ] Placeholders de imagem gerados em tempo de execução; áudio ausente = silêncio + aviso no console
-- [x] Fonte pixel com acentos (Pixel Operator, CC0, em `assets/fontes/`; acentos ok; faltam ♥ ♪ ★ ª º, que o motor troca por ícones ou o validador acusa)
-- [x] Sprites dos 5 pretendentes (6 expressões + chibi cada), gerados por `ferramentas/arte/gerar_sprites.py`
-- [ ] Debug (F1, só em build de debug)
-- [ ] `ferramentas/validar.gd` (sintaxe, referências, contagem, bots)
-- [ ] `roteiro/demo.dlg` (~60 falas usando todos os comandos)
-- [ ] `docs/lista_de_assets.md` e `README.md`
-- [ ] `.gitignore` de projeto Godot (o atual é de Android)
+- [x] `project.godot`: 640×360, stretch `viewport`, aspect `keep`, scale `integer`, filtro `Nearest`, janela 1280×720, tela cheia nas opções
+- [x] Autoloads: `GameState`, `SaveSystem`, `Audio`, `Transicao`, `Roteiro`
+- [x] Parser `.dlg` (`motor/dlg_parser.gd`, `class_name DlgParser`) + estado (`DlgEstado`) + executor (`DlgMotor`) com as extensões da bíblia 7.2
+- [x] Cenas: MenuPrincipal, Palco, MapaDoBairro, Bilhete, TelaDeFinal, Galeria, Créditos (+ painéis de Opções, Histórico, Salvar/Carregar, Pausa e Debug)
+- [x] Placeholders de imagem gerados em tempo de execução; áudio ausente = silêncio + aviso no console
+- [x] Fonte pixel com acentos (Pixel Operator, CC0; ♥ ♪ ★ viram ícones 8×8)
+- [x] Sprites dos 5 pretendentes **feitos a partir da arte do dono do projeto** (`arte_fonte/personagens/`): 240×360, 6 expressões + chibi cada, por `ferramentas/arte/converter_personagens.py`
+- [x] Debug (F1, só em build de debug): editar variáveis e flags, pular pra nó, dar ingrediente, marcar finais
+- [x] `ferramentas/validar.gd` (sintaxe, referências, alcance, flags, contagem, 140 caracteres, glifos da fonte, bots)
+- [x] `ferramentas/teste_fumaca.gd` (joga a demo inteira sozinho: menu, falas, escolhas, mapa, bilhete, salvar/carregar, CG, final)
+- [x] `ferramentas/capturar_telas.gd` (tira prints de todas as telas jogando a demo; precisa de tela ou `xvfb-run`)
+- [x] `roteiro/demo.dlg` (60 falas usando todos os comandos)
+- [x] `docs/lista_de_assets.md` e `README.md`
+- [x] `.gitignore` de projeto Godot
+
+## Próximo passo: Fase 3
+
+Prólogo (`roteiro/prologo.dlg`), Ato 1 (`roteiro/ato1/dia01–06.dlg`) e as reações do bilhete desses dias, em lotes de até ~400 falas. O minigame do bilhete já funciona (`cenas/bilhete.gd` + `data/palavras.json`).
 
 ## Pendências e riscos
 
-- **Godot pra testar:** o Godot 4.7.2 foi baixado pelo redirecionador oficial do site (downloads.godotengine.org → espelho oficial), mas o sistema de permissões desta sessão bloqueou executar o binário. Precisa da autorização do usuário pra rodar o validador e testar as cenas. Sem isso, o código é escrito sem teste.
-- **Fonte:** a Pixel Operator (CC0) também precisa ser baixada. Se o host dela estiver bloqueado, uma alternativa com acentos e licença livre pelo npm (que funciona aqui) é usar uma fonte pixel do pacote `@fontsource` (licença OFL); decidir na Fase 2.
+- **Arte que falta:** fundos, CGs, música e efeitos ainda são provisórios (o jogo roda com gradientes e silêncio). A lista do que falta, com descrição, está em `docs/lista_de_assets.md`.
+- **Idade da Edilaine:** a bíblia diz 47 anos; a arte nova parece mais jovem. Confirmar com o dono do projeto antes de escrever a rota dela.
 - **Decisões ⚠️** da seção 18 da bíblia: esperando aprovação ou veto.
 
 ## Diário de lotes
@@ -76,3 +82,4 @@
 |---|---|---|---|
 | 30/11/2026 | Fase 1 | `docs/biblia.md` v1.0 e este arquivo | — (ainda sem código) |
 | 30/11/2026 | Fase 2 (arte) | Fonte Pixel Operator; sprites estilo VN anime dos 5 pretendentes (Geraldo a partir de foto de referência); bíblia v1.1 | — (Godot bloqueado) |
+| 30/11/2026 | Fase 2 (motor) | Motor completo, telas, demo de 60 falas, validador, teste de fumaça e prints; sprites trocados pela arte do dono do projeto (30 expressões + 5 chibis); bíblia v1.2 | Godot 4.7.2: 0 erros, 13 avisos (só assets provisórios); demo 200/200 partidas ok; fumaça ok |

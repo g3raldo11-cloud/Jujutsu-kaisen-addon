@@ -3,7 +3,7 @@
 > **Fonte da verdade do projeto.** Personagens, variáveis, flags, nós, cronologia e plano de falas.
 > Se o roteiro (`.dlg`) contradizer esta bíblia, um dos dois está errado: corrija e registre no histórico (seção 19).
 >
-> Versão **1.0** · Fase 1 (planejamento, sem código) · Retomada de sessão: ler `docs/progresso.md` e este arquivo.
+> Versão **1.2** · Fase 2 (motor e arte) · Retomada de sessão: ler `docs/progresso.md` e este arquivo.
 
 Legenda de status: ✅ escrito · 📝 planejado · ⚠️ decisão pendente de aprovação.
 
@@ -195,7 +195,7 @@ b3nny: Eu sei cozinhar, juro. Miojo conta?
 - **Gosta:** sinceridade, gentileza, morango. **Odeia:** grosseria, quem fura fila.
 - **Arco:** sonha abrir a própria confeitaria, *Sonhos da Mel* (a especialidade é o sonho, o doce), mas tem medo de decepcionar a Dona Cida, que deu a ela o primeiro emprego e a trata como neta. Aprende a acreditar no próprio sonho e a conversar com a Cida olhando no olho.
 - **Segredo:** o *Caderno de Sonhos* (desenhos da loja, receitas da vó e, na rota dela, os bilhetes do B3nny colados nas páginas).
-- **Visual:** cabelo castanho na altura do ombro com franja, bandana rosa de bolinhas com laço, sardinhas, blusa creme de manga bufante com golinha e laço, avental rosa com morango bordado, saia marrom. **Pose:** acenando ("Bom diiia!") com um cupcake de morango na outra mão.
+- **Visual (arte do dono do projeto):** cabelo castanho-avermelhado comprido e ondulado, com um coque bagunçado no alto e presilha rosa; olhos castanhos grandes; bochechas sempre rosadas; camisa polo creme de manga curta com gola marrom e um pãozinho bordado no peito; avental marrom com bolso; saia pregueada marrom-escura; meias 7/8 brancas com duas listras marrons; tênis branco com estampa de pãozinho. **Pose:** mãos pra trás, inclinada pra frente com a cabeça de lado, sorrindo ("Bom diiia!").
 - **Plaquinha:** rosa-morango `#F06C8F` · **blip:** 1,35 (agudo e rápido)
 - **Expressões:** `neutra`, `feliz`, `corada`, `triste`, `surpresa`, `determinada`
 - **Final:** 1, *Sonho de Padaria* (flag `mel_acreditou_no_sonho`)
@@ -215,7 +215,7 @@ mel [determinada]: Um dia vai ter uma plaquinha rosa escrito "Sonhos da Mel". Um
 - **Mecânica exclusiva:** o Ciúmetro (5.3).
 - **Arco:** aprender que amor não é posse. Na rota dela, divide a Teimosa com o bairro inteiro.
 - **Tom do romance:** carinho, novela no sofá, baile, mãos dadas, beijo na testa no final. A graça vem da personalidade dela (dramática, novelesca, mandona), **nunca de piada sobre idade**.
-- **Visual:** cabelo curto de permanente com rinsagem lilás, óculos redondos com correntinha, brinco de pérola, bochechas rosadas, blusa lilás de gola branca pontuda, avental florido, rolo de macarrão no bolso do avental. **Pose:** braços cruzados (de olho em tudo).
+- **Visual (arte do dono do projeto):** cabelo grisalho-lilás preso num coque; óculos retangulares de aro marrom; brinquinho dourado; rugas de quem já viu de tudo; casaco de tricô roxo aberto com bolsos; blusa rosa; saia longa roxo-escura; chinelo. O rolo de macarrão fica no caixa (não aparece no sprite). **Pose:** mãos na cintura, cara fechada e olhar de lado (de olho em tudo).
 - **Plaquinha:** lilás `#9B6BC2` · **blip:** 0,85
 - **Expressões:** `neutra`, `brava`, `ciumenta` (olhar de canto), `rindo`, `emocionada`, `desconfiada`
 - **Final:** 2, *Massa Madre* (flag `cida_aprendeu_a_confiar` e ciúme < 50)
@@ -234,7 +234,7 @@ cida [emocionada]: No meu tempo... no meu tempo eu tinha com quem dançar.
 - **Gosta:** humor, gestos românticos, karaokê, pão de queijo (receita da mãe, Dona Nice, com o queijo da Tia Nena). **Odeia:** frieza, deboche com o sentimento dos outros.
 - **Arco:** namorou dois anos escondido com o Renan, que tinha vergonha de assumir. Quer ser escolhido de verdade, em público.
 - **Regra de escrita:** o humor dele vem da personalidade, nunca de piada sobre ser gay. A família apoia (Dona Nice é a fã número 1). O conflito da rota não é "sair do armário": é o medo de ser escondido de novo.
-- **Visual (desenhado a partir de uma foto de referência enviada pelo usuário):** rosto redondo e largo, cabelo preto curto com volume em cima, sobrancelhas grossas, olhar meio caído, barba rala; dólmã branco transpassado com as mangas dobradas, lenço laranja no pescoço, calça escura. **Pose:** segurando uma assadeira de pão de queijo.
+- **Visual (arte do dono do projeto, a partir de uma foto de referência):** pele morena, rosto redondo, cabelo preto curto com volume em cima, sobrancelhas grossas; suéter escuro de gola V com as mangas dobradas por cima de uma camisa branca de gola (o dólmã fica na cozinha), calça escura larga, tênis branco. **Pose:** braços cruzados com cara de bravo, que desmancha na primeira gargalhada.
 - **Plaquinha:** laranja-forno `#F0973C` · **blip:** 0,75 (grave e caloroso)
 - **Expressões:** `neutro`, `gargalhada`, `apaixonado`, `choro` (choro de novela), `envergonhado`, `serio`
 - **Final:** 3, *Fermento no Coração* (flag `assumiu_em_publico`)
@@ -254,7 +254,7 @@ geraldo [apaixonado]: ♪ Sova, sova, coração, que a massa sente a emoção...
 - **Segredo:** toma café preto sem açúcar pra parecer durona, mas odeia. Esconde sachês de açúcar mascavo dentro do gabinete do PC 07.
 - **Arco:** perceber que não precisa diminuir outras mulheres pra ser especial e virar amiga da Mel (que, descobre-se, admira a Stef em segredo).
 - **Regra de escrita:** o jogo satiriza a *atitude* "pick me" com carinho; a graça é a pose desmoronando, nunca humilhar a Stef. Ninguém do elenco faz piada com a altura dela; quando um NPC faz, o jogo trata como errado. Ela mesma pode brincar com isso nos termos dela (ex.: joga de paladina anã no RPG).
-- **Visual:** cabelo preto repicado na altura do queixo com pontas e uma mecha ciano, antena (ahoge), óculos retangulares, olhos violeta, moletom grafite largo com estampa de controle ciano, headset ciano no pescoço, jeans. Adulta, sem traços infantilizados. **Pose:** uma mão na cintura e a outra ajeitando os óculos pela haste.
+- **Visual (arte do dono do projeto):** cabelo roxo bem comprido e liso com presilha; olhos violeta; óculos retangulares de aro preto; camisa branca de manga curta com laço vermelho; saia pregueada azul-marinho; meias 7/8 escuras; mocassim; mochila preta; caderno com um gatinho na capa (onde ela anota as builds). Adulta, sem traços infantilizados. **Pose:** ajeitando os óculos com uma mão e abraçando o caderno com a outra.
 - **Plaquinha:** ciano-neon `#2FC0D8` · **blip:** 1,50 (agudo, "digitado")
 - **Expressões:** `neutra`, `convencida`, `irritada`, `empolgada`, `insegura`, `corada`
 - **Final:** 4, *Player 2* (flag `stef_fez_as_pazes_com_mel`)
@@ -272,7 +272,7 @@ stef [insegura]: ...Você acha que alguém escolheria eu em vez da Mel? Pergunta
 - **Voz:** "Ai, meu amor...", "Senta aqui e me conta tudo", "Senhora tá no céu, meu amor!", gargalhadas ("HAHAHA, ai, ai!").
 - **Gosta:** ser ouvida, gentileza, plantas, forró. **Odeia:** pressa, quem não dá bom-dia.
 - **Arco:** dá amor pra todo mundo, mas não se acha digna de receber. Aprende a aceitar cuidado.
-- **Visual:** pele morena, cabelo cacheado volumoso com risca no meio, girassol no cabelo, argolas douradas, colarzinho dourado, blusa laranja de florzinhas, avental jeans com costura amarela e tesoura de poda no bolso, saia vinho. **Pose:** braços abertos pro abraço ("vem cá, meu amor!"), com um girassolzinho preso no avental.
+- **Visual (arte do dono do projeto):** pele negra, cabelo preto bem comprido e cacheado, argolas douradas grandes, regata branca, cinto marrom de fivela dourada, calça jeans larga, tênis branco. O avental de florista e a tesoura de poda ficam na loja. **Pose:** mãos na cintura, olhar confiante (o "vem cá, meu amor!" sai no sorriso).
 - **Plaquinha:** verde-folha `#6DBF5A` · **blip:** 1,00
 - **Expressões:** `neutra`, `sorriso`, `gargalhada`, `saudosa`, `emocionada`, `brava`
 - **Final:** 5, *Recheio de Amor* (flag `edilaine_aceitou_cuidado`)
@@ -744,20 +744,20 @@ Mudança de emoção numa fala: se o personagem estiver no palco, o sprite troca
 | `@bg` | fundo [transição: `fade`, `corte`, `flash`] | troca o fundo (fade de 0,5 s) | `@bg floricultura_tarde` |
 | `@musica` | nome [segundos de crossfade] ou `parar` | música com crossfade (1 s) | `@musica tranquila` |
 | `@sfx` | nome | efeito sonoro | `@sfx sino_porta` |
-| `@mostrar` | id emoção posição [entrada: `fade`, `pulo`, `esquerda`, `direita`] | mostra ou atualiza sprite. Posições: `esquerda`, `centro`, `direita` (e `close`, só no Final 7) | `@mostrar edilaine sorriso centro` |
+| `@mostrar` | id emoção posição [entrada: `fade`, `pulo`, `desliza`, `nenhum`] | mostra ou atualiza sprite. Posições: `esquerda`, `centro`, `direita` e `close` (dobro do tamanho, rosto no meio, fica na frente) | `@mostrar edilaine sorriso centro` |
 | `@esconder` | id ou `todos` | tira do palco | `@esconder todos` |
 | `@tremer` | [força em px] [duração s] | treme a tela (4 px, 0,4 s) | `@tremer 6 0.5` |
 | `@flash` | [cor] [duração s] | flash de tela (branco, 0,2 s) | `@flash branco` |
 | `@esperar` | segundos | pausa sem esperar clique | `@esperar 1.5` |
 | `@glitch` | [alvo] [força 1–3] [duração s]. Alvos: `tela`, `texto`, `nomes`, `menu`, `ciumetro`, `titulo` | efeitos de quarta parede | `@glitch nomes 2 3` |
-| `@mapa` | — | abre o mapa do bairro (só Ato 1) | `@mapa` |
+| `@mapa` | [prefixo] | abre o mapa do bairro (só Ato 1); o local escolhido pula pra `<prefixo>_tarde_<local>` (prefixo padrão: `diaNN`) | `@mapa` |
 | `@bilhete` | — | abre o minigame | `@bilhete` |
-| `@final` | N [variação] | tela "Final N/7 — Nome", grava no persistente, créditos, volta ao menu | `@final 6 sozinho` |
+| `@final` | N [variação] | tela "Final N/7 — Nome", grava no persistente, créditos, volta ao menu. `@final 0 demo` encerra a demo do motor sem gravar nada | `@final 6 sozinho` |
 | `@dia` | N | vinheta + autosave | `@dia 3` |
 | `@efeito` | {efeitos} | aplica efeitos | `@efeito {cida += 2; ciume -= 6}` |
 | `@chamar` | id | executa o nó e volta | `@chamar extra_fofoca_1` |
 | `@voltar` | — | volta pra linha seguinte ao último `@chamar` | `@voltar` |
-| `@reacao` | — | chama a reação do bilhete do dia | `@reacao` |
+| `@reacao` | [prefixo] | chama `<prefixo>_<vencedor>` (prefixo padrão: `reacao_dNN`); se o nó não existe, segue sem reação e avisa | `@reacao` |
 | `@cg` | id | CG em tela cheia; clique continua | `@cg final_1` |
 | `@ingrediente` | id | ingrediente secreto encontrado | `@ingrediente stef` |
 
@@ -1715,7 +1715,7 @@ Não depende de autoloads: usa o parser como `class_name` e um executor "sem pal
 
 A descrição visual de cada item (pra artista ou gerador de imagens) fica em `docs/lista_de_assets.md` (Fase 2). Asset que não existe vira placeholder (imagem) ou silêncio + aviso no console (áudio).
 
-**Sprites** (200×320, da cabeça à coxa, proporção de anime; a caixa de texto cobre a parte de baixo, como nas VNs) · `assets/personagens/<id>/<id>_<emocao>.png` · gerados por `ferramentas/arte/gerar_sprites.py` (estilo VN anime semi-realista: lineart colorido, sombra chapada, olhos de anime com brilho)
+**Sprites** (240×360 = altura inteira da tela base; corpo inteiro com os pés num "chão" abaixo da tela, então aparece da cabeça à coxa e quem é mais baixo aparece mais baixo; ficam em y = 0 no palco) · `assets/personagens/<id>/<id>_<emocao>.png` · **arte original do dono do projeto** (`arte_fonte/personagens/<id>.webp`, corpo inteiro), convertida por `ferramentas/arte/converter_personagens.py` (tira o fundo, reduz pra pixel art limpa e enquadra) e com as expressões pintadas por cima do rosto original por `ferramentas/arte/expressoes.py`. A expressão em que cada um foi desenhado fica igual ao desenho: Mel `feliz`, Cida `desconfiada`, Geraldo `serio`, Stef `neutra`, Edilaine `neutra`.
 
 | id | Expressões |
 |---|---|
@@ -1725,7 +1725,7 @@ A descrição visual de cada item (pra artista ou gerador de imagens) fica em `d
 | `stef` | neutra, convencida, irritada, empolgada, insegura, corada |
 | `edilaine` | neutra, sorriso, gargalhada, saudosa, emocionada, brava |
 | NPCs | `juvenal` (neutro, fofocando, rindo), `farofa` (neutro, dormindo), `tadeu` (neutro, empolgado), `renan` (neutro, envergonhado), `valdir` (neutro), `turbo` (neutro, convencido), `zepalha` (neutro), `jessica` (video) |
-| Chibis do bilhete | `<id>_chibi.png` pros 5 pretendentes |
+| Chibis do bilhete | `<id>_chibi.png` pros 5 pretendentes: medalhinha redonda 32×32 com o rosto e a cor do personagem |
 
 Total: 30 sprites de pretendentes + 14 de NPCs + 5 chibis.
 
@@ -1765,7 +1765,8 @@ Tudo abaixo já está aplicado nesta bíblia; se você vetar algum item, eu ajus
 | 8 | Final 6 com duas CGs (`final_6` e `final_6_flagra`) | 14.2 |
 | 9 | B3nny sem sprite (ponto de vista do jogador) | 4.1 |
 | 10 | Revelações de arco: o rolo de macarrão foi presente do Arlindo; a Stef odeia café sem açúcar; a Mel admira a Stef em segredo | 3.3, 4 |
-| 11 | Sprites com 200×320 px (cabeça à coxa) em vez de ~240 px, pra ter proporção de visual novel anime (pedido do usuário na Fase 2) | 17 |
+| 11 | ~~Sprites com 200×320 px~~ (substituída pela 12) | 17 |
+| 12 | Sprites feitos a partir da arte do dono do projeto, em 240×360 com os pés fora da tela (enquadramento de VN, da cabeça à coxa); `@mostrar … close` liberado em qualquer cena (dobra o tamanho, rosto no meio) | 7.4, 17 |
 
 ---
 
@@ -1775,3 +1776,4 @@ Tudo abaixo já está aplicado nesta bíblia; se você vetar algum item, eu ajus
 |---|---|---|---|
 | 1.0 | 30/11/2026 | Fase 1 | Bíblia inicial: mundo, elenco, sistemas, flags, formato `.dlg`, cronograma dos 21 dias, rotas, escolhas ★, finais, plano de falas, testes e assets |
 | 1.1 | 30/11/2026 | Fase 2 (arte) | Visual final dos 5 pretendentes (roupas e poses; olhos e poses no estilo das referências de VN anime enviadas pelo usuário, sem copiar personagens de outro jogo), Geraldo baseado na foto de referência, sprites 200×320, fonte Pixel Operator instalada (sem ♥ ♪ ★ ª º: o motor troca ♥ ♪ ★ por ícones) |
+| 1.2 | 30/11/2026 | Fase 2 (motor) | Sprites trocados pela arte do dono do projeto (240×360, 6 expressões pintadas sobre o rosto original, chibi em medalhinha); visual da seção 4 atualizado; `@mostrar` com entrada `desliza` e `close` liberado; `@mapa`/`@reacao` com prefixo; `@final 0 demo`; decisão 12 |

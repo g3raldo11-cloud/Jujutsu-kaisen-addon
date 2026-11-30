@@ -1,0 +1,187 @@
+# Demonstração do motor (Fase 2). Usa todos os comandos e extensões da bíblia (seção 7).
+# Não conta na meta de falas. Rodada pela opção "Demo do motor" do menu (ou pelo Novo Jogo enquanto não existe prólogo).
+# Na demo nada vai pro save persistente (finais, ingredientes, galeria).
+
+== demo_inicio
+@dia 1
+@bg padaria_manha
+@musica manha_padaria
+> Ensaio geral na Panificadora Doce Destino. O roteiro de verdade chega na Fase 3.
+> Meu nome é B3nny. Sim, com 3. Hoje eu sou o boneco de teste.
+@sfx sino_porta
+@mostrar mel feliz centro pulo
+mel [feliz]: Bom diiia! Vai um pãozinho quentinho? Acabou de sair, ó!
+b3nny: Na verdade eu vim testar o motor do jogo.
+mel [surpresa]: Motor? A gente vende [b]pão[/b], não carro!
+? (O que eu respondo?)
+* Elogiar o sonho da vitrine. {mel += 3}
+    mel [corada]: O-obrigada... d-digo... é receita da minha vó!
+* Furar a fila "só pra testar". {mel -= 2; furou_fila_demo = true}
+    mel [determinada]: Ô, moço! Fila é fila, até em teste.
+* Pedir um cupcake de morango. {mel += 1; stef += 1}
+    mel [feliz]: Saindo um cupcake com granulado!
+[se furou_fila_demo] > A Mel anotou mentalmente. Dá pra ver nos olhos dela.
+[se mel >= 3] mel [neutra]: Volta amanhã que eu guardo o sonho mais bonito pra você.
+@mostrar mel neutra esquerda
+@mostrar geraldo gargalhada direita desliza
+geraldo (Voz da cozinha) [gargalhada]: ♪ Sova, sova, coração, que a massa sente a emoção! ♪
+geraldo [apaixonado]: Cliente novo! Fresquinho igual pão das seis!
+b3nny: Bom dia, Geraldo. Você é sempre animado assim?
+geraldo [neutro]: Sempre! Eu sou o fermento do meu próprio dia.
+@esconder mel
+@mostrar cida desconfiada centro
+cida [desconfiada]: Ô, criatura. Conversando muito com o padeiro, né?
+@efeito {ciume += 15}
+cida [ciumenta]: Eu vejo [shake]TUDO[/shake] daqui do caixa.
+@tremer 5 0.5
+> Olha o Ciúmetro lá no canto. Ele esquentou.
+geraldo [envergonhado]: Eu vou... ali... sovar uma coisa. Bem longe daqui.
+@esconder geraldo
+@se ciume >= 30 -> demo_ciume_alto
+-> demo_ciume_baixo
+
+== demo_ciume_alto
+cida [brava]: O pão francês esfria enquanto você fica de papinho!
+b3nny: Calma, Dona Cida! O seu pão francês é o melhor do bairro!
+@efeito {ciume -= 10; cida += 2}
+cida [rindo]: Hum. Falou bonito, $usuario. Digo, B3nny.
+-> demo_mapa
+
+== demo_ciume_baixo
+cida [neutra]: Hum. Tá bom. Pode passar.
+> Ela me olhou como quem anota a placa de um carro.
+-> demo_mapa
+
+== demo_mapa
+@esconder todos
+@bg rua_tarde
+@musica mapa
+> À tarde, o bairro inteiro é seu. Escolhe um lugar no mapa.
+@mapa demo
+
+== demo_tarde_balcao
+@efeito {mel += 2; ciume += 2}
+@mostrar mel feliz centro
+mel [feliz]: Voltou! Quer provar o meu sonho novo?
+b3nny: Se for de morango, quero dois.
+mel [corada]: Dois?! Vou ter que esconder da Dona Cida...
+-> demo_bilhete
+
+== demo_tarde_caixa
+@efeito {cida += 2; ciume -= 6}
+@mostrar cida neutra centro
+cida [neutra]: Senta aí. Tá passando a reprise da novela das seis.
+b3nny: A vilã Valquíria de novo?
+cida [rindo]: Ela mesma! Hoje ela troca o bolo de casamento por um de fubá.
+-> demo_bilhete
+
+== demo_tarde_cozinha
+@efeito {geraldo += 2; ciume += 1}
+@mostrar geraldo neutro centro
+geraldo [gargalhada]: Pega aquela massa ali. Sova com amor, não com raiva!
+b3nny: Eu sovo com medo. Serve?
+geraldo [apaixonado]: Serve! O medo deixa a massa humilde.
+-> demo_bilhete
+
+== demo_tarde_lanhouse
+@efeito {stef += 2}
+@bg lanhouse_tarde
+@mostrar stef convencida centro
+stef [convencida]: Cinco partidas e você não ganhou nenhuma. GG.
+b3nny: Eu tava deixando você ganhar.
+stef [irritada]: Deixando? Eu vi sua mão tremendo no controle.
+-> demo_bilhete
+
+== demo_tarde_floricultura
+@efeito {edilaine += 2; ciume += 2}
+@bg floricultura_tarde
+@mostrar edilaine sorriso centro
+edilaine [sorriso]: Ai, meu amor, chegou bem na hora do bolo de fubá!
+b3nny: Eu juro que não vim só pelo bolo.
+edilaine [gargalhada]: Veio pelo bolo e pelas flores. Eu sei, eu sei!
+-> demo_bilhete
+
+== demo_bilhete
+@esconder todos
+@bg casa_b3nny_noite
+@musica noite_em_casa
+> À noite, em casa, o bilhete do saquinho de amanhã.
+@bilhete
+> Pronto. Bilhete no saquinho. Agora é dormir e ver quem gosta.
+@dia 2
+@bg padaria_manha
+@reacao demo_reacao
+-> demo_efeitos
+
+== demo_reacao_mel
+@mostrar mel corada centro
+mel [corada]: Morango, sonho, glacê... esse bilhete foi pra mim, né?
+@voltar
+
+== demo_reacao_cida
+@mostrar cida emocionada centro
+cida [emocionada]: Bilhete no saquinho... igualzinho o Arlindo fazia.
+@voltar
+
+== demo_reacao_geraldo
+@mostrar geraldo apaixonado centro
+geraldo [apaixonado]: Serenata, refrão, paixão! Esse bilhete tem trilha sonora!
+@voltar
+
+== demo_reacao_stef
+@mostrar stef empolgada centro
+stef [empolgada]: "Save", "combo"... Quem escreveu isso joga. Admite.
+@voltar
+
+== demo_reacao_edilaine
+@mostrar edilaine gargalhada centro
+edilaine [gargalhada]: Abraço, cafuné, fubá! Ai, meu amor, que bilhete gostoso!
+@voltar
+
+== demo_efeitos
+@esconder todos
+@mostrar stef irritada esquerda
+@mostrar edilaine neutra direita
+stef [irritada]: Agora testa os efeitos especiais. Rápido, que meu café esfria.
+@flash
+@sfx camera
+edilaine [gargalhada]: Ai! Que flash é esse, meu amor?
+@glitch tela 2 0.8
+stef [insegura]: Isso... foi um glitch? Eu vi o código piscar.
+@glitch nomes 1 2
+edilaine [saudosa]: Que estranho... por um segundo, o meu nome sumiu da plaquinha.
+@mostrar stef corada close
+stef [corada]: Por que a câmera chegou tão perto? Afasta, que embaça os óculos!
+@mostrar stef neutra esquerda
+@esperar 0.5
+@chamar demo_extra
+edilaine [emocionada]: Voltamos! Que alívio.
+? (Antes de terminar, quer ver um ingrediente secreto?)
+* Quero! {achou_curiosidade = true; edilaine += 1} -> demo_ingrediente
+* Não, quero ver o final. {stef += 1}
+-> demo_fim
+
+== demo_extra
+@mostrar geraldo choro centro
+geraldo [choro]: Me deixaram de fora do teste de efeitos! É O FIM!
+b3nny: Geraldo, você tá literalmente no teste agora.
+geraldo [gargalhada]: Ah, é! Então tá tudo bem!
+@esconder geraldo
+@voltar
+
+== demo_ingrediente
+@ingrediente mel
+> Raspas de limão-cravo da Vó Zezé. (Na demo isso não fica salvo.)
+-> demo_fim
+
+== demo_fim
+@esconder todos
+@mostrar mel feliz centro
+[se achou_curiosidade] mel [surpresa]: Você achou o limão-cravo da Vó Zezé?! Guarda segredo, hein!
+[se not achou_curiosidade] mel [neutra]: Nada de ingrediente secreto? Tudo bem, ele espera a Fase 3.
+mel [feliz]: Obrigada por testar a padaria! Amanhã tem pão quentinho de novo.
+@esconder mel
+@musica festa
+@cg final_1
+> Uma ilustração de final apareceria aqui (por enquanto, provisória).
+@final 0 demo

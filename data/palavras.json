@@ -1,0 +1,574 @@
+{
+ "versao": 1,
+ "palavras": [
+  {
+   "texto": "morango",
+   "pontos": {
+    "mel": 3,
+    "edilaine": 1
+   }
+  },
+  {
+   "texto": "sonho",
+   "pontos": {
+    "mel": 3,
+    "geraldo": 1
+   }
+  },
+  {
+   "texto": "glacê",
+   "pontos": {
+    "mel": 3
+   }
+  },
+  {
+   "texto": "lacinho",
+   "pontos": {
+    "mel": 3
+   }
+  },
+  {
+   "texto": "cupcake",
+   "pontos": {
+    "mel": 3,
+    "stef": 1
+   }
+  },
+  {
+   "texto": "chantilly",
+   "pontos": {
+    "mel": 3,
+    "cida": 1
+   }
+  },
+  {
+   "texto": "granulado",
+   "pontos": {
+    "mel": 3,
+    "geraldo": 1
+   }
+  },
+  {
+   "texto": "coragem",
+   "pontos": {
+    "mel": 3,
+    "stef": 1,
+    "edilaine": 1
+   }
+  },
+  {
+   "texto": "gentileza",
+   "pontos": {
+    "mel": 3,
+    "edilaine": 2
+   }
+  },
+  {
+   "texto": "docinho",
+   "pontos": {
+    "mel": 3,
+    "cida": 1
+   }
+  },
+  {
+   "texto": "confeitaria",
+   "pontos": {
+    "mel": 3,
+    "cida": 1
+   }
+  },
+  {
+   "texto": "vitrine",
+   "pontos": {
+    "mel": 3,
+    "cida": 1
+   }
+  },
+  {
+   "texto": "avental",
+   "pontos": {
+    "mel": 3,
+    "cida": 1,
+    "geraldo": 1
+   }
+  },
+  {
+   "texto": "tradição",
+   "pontos": {
+    "cida": 3,
+    "edilaine": 1
+   }
+  },
+  {
+   "texto": "novela",
+   "pontos": {
+    "cida": 3,
+    "geraldo": 2
+   }
+  },
+  {
+   "texto": "pontualidade",
+   "pontos": {
+    "cida": 3
+   }
+  },
+  {
+   "texto": "pão francês",
+   "pontos": {
+    "cida": 3,
+    "geraldo": 2
+   }
+  },
+  {
+   "texto": "rolo de macarrão",
+   "pontos": {
+    "cida": 3,
+    "geraldo": 1
+   }
+  },
+  {
+   "texto": "caderninho",
+   "pontos": {
+    "cida": 3
+   }
+  },
+  {
+   "texto": "antigamente",
+   "pontos": {
+    "cida": 3,
+    "edilaine": 1
+   }
+  },
+  {
+   "texto": "respeito",
+   "pontos": {
+    "cida": 3,
+    "edilaine": 1
+   }
+  },
+  {
+   "texto": "crochê",
+   "pontos": {
+    "cida": 3,
+    "edilaine": 1
+   }
+  },
+  {
+   "texto": "freguesia",
+   "pontos": {
+    "cida": 3,
+    "geraldo": 1
+   }
+  },
+  {
+   "texto": "fiado",
+   "pontos": {
+    "cida": 3
+   }
+  },
+  {
+   "texto": "quarenta anos",
+   "pontos": {
+    "cida": 3,
+    "edilaine": 1
+   }
+  },
+  {
+   "texto": "bolero",
+   "pontos": {
+    "cida": 3,
+    "geraldo": 2
+   }
+  },
+  {
+   "texto": "serenata",
+   "pontos": {
+    "geraldo": 3,
+    "edilaine": 1
+   }
+  },
+  {
+   "texto": "karaokê",
+   "pontos": {
+    "geraldo": 3,
+    "stef": 1
+   }
+  },
+  {
+   "texto": "fermento",
+   "pontos": {
+    "geraldo": 3,
+    "cida": 1
+   }
+  },
+  {
+   "texto": "refrão",
+   "pontos": {
+    "geraldo": 3
+   }
+  },
+  {
+   "texto": "paixão",
+   "pontos": {
+    "geraldo": 3,
+    "mel": 1
+   }
+  },
+  {
+   "texto": "drama",
+   "pontos": {
+    "geraldo": 3,
+    "cida": 1
+   }
+  },
+  {
+   "texto": "pão de queijo",
+   "pontos": {
+    "geraldo": 3,
+    "cida": 1
+   }
+  },
+  {
+   "texto": "madrugada",
+   "pontos": {
+    "geraldo": 3,
+    "stef": 1
+   }
+  },
+  {
+   "texto": "forno",
+   "pontos": {
+    "geraldo": 3,
+    "cida": 1
+   }
+  },
+  {
+   "texto": "microfone",
+   "pontos": {
+    "geraldo": 3,
+    "stef": 1
+   }
+  },
+  {
+   "texto": "trocadilho",
+   "pontos": {
+    "geraldo": 3
+   }
+  },
+  {
+   "texto": "aplauso",
+   "pontos": {
+    "geraldo": 3,
+    "mel": 1
+   }
+  },
+  {
+   "texto": "sovar",
+   "pontos": {
+    "geraldo": 3,
+    "cida": 1
+   }
+  },
+  {
+   "texto": "save",
+   "pontos": {
+    "stef": 3
+   }
+  },
+  {
+   "texto": "GG",
+   "pontos": {
+    "stef": 3
+   }
+  },
+  {
+   "texto": "combo",
+   "pontos": {
+    "stef": 3,
+    "geraldo": 1
+   }
+  },
+  {
+   "texto": "chefão",
+   "pontos": {
+    "stef": 3,
+    "cida": 1
+   }
+  },
+  {
+   "texto": "pixel",
+   "pontos": {
+    "stef": 3
+   }
+  },
+  {
+   "texto": "respawn",
+   "pontos": {
+    "stef": 3
+   }
+  },
+  {
+   "texto": "código",
+   "pontos": {
+    "stef": 3
+   }
+  },
+  {
+   "texto": "d20",
+   "pontos": {
+    "stef": 3
+   }
+  },
+  {
+   "texto": "ranking",
+   "pontos": {
+    "stef": 3
+   }
+  },
+  {
+   "texto": "conquista",
+   "pontos": {
+    "stef": 3,
+    "mel": 1
+   }
+  },
+  {
+   "texto": "controle",
+   "pontos": {
+    "stef": 3
+   }
+  },
+  {
+   "texto": "lag",
+   "pontos": {
+    "stef": 3
+   }
+  },
+  {
+   "texto": "café preto",
+   "pontos": {
+    "stef": 3,
+    "cida": 1
+   }
+  },
+  {
+   "texto": "abraço",
+   "pontos": {
+    "edilaine": 3,
+    "mel": 1
+   }
+  },
+  {
+   "texto": "girassol",
+   "pontos": {
+    "edilaine": 3,
+    "mel": 1
+   }
+  },
+  {
+   "texto": "forró",
+   "pontos": {
+    "edilaine": 3,
+    "geraldo": 1
+   }
+  },
+  {
+   "texto": "fubá",
+   "pontos": {
+    "edilaine": 3,
+    "cida": 1
+   }
+  },
+  {
+   "texto": "quintal",
+   "pontos": {
+    "edilaine": 3
+   }
+  },
+  {
+   "texto": "colo",
+   "pontos": {
+    "edilaine": 3,
+    "mel": 1
+   }
+  },
+  {
+   "texto": "cafuné",
+   "pontos": {
+    "edilaine": 3,
+    "mel": 1
+   }
+  },
+  {
+   "texto": "causo",
+   "pontos": {
+    "edilaine": 3,
+    "cida": 1
+   }
+  },
+  {
+   "texto": "bom-dia",
+   "pontos": {
+    "edilaine": 3,
+    "cida": 1
+   }
+  },
+  {
+   "texto": "regador",
+   "pontos": {
+    "edilaine": 3
+   }
+  },
+  {
+   "texto": "sanfona",
+   "pontos": {
+    "edilaine": 3,
+    "geraldo": 1
+   }
+  },
+  {
+   "texto": "raiz",
+   "pontos": {
+    "edilaine": 3
+   }
+  },
+  {
+   "texto": "primavera",
+   "pontos": {
+    "edilaine": 3,
+    "mel": 1
+   }
+  },
+  {
+   "texto": "domingo",
+   "pontos": {
+    "cida": 1,
+    "edilaine": 2,
+    "geraldo": 1
+   }
+  },
+  {
+   "texto": "risada",
+   "pontos": {
+    "geraldo": 2,
+    "edilaine": 2
+   }
+  },
+  {
+   "texto": "estrela",
+   "pontos": {
+    "mel": 2,
+    "stef": 1
+   }
+  },
+  {
+   "texto": "chuva",
+   "pontos": {
+    "edilaine": 2,
+    "geraldo": 1
+   }
+  },
+  {
+   "texto": "festa",
+   "pontos": {
+    "geraldo": 2,
+    "edilaine": 2,
+    "cida": 1
+   }
+  },
+  {
+   "texto": "coração",
+   "pontos": {
+    "mel": 2,
+    "geraldo": 2
+   }
+  },
+  {
+   "texto": "saudade",
+   "pontos": {
+    "cida": 2,
+    "edilaine": 2
+   }
+  },
+  {
+   "texto": "família",
+   "pontos": {
+    "cida": 2,
+    "edilaine": 2
+   }
+  },
+  {
+   "texto": "café",
+   "pontos": {
+    "cida": 1,
+    "stef": 2
+   }
+  },
+  {
+   "texto": "segredo",
+   "pontos": {
+    "mel": 1,
+    "stef": 2
+   }
+  },
+  {
+   "texto": "sincero",
+   "pontos": {
+    "mel": 2,
+    "edilaine": 1
+   }
+  },
+  {
+   "texto": "quentinho",
+   "pontos": {
+    "mel": 1,
+    "cida": 2
+   }
+  },
+  {
+   "texto": "lua",
+   "pontos": {
+    "geraldo": 2,
+    "mel": 1
+   }
+  },
+  {
+   "texto": "bandeirinha",
+   "pontos": {
+    "cida": 2,
+    "edilaine": 1
+   }
+  },
+  {
+   "texto": "fogueira",
+   "pontos": {
+    "geraldo": 1,
+    "edilaine": 2
+   }
+  },
+  {
+   "texto": "boleto",
+   "pontos": {
+    "stef": 1
+   }
+  },
+  {
+   "texto": "ketchup",
+   "pontos": {}
+  },
+  {
+   "texto": "chinelo",
+   "pontos": {}
+  },
+  {
+   "texto": "segunda-feira",
+   "pontos": {}
+  },
+  {
+   "texto": "Wi-Fi",
+   "pontos": {
+    "stef": 2
+   }
+  }
+ ]
+}
