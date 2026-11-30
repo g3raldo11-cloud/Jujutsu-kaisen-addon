@@ -5,6 +5,12 @@ extends Node
 ## laranja-avermelhado, noite de lua azulada e escura. Neblina 0,025 de manhã e
 ## 0,012 à tarde, com transições suaves.
 
+
+## Retrô: névoa 35% mais fechada (só visual; a furtividade usa a densidade base).
+static func fog_mult() -> float:
+	return 1.35 if Settings.is_retro() else 1.0
+
+
 var env: Environment
 var sun: DirectionalLight3D
 var sky_mat: ShaderMaterial
@@ -92,7 +98,7 @@ func apply(h: float) -> void:
 	env.ambient_light_color = p["amb"]
 	env.ambient_light_energy = float(p["amb_e"])
 	env.fog_light_color = p["fog"]
-	env.fog_density = float(p["fd"])
+	env.fog_density = float(p["fd"]) * fog_mult()
 	if Settings.get_value("volumetric_fog", false):
 		env.volumetric_fog_albedo = p["fog"]
 	if sky_mat:

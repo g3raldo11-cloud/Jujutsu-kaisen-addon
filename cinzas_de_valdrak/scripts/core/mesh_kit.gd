@@ -16,6 +16,16 @@ var colors := PackedColorArray()
 var specs := PackedFloat32Array()
 var parts := PackedInt32Array()
 var _part := 0
+## Estilo retrô: primitivas redondas com menos lados (visual facetado de console
+## dos anos 90). Lido na criação; os modelos são montados ao carregar o mundo.
+var low_poly: bool = Settings.is_retro()
+
+
+## Número de lados de uma primitiva redonda (reduzido no estilo retrô).
+func seg(n: int, lo := 4) -> int:
+	if not low_poly or n <= lo:
+		return n
+	return maxi(lo, int(round(float(n) * 0.55)))
 
 
 func new_part() -> void:
@@ -117,6 +127,7 @@ func box(xf: Transform3D, size: Vector3, color: Color, emit := 0.0, spec := 0.0)
 ## Cilindro (ou cone/tronco) ao longo do eixo Y local, centrado na origem.
 func cylinder(xf: Transform3D, r_bottom: float, r_top: float, height: float, segments: int, color: Color, emit := 0.0, spec := 0.0, caps := true) -> void:
 	new_part()
+	segments = seg(segments)
 	var nb := _nxf(xf)
 	var hh := height * 0.5
 	var slope := (r_bottom - r_top) / maxf(height, 0.0001)
@@ -153,6 +164,8 @@ func cylinder(xf: Transform3D, r_bottom: float, r_top: float, height: float, seg
 ## Esfera UV (use a escala do transform para elipsoides).
 func sphere(xf: Transform3D, radius: float, rings: int, segments: int, color: Color, emit := 0.0, spec := 0.0) -> void:
 	new_part()
+	rings = seg(rings, 3)
+	segments = seg(segments, 4)
 	var nb := _nxf(xf)
 	var pts: Array = []
 	var nrm: Array = []
@@ -184,6 +197,8 @@ func sphere(xf: Transform3D, radius: float, rings: int, segments: int, color: Co
 ## Toro ao redor do eixo Y local (laços de forca, argolas de corrente).
 func torus(xf: Transform3D, major: float, minor: float, seg_major: int, seg_minor: int, color: Color, emit := 0.0, spec := 0.0) -> void:
 	new_part()
+	seg_major = seg(seg_major, 5)
+	seg_minor = seg(seg_minor, 3)
 	var nb := _nxf(xf)
 	var pts: Array = []
 	var nrm: Array = []
@@ -217,8 +232,8 @@ func limb(a: Vector3, b: Vector3, r_a: float, r_b: float, segments: int, color: 
 func rock(xf: Transform3D, radius: float, seed: int, color: Color, roughness := 0.28) -> void:
 	new_part()
 	var rng := RandomNumberGenerator.new()
-	var rings := 5
-	var segments := 7
+	var rings := 4 if low_poly else 5
+	var segments := 5 if low_poly else 7
 	var pts: Array = []
 	for j in range(rings + 1):
 		var phi := PI * float(j) / float(rings)

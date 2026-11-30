@@ -28,6 +28,9 @@ const VISUAL_PLAN := [
 	[13.5, "shot"], [14.0, "tp_camp_view"], [15.5, "shot"], [16.0, "night"], [16.2, "tp_fire"], [17.5, "shot"],
 	[17.8, "torch"], [19.0, "shot"], [19.5, "tp_mother"], [21.0, "shot"], [21.5, "done"],
 ]
+## Roteiro de prints das telas (argumento --teste-telas): confere a interface.
+const UI_PLAN := [[0.5, "setup"], [1.5, "ui_shots"], [36.0, "die"], [38.5, "shot"], [39.0, "respawn"], [40.0, "to_menu"], [42.5, "shot"], [43.0, "done"]]
+
 var plan: Array = PLAN
 
 
@@ -35,6 +38,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if "--teste-visual" in OS.get_cmdline_user_args():
 		plan = VISUAL_PLAN
+	elif "--teste-telas" in OS.get_cmdline_user_args():
+		plan = UI_PLAN
 	print("[bot] iniciando")
 
 
@@ -134,6 +139,26 @@ func _do(what: String) -> void:
 			Game.main.screens.pause_menu.open()
 			await get_tree().process_frame
 			Game.close_all_menus()
+		"ui_shots":
+			for sc in ["character", "skills", "inventory"]:
+				Game.main.screens.open_screen(sc)
+				await _frames(4)
+				await _screenshot()
+				Game.close_all_menus()
+			Events.open_screen.emit("note:nota_bilhete_carroca")
+			await _frames(4)
+			await _screenshot()
+			Game.close_all_menus()
+			Game.main.screens.pause_menu.open()
+			await _frames(4)
+			await _screenshot()
+			Game.main.screens.options.open()
+			await _frames(4)
+			await _screenshot()
+			Game.close_all_menus()
+			Events.level_up.emit(5)
+			await get_tree().create_timer(0.8).timeout
+			await _screenshot()
 		"night":
 			print(DebugConsole.run("hora 22"))
 		"save":
@@ -172,6 +197,11 @@ func _do(what: String) -> void:
 		"done":
 			print("[bot] fim: nível %d, XP %d, mortes %d" % [Game.pdata.stats.level, Game.pdata.stats.xp, Game.pdata.deaths])
 			get_tree().quit()
+
+
+func _frames(n: int) -> void:
+	for i in range(n):
+		await get_tree().process_frame
 
 
 func _screenshot() -> void:

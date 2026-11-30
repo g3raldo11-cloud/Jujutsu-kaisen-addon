@@ -25,6 +25,9 @@ var _lowpass_now := 20500.0
 var _sfx_lowpass: AudioEffectLowPassFilter
 var _amb_lowpass: AudioEffectLowPassFilter
 var _music_drums_boost := 0.0
+var _retro := false
+var _retro_fx_lp: int = -1
+var _retro_fx_crush: int = -1
 
 
 func _ready() -> void:
@@ -81,8 +84,24 @@ func _setup_buses() -> void:
 	rev.wet = 0.12
 	rev.dry = 1.0
 	AudioServer.add_bus_effect(AudioServer.get_bus_index("SFX"), rev)
+	# Estilo retrô: som com cara de 8/16 bits (menos agudos e menos bits).
+	var master := AudioServer.get_bus_index("Master")
+	var lp := AudioEffectLowPassFilter.new()
+	lp.cutoff_hz = 6500.0
+	AudioServer.add_bus_effect(master, lp)
+	_retro_fx_lp = AudioServer.get_bus_effect_count(master) - 1
+	var crush := AudioEffectDistortion.new()
+	crush.mode = AudioEffectDistortion.MODE_LOFI
+	crush.drive = 0.5
+	crush.keep_hf_hz = 20000.0
+	crush.pre_gain = 0.0
+	crush.post_gain = 0.0
+	AudioServer.add_bus_effect(master, crush)
+	_retro_fx_crush = AudioServer.get_bus_effect_count(master) - 1
+	AudioServer.set_bus_effect_enabled(master, _retro_fx_lp, false)
+	AudioServer.set_bus_effect_enabled(master, _retro_fx_crush, false)
 	var lim := AudioEffectLimiter.new()
-	AudioServer.add_bus_effect(AudioServer.get_bus_index("Master"), lim)
+	AudioServer.add_bus_effect(master, lim)
 
 
 func _load_dir(dir_path: String, is_sfx: bool) -> void:
@@ -233,6 +252,32 @@ func subtitle(key: String, pos: Vector3) -> void:
 		Events.subtitle.emit(tr(key) % direction_word(pos))
 
 
+## Liga/desliga o som retrô e troca as músicas pelas versões em chip (*_retro).
+func set_retro(on: bool) -> void:
+	var master := AudioServer.get_bus_index("Master")
+	if _retro_fx_lp >= 0:
+		AudioServer.set_bus_effect_enabled(master, _retro_fx_lp, on)
+		AudioServer.set_bus_effect_enabled(master, _retro_fx_crush, on)
+	if on == _retro:
+		return
+	_retro = on
+	# Reinicia a música atual com a versão certa.
+	var st := _music_state
+	for layer in _music_layers.keys():
+		_music_layers[layer].stop()
+	if _theme_player:
+		_theme_player.stop()
+	_music_state = ""
+	if st != "":
+		set_music_state(st)
+
+
+func _mname(base: String) -> String:
+	if _retro and music.has(base + "_retro"):
+		return base + "_retro"
+	return base
+
+
 # ------------------------------------------------------------ música dinâmica
 func set_music_state(state: String) -> void:
 	if state == _music_state:
@@ -276,7 +321,7 @@ func _ensure_layers() -> void:
 		return
 	for layer in _music_layers.keys():
 		var p: AudioStreamPlayer = _music_layers[layer]
-		p.stream = music.get(names[layer], null)
+		p.stream = music.get(_mname(names[layer]), null)
 		if p.stream:
 			p.volume_db = -80.0
 			p.play()
@@ -289,7 +334,7 @@ func _set_layers(explore: float, tension: float, combat: float) -> void:
 
 
 func _play_theme(name: String) -> void:
-	var s: AudioStream = music.get(name, null)
+	var s: AudioStream = music.get(_mname(name), null)
 	if s == null:
 		return
 	if _theme_player.stream != s or not _theme_player.playing:
@@ -304,7 +349,7 @@ func _stop_theme() -> void:
 
 
 func one_shot_music(name: String, volume_db: float = -4.0) -> void:
-	var s: AudioStream = music.get(name, null)
+	var s: AudioStream = music.get(_mname(name), null)
 	if s == null:
 		s = _pick(name)
 	if s == null:

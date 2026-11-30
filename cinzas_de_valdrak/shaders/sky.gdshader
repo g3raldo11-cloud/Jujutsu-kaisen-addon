@@ -43,14 +43,20 @@ float fbm(vec2 p) {
 	return v;
 }
 
+global uniform float retro_snap;
+
 void sky() {
 	vec3 d = normalize(EYEDIR);
+	if (retro_snap > 0.0) {
+		// Direção presa a uma grade: nuvens e faixas em blocos, como um céu pintado em pixels.
+		d = normalize(floor(d * 96.0) / 96.0 + 0.0001);
+	}
 	float y = d.y;
 	vec3 col;
 	if (y >= 0.0) {
 		float t = pow(clamp(y, 0.0, 1.0), 0.55);
 		float tb = floor(t * bands) / bands;
-		col = mix(horizon_color, zenith_color, mix(t, tb, 0.75));
+		col = mix(horizon_color, zenith_color, mix(t, tb, retro_snap > 0.0 ? 1.0 : 0.75));
 	} else {
 		col = mix(horizon_color, ground_color, clamp(-y * 5.0, 0.0, 1.0));
 	}

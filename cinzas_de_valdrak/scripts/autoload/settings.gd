@@ -3,6 +3,8 @@ extends Node
 ## Tudo é salvo em user://settings.cfg. As teclas são remapeáveis.
 
 signal changed
+## Emitido quando o estilo visual (retrô / moderno) é trocado.
+signal style_changed
 
 const SAVE_PATH := "user://settings.cfg"
 
@@ -21,6 +23,9 @@ var values := {
 	# Controles
 	"dodge_scheme": "space",   # "space" (toque esquiva / segurar salta) ou "alt"
 	# Gráficos
+	"visual_style": "retro",   # "retro" (PS1: pixels grandes, cores de 15 bits) ou "moderno"
+	"retro_lines": 240,        # resolução vertical do estilo retrô (180, 240 ou 360)
+	"crt": true,               # linhas de TV de tubo no estilo retrô
 	"quality": 2,              # 0 baixa, 1 média, 2 alta, 3 ultra
 	"render_scale": 1.0,
 	"vsync": true,
@@ -99,11 +104,19 @@ const REBINDABLE := [
 ]
 
 var custom_keys := {}  # action -> [ [tipo, código], ... ] (sobrescreve o padrão)
+var _applied_style := ""
+var _applied_hud := -1.0
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	load_settings()
+	# Testes: "-- --moderno" ou "-- --retro" escolhem o estilo sem salvar.
+	var args := OS.get_cmdline_user_args()
+	if "--moderno" in args:
+		values.visual_style = "moderno"
+	elif "--retro" in args:
+		values.visual_style = "retro"
 	_build_input_map()
 	apply()
 
@@ -157,13 +170,42 @@ func apply() -> void:
 		if want_fs != is_fs:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if want_fs else DisplayServer.WINDOW_MODE_WINDOWED)
 	var vp := get_viewport()
+	var retro := is_retro()
 	if vp:
-		vp.scaling_3d_scale = clampf(float(values.render_scale), 0.5, 1.0)
-		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if values.fxaa else Viewport.SCREEN_SPACE_AA_DISABLED
+		# No estilo retrô o 3D é desenhado em meia resolução e depois pixelizado.
+		vp.scaling_3d_scale = 0.5 if retro else clampf(float(values.render_scale), 0.5, 1.0)
+		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if (values.fxaa and not retro) else Viewport.SCREEN_SPACE_AA_DISABLED
+		# Interface sem filtro de textura no retrô: pixels (e fontes em pixel) nítidos.
+		vp.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST if retro else Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR
+	var lines := float(values.retro_lines)
+	RenderingServer.global_shader_parameter_set("retro_snap", lines if retro else 0.0)
+	RenderingServer.global_shader_parameter_set("retro_px", (1080.0 / lines) if retro else 0.0)
+	var audio := get_node_or_null("/root/Audio")
+	if audio and audio.has_method("set_retro"):
+		audio.set_retro(retro)
 	Engine.time_scale = base_time_scale()
 	# Escala da interface (80% a 150%): afeta só os elementos 2D.
+	var hs := clampf(float(values.hud_scale), 0.8, 1.5)
 	if is_inside_tree():
-		get_tree().root.content_scale_factor = clampf(float(values.hud_scale), 0.8, 1.5)
+		get_tree().root.content_scale_factor = hs
+	# Fontes em pixel dependem da escala real da tela; o estilo troca o tema todo.
+	var style := String(values.visual_style)
+	if _applied_style != "" and (style != _applied_style or absf(hs - _applied_hud) > 0.001):
+		call_deferred("_refresh_ui", style != _applied_style)
+	_applied_style = style
+	_applied_hud = hs
+
+
+func _refresh_ui(style_switched: bool) -> void:
+	if not is_inside_tree():
+		return
+	UITheme.refresh(get_tree().root)
+	if style_switched:
+		style_changed.emit()
+
+
+func is_retro() -> bool:
+	return String(values.get("visual_style", "retro")) == "retro"
 
 
 func base_time_scale() -> float:

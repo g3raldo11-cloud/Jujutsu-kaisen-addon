@@ -138,7 +138,7 @@ func _refresh() -> void:
 		var now := String(r[3]) % float(r[1])
 		var txt := now
 		if preview and absf(float(r[2]) - float(r[1])) > 0.001:
-			txt = "%s  →  %s" % [now, String(r[3]) % float(r[2])]
+			txt = "%s  %s  %s" % [now, UITheme.glyph("→", "»"), String(r[3]) % float(r[2])]
 		var v := UITheme.label(txt, 21, Color("F2B544") if txt != now else Mat.TEXT)
 		h.add_child(v)
 		_derived_box.add_child(h)

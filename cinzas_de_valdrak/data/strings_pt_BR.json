@@ -288,5 +288,14 @@
   "COMPASS_SW": "SO",
   "COMPASS_W": "O",
   "COMPASS_NW": "NO",
-  "DEBUG_HELP": "Comandos: xp N | nivel N | item ID N | curar | deus | furia | habilidades | tp LOCAL | spawn TIPO [nivel] | hora H | matar | fps | ajuda"
+  "DEBUG_HELP": "Comandos: xp N | nivel N | item ID N | curar | deus | furia | habilidades | tp LOCAL | spawn TIPO [nivel] | hora H | matar | fps | ajuda",
+  "OPT_STYLE": "Estilo visual",
+  "OPT_STYLE_RETRO": "Retrô (anos 90)",
+  "OPT_STYLE_MODERN": "Moderno (cel shading)",
+  "OPT_RETRO_LINES": "Resolução retrô",
+  "OPT_RETRO_180": "180 linhas (bem pixelado)",
+  "OPT_RETRO_240": "240 linhas (padrão)",
+  "OPT_RETRO_360": "360 linhas (mais nítido)",
+  "OPT_CRT": "Efeito de TV antiga (linhas)",
+  "OPT_STYLE_NOTE": "Os modelos 3D trocam de estilo ao carregar o jogo ou voltar ao menu."
 }

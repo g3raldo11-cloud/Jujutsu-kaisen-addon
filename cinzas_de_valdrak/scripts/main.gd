@@ -43,8 +43,14 @@ func _ready() -> void:
 	Game.main = self
 	_args = OS.get_cmdline_user_args()
 	get_tree().root.content_scale_factor = float(Settings.get_value("hud_scale", 1.0))
+	fx = ScreenFX.new()
+	add_child(fx)
 	_build_menu()
 	_show_menu()
+	# Fontes em pixel: recalcula o tamanho quando a janela muda; troca de estilo
+	# refaz o cenário do menu (os modelos 3D são montados no estilo escolhido).
+	get_tree().root.size_changed.connect(func(): UITheme.refresh(get_tree().root))
+	Settings.style_changed.connect(_on_style_changed)
 	if "--novo-jogo" in _args:
 		call_deferred("start_new_game")
 
@@ -330,6 +336,14 @@ func _show_menu() -> void:
 	Audio.set_music_state("menu")
 
 
+func _on_style_changed() -> void:
+	if Game.state == Game.State.MENU and menu_bg:
+		menu_bg.free()
+		menu_bg = null
+		_cam = null
+		_build_menu_background()
+
+
 func _open_class_select() -> void:
 	_class_panel.visible = true
 
@@ -379,8 +393,6 @@ func start_game(pd: PlayerData, new_game: bool) -> void:
 	world = GameWorld.new()
 	add_child(world)
 	world.build(new_game)
-	fx = ScreenFX.new()
-	add_child(fx)
 	hud = HUD.new()
 	add_child(hud)
 	Game.hud = hud
@@ -400,12 +412,11 @@ func start_game(pd: PlayerData, new_game: bool) -> void:
 
 func quit_to_menu() -> void:
 	Game.close_all_menus()
-	for n in [screens, hud, fx, world]:
+	for n in [screens, hud, world]:
 		if n and is_instance_valid(n):
 			n.queue_free()
 	screens = null
 	hud = null
-	fx = null
 	world = null
 	Game.hud = null
 	Game.reset_session()

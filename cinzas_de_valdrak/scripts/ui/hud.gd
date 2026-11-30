@@ -8,8 +8,6 @@ extends CanvasLayer
 const ABILITY_KEYS := ["ability_1", "ability_2", "ability_3", "ability_4", "ability_5"]
 
 var canvas: Control
-var font: Font = UITheme.FONT_TEXT
-var font_title: Font = UITheme.FONT_TITLE
 var _notes_box: VBoxContainer
 var _hint_panel: PanelContainer
 var _hint_label: RichTextLabel
@@ -62,6 +60,7 @@ func _ready() -> void:
 	_hint_label.custom_minimum_size = Vector2(520, 0)
 	_hint_label.scroll_active = false
 	_hint_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UITheme.apply_font(_hint_label, 22)
 	_hint_panel.add_child(_hint_label)
 	_hint_panel.visible = false
 	canvas.add_child(_hint_panel)
@@ -164,6 +163,16 @@ func _set_anchor_rect(c: Control, anchor: Vector2, offset: Vector2, size: Vector
 	c.offset_bottom = offset.y + size.y
 
 
+## Fonte e tamanho dos textos desenhados (no estilo retrô, fontes em pixel em
+## tamanhos nítidos para a janela atual).
+func _f(size: int, title := false) -> Font:
+	return UITheme.font_for(size, title)
+
+
+func _s(size: int, title := false) -> int:
+	return UITheme.fs(size, title)
+
+
 # ---------------------------------------------------------------- mensagens
 func notify(text: String, color: Color = Mat.TEXT) -> void:
 	var l := UITheme.label(text, 21, color)
@@ -183,7 +192,7 @@ func notify(text: String, color: Color = Mat.TEXT) -> void:
 
 func show_hint(key: String) -> void:
 	var text := tr(key)
-	_hint_label.text = "[color=#F2B544]◆[/color]  " + text
+	_hint_label.text = "[color=#F2B544]%s[/color]  %s" % [UITheme.glyph("◆", "»"), text]
 	_hint_panel.visible = true
 	_hint_panel.modulate.a = 1.0
 	_hint_t = 6.0
@@ -196,7 +205,7 @@ func show_subtitle(text: String) -> void:
 
 
 func _on_level_up(lv: int) -> void:
-	_level_label.text = tr("HUD_LEVEL_UP") % lv
+	UITheme.set_title_text(_level_label, tr("HUD_LEVEL_UP") % lv)
 	_level_banner.visible = true
 	_level_banner.modulate.a = 0.0
 	_level_t = 2.5
@@ -257,13 +266,14 @@ func _draw_bars(ci: CanvasItem, p: Player, vs: Vector2) -> void:
 		ci.draw_rect(r, Color(0.08, 0.06, 0.06, 0.9))
 		ci.draw_rect(r, col, false, 2.0)
 		var glyph: String = {"war_cry": "G", "blood_fury": "F", "regen": "+", "fatigue": "C"}.get(id, "?")
-		ci.draw_string(font_title, r.position + Vector2(0, 29), glyph, HORIZONTAL_ALIGNMENT_CENTER, 40, 22, col.lightened(0.4))
-		ci.draw_string(font, r.position + Vector2(0, 54), "%d" % ceili(float(b["left"])), HORIZONTAL_ALIGNMENT_CENTER, 40, 16, Mat.TEXT2)
+		# Letra do efeito em cima e segundos restantes no canto de baixo, dentro do ícone.
+		ci.draw_string(_f(20, true), r.position + Vector2(0, 24), glyph, HORIZONTAL_ALIGNMENT_CENTER, 40, _s(20, true), col.lightened(0.4))
+		ci.draw_string(_f(16), r.position + Vector2(0, 37), "%d" % ceili(float(b["left"])), HORIZONTAL_ALIGNMENT_RIGHT, 36, _s(16), Mat.TEXT2)
 		bx += 48
 	# Vida (vermelho-sangue) com a parte perdida em amarelo
 	var hp_rect := Rect2(x, y, w, 22)
 	_bar(ci, hp_rect, p.hp / p.max_hp(), Color("8E1B1B"), Color("140F0F"), _hp_lag / p.max_hp())
-	ci.draw_string(font, Vector2(x + 8, y + 18), "%d / %d" % [ceili(p.hp), int(p.max_hp())], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Mat.TEXT)
+	ci.draw_string(_f(17), Vector2(x + 8, y + 18), "%d / %d" % [ceili(p.hp), int(p.max_hp())], HORIZONTAL_ALIGNMENT_LEFT, -1, _s(17), Mat.TEXT)
 	# Último Fôlego em recarga
 	if p.last_breath_cd > 0.0:
 		var c := Vector2(x + w + 26, y + 11)
@@ -276,7 +286,7 @@ func _draw_bars(ci: CanvasItem, p: Player, vs: Vector2) -> void:
 	var st_col := Color("F2B544") if not p.is_exhausted() else Color("8A6A30").lerp(Color("F2B544"), 0.5 + 0.5 * sin(_time * 18.0))
 	_bar(ci, Rect2(x, y + 46, w * 0.9, 11), p.stamina / p.max_stamina(), st_col)
 	if p.is_exhausted():
-		ci.draw_string(font, Vector2(x + w * 0.9 + 14, y + 57), tr("HUD_EXHAUSTED"), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("F2B544"))
+		ci.draw_string(_f(18), Vector2(x + w * 0.9 + 14, y + 57), tr("HUD_EXHAUSTED"), HORIZONTAL_ALIGNMENT_LEFT, -1, _s(18), Color("F2B544"))
 	# Fúria (vermelha), brasas pulsando mais rápido conforme enche
 	var fk := p.fury / 100.0
 	var pulse := 0.5 + 0.5 * sin(_time * (2.0 + fk * 10.0))
@@ -289,9 +299,9 @@ func _draw_bars(ci: CanvasItem, p: Player, vs: Vector2) -> void:
 		_bar(ci, Rect2(x, y + 80, w * 0.6, 8), p.macula / 100.0, Color("3A1F4A").lerp(Color("C2307A"), 0.4))
 	# Nível e pontos para distribuir (pisca até gastar)
 	var lvl_txt := tr("SCREEN_LEVEL") % Game.pdata.stats.level
-	ci.draw_string(font_title, Vector2(x, y - 62 if not p.buffs.is_empty() else y - 12), lvl_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Mat.TEXT2)
+	ci.draw_string(_f(20, true), Vector2(x, y - 62 if not p.buffs.is_empty() else y - 12), lvl_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, _s(20, true), Mat.TEXT2)
 	if _points_blink and fmod(_time, 1.2) < 0.8:
-		ci.draw_string(font, Vector2(x + 120, y - 62 if not p.buffs.is_empty() else y - 12), "[P] [K] ✦", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color("F2B544"))
+		ci.draw_string(_f(19), Vector2(x + 120, y - 62 if not p.buffs.is_empty() else y - 12), "[P] [K] " + UITheme.glyph("✦", "*"), HORIZONTAL_ALIGNMENT_LEFT, -1, _s(19), Color("F2B544"))
 
 
 func _draw_abilities(ci: CanvasItem, p: Player, vs: Vector2) -> void:
@@ -323,10 +333,10 @@ func _draw_abilities(ci: CanvasItem, p: Player, vs: Vector2) -> void:
 			var frac := cd / float(info["cd_total"])
 			ci.draw_rect(Rect2(x, y, s, s * frac), Color(0, 0, 0, 0.55))
 			ci.draw_arc(r.get_center(), s * 0.42, -PI / 2, -PI / 2 + TAU * (1.0 - frac), 32, Color("F2B544"), 3.0)
-			ci.draw_string(font_title, Vector2(x, y + s * 0.62), "%d" % ceili(cd), HORIZONTAL_ALIGNMENT_CENTER, s, 24, Mat.TEXT)
+			ci.draw_string(_f(24, true), Vector2(x, y + s * 0.62), "%d" % ceili(cd), HORIZONTAL_ALIGNMENT_CENTER, s, _s(24, true), Mat.TEXT)
 		if locked:
 			ci.draw_rect(r, Color(0, 0, 0, 0.55))
-			ci.draw_string(font, Vector2(x, y + s * 0.62), tr("HUD_LOCKED_LEVEL") % info["level"], HORIZONTAL_ALIGNMENT_CENTER, s, 18, Mat.TEXT2)
+			ci.draw_string(_f(18), Vector2(x, y + s * 0.62), tr("HUD_LOCKED_LEVEL") % info["level"], HORIZONTAL_ALIGNMENT_CENTER, s, _s(18), Mat.TEXT2)
 		var border := Color("5C5A57")
 		if is_ult and ready:
 			var pl := 0.5 + 0.5 * sin(_time * 5.0)
@@ -338,10 +348,10 @@ func _draw_abilities(ci: CanvasItem, p: Player, vs: Vector2) -> void:
 			var gc := Color("F2B544") if g < int(info["rank"]) else Color("3E3A36")
 			ci.draw_rect(Rect2(x + 6 + g * ((s - 12) / 5.0), y + s - 7, (s - 12) / 5.0 - 2, 3), gc)
 		var key := Settings.key_label(ABILITY_KEYS[i])
-		ci.draw_string_outline(font_title, Vector2(x + 5, y + 20), key, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, 5, Color(0, 0, 0, 0.9))
-		ci.draw_string(font_title, Vector2(x + 5, y + 20), key, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Mat.TEXT)
+		ci.draw_string_outline(_f(17, true), Vector2(x + 5, y + 20), key, HORIZONTAL_ALIGNMENT_LEFT, -1, _s(17, true), 5, Color(0, 0, 0, 0.9))
+		ci.draw_string(_f(17, true), Vector2(x + 5, y + 20), key, HORIZONTAL_ALIGNMENT_LEFT, -1, _s(17, true), Mat.TEXT)
 	var wname := String(Game.pdata.stats.weapon().get("nome", "")) if Game.pdata.has_weapon else "—"
-	ci.draw_string(font, Vector2(x0, y0 + size + 28), "%s  ·  %s" % [wname, tr("HUD_SET") % 1], HORIZONTAL_ALIGNMENT_RIGHT, total, 19, Mat.TEXT2)
+	ci.draw_string(_f(19), Vector2(x0, y0 + size + 28), "%s  ·  %s" % [wname, tr("HUD_SET") % 1], HORIZONTAL_ALIGNMENT_RIGHT, total, _s(19), Mat.TEXT2)
 
 
 ## Ícones desenhados à mão, contorno escuro, 2 a 3 tons (17.1).
@@ -392,11 +402,11 @@ func _draw_belt(ci: CanvasItem, p: Player, vs: Vector2) -> void:
 		var col := Mat.TEXT if count > 0 else Color("6E665C")
 		_item_glyph(ci, id, r.get_center(), s * 0.3, col, p)
 		ci.draw_rect(r, Color("F2B544") if i == Game.pdata.belt_selected else Color("5C5A57"), false, 2.0)
-		ci.draw_string_outline(font, r.position + Vector2(5, 18), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 4, Color(0, 0, 0, 0.9))
-		ci.draw_string(font, r.position + Vector2(5, 18), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Mat.TEXT2)
+		ci.draw_string_outline(_f(16), r.position + Vector2(5, 18), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, _s(16), 4, Color(0, 0, 0, 0.9))
+		ci.draw_string(_f(16), r.position + Vector2(5, 18), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, _s(16), Mat.TEXT2)
 		if id != "tocha":
-			ci.draw_string_outline(font, r.position + Vector2(0, s - 6), str(count), HORIZONTAL_ALIGNMENT_RIGHT, s - 6, 19, 4, Color(0, 0, 0, 0.9))
-			ci.draw_string(font, r.position + Vector2(0, s - 6), str(count), HORIZONTAL_ALIGNMENT_RIGHT, s - 6, 19, col)
+			ci.draw_string_outline(_f(19), r.position + Vector2(0, s - 6), str(count), HORIZONTAL_ALIGNMENT_RIGHT, s - 6, _s(19), 4, Color(0, 0, 0, 0.9))
+			ci.draw_string(_f(19), r.position + Vector2(0, s - 6), str(count), HORIZONTAL_ALIGNMENT_RIGHT, s - 6, _s(19), col)
 	if not p.using_item.is_empty():
 		var k := float(p.using_item["t"]) / float(p.using_item["dur"])
 		var r2 := Rect2(x0, y0 - 14, (s * 4 + gap * 3), 6)
@@ -441,7 +451,7 @@ func _draw_compass(ci: CanvasItem, p: Player, vs: Vector2) -> void:
 		var a := 1.0 - absf(rel) / (span * 0.5)
 		if names.has(deg):
 			var big := deg % 90 == 0
-			ci.draw_string(font_title, Vector2(x - 30, y + 19), tr(names[deg]), HORIZONTAL_ALIGNMENT_CENTER, 60, 22 if big else 17, Color(Mat.TEXT, a))
+			ci.draw_string(_f(22 if big else 17, true), Vector2(x - 30, y + 19), tr(names[deg]), HORIZONTAL_ALIGNMENT_CENTER, 60, _s(22 if big else 17, true), Color(Mat.TEXT, a))
 		else:
 			ci.draw_line(Vector2(x, y + 14), Vector2(x, y + 24), Color(Mat.TEXT2, a * 0.8), 2.0)
 	var marks: Array = []
@@ -466,7 +476,7 @@ func _draw_compass(ci: CanvasItem, p: Player, vs: Vector2) -> void:
 			"obj":
 				var d := Vector2(x, y + 2)
 				ci.draw_colored_polygon(PackedVector2Array([d + Vector2(0, -9), d + Vector2(8, 0), d + Vector2(0, 9), d + Vector2(-8, 0)]), m[1])
-				ci.draw_string(font, Vector2(x - 40, y + 46), "%d m" % int(Vector2(to.x, to.z).length()), HORIZONTAL_ALIGNMENT_CENTER, 80, 16, Mat.TEXT2)
+				ci.draw_string(_f(16), Vector2(x - 40, y + 46), "%d m" % int(Vector2(to.x, to.z).length()), HORIZONTAL_ALIGNMENT_CENTER, 80, _s(16), Mat.TEXT2)
 			"lantern":
 				ci.draw_rect(Rect2(x - 4, y + 3, 8, 12), m[1])
 				ci.draw_rect(Rect2(x - 6, y + 1, 12, 3), m[1])
@@ -553,11 +563,11 @@ func _draw_enemy_markers(ci: CanvasItem, p: Player, vs: Vector2) -> void:
 		if show_icons and float(e.icon_t) > 0.0 and e.icon != "":
 			var col := Color("D8B040") if e.icon == "?" else Color("D02A1A")
 			var fs := int(46 * scale)
-			ci.draw_string_outline(font_title, sp + Vector2(-20, -10), e.icon, HORIZONTAL_ALIGNMENT_CENTER, 40, fs, 8, Color(0, 0, 0, 0.9))
-			ci.draw_string(font_title, sp + Vector2(-20, -10), e.icon, HORIZONTAL_ALIGNMENT_CENTER, 40, fs, col)
+			ci.draw_string_outline(_f(fs, true), sp + Vector2(-20, -10), e.icon, HORIZONTAL_ALIGNMENT_CENTER, 40, _s(fs, true), 8, Color(0, 0, 0, 0.9))
+			ci.draw_string(_f(fs, true), sp + Vector2(-20, -10), e.icon, HORIZONTAL_ALIGNMENT_CENTER, 40, _s(fs, true), col)
 		if e.can_be_finished():
-			ci.draw_string_outline(font, sp + Vector2(-80, -40), tr("ACT_FINISH"), HORIZONTAL_ALIGNMENT_CENTER, 160, 22, 6, Color(0, 0, 0, 0.9))
-			ci.draw_string(font, sp + Vector2(-80, -40), tr("ACT_FINISH"), HORIZONTAL_ALIGNMENT_CENTER, 160, 22, Color("F2D08A"))
+			ci.draw_string_outline(_f(22), sp + Vector2(-80, -40), tr("ACT_FINISH"), HORIZONTAL_ALIGNMENT_CENTER, 160, _s(22), 6, Color(0, 0, 0, 0.9))
+			ci.draw_string(_f(22), sp + Vector2(-80, -40), tr("ACT_FINISH"), HORIZONTAL_ALIGNMENT_CENTER, 160, _s(22), Color("F2D08A"))
 
 
 ## Marcas vermelhas na borda na direção do golpe recebido (17.2).
@@ -599,13 +609,13 @@ func _draw_boss(ci: CanvasItem, vs: Vector2) -> void:
 	var w := 820.0
 	var x := vs.x * 0.5 - w * 0.5
 	var y := 140.0
-	ci.draw_string_outline(font_title, Vector2(x, y - 12), boss.display_name, HORIZONTAL_ALIGNMENT_CENTER, w, 26, 6, Color(0, 0, 0, 0.85))
-	ci.draw_string(font_title, Vector2(x, y - 12), boss.display_name, HORIZONTAL_ALIGNMENT_CENTER, w, 26, Color("E8DFCF"))
+	ci.draw_string_outline(_f(26, true), Vector2(x, y - 12), boss.display_name, HORIZONTAL_ALIGNMENT_CENTER, w, _s(26, true), 6, Color(0, 0, 0, 0.85))
+	ci.draw_string(_f(26, true), Vector2(x, y - 12), boss.display_name, HORIZONTAL_ALIGNMENT_CENTER, w, _s(26, true), Color("E8DFCF"))
 	_bar(ci, Rect2(x, y, w, 16), boss.hp_ratio(), Color("8E1B1B"))
 	# Postura: barra dourada abaixo da vida (9.4)
 	_bar(ci, Rect2(x + w * 0.15, y + 24, w * 0.7, 7), boss.posture / boss.max_posture, Color("D4A23A"))
 	if boss.get("tired_t") and float(boss.tired_t) > 0.0:
-		ci.draw_string(font, Vector2(x, y + 56), "…", HORIZONTAL_ALIGNMENT_CENTER, w, 22, Mat.TEXT2)
+		ci.draw_string(_f(22), Vector2(x, y + 56), "…", HORIZONTAL_ALIGNMENT_CENTER, w, _s(22), Mat.TEXT2)
 
 
 func _draw_buildups(ci: CanvasItem, p: Player, vs: Vector2) -> void:

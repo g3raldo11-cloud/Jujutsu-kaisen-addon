@@ -57,7 +57,11 @@ static func build(e: Enemy, variant: String) -> Dictionary:
 	hk.cylinder(Transform3D(Basis.from_euler(Vector3(-PI / 2, 0, 0)), Vector3(0, 0.08, -0.19)), 0.045, 0.0, 0.13, 6, SKIN_DARK)
 	for side in [-1.0, 1.0]:
 		hk.limb(Vector3(0.14 * side, 0.13, 0.0), Vector3(0.42 * side, 0.02, 0.1), 0.065, 0.012, 6, SKIN)
-		hk.sphere(Transform3D(Basis(), Vector3(0.065 * side, 0.135, -0.145)), 0.028, 3, 6, EYES, 1.0)
+		if hk.low_poly:
+			# Retrô: olhos quadrados e acesos, como pixels.
+			hk.box(Transform3D(Basis(), Vector3(0.066 * side, 0.135, -0.15)), Vector3(0.05, 0.04, 0.03), EYES, 1.0)
+		else:
+			hk.sphere(Transform3D(Basis(), Vector3(0.065 * side, 0.135, -0.145)), 0.028, 3, 6, EYES, 1.0)
 		hk.box(Transform3D(Basis(), Vector3(0.03 * side, 0.025, -0.16)), Vector3(0.022, 0.03, 0.02), Color("D8D0BC"))
 	hk.box(Transform3D(Basis(), Vector3(0, 0.04, -0.155)), Vector3(0.13, 0.016, 0.02), Color("1A1214"))
 	if variant == "archer":

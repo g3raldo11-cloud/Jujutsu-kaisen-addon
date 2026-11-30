@@ -30,7 +30,7 @@ func _ready() -> void:
 	mid.add_child(UITheme.title(tr("SCREEN_BACKPACK"), 24, Mat.TEXT2))
 	_bag = ItemList.new()
 	_bag.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_bag.add_theme_font_size_override("font_size", 21)
+	UITheme.apply_font(_bag, 21)
 	_bag.item_selected.connect(func(i): _show(String(_ids[i])))
 	mid.add_child(_bag)
 	_details = RichTextLabel.new()
@@ -83,7 +83,7 @@ func _on_open() -> void:
 
 func _show(id: String) -> void:
 	var it := DataDB.get_item(id)
-	var t := "[font_size=28][color=#C8C8C8]%s[/color][/font_size]\n" % it.get("nome", id)
+	var t := UITheme.bb("[color=#C8C8C8]%s[/color]" % it.get("nome", id), 28) + "\n"
 	var typ := String(it.get("tipo", ""))
 	t += "[color=#A89F92]%s%s[/color]\n\n" % [typ.capitalize(), ("  ·  Faixa %d  ·  Comum" % int(it["faixa"])) if it.has("faixa") else ""]
 	if it.has("dano_base"):

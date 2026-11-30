@@ -72,7 +72,7 @@ func _refresh() -> void:
 		h.add_child(b)
 		var marks := ""
 		for g in range(5):
-			marks += "◆" if g < rank else "◇"
+			marks += UITheme.glyph("◆", "#") if g < rank else UITheme.glyph("◇", "·")
 		var lock_txt := (tr("SCREEN_UNLOCK_AT") % int(a.get("nivel_desbloqueio", 1))) if rank == 0 else marks
 		var ml := UITheme.label(lock_txt, 20 if rank == 0 else 24, Mat.TEXT2 if rank == 0 else Color("F2B544"))
 		ml.custom_minimum_size = Vector2(150, 0)
@@ -110,7 +110,7 @@ func _show_details(id: String) -> void:
 	var cost_txt := ""
 	for k in cost.keys():
 		cost_txt += "%s %s  " % [str(cost[k]), String(k).replace("_", " ")]
-	var t := "[font_size=30][color=#F2B544]%s[/color][/font_size]\n" % a.get("nome", id)
+	var t := UITheme.bb("[color=#F2B544]%s[/color]" % a.get("nome", id), 30) + "\n"
 	t += "[color=#A89F92]%s · Nv %d[/color]\n\n" % [", ".join(a.get("tipo", [])), int(a.get("nivel_desbloqueio", 1))]
 	t += "%s\n\n" % a.get("descricao", "")
 	t += "[b]%s:[/b] %s\n" % [tr("SCREEN_COST"), cost_txt]
@@ -119,8 +119,9 @@ func _show_details(id: String) -> void:
 	for g in graus:
 		var n := int(g["grau"])
 		var col := "#E8DFCF" if n <= rank else "#6E665C"
-		var tag := "  [color=#F2B544]◀ %s[/color]" % tr("SCREEN_CURRENT_RANK") if n == rank else ("  [color=#A89F92]◀ %s[/color]" % tr("SCREEN_NEXT_RANK") if n == rank + 1 else "")
+		var arrow := UITheme.glyph("◀", "<")
+		var tag := ("  [color=#F2B544]%s %s[/color]" % [arrow, tr("SCREEN_CURRENT_RANK")]) if n == rank else (("  [color=#A89F92]%s %s[/color]" % [arrow, tr("SCREEN_NEXT_RANK")]) if n == rank + 1 else "")
 		t += "[color=%s]%s %d: %s[/color]%s\n" % [col, "Grau", n, _fmt_rank(g), tag]
 		if g.has("modificador"):
-			t += "[color=%s]    ✦ %s: %s[/color]\n" % [("#D4A23A" if n <= rank else "#5C5A57"), tr("SCREEN_MODIFIER"), String(g["modificador"]).replace("_", " ")]
+			t += "[color=%s]    %s %s: %s[/color]\n" % [("#D4A23A" if n <= rank else "#5C5A57"), UITheme.glyph("✦", "*"), tr("SCREEN_MODIFIER"), String(g["modificador"]).replace("_", " ")]
 	_details.text = t

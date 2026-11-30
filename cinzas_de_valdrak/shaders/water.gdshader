@@ -9,6 +9,19 @@ uniform vec3 foam_color : source_color = vec3(0.62, 0.70, 0.72);
 uniform vec3 spec_color : source_color = vec3(0.812, 0.890, 0.941);
 uniform float flow_speed = 0.35;
 
+
+// Estilo retrô (PS1): vértices "tremidos", presos a uma grade de baixa resolução.
+global uniform float retro_snap;
+global uniform float retro_px;
+
+vec4 retro_position(vec4 clip, vec2 viewport) {
+	if (retro_snap > 0.0) {
+		vec2 grid = vec2(retro_snap * viewport.x / max(viewport.y, 1.0), retro_snap) * 0.5;
+		clip.xy = floor(clip.xy / clip.w * grid + 0.5) / grid * clip.w;
+	}
+	return clip;
+}
+
 varying vec3 v_world;
 
 float hash12(vec2 p) {
@@ -26,6 +39,7 @@ float noise2(vec2 p) {
 
 void vertex() {
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	POSITION = retro_position(PROJECTION_MATRIX * (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)), VIEWPORT_SIZE);
 }
 
 void fragment() {

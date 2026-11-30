@@ -28,6 +28,10 @@ uniform float emission_strength = 2.4;
 uniform float paint_noise = 0.0;            // variação "pintada" em até 3 tons
 uniform float paint_scale = 0.45;
 uniform float wind_strength = 0.0;          // balanço de vegetação (MultiMesh de grama/folhas)
+// Estilo retrô: "textura" de baixa resolução (texels por metro, no espaço do objeto)
+uniform float retro_texel = 8.0;
+uniform float retro_texture = 1.0;          // força da variação por texel
+uniform float retro_fade = 1.0;             // 1 = some com a distância (evita cintilar)
 
 // Índices fixos: o contorno (next_pass) usa 2, 8 e 9 no mesmo objeto.
 instance uniform vec4 tint : source_color, instance_index(0) = vec4(1.0);
@@ -39,11 +43,26 @@ instance uniform float burning : instance_index(5) = 0.0;
 instance uniform float glow_boost : instance_index(6) = 0.0;     // pulso extra de emissão (veias da Fúria, lanternas)
 instance uniform vec4 emissive_tint : source_color, instance_index(7) = vec4(1.0);
 
+
+// Estilo retrô (PS1): vértices "tremidos", presos a uma grade de baixa resolução,
+// faces chapadas (uma normal por triângulo) e textura em pixels grandes.
+global uniform float retro_snap;
+global uniform float retro_px;
+
+vec4 retro_position(vec4 clip, vec2 viewport) {
+	if (retro_snap > 0.0) {
+		vec2 grid = vec2(retro_snap * viewport.x / max(viewport.y, 1.0), retro_snap) * 0.5;
+		clip.xy = floor(clip.xy / clip.w * grid + 0.5) / grid * clip.w;
+	}
+	return clip;
+}
+
 varying float v_spec;
 varying float v_emit;
 varying vec3 v_world;
 varying float v_height;
 varying vec3 v_inst;
+varying vec3 v_obj;
 
 float hash13(vec3 p) {
 	p = fract(p * 0.1031);
@@ -78,8 +97,10 @@ void vertex() {
 		VERTEX.x += sway * wind_strength * max(VERTEX.y, 0.0);
 		VERTEX.z += sway * 0.5 * wind_strength * max(VERTEX.y, 0.0);
 	}
+	v_obj = VERTEX;
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	v_height = v_world.y - NODE_POSITION_WORLD.y;
+	POSITION = retro_position(PROJECTION_MATRIX * (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)), VIEWPORT_SIZE);
 }
 
 void fragment() {
@@ -92,6 +113,23 @@ void fragment() {
 		float n = vnoise(v_world * paint_scale) * 0.65 + vnoise(v_world * paint_scale * 3.1) * 0.35;
 		n = floor(n * 3.0) / 2.0;
 		col *= 1.0 + (n - 0.5) * paint_noise;
+	}
+	if (retro_snap > 0.0) {
+		// Faces chapadas: a normal de cada triângulo sai das derivadas da posição.
+		vec3 fn = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)));
+		if (dot(fn, NORMAL) < 0.0) {
+			fn = -fn;
+		}
+		NORMAL = fn;
+		// Textura de baixa resolução: cada texel ganha um tom, com manchas maiores
+		// por cima (projeção no plano dominante da face, no espaço do objeto).
+		vec3 on = abs(cross(dFdx(v_obj), dFdy(v_obj)));
+		vec2 tuv = (on.y >= on.x && on.y >= on.z) ? v_obj.xz : ((on.x >= on.z) ? v_obj.zy : v_obj.xy);
+		vec2 cell = floor(tuv * retro_texel);
+		float t1 = hash13(vec3(cell, 17.0));
+		float t2 = hash13(vec3(floor(cell / 3.0), 5.0));
+		float fade = mix(1.0, 1.0 - smoothstep(16.0, 38.0, length(VERTEX)), retro_fade);
+		col *= 1.0 + ((t1 - 0.5) * 0.16 + (t2 - 0.5) * 0.12) * retro_texture * fade;
 	}
 	vec3 emis = vec3(0.0);
 	if (dissolve > 0.0) {
@@ -150,12 +188,13 @@ void light() {
 		float nh = max(dot(NORMAL, h), 0.0);
 		float thr = 1.0 - v_spec * 0.11;
 		float sp = smoothstep(thr - 0.004, thr + 0.004, nh) * step(0.0, ndl);
-		SPECULAR_LIGHT += spec_color * sp * lc * atten * 1.4;
+		SPECULAR_LIGHT += spec_color * sp * lc * atten * (retro_snap > 0.0 ? 0.8 : 1.4);
 	}
 
 	// Luz de borda: faixa fina na silhueta, mais forte quando a luz vem de trás.
 	float fres = 1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0);
 	float rim = smoothstep(1.0 - rim_width - 0.012, 1.0 - rim_width + 0.012, fres);
 	float back = clamp(dot(LIGHT, -VIEW) * 0.5 + 0.5, 0.0, 1.0);
-	SPECULAR_LIGHT += rim * rim_intensity * mix(0.3, 1.0, back) * lc * atten;
+	// (no retrô não há luz de borda: com faces chapadas ela acenderia faces inteiras)
+	SPECULAR_LIGHT += rim * rim_intensity * mix(0.3, 1.0, back) * lc * atten * (retro_snap > 0.0 ? 0.0 : 1.0);
 }

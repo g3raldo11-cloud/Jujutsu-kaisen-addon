@@ -68,7 +68,7 @@ class NoteReader extends UIScreen:
 		_text.bbcode_enabled = true
 		_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		_text.add_theme_color_override("default_color", Color("2E2014"))
-		_text.add_theme_font_size_override("normal_font_size", 26)
+		UITheme.apply_font(_text, 26)
 		body.add_child(_text)
 		var row := HBoxContainer.new()
 		row.alignment = BoxContainer.ALIGNMENT_END
@@ -78,7 +78,7 @@ class NoteReader extends UIScreen:
 	func open_note(id: String) -> void:
 		for n in DataDB.world.get("notas", []):
 			if String(n["id"]) == id:
-				_title.text = String(n["titulo"])
+				UITheme.set_title_text(_title, String(n["titulo"]))
 				_text.text = "[i]%s[/i]" % String(n["texto"])
 				open()
 				Audio.play("paper", -4.0, 0.0, "UI")

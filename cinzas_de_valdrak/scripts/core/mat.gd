@@ -53,6 +53,7 @@ static func character() -> ShaderMaterial:
 		var m := ShaderMaterial.new()
 		m.shader = CEL
 		m.set_shader_parameter("rim_intensity", 0.35)
+		m.set_shader_parameter("retro_texel", 18.0)
 		m.next_pass = _outline(2.0)
 		_cache["character"] = m
 	return _cache["character"]
@@ -64,6 +65,8 @@ static func viewmodel() -> ShaderMaterial:
 		var m := ShaderMaterial.new()
 		m.shader = CEL
 		m.set_shader_parameter("rim_intensity", 0.3)
+		m.set_shader_parameter("retro_texel", 36.0)
+		m.set_shader_parameter("retro_fade", 0.0)
 		m.next_pass = _outline(1.5)
 		_cache["viewmodel"] = m
 	return _cache["viewmodel"]
@@ -114,6 +117,8 @@ static func terrain() -> ShaderMaterial:
 		m.set_shader_parameter("rim_intensity", 0.0)
 		m.set_shader_parameter("paint_noise", 0.22)
 		m.set_shader_parameter("paint_scale", 0.18)
+		m.set_shader_parameter("retro_texel", 3.0)
+		m.set_shader_parameter("retro_texture", 1.4)
 		_cache["terrain"] = m
 	return _cache["terrain"]
 

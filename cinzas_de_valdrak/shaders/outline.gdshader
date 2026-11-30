@@ -12,6 +12,19 @@ instance uniform vec4 outline_tint : source_color, instance_index(8) = vec4(0.0)
 instance uniform float outline_scale : instance_index(9) = 1.0;                     // acessibilidade: contornos grossos
 instance uniform float dissolve : instance_index(2) = 0.0;
 
+
+// Estilo retrô (PS1): vértices "tremidos", presos a uma grade de baixa resolução.
+global uniform float retro_snap;
+global uniform float retro_px;
+
+vec4 retro_position(vec4 clip, vec2 viewport) {
+	if (retro_snap > 0.0) {
+		vec2 grid = vec2(retro_snap * viewport.x / max(viewport.y, 1.0), retro_snap) * 0.5;
+		clip.xy = floor(clip.xy / clip.w * grid + 0.5) / grid * clip.w;
+	}
+	return clip;
+}
+
 varying vec3 v_world;
 
 float hash13(vec3 p) {
@@ -38,9 +51,9 @@ void vertex() {
 	vec2 dir = (PROJECTION_MATRIX * vec4(nv, 0.0)).xy;
 	float len = length(dir);
 	dir = len > 0.00001 ? dir / len : vec2(0.0);
-	float px = thickness * outline_scale * (VIEWPORT_SIZE.y / 1080.0);
+	float px = max(thickness * outline_scale, retro_px) * (VIEWPORT_SIZE.y / 1080.0);
 	clip.xy += dir * (px * 2.0 / VIEWPORT_SIZE) * clip.w;
-	POSITION = clip;
+	POSITION = retro_position(clip, VIEWPORT_SIZE);
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 

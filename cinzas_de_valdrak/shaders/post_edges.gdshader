@@ -14,6 +14,8 @@ uniform float fade_end = 120.0;
 uniform float depth_threshold = 0.035;
 uniform float normal_threshold = 0.45;
 uniform float strength = 1.0;
+global uniform float retro_px;
+global uniform float retro_snap;
 
 void vertex() {
 	POSITION = vec4(VERTEX.xy * 2.0, 1.0, 1.0);
@@ -30,7 +32,10 @@ vec3 view_normal(vec2 uv) {
 }
 
 void fragment() {
-	vec2 px = vec2(thickness * (VIEWPORT_SIZE.y / 1080.0)) / VIEWPORT_SIZE;
+	// No retrô o traço tem a largura de um "pixel grande" e só vale de perto:
+	// de longe, galhos finos virariam tracinhos soltos e a névoa já separa os planos.
+	bool retro = retro_snap > 0.0;
+	vec2 px = vec2(max(thickness, retro_px) * (VIEWPORT_SIZE.y / 1080.0)) / VIEWPORT_SIZE;
 	vec2 uv = SCREEN_UV;
 	float d0 = lin_depth(uv, INV_PROJECTION_MATRIX);
 	float dl = lin_depth(uv - vec2(px.x, 0.0), INV_PROJECTION_MATRIX);
@@ -48,8 +53,10 @@ void fragment() {
 	vec3 nu = view_normal(uv - vec2(0.0, px.y));
 	vec3 nd = view_normal(uv + vec2(0.0, px.y));
 	float normal_edge = max(max(1.0 - dot(n0, nl), 1.0 - dot(n0, nr)), max(1.0 - dot(n0, nu), 1.0 - dot(n0, nd)));
-	float e = max(step(depth_threshold, depth_edge) * on_front, step(normal_threshold, normal_edge));
-	float fade = 1.0 - smoothstep(fade_start, fade_end, d0);
+	// No retrô as faces são chapadas: só a silhueta (profundidade) vira contorno.
+	float normal_term = retro ? 0.0 : step(normal_threshold, normal_edge);
+	float e = max(step(depth_threshold, depth_edge) * on_front, normal_term);
+	float fade = 1.0 - smoothstep(retro ? 10.0 : fade_start, retro ? 26.0 : fade_end, d0);
 	ALBEDO = edge_color.rgb;
 	ALPHA = clamp(e * fade * strength * edge_color.a, 0.0, 1.0);
 }

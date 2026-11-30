@@ -1,7 +1,8 @@
 # Cinzas de Valdrak — Marco 1 (fatia vertical do combate)
 
-RPG de ação em primeira pessoa, dark fantasy, com **cel shading**, feito em **Godot 4**
-a partir do documento *"Cinzas de Valdrak — Prompt de design completo"*.
+RPG de ação em primeira pessoa, dark fantasy, feito em **Godot 4** a partir do documento
+*"Cinzas de Valdrak — Prompt de design completo"*. Tem dois estilos visuais: **retrô**
+(padrão, com cara de jogo de console dos anos 90) e **moderno** (cel shading).
 
 O documento divide o jogo em 4 marcos (seção 20). Este projeto entrega o **Marco 1**:
 o Guerreiro completo, três inimigos com IA (Goblin Saqueador, Goblin Arqueiro e o
@@ -10,13 +11,38 @@ no estilo do Bosque dos Enforcados. Mago, Arqueiro, inventário com equipamentos
 criação de itens, artefatos, Brumavale e o resto da campanha são dos Marcos 2 a 4.
 
 Todos os modelos, texturas, sons e músicas são **gerados por código**, sem assets
-externos (as únicas exceções são as fontes Cinzel e Alegreya, licença SIL OFL).
+externos. As únicas exceções são as fontes (todas com licença SIL OFL, em `LICENSES/`):
+Cinzel e Alegreya no estilo moderno; Jacquard 24 e Jersey 10, 15 e 20 no retrô.
 
 | Goblins na fogueira | Acampamento visto do mato alto | Noite, com a tocha |
 |---|---|---|
 | ![Goblins](docs/prints/goblins_fogueira.jpg) | ![Acampamento](docs/prints/acampamento.jpg) | ![Noite](docs/prints/noite_tocha.jpg) |
 
 *(Prints tirados com renderização por software, a 1280 × 720.)*
+
+## Estilo retrô (padrão)
+
+O jogo inteiro muda de cara, não só um filtro por cima:
+
+- **Imagem:** o 3D é desenhado em baixa resolução (240 linhas, como os consoles dos
+  anos 90) com pixels grandes. As cores têm 15 bits e pontilhado ordenado (Bayer 4 × 4).
+  Também há linhas de TV de tubo (opcionais).
+- **Modelos:** goblins, ogro, árvores, pedras, construções, armas e braços são montados
+  com menos polígonos, faces chapadas (uma cor de luz por triângulo) e uma "textura" de
+  pixels grandes. Os vértices tremem presos a uma grade, e os olhos dos goblins e do
+  ogro viram quadradinhos acesos.
+- **Cenário:** a névoa é mais fechada (só no visual; a furtividade não muda) e o céu é
+  pintado em blocos. Faíscas e respingos viram cubinhos. Os contornos ficam com
+  1 "pixel grande" e aparecem só de perto.
+- **Interface:** fontes em pixel art (Jacquard 24 nos títulos, Jersey no texto), sempre
+  num tamanho que fica nítido na janela atual. Janelas com cantos retos, bordas grossas
+  e sombra dura.
+- **Som:** o som passa por um filtro lo-fi (menos agudos e bits). As músicas têm versões
+  em chip (onda quadrada, triângulo e ruído), com as mesmas melodias, andamento e camadas.
+
+Para trocar: **Opções → Gráficos → Estilo visual** (Retrô ou Moderno). Na mesma aba:
+**Resolução retrô** (180, 240 ou 360 linhas) e **Efeito de TV antiga**. A interface, o
+filtro e a música mudam na hora. Os modelos 3D mudam ao carregar o jogo ou voltar ao menu.
 
 ## Como abrir e jogar
 
@@ -82,7 +108,7 @@ Todas as teclas podem ser trocadas em **Opções → Controles**. Também há a 
 - Contorno por **casco invertido** em personagens e armas: 2 px para personagens e
   1,5 px para as armas na mão. Fica vermelho no alerta e dourado no elite.
 - Contornos do cenário por **detecção de bordas** (profundidade e normais), que somem
-  entre 60 e 120 m.
+  entre 60 e 120 m (no estilo retrô, só a silhueta, entre 10 e 26 m).
 - Vinheta, granulação e aberração em golpes pesados.
   - Vida baixa: vinheta vermelha e cores 30% mais apagadas.
   - Fúria de Sangue: contornos vermelhos e tudo dessaturado, menos o vermelho.
@@ -221,16 +247,21 @@ Roda um robô que joga sozinho por uns 45 s e testa os principais sistemas:
 - o ogro, a Lanterna, a morte e o reaparecimento;
 - as telas, o salvamento, a volta ao menu e o Continuar.
 
-Os prints vão para `tests/output/`.
+Os prints vão para `tests/output/`. Outros argumentos úteis (depois do `--`):
+- `--teste-visual`: roteiro curto só para prints do cenário, dia e noite;
+- `--teste-telas`: prints das telas (personagem, habilidades, inventório, nota, pausa,
+  opções, subida de nível, morte e menu);
+- `--retro` ou `--moderno`: escolhe o estilo visual só nessa execução, sem salvar.
 
 Para gerar os sons de novo: `python3 tools/generate_audio.py` (precisa de numpy e ffmpeg).
+Só as músicas em chip do estilo retrô: `python3 tools/generate_audio.py --so-retro`.
 
 ## Estrutura
 
 ```
 cinzas_de_valdrak/
   data/            fichas em JSON (balance_config, abilities, enemies, items_base, classes, world_bosque, strings_pt_BR)
-  shaders/         cel shading, contorno, bordas, efeitos de tela, céu, chama, água, rastro
+  shaders/         cel shading, contorno, bordas, efeitos de tela (e o filtro retrô), céu, chama, água, rastro
   scripts/
     autoload/      Events, Settings, DataDB, Balance, Loc, Game, AIDirector, Audio, SaveSystem, DebugConsole
     core/          Stats, PlayerData, DamageInfo, StatusEffects, MeshKit (malhas procedurais), Mat (materiais)

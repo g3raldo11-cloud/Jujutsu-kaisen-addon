@@ -514,7 +514,7 @@ func is_lit(pos: Vector3) -> bool:
 
 
 func fog_is_dense() -> bool:
-	return environment.fog_density >= 0.02
+	return environment.fog_density >= 0.02 * DayNight.fog_mult() - 0.00001
 
 
 func in_vegetation(pos: Vector3) -> bool:

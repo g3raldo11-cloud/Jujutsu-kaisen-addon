@@ -3,8 +3,9 @@
 procedural (numpy) e codifica em OGG Vorbis com o ffmpeg.
 
 Uso:
-    python3 tools/generate_audio.py            # gera em assets/audio/
-    python3 tools/generate_audio.py --so-sfx   # só os efeitos
+    python3 tools/generate_audio.py              # gera em assets/audio/
+    python3 tools/generate_audio.py --so-sfx     # só os efeitos
+    python3 tools/generate_audio.py --so-retro   # só as músicas em chip (estilo retrô)
 
 Direção sonora (seção 18): sons secos, pesados e curtos; mundo frio e vazio;
 música em camadas (exploração, tensão, combate) com violoncelo, flauta de madeira,
@@ -662,6 +663,198 @@ def music_death():
     return norm(reverb(out, 2.0, 1.5, 0.35), 0.7)
 
 
+# ----------------------------------------------------------------- música retrô (chip)
+# Versões "8 bits" das mesmas músicas, para o estilo visual retrô: ondas
+# quadradas com largura de pulso variável (melodia e acordes), triângulo de
+# 4 bits (baixo), ruído de registrador (bateria), volume em 16 degraus, arpejos
+# rápidos e eco por repetição — sem reverb, como nos consoles antigos.
+# Mesmo andamento e mesmo comprimento de loop: as camadas continuam sincronizadas.
+def pulse(freq, dur, duty=0.5, vib=0.0, vib_rate=5.5, vib_delay=0.0):
+    t = t_(dur)
+    f = np.full_like(t, freq) if np.isscalar(freq) else freq[: len(t)]
+    if vib:
+        ramp = np.clip((t - vib_delay) / 0.25, 0.0, 1.0)
+        f = f * (1.0 + vib * ramp * np.sin(2 * np.pi * vib_rate * t))
+    ph = (np.cumsum(f) / SR) % 1.0
+    return np.where(ph < duty, 1.0, -1.0)
+
+
+def tri4(freq, dur):
+    ph = (np.cumsum(np.full(n_(dur), freq)) / SR) % 1.0
+    tri = 2.0 * np.abs(2.0 * ph - 1.0) - 1.0
+    return np.round(tri * 7.5) / 7.5
+
+
+def chip_env(dur, attack=0.004, decay=0.15, sustain=0.6, release=0.04):
+    return np.round(env(dur, attack, decay, sustain, release) * 15.0) / 15.0
+
+
+def lfsr_noise(dur, period=1):
+    n = n_(dur)
+    vals = rng.choice([-1.0, 1.0], size=n // max(1, period) + 2)
+    return np.repeat(vals, max(1, period))[:n]
+
+
+def chip_kick(amp=1.0, dur=0.16):
+    return pulse(glide(190.0, 42.0, dur, 0.6), dur, 0.5) * chip_env(dur, 0.001, dur * 0.55, 0.0, 0.02) * amp
+
+
+def chip_snare(amp=1.0, dur=0.15):
+    return lfsr_noise(dur, 3) * chip_env(dur, 0.001, dur * 0.45, 0.0, 0.02) * amp
+
+
+def chip_hat(amp=1.0, dur=0.045):
+    return lfsr_noise(dur, 1) * chip_env(dur, 0.001, dur * 0.4, 0.0, 0.01) * amp
+
+
+def chip_note(out, name, at, dur, duty=0.5, amp=0.3, vib=0.0, decay=0.15, sustain=0.6, kind="pulse"):
+    f = note_hz(name)
+    x = tri4(f, dur) if kind == "tri" else pulse(f, dur, duty, vib, 5.5, 0.18)
+    place(out, x * chip_env(dur, 0.004, decay, sustain, 0.03) * amp, at)
+
+
+def chip_arp(out, chord, at, dur, step_t=None, duty=0.125, amp=0.12):
+    """Acorde tocado como arpejo rápido (um canal só), o truque clássico do chip."""
+    step_t = step_t or (BEAT / 8.0)
+    k = 0
+    t = 0.0
+    while t < dur - 1e-6:
+        d = min(step_t, dur - t)
+        x = pulse(note_hz(chord[k % len(chord)]), d, duty) * amp
+        place(out, x * np.round(np.linspace(1.0, 0.7, n_(d)) * 15) / 15, at + t)
+        t += step_t
+        k += 1
+
+
+def circ_echo(x, delay, feedback=0.35, taps=2):
+    """Eco circular (o fim do loop volta no começo, sem emenda)."""
+    out = x.copy()
+    for k in range(1, taps + 1):
+        out += np.roll(x, n_(delay * k)) * feedback ** k
+    return out
+
+
+def chip_master(x, peak=0.6):
+    x = lowpass(x, 9000)
+    return norm(x, peak)
+
+
+def music_explore_retro():
+    out = np.zeros(n_(LOOP))
+    chords = [(["D4", "F4", "A4"], "D3", "A2"), (["Bb3", "D4", "F4"], "Bb2", "F2"), (["G3", "Bb3", "D4"], "G2", "D3"), (["A3", "C#4", "E4"], "A2", "E2")]
+    for i, (ch, lo, hi) in enumerate(chords):
+        at = i * 2 * BAR
+        for q in range(8):
+            chip_note(out, lo if q % 2 == 0 else hi, at + q * BEAT, BEAT * 0.9, amp=0.42, decay=0.3, sustain=0.5, kind="tri")
+        for half in range(4):
+            chip_arp(out, ch, at + half * BAR * 0.5, BEAT * 1.8, duty=0.125, amp=0.07)
+    lead = np.zeros(n_(LOOP))
+    at = 4 * BAR + BEAT * 0.5
+    for k, n in enumerate(THEME):
+        d = BEAT * (1.5 if k == len(THEME) - 1 else 0.9)
+        chip_note(lead, n, at, d, 0.5, 0.2, vib=0.006, decay=0.4, sustain=0.55)
+        at += BEAT
+    out += circ_echo(lead, BEAT * 0.75, 0.35, 2)
+    for b in range(8):
+        for q in range(4):
+            place(out, chip_hat(0.035), b * BAR + q * BEAT + BEAT * 0.5)
+    return chip_master(out, 0.5)
+
+
+def music_tension_retro():
+    out = np.zeros(n_(LOOP))
+    seq = ["D4", "A4", "Bb4", "A4"]
+    for b in range(8):
+        for e in range(16):
+            n = seq[e % 4] if b % 4 != 3 else ["D4", "A4", "C5", "A4"][e % 4]
+            chip_note(out, n, b * BAR + e * BEAT * 0.25, BEAT * 0.2, 0.125, 0.1, decay=0.08, sustain=0.3)
+        chip_note(out, "D2", b * BAR, BAR, amp=0.35, decay=1.0, sustain=0.7, kind="tri")
+        for beat in (0, 2):
+            place(out, chip_kick(0.4, 0.2), b * BAR + beat * BEAT)
+    return chip_master(out, 0.42)
+
+
+def music_combat_retro():
+    out = np.zeros(n_(LOOP))
+    pattern = [1.0, 0, 0.5, 0.6, 1.0, 0, 0.7, 0.4]
+    seq = ["D3", "D3", "D4", "D3", "F3", "D3", "C4", "A2"]
+    for b in range(8):
+        for e in range(8):
+            a = pattern[e]
+            at = b * BAR + e * BEAT * 0.5
+            if a >= 0.9:
+                place(out, chip_kick(0.6 * a), at)
+            elif a > 0:
+                place(out, chip_snare(0.4 * a), at)
+            n = seq[e]
+            if b % 4 == 3 and e >= 4:
+                n = ["E3", "E3", "G3", "A3"][e - 4]
+            chip_note(out, n, at, BEAT * 0.45, amp=0.45, decay=0.12, sustain=0.6, kind="tri")
+            if e % 2 == 1:
+                stab = ["D4", "F4", "A4"] if b % 4 != 3 else ["E4", "G4", "A4"]
+                chip_arp(out, stab, at, BEAT * 0.4, BEAT / 12.0, 0.25, 0.08)
+        for s16 in range(16):
+            place(out, chip_hat(0.05 if s16 % 2 == 0 else 0.03), b * BAR + s16 * BEAT * 0.25)
+        place(out, chip_snare(0.25, 0.1), b * BAR + BEAT * 3.5)
+    return chip_master(out, 0.62)
+
+
+def music_menu_retro():
+    length = BAR * 12
+    out = np.zeros(n_(length))
+    chords = [["D3", "A3", "D4", "F4"], ["Bb2", "F3", "Bb3", "D4"], ["G2", "D3", "G3", "Bb3"], ["A2", "E3", "A3", "C#4"]]
+    for b in range(12):
+        ch = chords[b % 4]
+        for k in range(8):
+            n = (ch + ch[::-1])[k]
+            chip_note(out, n, b * BAR + k * BEAT * 0.5, BEAT * 0.48, 0.125, 0.14, decay=0.25, sustain=0.2)
+        chip_note(out, ch[0], b * BAR, BAR * 0.95, amp=0.35, decay=0.8, sustain=0.6, kind="tri")
+    lead = np.zeros(n_(length))
+    mel = [(THEME, 4), (["D4", "F4", "E4", "C4", "D4"], 8)]
+    for notes, bar in mel:
+        at = bar * BAR
+        for k, n in enumerate(notes):
+            d = BEAT * (2.5 if k == len(notes) - 1 else 1.0)
+            chip_note(lead, n, at, d, 0.25, 0.2, vib=0.007, decay=0.5, sustain=0.6)
+            at += BEAT
+    out += circ_echo(lead, BEAT * 0.75, 0.3, 2)
+    return chip_master(out, 0.42)
+
+
+def music_lantern_retro():
+    length = BAR * 4
+    out = np.zeros(n_(length))
+    for b, ch in enumerate([["F3", "A3", "C4", "F4"], ["C3", "G3", "C4", "E4"], ["D3", "A3", "D4", "F4"], ["Bb2", "F3", "Bb3", "D4"]]):
+        for k, n in enumerate(ch):
+            chip_note(out, n, b * BAR + k * BEAT * 0.5, BEAT * 1.6, 0.125, 0.1, decay=0.5, sustain=0.15)
+        chip_note(out, ch[0], b * BAR, BAR * 0.9, amp=0.28, decay=1.2, sustain=0.5, kind="tri")
+    bellx = pulse(note_hz("F5"), 3.0, 0.5) * np.round(exp_env(3.0, 0.9) * 15) / 15 * 0.12
+    place(out, bellx, 0.0)
+    return chip_master(circ_echo(out, BEAT * 0.75, 0.25, 1), 0.3)
+
+
+def music_death_retro():
+    """Jingle de "fim de jogo": arpejo descendente e uma nota grave que treme."""
+    dur = 5.0
+    out = np.zeros(n_(dur))
+    for k, n in enumerate(["D5", "A4", "F4", "D4", "A3", "F3"]):
+        chip_note(out, n, k * 0.32, 0.5, 0.5, 0.25, decay=0.3, sustain=0.3)
+    low = tri4(note_hz("D2"), 3.0) * chip_env(3.0, 0.01, 2.5, 0.2, 0.6) * 0.5
+    place(out, low, 1.9)
+    place(out, pulse(note_hz("D3"), 3.0, 0.5, vib=0.02, vib_rate=6.0) * chip_env(3.0, 0.01, 2.0, 0.2, 0.6) * 0.12, 1.9)
+    return chip_master(out, 0.6)
+
+
+MUSIC_RETRO = {
+    "music_forest_explore_retro": music_explore_retro,
+    "music_forest_tension_retro": music_tension_retro,
+    "music_forest_combat_retro": music_combat_retro,
+    "music_menu_retro": music_menu_retro,
+    "music_lantern_retro": music_lantern_retro,
+    "music_death_retro": music_death_retro,
+}
+
+
 MUSIC = {
     "music_forest_explore": music_explore,
     "music_forest_tension": music_tension,
@@ -674,6 +867,12 @@ MUSIC = {
 
 def main():
     only_sfx = "--so-sfx" in sys.argv
+    if "--so-retro" in sys.argv:
+        for name, fn in MUSIC_RETRO.items():
+            x = fn()
+            save(os.path.join(MUSIC_DIR, name + ".ogg"), x)
+            print("music", name, "%.1fs" % (len(x) / SR))
+        return
     for name, fn in sorted(SOUNDS.items()):
         x = fn()
         if not name.endswith("_loop"):
@@ -682,7 +881,7 @@ def main():
         print("sfx  ", name, "%.2fs" % (len(x) / SR))
     if only_sfx:
         return
-    for name, fn in MUSIC.items():
+    for name, fn in list(MUSIC.items()) + list(MUSIC_RETRO.items()):
         x = fn()
         save(os.path.join(MUSIC_DIR, name + ".ogg"), x)
         print("music", name, "%.1fs" % (len(x) / SR))

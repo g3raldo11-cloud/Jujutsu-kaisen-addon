@@ -31,11 +31,11 @@ func _ready() -> void:
 	_log = RichTextLabel.new()
 	_log.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_log.scroll_following = true
-	_log.add_theme_font_size_override("normal_font_size", 18)
+	UITheme.apply_font(_log, 18)
 	vb.add_child(_log)
 	_input = LineEdit.new()
 	_input.placeholder_text = "comando (ajuda)"
-	_input.add_theme_font_size_override("font_size", 20)
+	UITheme.apply_font(_input, 20)
 	_input.text_submitted.connect(_on_submit)
 	_input.gui_input.connect(_on_input_gui)
 	vb.add_child(_input)
@@ -43,7 +43,7 @@ func _ready() -> void:
 	add_child(_panel)
 	_fps_label = Label.new()
 	_fps_label.position = Vector2(12, 1040)
-	_fps_label.add_theme_font_size_override("font_size", 18)
+	UITheme.apply_font(_fps_label, 18)
 	_fps_label.visible = false
 	add_child(_fps_label)
 	_print("[color=#A89F92]%s[/color]" % tr("DEBUG_HELP"))

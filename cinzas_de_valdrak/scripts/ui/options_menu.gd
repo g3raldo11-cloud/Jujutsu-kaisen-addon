@@ -12,7 +12,7 @@ func _ready() -> void:
 	build_frame(tr("OPT_TITLE"), Vector2(1180, 820))
 	tabs = TabContainer.new()
 	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	tabs.add_theme_font_size_override("font_size", 20)
+	UITheme.apply_font(tabs, 20)
 	body.add_child(tabs)
 	_build_graphics()
 	_build_camera()
@@ -89,6 +89,14 @@ func _choice(page: VBoxContainer, text: String, key: String, labels: Array, valu
 
 func _build_graphics() -> void:
 	var p := _page(tr("OPT_GRAPHICS"))
+	_choice(p, tr("OPT_STYLE"), "visual_style", [tr("OPT_STYLE_RETRO"), tr("OPT_STYLE_MODERN")], ["retro", "moderno"])
+	_choice(p, tr("OPT_RETRO_LINES"), "retro_lines", [tr("OPT_RETRO_180"), tr("OPT_RETRO_240"), tr("OPT_RETRO_360")], [180, 240, 360])
+	_check(p, tr("OPT_CRT"), "crt")
+	var note := UITheme.label(tr("OPT_STYLE_NOTE"), 19, Mat.TEXT2)
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.custom_minimum_size = Vector2(900, 0)
+	p.add_child(note)
+	p.add_child(HSeparator.new())
 	_choice(p, tr("OPT_QUALITY"), "quality", [tr("OPT_LOW"), tr("OPT_MEDIUM"), tr("OPT_HIGH"), tr("OPT_ULTRA")], [0, 1, 2, 3])
 	_slider(p, tr("OPT_RENDER_SCALE"), "render_scale", 0.5, 1.0, 0.05)
 	_check(p, tr("OPT_VSYNC"), "vsync")

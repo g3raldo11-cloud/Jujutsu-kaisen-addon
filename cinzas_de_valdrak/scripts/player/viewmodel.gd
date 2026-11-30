@@ -96,6 +96,7 @@ func _ready() -> void:
 	_build_model()
 	set_pose_immediate("hidden")
 	get_tree().root.size_changed.connect(_on_resize)
+	Settings.changed.connect(_on_resize)
 	_on_resize()
 
 
@@ -115,6 +116,7 @@ func _build_viewport() -> void:
 	display.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	display.stretch_mode = TextureRect.STRETCH_SCALE
 	display.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	display.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	layer.add_child(display)
 	cam = Camera3D.new()
 	# FOV vertical de 60°: braços e armas com tamanho estável em qualquer proporção de tela.
@@ -148,7 +150,10 @@ func _on_resize() -> void:
 	if viewport == null:
 		return
 	var s := get_tree().root.size
-	viewport.size = Vector2i(maxi(s.x, 64), maxi(s.y, 64))
+	# No estilo retrô os braços também são desenhados em meia resolução.
+	var div := 2 if Settings.is_retro() else 1
+	viewport.size = Vector2i(maxi(s.x / div, 64), maxi(s.y / div, 64))
+	viewport.msaa_3d = Viewport.MSAA_DISABLED if Settings.is_retro() else Viewport.MSAA_2X
 
 
 # ---------------------------------------------------------------- modelo

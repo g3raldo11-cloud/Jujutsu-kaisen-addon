@@ -127,7 +127,10 @@ func _build_model() -> void:
 	hk.box(Transform3D(Basis(), Vector3(0, 0.2, -0.27)), Vector3(0.5, 0.1, 0.14), SKIN_DARK)
 	hk.box(Transform3D(Basis(), Vector3(0, -0.1, -0.2)), Vector3(0.46, 0.18, 0.34), SKIN_DARK)
 	for side in [-1.0, 1.0]:
-		hk.sphere(Transform3D(Basis(), Vector3(0.11 * side, 0.12, -0.31)), 0.04, 3, 6, Color("C23030"), 0.7)
+		if hk.low_poly:
+			hk.box(Transform3D(Basis(), Vector3(0.11 * side, 0.12, -0.31)), Vector3(0.08, 0.055, 0.05), Color("C23030"), 0.7)
+		else:
+			hk.sphere(Transform3D(Basis(), Vector3(0.11 * side, 0.12, -0.31)), 0.04, 3, 6, Color("C23030"), 0.7)
 		hk.cylinder(Transform3D(Basis(), Vector3(0.14 * side, 0.03, -0.33)), 0.035, 0.0, 0.14, 5, Color("D8D0BC"))
 		hk.sphere(Transform3D(Basis.from_scale(Vector3(0.5, 1, 1)), Vector3(0.33 * side, 0.08, 0.0)), 0.09, 3, 6, SKIN_DARK)
 	add_mesh(head, hk)

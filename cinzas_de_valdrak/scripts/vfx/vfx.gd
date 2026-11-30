@@ -21,7 +21,13 @@ static func _box_mesh(size: float) -> BoxMesh:
 	return _mesh_cache[key]
 
 
-static func _sphere_mesh(r: float, rings := 4, segs := 6) -> SphereMesh:
+static func _sphere_mesh(r: float, rings := 4, segs := 6) -> Mesh:
+	if Settings.is_retro():
+		# Retrô: respingos e faíscas viram cubinhos; esferas grandes ficam facetadas.
+		if r < 0.3:
+			return _box_mesh(r * 1.6)
+		rings = maxi(3, int(rings * 0.5))
+		segs = maxi(5, int(segs * 0.5))
 	var key := "sph_%s_%s_%s" % [r, rings, segs]
 	if not _mesh_cache.has(key):
 		var s := SphereMesh.new()
@@ -220,7 +226,11 @@ static func damage_number(pos: Vector3, amount: float, color: Color, big := fals
 	lbl.outline_size = 10
 	lbl.modulate = color
 	lbl.outline_modulate = Color("120E12")
-	lbl.font = load("res://assets/fonts/Alegreya.ttf")
+	lbl.font = UITheme.text_font()
+	if Settings.is_retro():
+		lbl.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		lbl.font_size = 54
+		lbl.outline_size = 12
 	_parent().add_child(lbl)
 	lbl.global_position = pos + Vector3(randf_range(-0.2, 0.2), 0.2, randf_range(-0.2, 0.2))
 	var tw := lbl.create_tween().set_parallel(true)

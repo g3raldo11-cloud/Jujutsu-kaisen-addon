@@ -10,6 +10,19 @@ uniform float speed = 1.0;
 uniform float intensity = 2.2;
 uniform float seed = 0.0;
 
+
+// Estilo retrô (PS1): vértices "tremidos", presos a uma grade de baixa resolução.
+global uniform float retro_snap;
+global uniform float retro_px;
+
+vec4 retro_position(vec4 clip, vec2 viewport) {
+	if (retro_snap > 0.0) {
+		vec2 grid = vec2(retro_snap * viewport.x / max(viewport.y, 1.0), retro_snap) * 0.5;
+		clip.xy = floor(clip.xy / clip.w * grid + 0.5) / grid * clip.w;
+	}
+	return clip;
+}
+
 instance uniform float flame_scale : instance_index(10) = 1.0;
 
 float hash12(vec2 p) {
@@ -32,7 +45,7 @@ void vertex() {
 	vec3 world_center = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
 	vec3 local = VERTEX * flame_scale;
 	vec3 wpos = world_center + cam_right * local.x * length(MODEL_MATRIX[0].xyz) + up * local.y * length(MODEL_MATRIX[1].xyz);
-	POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(wpos, 1.0);
+	POSITION = retro_position(PROJECTION_MATRIX * VIEW_MATRIX * vec4(wpos, 1.0), VIEWPORT_SIZE);
 }
 
 void fragment() {
