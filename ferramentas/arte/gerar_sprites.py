@@ -187,6 +187,8 @@ class Personagem:
     def __init__(self):
         self.pal = dict(COMUM)
         self.pal.update(self.paleta)
+        if "iris_clara" in self.pal and "iris_brilho" not in self.pal:
+            self.pal["iris_brilho"] = tuple(int(c + (255 - c) * .5) for c in self.pal["iris_clara"])
         self.R = {(x, y) for y in range(H) for x in range(W)
                   if any(dentro_elipse(x + .5, y + .5, *e) for e in self.rosto)}
         self.fundo, self.dir, self.esq = {}, {}, {}
@@ -349,6 +351,61 @@ def mao(s, P, pulso, para, larg=4.5, comp=9, polegar=1, dedos=True):
             s.linha([pt(comp * .62, b), pt(comp - .5, b)], "pele_linha")
 
 
+def mao_aberta(s, P, pulso, para, larg=5.5, comp=12):
+    """Mão aberta com a palma pra frente e os dedos separados (aceno, abraço)."""
+    dx, dy = para[0] - pulso[0], para[1] - pulso[1]
+    L = math.hypot(dx, dy) or 1
+    ux, uy = dx / L, dy / L
+    vx, vy = -uy, ux
+    px, py = pulso
+
+    def pt(a, b):
+        return (px + ux * a + vx * b, py + uy * a + vy * b)
+
+    def desenho(t):
+        t.poli([pt(0, -larg * .8), pt(comp * .5, -larg), pt(comp * .5, larg), pt(0, larg * .8)], "pele")
+        for b, extra in ((-larg * .75, -1), (-larg * .25, 1), (larg * .25, 1.5), (larg * .75, 0)):
+            t.capsula(pt(comp * .45, b), pt(comp + extra, b * 1.55), 3, "pele")
+        t.capsula(pt(comp * .1, larg * .9), pt(comp * .45, larg * 2.0), 3, "pele")
+
+    m = mascara(P.pal, desenho)
+    pintar(s, m, "pele", "pele_sombra", desloc=(1, 1), linha="pele_linha")
+
+
+def cupcake(s, P, cx, cy):
+    forma = mascara_poligonos(P.pal, [(cx - 6, cy), (cx + 6, cy), (cx + 4, cy + 8), (cx - 4, cy + 8)])
+    pintar(s, forma, "avental", "avental_sombra", desloc=(2, 0), linha="avental_linha")
+    for x in range(cx - 4, cx + 5, 2):
+        s.linha([(x, cy + 1), (x - (1 if x < cx else -1) * 0, cy + 7)], "avental_sombra")
+    cobertura = mascara(P.pal, lambda t: (t.elipse(cx, cy - 1, 7, 3, "pele"), t.elipse(cx, cy - 4, 5, 3, "pele"),
+                                         t.elipse(cx, cy - 7, 3, 2, "pele")))
+    pintar(s, cobertura, "renda", "roupa_sombra", desloc=(2, 1), linha="roupa_linha")
+    for x, y, c in ((cx - 3, cy - 2, "morango"), (cx + 2, cy - 4, "folha"), (cx - 1, cy - 5, "semente"),
+                    (cx + 4, cy - 1, "semente")):
+        s.p(x, y, c)
+    s.elipse(cx, cy - 10, 2, 2, "morango")
+    s.p(cx - 1, cy - 11, "morango_luz")
+    s.p(cx, cy - 13, "folha")
+
+
+def controle(s, P, cx, cy):
+    corpo = mascara(P.pal, lambda t: (t.retangulo(cx - 13, cy - 5, cx + 13, cy + 3, "pele"),
+                                      t.elipse(cx - 11, cy + 3, 5, 5, "pele"), t.elipse(cx + 11, cy + 3, 5, 5, "pele")))
+    pintar(s, corpo, "fone", "linha", desloc=(0, 2), linha="linha")
+    s.hline(cx - 9, cx - 5, cy - 1, "ciano")
+    s.linha([(cx - 7, cy - 3), (cx - 7, cy + 1)], "ciano")
+    for bx, by in ((cx + 6, cy - 1), (cx + 9, cy - 3), (cx + 9, cy + 1), (cx + 12, cy - 1)):
+        s.p(bx, by, "ciano_luz")
+    s.hline(cx - 2, cx + 2, cy - 3, "roupa_luz")
+
+
+def girassolzinho(s, P, cx, cy, r=4):
+    for a in range(0, 360, 45):
+        s.elipse(cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a)), 2, 2,
+                 "petala" if a < 180 else "petala_sombra")
+    s.elipse(cx, cy, 2, 2, "miolo")
+
+
 # ================================================================= olhos ===
 
 def olho(s, P, cx, lado, abertura=None, desvio=0, desvio_y=0, coracao=False, estrela=False,
@@ -372,12 +429,19 @@ def olho(s, P, cx, lado, abertura=None, desvio=0, desvio_y=0, coracao=False, est
     for x, y in aberto:
         s.p(x, y, "olho_branco")
     ix, iy = cx + desvio, cy + 1 + desvio_y
-    irx = max(2.8, rx * .6) * iris_escala
+    grande = P.estilo == "f"
+    irx = max(2.8, rx * (.72 if grande else .6)) * iris_escala
     iry = (P.abertura * 1.2 + 1) * iris_escala
     for x, y in aberto:
         if dentro_elipse(x + .5, y + .5, ix, iy, irx, iry):
             rel = (y + .5 - (iy - iry)) / (2 * iry)
-            s.p(x, y, "iris_escura" if rel < .42 else ("iris" if rel < .72 else "iris_clara"))
+            if grande:
+                cor = "iris_escura" if rel < .36 else ("iris" if rel < .6 else ("iris_clara" if rel < .84 else "iris_brilho"))
+                if rel > .3 and not dentro_elipse(x + .5, y + .5, ix, iy, irx - 1, iry - 1):
+                    cor = "iris_escura"  # aro da íris
+            else:
+                cor = "iris_escura" if rel < .42 else ("iris" if rel < .72 else "iris_clara")
+            s.p(x, y, cor)
     if coracao:
         forma = [".H.H.", "HHHHH", ".HHH.", "..H.."]
         for dy, lin in enumerate(forma):
@@ -421,7 +485,10 @@ def olho(s, P, cx, lado, abertura=None, desvio=0, desvio_y=0, coracao=False, est
     if not coracao:  # brilhos: sempre em cima à esquerda (a luz vem do mesmo lado nos dois olhos)
         tops = [y for (x, y) in aberto if abs(x - ix) <= 2]
         ti = min(tops) if tops else cy
-        for b in ((ix - 2, ti + 1), (ix - 1, ti + 1), (ix - 2, ti + 2), (ix - 1, ti + 2)):
+        brilhos = [(ix - 2, ti + 1), (ix - 1, ti + 1), (ix - 2, ti + 2), (ix - 1, ti + 2)]
+        if grande:
+            brilhos += [(ix - 2, ti + 3), (ix - 3, ti + 2), (ix + 2, ti + 1), (ix + 2, iy + 2)]
+        for b in brilhos:
             if b in A:
                 s.p(b[0], b[1], "brilho")
         pb = (ix + 1, min(fundo - 1, int(iy + iry * .5)))
@@ -724,9 +791,10 @@ def pintar_cabelo(s, mask, brilho_arco=None, divisorias=(), lado_sombra=125):
             if (x - xa) % 9 in (7, 8):
                 continue
             y = int(round(yc + k * (x - CX) ** 2))
-            if (x, y) in mask and (x, y + 1) in mask:
+            if (x, y) in mask and (x, y + 2) in mask:
                 s.p(x, y, "cabelo_brilho")
-                s.p(x, y + 1, "cabelo_luz")
+                s.p(x, y + 1, "cabelo_brilho" if x % 3 else "cabelo_luz")
+                s.p(x, y + 2, "cabelo_luz")
 
 
 def mascara_poligonos(pal, *poligonos):
@@ -910,8 +978,8 @@ class Mel(Personagem):
     olhos_x = (88, 112)
     olho_y = 45
     olho_rx = 7
-    abertura = 5
-    sobr_y = 35
+    abertura = 6
+    sobr_y = 34
     sobr_grossura = 2
     sobr_meia = 5
     boca_y = 63
@@ -950,6 +1018,8 @@ class Mel(Personagem):
         saia = mascara_poligonos(P.pal, [(74, 172), (126, 172), (134, 210), (142, 262), (58, 262), (66, 210)])
         pintar(s, saia, "saia", "saia_sombra", linha="linha")
         s.hline(60, 140, 259, "saia_sombra")
+        for k in range(-3, 4):  # pregas
+            s.linha([(CX + k * 7, 178), (CX + k * 11, 258)], "saia_sombra")
         blusa = mascara_poligonos(P.pal, tronco)
         blusa = {(x, y) for (x, y) in blusa if y <= 176}
         pintar(s, blusa, "roupa", "roupa_sombra", desloc=(4, 1), linha="roupa_linha")
@@ -981,13 +1051,17 @@ class Mel(Personagem):
         s.p(100, 98, "bandana_sombra")
         # braços: mangas bufantes curtas, mãos juntinhas na frente (pose tímida)
         cores = ("roupa", "roupa_sombra", "roupa_linha")
-        braco(s, P, (68, 104), (60, 158), (96, 196), 10, 8, "curta", cores)
-        braco(s, P, (132, 104), (140, 158), (104, 196), 10, 8, "curta", cores)
-        mao(s, P, (94, 194), (103, 202), larg=4, comp=8, polegar=1)
-        mao(s, P, (106, 194), (97, 202), larg=4, comp=8, polegar=-1)
+        braco(s, P, (132, 104), (142, 152), (116, 172), 10, 8, "curta", cores)
+        cupcake(s, P, 107, 166)
+        mao(s, P, (116, 172), (106, 175), larg=4, comp=8, polegar=1)
+        braco(s, P, (68, 104), (48, 128), (52, 92), 10, 8, "curta", cores)
+        mao_aberta(s, P, (52, 92), (53, 78))
 
     def detalhes_rosto(self, s):
-        for x, y in ((81, 54), (83, 53), (82, 56), (117, 54), (119, 53), (118, 56)):
+        for cx in (82, 118):
+            s.hline(cx - 3, cx + 3, 56, "rubor_luz")
+            s.hline(cx - 2, cx + 2, 57, "rubor_luz")
+        for x, y in ((81, 55), (83, 54), (82, 57), (117, 55), (119, 54), (118, 57)):
             s.p(x, y, "sardas")
         s.p(101, 55, "pele_sombra")
         s.p(100, 56, "pele_sombra")
@@ -1210,7 +1284,7 @@ class Stef(Personagem):
     olhos_x = (89, 111)
     olho_y = 63
     olho_rx = 7
-    abertura = 5
+    abertura = 6
     sobr_y = 53
     sobr_grossura = 2
     sobr_meia = 5
@@ -1270,12 +1344,14 @@ class Stef(Personagem):
         s.hline(92, 108, 160, "ciano_luz")
         # braços nas mangas compridas, mãos escondidas no bolso canguru
         cores = ("roupa", "roupa_sombra", "roupa_linha")
-        braco(s, P, (70, 122), (62, 176), (88, 206), 14, 12, "longa", cores)
-        braco(s, P, (130, 122), (138, 176), (112, 206), 14, 12, "longa", cores)
         bolso = mascara_poligonos(P.pal, [(78, 196), (122, 196), (128, 222), (72, 222)])
         pintar(s, bolso, "roupa", "roupa_sombra", desloc=(4, 1), linha="roupa_linha")
         s.linha([(80, 198), (76, 220)], "roupa_sombra")
         s.linha([(120, 198), (124, 220)], "roupa_sombra")
+        braco(s, P, (70, 122), (44, 158), (64, 192), 14, 12, "longa", cores)
+        braco(s, P, (130, 122), (156, 158), (136, 192), 14, 12, "longa", cores)
+        mao(s, P, (64, 192), (73, 197), larg=4.5, comp=8, polegar=-1)
+        mao(s, P, (136, 192), (127, 197), larg=4.5, comp=8, polegar=1)
 
     def acessorios(self, s):
         s.linha([(84, 108), (92, 114), (108, 114), (116, 108)], "fone", 3)  # fone no pescoço
@@ -1411,6 +1487,8 @@ class Edilaine(Personagem):
         pernas(s, P, 262, afast=9, larg=12)
         saia = mascara_poligonos(P.pal, [(70, 176), (130, 176), (138, 226), (146, 274), (54, 274), (62, 226)])
         pintar(s, saia, "saia", "saia_sombra", linha="linha")
+        for k in (-4, -2, 2, 4):  # dobras da saia rodada
+            s.linha([(CX + k * 6, 180), (CX + k * 11, 272)], "saia_sombra")
         blusa = mascara_poligonos(P.pal, tronco)
         blusa = {(x, y) for (x, y) in blusa if y <= 180}
         pintar(s, blusa, "roupa", "roupa_sombra", desloc=(4, 1), linha="roupa_linha")
@@ -1441,28 +1519,13 @@ class Edilaine(Personagem):
         s.elipse(121, 198, 2, 2, None, "tesoura")
         s.elipse(125, 200, 2, 2, None, "tesoura")
         pintar(s, bolso, "jeans", "jeans_sombra", linha="jeans_linha")
-        # braços (manga curta) segurando o vasinho do girassol
+        # braços abertos: "vem cá, meu amor!" (ela distribui abraço)
         cores = ("roupa", "roupa_sombra", "roupa_linha")
-        braco(s, P, (68, 104), (60, 156), (86, 184), 10, 9, "curta", cores)
-        braco(s, P, (132, 104), (140, 156), (114, 184), 10, 9, "curta", cores)
-        caule = mascara(P.pal, lambda t: t.capsula((100, 172), (100, 138), 3, "pele"))
-        pintar(s, caule, "caule", "caule_sombra")
-        for fx, fy, lado in ((96, 158, -1), (104, 150, 1)):
-            folha = mascara_poligonos(P.pal, [(100, fy + 3), (fx + lado * 8, fy - 2), (fx + lado * 3, fy + 4)])
-            pintar(s, folha, "caule", "caule_sombra", linha="caule_sombra")
-        for a in range(0, 360, 36):
-            px = 100 + 7 * math.cos(math.radians(a))
-            py = 132 + 7 * math.sin(math.radians(a))
-            m = mascara(P.pal, lambda t, px=px, py=py: t.elipse(px, py, 3, 3, "pele"))
-            pintar(s, m, "petala", "petala_sombra", desloc=(1, 1), linha="petala_sombra")
-        s.elipse(100, 132, 4, 4, "miolo")
-        s.p(99, 131, "petala_sombra")
-        vaso = mascara_poligonos(P.pal, [(86, 172), (114, 172), (110, 198), (90, 198)])
-        pintar(s, vaso, "vaso", "vaso_sombra", desloc=(3, 0), linha="vaso_sombra")
-        borda = mascara_poligonos(P.pal, [(84, 170), (116, 170), (116, 176), (84, 176)])
-        pintar(s, borda, "vaso", "vaso_sombra", desloc=(0, 2), linha="vaso_sombra")
-        mao(s, P, (84, 186), (90, 178), larg=4, comp=8, polegar=1)
-        mao(s, P, (116, 186), (110, 178), larg=4, comp=8, polegar=-1)
+        girassolzinho(s, P, 111, 134, 4)
+        braco(s, P, (68, 104), (46, 136), (28, 154), 10, 9, "curta", cores)
+        braco(s, P, (132, 104), (154, 136), (172, 154), 10, 9, "curta", cores)
+        mao_aberta(s, P, (28, 154), (14, 147))
+        mao_aberta(s, P, (172, 154), (186, 147))
 
     def orelhas(self, s):
         for ox, lado in ((77, -1), (123, 1)):
@@ -1474,6 +1537,8 @@ class Edilaine(Personagem):
         s.hline(98, 103, 58, "pele_sombra")
         s.p(100, 55, "pele_luz")
         s.hline(82, 84, 51, "pele_luz")
+        for cx in (82, 118):
+            s.hline(cx - 2, cx + 2, 56, "rubor")
         s.p(93, 63, "pele_sombra")
         s.p(107, 63, "pele_sombra")
 

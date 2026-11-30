@@ -195,7 +195,7 @@ b3nny: Eu sei cozinhar, juro. Miojo conta?
 - **Gosta:** sinceridade, gentileza, morango. **Odeia:** grosseria, quem fura fila.
 - **Arco:** sonha abrir a própria confeitaria, *Sonhos da Mel* (a especialidade é o sonho, o doce), mas tem medo de decepcionar a Dona Cida, que deu a ela o primeiro emprego e a trata como neta. Aprende a acreditar no próprio sonho e a conversar com a Cida olhando no olho.
 - **Segredo:** o *Caderno de Sonhos* (desenhos da loja, receitas da vó e, na rota dela, os bilhetes do B3nny colados nas páginas).
-- **Visual:** cabelo castanho na altura do ombro com franja, bandana rosa de bolinhas com laço, sardinhas, blusa creme de manga bufante com golinha e laço, avental rosa com morango bordado, saia marrom. **Pose:** mãos juntinhas na frente (tímida).
+- **Visual:** cabelo castanho na altura do ombro com franja, bandana rosa de bolinhas com laço, sardinhas, blusa creme de manga bufante com golinha e laço, avental rosa com morango bordado, saia marrom. **Pose:** acenando ("Bom diiia!") com um cupcake de morango na outra mão.
 - **Plaquinha:** rosa-morango `#F06C8F` · **blip:** 1,35 (agudo e rápido)
 - **Expressões:** `neutra`, `feliz`, `corada`, `triste`, `surpresa`, `determinada`
 - **Final:** 1, *Sonho de Padaria* (flag `mel_acreditou_no_sonho`)
@@ -254,7 +254,7 @@ geraldo [apaixonado]: ♪ Sova, sova, coração, que a massa sente a emoção...
 - **Segredo:** toma café preto sem açúcar pra parecer durona, mas odeia. Esconde sachês de açúcar mascavo dentro do gabinete do PC 07.
 - **Arco:** perceber que não precisa diminuir outras mulheres pra ser especial e virar amiga da Mel (que, descobre-se, admira a Stef em segredo).
 - **Regra de escrita:** o jogo satiriza a *atitude* "pick me" com carinho; a graça é a pose desmoronando, nunca humilhar a Stef. Ninguém do elenco faz piada com a altura dela; quando um NPC faz, o jogo trata como errado. Ela mesma pode brincar com isso nos termos dela (ex.: joga de paladina anã no RPG).
-- **Visual:** cabelo preto repicado na altura do queixo com pontas e uma mecha ciano, antena (ahoge), óculos retangulares, olhos violeta, moletom grafite largo com estampa de controle ciano, headset ciano no pescoço, jeans. Adulta, sem traços infantilizados. **Pose:** mãos no bolso do moletom.
+- **Visual:** cabelo preto repicado na altura do queixo com pontas e uma mecha ciano, antena (ahoge), óculos retangulares, olhos violeta, moletom grafite largo com estampa de controle ciano, headset ciano no pescoço, jeans. Adulta, sem traços infantilizados. **Pose:** mãos na cintura, cheia de marra.
 - **Plaquinha:** ciano-neon `#2FC0D8` · **blip:** 1,50 (agudo, "digitado")
 - **Expressões:** `neutra`, `convencida`, `irritada`, `empolgada`, `insegura`, `corada`
 - **Final:** 4, *Player 2* (flag `stef_fez_as_pazes_com_mel`)
@@ -272,7 +272,7 @@ stef [insegura]: ...Você acha que alguém escolheria eu em vez da Mel? Pergunta
 - **Voz:** "Ai, meu amor...", "Senta aqui e me conta tudo", "Senhora tá no céu, meu amor!", gargalhadas ("HAHAHA, ai, ai!").
 - **Gosta:** ser ouvida, gentileza, plantas, forró. **Odeia:** pressa, quem não dá bom-dia.
 - **Arco:** dá amor pra todo mundo, mas não se acha digna de receber. Aprende a aceitar cuidado.
-- **Visual:** pele morena, cabelo cacheado volumoso com risca no meio, girassol no cabelo, argolas douradas, colarzinho dourado, blusa laranja de florzinhas, avental jeans com costura amarela e tesoura de poda no bolso, saia vinho. **Pose:** segurando um vasinho de girassol (o Solzinho).
+- **Visual:** pele morena, cabelo cacheado volumoso com risca no meio, girassol no cabelo, argolas douradas, colarzinho dourado, blusa laranja de florzinhas, avental jeans com costura amarela e tesoura de poda no bolso, saia vinho. **Pose:** braços abertos pro abraço ("vem cá, meu amor!"), com um girassolzinho preso no avental.
 - **Plaquinha:** verde-folha `#6DBF5A` · **blip:** 1,00
 - **Expressões:** `neutra`, `sorriso`, `gargalhada`, `saudosa`, `emocionada`, `brava`
 - **Final:** 5, *Recheio de Amor* (flag `edilaine_aceitou_cuidado`)
@@ -1774,4 +1774,4 @@ Tudo abaixo já está aplicado nesta bíblia; se você vetar algum item, eu ajus
 | Versão | Data | Lote | Mudanças |
 |---|---|---|---|
 | 1.0 | 30/11/2026 | Fase 1 | Bíblia inicial: mundo, elenco, sistemas, flags, formato `.dlg`, cronograma dos 21 dias, rotas, escolhas ★, finais, plano de falas, testes e assets |
-| 1.1 | 30/11/2026 | Fase 2 (arte) | Visual final dos 5 pretendentes (roupas e poses), Geraldo baseado na foto de referência, sprites 200×320, fonte Pixel Operator instalada (sem ♥ ♪ ★ ª º: o motor troca ♥ ♪ ★ por ícones) |
+| 1.1 | 30/11/2026 | Fase 2 (arte) | Visual final dos 5 pretendentes (roupas e poses; olhos e poses no estilo das referências de VN anime enviadas pelo usuário, sem copiar personagens de outro jogo), Geraldo baseado na foto de referência, sprites 200×320, fonte Pixel Operator instalada (sem ♥ ♪ ★ ª º: o motor troca ♥ ♪ ★ por ícones) |
