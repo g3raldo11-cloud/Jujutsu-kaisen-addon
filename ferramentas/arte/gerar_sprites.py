@@ -182,6 +182,9 @@ class Personagem:
     boca_meia = 3
     gota_pos = (128, 22)
     veia_pos = (120, 18)
+    ginga = 0               # deslocamento do quadril (px) pra pose com peso numa perna
+    ginga_ini = 112
+    ginga_fim = 206
     emocoes = {}
 
     def __init__(self):
@@ -222,6 +225,9 @@ class Personagem:
     def sobre_olhos(self, s, receita):
         pass
 
+    def frente(self, s, receita):
+        """Coisas na frente do rosto (mão ajeitando os óculos etc.)."""
+
     # --- montagem ---
     def pintar_rosto(self, s):
         for (x, y) in self.R:
@@ -246,8 +252,12 @@ class Personagem:
     def base(self):
         s = Sprite(self.pal)
         self.atras(s)
-        self.pescoco(s)
-        self.corpo(s)
+        corpo = Sprite(self.pal)
+        self.pescoco(corpo)
+        self.corpo(corpo)
+        if self.ginga:
+            corpo = gingar(corpo, self.ginga, self.ginga_ini, self.ginga_fim)
+        s.img.alpha_composite(corpo.img)
         self.orelhas(s)
         self.pintar_rosto(s)
         self.detalhes_rosto(s)
@@ -278,7 +288,19 @@ class Personagem:
         for extra in r.get("extras", []):
             EXTRAS[extra](s, self)
         self.sobre_olhos(s, r)
+        self.frente(s, r)
         return contorno(s, self)
+
+
+def gingar(s, amp, y0, y1):
+    """Desloca cada linha horizontalmente (suave) a partir de y0: quadril pro lado, pose com peso numa perna."""
+    novo = Sprite(s.pal, s.w, s.h)
+    for y in range(s.h):
+        t = min(1.0, max(0.0, (y - y0) / (y1 - y0)))
+        off = int(round(amp * t * t * (3 - 2 * t)))
+        linha = s.img.crop((0, y, s.w, y + 1))
+        novo.img.paste(linha, (off, y))
+    return novo
 
 
 def contorno(s, P):
@@ -801,10 +823,16 @@ def mascara_poligonos(pal, *poligonos):
     return mascara(pal, lambda t: [t.poli(p, "pele") for p in poligonos])
 
 
-def pernas(s, P, topo_y, afast=9, larg=13, cor="pele", sombra="pele_sombra", linha="pele_linha"):
-    for lado in (-1, 1):
-        m = mascara(P.pal, lambda t, lado=lado: t.capsula((CX + lado * afast, topo_y),
-                                                          (CX + lado * (afast - 1), H + 10), larg, "pele"))
+def pernas(s, P, topo_y, afast=9, larg=11, cor="pele", sombra="pele_sombra", linha="pele_linha", livre=0, dobra=5):
+    for lado in sorted((-1, 1), key=lambda l: l == livre):
+        quadril = (CX + lado * afast, topo_y)
+        if lado == livre:
+            joelho = (CX + lado * (afast - dobra), 292)
+            pe = (CX + lado * (afast - dobra + 3), H + 10)
+            m = mascara(P.pal, lambda t, q=quadril, j=joelho, p=pe: (t.capsula(q, j, larg, "pele"),
+                                                                    t.capsula(j, p, larg - 1, "pele")))
+        else:
+            m = mascara(P.pal, lambda t, q=quadril: t.capsula(q, (q[0] - lado, H + 10), larg, "pele"))
         pintar(s, m, cor, sombra, linha=linha)
 
 
@@ -986,6 +1014,7 @@ class Mel(Personagem):
     boca_meia = 3
     gota_pos = (130, 26)
     veia_pos = (122, 20)
+    ginga = 5
     emocoes = {
         "neutra": {"sobr": "neutra", "olho": {}, "boca": "neutra"},
         "feliz": {"sobr": "alta", "olho": "feliz", "boca": "sorriso_aberto", "extras": ["rubor"]},
@@ -1014,7 +1043,7 @@ class Mel(Personagem):
         P = self
         tronco = tronco_poligono([(88, 9), (91, 13), (94, 23), (98, 31), (103, 34), (110, 34), (120, 31),
                                   (132, 31), (146, 28), (168, 24), (190, 29), (212, 35), (250, 35), (320, 33)])
-        pernas(s, P, 240)
+        pernas(s, P, 240, livre=-1)
         saia = mascara_poligonos(P.pal, [(74, 172), (126, 172), (134, 210), (142, 262), (58, 262), (66, 210)])
         pintar(s, saia, "saia", "saia_sombra", linha="linha")
         s.hline(60, 140, 259, "saia_sombra")
@@ -1138,6 +1167,7 @@ class Cida(Personagem):
     boca_meia = 4
     gota_pos = (132, 26)
     veia_pos = (124, 18)
+    ginga = 2
     emocoes = {
         "neutra": {"sobr": "neutra", "olho": {}, "boca": "seria"},
         "brava": {"sobr": "brava", "olho": {"abertura": 3}, "boca": "brava", "extras": ["veia"]},
@@ -1160,7 +1190,7 @@ class Cida(Personagem):
         P = self
         tronco = tronco_poligono([(92, 10), (95, 16), (98, 27), (102, 35), (107, 38), (116, 37), (130, 38),
                                   (148, 38), (170, 37), (192, 39), (214, 41), (250, 41), (320, 39)])
-        pernas(s, P, 280, afast=8, larg=12, cor="meia", sombra="meia_sombra", linha="saia_sombra")
+        pernas(s, P, 280, afast=8, larg=12, cor="meia", sombra="meia_sombra", linha="saia_sombra", livre=1, dobra=3)
         saia = mascara_poligonos(P.pal, [(66, 196), (134, 196), (142, 250), (148, 300), (52, 300), (58, 250)])
         pintar(s, saia, "saia", "saia_sombra", linha="linha")
         blusa = mascara_poligonos(P.pal, tronco)
@@ -1292,6 +1322,8 @@ class Stef(Personagem):
     boca_meia = 3
     gota_pos = (126, 42)
     veia_pos = (120, 36)
+    ginga = -5
+    ginga_ini = 140
     emocoes = {
         "neutra": {"sobr": "neutra", "olho": {"palpebra": 1}, "boca": "seria"},
         "convencida": {"sobr": ("alta", "brava"), "olho": {"palpebra": 2}, "boca": "smirk"},
@@ -1349,9 +1381,7 @@ class Stef(Personagem):
         s.linha([(80, 198), (76, 220)], "roupa_sombra")
         s.linha([(120, 198), (124, 220)], "roupa_sombra")
         braco(s, P, (70, 122), (44, 158), (64, 192), 14, 12, "longa", cores)
-        braco(s, P, (130, 122), (156, 158), (136, 192), 14, 12, "longa", cores)
         mao(s, P, (64, 192), (73, 197), larg=4.5, comp=8, polegar=-1)
-        mao(s, P, (136, 192), (127, 197), larg=4.5, comp=8, polegar=1)
 
     def acessorios(self, s):
         s.linha([(84, 108), (92, 114), (108, 114), (116, 108)], "fone", 3)  # fone no pescoço
@@ -1383,6 +1413,15 @@ class Stef(Personagem):
                 s.p(x, y, "ciano")
         s.linha([(99, 32), (100, 27), (102, 23), (105, 21), (108, 22)], "cabelo", 2)  # antena (ahoge)
         return mask
+
+    def frente(self, s, r):
+        # braço levantado: ajeitando os óculos pela haste (gesto de nerd)
+        cores = ("roupa", "roupa_sombra", "roupa_linha")
+        braco(s, self, (130, 122), (152, 150), (132, 86), 14, 12, "longa", cores)
+        m = mascara(self.pal, lambda t: (t.elipse(130, 80, 5, 6, "pele"),
+                                         t.capsula((128, 75), (122, 63), 3, "pele")))
+        pintar(s, m, "pele", "pele_sombra", desloc=(1, 1), linha="pele_linha")
+        s.linha([(131, 79), (135, 81)], "pele_linha")
 
     def sobre_olhos(self, s, r):
         y0, y1 = self.olho_y - 6, self.olho_y + 7
@@ -1447,6 +1486,7 @@ class Edilaine(Personagem):
     boca_meia = 4
     gota_pos = (138, 22)
     veia_pos = (128, 14)
+    ginga = -4
     emocoes = {
         "neutra": {"sobr": "neutra", "olho": {}, "boca": "sorriso"},
         "sorriso": {"sobr": "suave", "olho": "feliz", "boca": "sorriso_aberto", "extras": ["rubor"]},
@@ -1484,7 +1524,7 @@ class Edilaine(Personagem):
         P = self
         tronco = tronco_poligono([(88, 9), (91, 13), (94, 23), (98, 32), (103, 35), (110, 35), (122, 33),
                                   (136, 33), (166, 28), (188, 33), (210, 38), (250, 38), (320, 35)])
-        pernas(s, P, 262, afast=9, larg=12)
+        pernas(s, P, 262, afast=9, larg=11, livre=1)
         saia = mascara_poligonos(P.pal, [(70, 176), (130, 176), (138, 226), (146, 274), (54, 274), (62, 226)])
         pintar(s, saia, "saia", "saia_sombra", linha="linha")
         for k in (-4, -2, 2, 4):  # dobras da saia rodada

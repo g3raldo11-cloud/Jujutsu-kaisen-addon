@@ -254,7 +254,7 @@ geraldo [apaixonado]: ♪ Sova, sova, coração, que a massa sente a emoção...
 - **Segredo:** toma café preto sem açúcar pra parecer durona, mas odeia. Esconde sachês de açúcar mascavo dentro do gabinete do PC 07.
 - **Arco:** perceber que não precisa diminuir outras mulheres pra ser especial e virar amiga da Mel (que, descobre-se, admira a Stef em segredo).
 - **Regra de escrita:** o jogo satiriza a *atitude* "pick me" com carinho; a graça é a pose desmoronando, nunca humilhar a Stef. Ninguém do elenco faz piada com a altura dela; quando um NPC faz, o jogo trata como errado. Ela mesma pode brincar com isso nos termos dela (ex.: joga de paladina anã no RPG).
-- **Visual:** cabelo preto repicado na altura do queixo com pontas e uma mecha ciano, antena (ahoge), óculos retangulares, olhos violeta, moletom grafite largo com estampa de controle ciano, headset ciano no pescoço, jeans. Adulta, sem traços infantilizados. **Pose:** mãos na cintura, cheia de marra.
+- **Visual:** cabelo preto repicado na altura do queixo com pontas e uma mecha ciano, antena (ahoge), óculos retangulares, olhos violeta, moletom grafite largo com estampa de controle ciano, headset ciano no pescoço, jeans. Adulta, sem traços infantilizados. **Pose:** uma mão na cintura e a outra ajeitando os óculos pela haste.
 - **Plaquinha:** ciano-neon `#2FC0D8` · **blip:** 1,50 (agudo, "digitado")
 - **Expressões:** `neutra`, `convencida`, `irritada`, `empolgada`, `insegura`, `corada`
 - **Final:** 4, *Player 2* (flag `stef_fez_as_pazes_com_mel`)
