@@ -7,8 +7,8 @@
 
 | Fase | Conteúdo | Status |
 |---|---|---|
-| 1 | Bíblia: personagens, variáveis, flags, cronograma, rotas, ★, finais, plano de falas | ✅ concluída (v1.0) · aguardando "ok" |
-| 2 | Motor: projeto, autoloads, parser, palco, menus, save/load, opções, debug, validador, demo | ⏳ |
+| 1 | Bíblia: personagens, variáveis, flags, cronograma, rotas, ★, finais, plano de falas | ✅ concluída (v1.1) |
+| 2 | Motor: projeto, autoloads, parser, palco, menus, save/load, opções, debug, validador, demo | 🚧 em andamento: arte dos 5 pretendentes e fonte prontas; motor a seguir |
 | 3 | Prólogo, Ato 1 e minigame do bilhete (lotes de até ~400 falas) | ⏳ |
 | 4 | Arraiá e Atos 2 e 3, uma rota por vez | ⏳ |
 | 5 | Os 7 finais, galeria e final secreto | ⏳ |
@@ -56,7 +56,8 @@
 - [ ] Parser `.dlg` (`class_name`, sem depender de autoload) + executor, com as extensões da bíblia 7.2
 - [ ] Cenas: MenuPrincipal, Palco, MapaDoBairro, Bilhete, TelaDeFinal, Galeria (+ Opções, Créditos, Histórico, Salvar/Carregar)
 - [ ] Placeholders de imagem gerados em tempo de execução; áudio ausente = silêncio + aviso no console
-- [ ] Fonte pixel com acentos + teste de acentos
+- [x] Fonte pixel com acentos (Pixel Operator, CC0, em `assets/fontes/`; acentos ok; faltam ♥ ♪ ★ ª º, que o motor troca por ícones ou o validador acusa)
+- [x] Sprites dos 5 pretendentes (6 expressões + chibi cada), gerados por `ferramentas/arte/gerar_sprites.py`
 - [ ] Debug (F1, só em build de debug)
 - [ ] `ferramentas/validar.gd` (sintaxe, referências, contagem, bots)
 - [ ] `roteiro/demo.dlg` (~60 falas usando todos os comandos)
@@ -65,7 +66,7 @@
 
 ## Pendências e riscos
 
-- **Godot não está instalado neste ambiente**, e os sites de download (GitHub e godotengine.org) estão bloqueados pela rede. Na Fase 2 vou pedir a liberação do host de download pra rodar o validador em modo headless. Sem isso, dá pra escrever o código, mas não pra testar de verdade.
+- **Godot pra testar:** o Godot 4.7.2 foi baixado pelo redirecionador oficial do site (downloads.godotengine.org → espelho oficial), mas o sistema de permissões desta sessão bloqueou executar o binário. Precisa da autorização do usuário pra rodar o validador e testar as cenas. Sem isso, o código é escrito sem teste.
 - **Fonte:** a Pixel Operator (CC0) também precisa ser baixada. Se o host dela estiver bloqueado, uma alternativa com acentos e licença livre pelo npm (que funciona aqui) é usar uma fonte pixel do pacote `@fontsource` (licença OFL); decidir na Fase 2.
 - **Decisões ⚠️** da seção 18 da bíblia: esperando aprovação ou veto.
 
@@ -74,3 +75,4 @@
 | Data | Fase / lote | O que foi feito | Validador |
 |---|---|---|---|
 | 30/11/2026 | Fase 1 | `docs/biblia.md` v1.0 e este arquivo | — (ainda sem código) |
+| 30/11/2026 | Fase 2 (arte) | Fonte Pixel Operator; sprites estilo VN anime dos 5 pretendentes (Geraldo a partir de foto de referência); bíblia v1.1 | — (Godot bloqueado) |

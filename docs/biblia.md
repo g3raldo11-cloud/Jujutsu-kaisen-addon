@@ -195,7 +195,7 @@ b3nny: Eu sei cozinhar, juro. Miojo conta?
 - **Gosta:** sinceridade, gentileza, morango. **Odeia:** grosseria, quem fura fila.
 - **Arco:** sonha abrir a própria confeitaria, *Sonhos da Mel* (a especialidade é o sonho, o doce), mas tem medo de decepcionar a Dona Cida, que deu a ela o primeiro emprego e a trata como neta. Aprende a acreditar no próprio sonho e a conversar com a Cida olhando no olho.
 - **Segredo:** o *Caderno de Sonhos* (desenhos da loja, receitas da vó e, na rota dela, os bilhetes do B3nny colados nas páginas).
-- **Visual:** avental rosa, touca de padaria, franja, sardinhas, bochechas que ficam vermelhas.
+- **Visual:** cabelo castanho na altura do ombro com franja, bandana rosa de bolinhas com laço, sardinhas, blusa creme de manga bufante com golinha e laço, avental rosa com morango bordado, saia marrom. **Pose:** mãos juntinhas na frente (tímida).
 - **Plaquinha:** rosa-morango `#F06C8F` · **blip:** 1,35 (agudo e rápido)
 - **Expressões:** `neutra`, `feliz`, `corada`, `triste`, `surpresa`, `determinada`
 - **Final:** 1, *Sonho de Padaria* (flag `mel_acreditou_no_sonho`)
@@ -215,7 +215,7 @@ mel [determinada]: Um dia vai ter uma plaquinha rosa escrito "Sonhos da Mel". Um
 - **Mecânica exclusiva:** o Ciúmetro (5.3).
 - **Arco:** aprender que amor não é posse. Na rota dela, divide a Teimosa com o bairro inteiro.
 - **Tom do romance:** carinho, novela no sofá, baile, mãos dadas, beijo na testa no final. A graça vem da personalidade dela (dramática, novelesca, mandona), **nunca de piada sobre idade**.
-- **Visual:** avental florido, óculos na correntinha, cabelo curto com rinsagem lilás, rolo de macarrão no bolso do avental.
+- **Visual:** cabelo curto de permanente com rinsagem lilás, óculos redondos com correntinha, brinco de pérola, bochechas rosadas, blusa lilás de gola branca pontuda, avental florido, rolo de macarrão no bolso do avental. **Pose:** braços cruzados (de olho em tudo).
 - **Plaquinha:** lilás `#9B6BC2` · **blip:** 0,85
 - **Expressões:** `neutra`, `brava`, `ciumenta` (olhar de canto), `rindo`, `emocionada`, `desconfiada`
 - **Final:** 2, *Massa Madre* (flag `cida_aprendeu_a_confiar` e ciúme < 50)
@@ -234,7 +234,7 @@ cida [emocionada]: No meu tempo... no meu tempo eu tinha com quem dançar.
 - **Gosta:** humor, gestos românticos, karaokê, pão de queijo (receita da mãe, Dona Nice, com o queijo da Tia Nena). **Odeia:** frieza, deboche com o sentimento dos outros.
 - **Arco:** namorou dois anos escondido com o Renan, que tinha vergonha de assumir. Quer ser escolhido de verdade, em público.
 - **Regra de escrita:** o humor dele vem da personalidade, nunca de piada sobre ser gay. A família apoia (Dona Nice é a fã número 1). O conflito da rota não é "sair do armário": é o medo de ser escondido de novo.
-- **Visual:** dólmã branco sujo de farinha, lenço na cabeça, barba bem aparada, braços fortes de quem sova massa.
+- **Visual (desenhado a partir de uma foto de referência enviada pelo usuário):** rosto redondo e largo, cabelo preto curto com volume em cima, sobrancelhas grossas, olhar meio caído, barba rala; dólmã branco transpassado com as mangas dobradas, lenço laranja no pescoço, calça escura. **Pose:** segurando uma assadeira de pão de queijo.
 - **Plaquinha:** laranja-forno `#F0973C` · **blip:** 0,75 (grave e caloroso)
 - **Expressões:** `neutro`, `gargalhada`, `apaixonado`, `choro` (choro de novela), `envergonhado`, `serio`
 - **Final:** 3, *Fermento no Coração* (flag `assumiu_em_publico`)
@@ -254,7 +254,7 @@ geraldo [apaixonado]: ♪ Sova, sova, coração, que a massa sente a emoção...
 - **Segredo:** toma café preto sem açúcar pra parecer durona, mas odeia. Esconde sachês de açúcar mascavo dentro do gabinete do PC 07.
 - **Arco:** perceber que não precisa diminuir outras mulheres pra ser especial e virar amiga da Mel (que, descobre-se, admira a Stef em segredo).
 - **Regra de escrita:** o jogo satiriza a *atitude* "pick me" com carinho; a graça é a pose desmoronando, nunca humilhar a Stef. Ninguém do elenco faz piada com a altura dela; quando um NPC faz, o jogo trata como errado. Ela mesma pode brincar com isso nos termos dela (ex.: joga de paladina anã no RPG).
-- **Visual:** moletom enorme de uma banda inventada, headset no pescoço, óculos, tênis de cano alto. Adulta, sem traços infantilizados.
+- **Visual:** cabelo preto repicado na altura do queixo com pontas e uma mecha ciano, antena (ahoge), óculos retangulares, olhos violeta, moletom grafite largo com estampa de controle ciano, headset ciano no pescoço, jeans. Adulta, sem traços infantilizados. **Pose:** mãos no bolso do moletom.
 - **Plaquinha:** ciano-neon `#2FC0D8` · **blip:** 1,50 (agudo, "digitado")
 - **Expressões:** `neutra`, `convencida`, `irritada`, `empolgada`, `insegura`, `corada`
 - **Final:** 4, *Player 2* (flag `stef_fez_as_pazes_com_mel`)
@@ -272,7 +272,7 @@ stef [insegura]: ...Você acha que alguém escolheria eu em vez da Mel? Pergunta
 - **Voz:** "Ai, meu amor...", "Senta aqui e me conta tudo", "Senhora tá no céu, meu amor!", gargalhadas ("HAHAHA, ai, ai!").
 - **Gosta:** ser ouvida, gentileza, plantas, forró. **Odeia:** pressa, quem não dá bom-dia.
 - **Arco:** dá amor pra todo mundo, mas não se acha digna de receber. Aprende a aceitar cuidado.
-- **Visual:** avental jeans com tesoura de poda no bolso, flor no cabelo, brincos grandes, unhas coloridas.
+- **Visual:** pele morena, cabelo cacheado volumoso com risca no meio, girassol no cabelo, argolas douradas, colarzinho dourado, blusa laranja de florzinhas, avental jeans com costura amarela e tesoura de poda no bolso, saia vinho. **Pose:** segurando um vasinho de girassol (o Solzinho).
 - **Plaquinha:** verde-folha `#6DBF5A` · **blip:** 1,00
 - **Expressões:** `neutra`, `sorriso`, `gargalhada`, `saudosa`, `emocionada`, `brava`
 - **Final:** 5, *Recheio de Amor* (flag `edilaine_aceitou_cuidado`)
@@ -1715,7 +1715,7 @@ Não depende de autoloads: usa o parser como `class_name` e um executor "sem pal
 
 A descrição visual de cada item (pra artista ou gerador de imagens) fica em `docs/lista_de_assets.md` (Fase 2). Asset que não existe vira placeholder (imagem) ou silêncio + aviso no console (áudio).
 
-**Sprites de meio corpo** (~240 px de altura) · `assets/personagens/<id>/<id>_<emocao>.png`
+**Sprites** (200×320, da cabeça à coxa, proporção de anime; a caixa de texto cobre a parte de baixo, como nas VNs) · `assets/personagens/<id>/<id>_<emocao>.png` · gerados por `ferramentas/arte/gerar_sprites.py` (estilo VN anime semi-realista: lineart colorido, sombra chapada, olhos de anime com brilho)
 
 | id | Expressões |
 |---|---|
@@ -1765,6 +1765,7 @@ Tudo abaixo já está aplicado nesta bíblia; se você vetar algum item, eu ajus
 | 8 | Final 6 com duas CGs (`final_6` e `final_6_flagra`) | 14.2 |
 | 9 | B3nny sem sprite (ponto de vista do jogador) | 4.1 |
 | 10 | Revelações de arco: o rolo de macarrão foi presente do Arlindo; a Stef odeia café sem açúcar; a Mel admira a Stef em segredo | 3.3, 4 |
+| 11 | Sprites com 200×320 px (cabeça à coxa) em vez de ~240 px, pra ter proporção de visual novel anime (pedido do usuário na Fase 2) | 17 |
 
 ---
 
@@ -1773,3 +1774,4 @@ Tudo abaixo já está aplicado nesta bíblia; se você vetar algum item, eu ajus
 | Versão | Data | Lote | Mudanças |
 |---|---|---|---|
 | 1.0 | 30/11/2026 | Fase 1 | Bíblia inicial: mundo, elenco, sistemas, flags, formato `.dlg`, cronograma dos 21 dias, rotas, escolhas ★, finais, plano de falas, testes e assets |
+| 1.1 | 30/11/2026 | Fase 2 (arte) | Visual final dos 5 pretendentes (roupas e poses), Geraldo baseado na foto de referência, sprites 200×320, fonte Pixel Operator instalada (sem ♥ ♪ ★ ª º: o motor troca ♥ ♪ ★ por ícones) |
