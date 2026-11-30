@@ -3,7 +3,7 @@
 > **Fonte da verdade do projeto.** Personagens, variáveis, flags, nós, cronologia e plano de falas.
 > Se o roteiro (`.dlg`) contradizer esta bíblia, um dos dois está errado: corrija e registre no histórico (seção 19).
 >
-> Versão **1.3** · Fase 2 (motor e arte) · Retomada de sessão: ler `docs/progresso.md` e este arquivo.
+> Versão **1.4** · Fase 2 (motor e arte) · Retomada de sessão: ler `docs/progresso.md` e este arquivo.
 
 Legenda de status: ✅ escrito · 📝 planejado · ⚠️ decisão pendente de aprovação.
 
@@ -1731,7 +1731,7 @@ As poses de meio corpo vêm das **folhas de 8 poses** do dono do projeto (`arte_
 
 Total: 30 sprites de pretendentes + 14 de NPCs + 5 chibis.
 
-**Fundos** · `assets/fundos/<local>_<hora>.png` · a lista completa está na seção 3.1 (33 fundos, contando `preto` e `branco`, que o motor pode gerar sozinho).
+**Fundos** · `assets/fundos/<local>_<hora>.png` · a lista completa está na seção 3.1 (33 fundos, contando `preto` e `branco`, que o motor pode gerar sozinho). Padaria, rua, Pixel Point, Flores da Edi e kitnet (12 versões de hora) e o mapa do bairro já existem, desenhados em pixel art por `ferramentas/arte/gerar_cenarios.py`.
 
 **CGs** · `assets/cgs/`: `final_1.png` … `final_5.png`, `final_6.png` (sozinho), `final_6_flagra.png`, `final_7.png` (8 imagens, 640×360).
 
@@ -1778,5 +1778,6 @@ Tudo abaixo já está aplicado nesta bíblia; se você vetar algum item, eu ajus
 |---|---|---|---|
 | 1.0 | 30/11/2026 | Fase 1 | Bíblia inicial: mundo, elenco, sistemas, flags, formato `.dlg`, cronograma dos 21 dias, rotas, escolhas ★, finais, plano de falas, testes e assets |
 | 1.1 | 30/11/2026 | Fase 2 (arte) | Visual final dos 5 pretendentes (roupas e poses; olhos e poses no estilo das referências de VN anime enviadas pelo usuário, sem copiar personagens de outro jogo), Geraldo baseado na foto de referência, sprites 200×320, fonte Pixel Operator instalada (sem ♥ ♪ ★ ª º: o motor troca ♥ ♪ ★ por ícones) |
+| 1.4 | 30/11/2026 | Fase 2 (cenários) | Primeiros fundos em pixel art (padaria, rua, Pixel Point, Flores da Edi, kitnet; manhã/tarde/noite) e o mapa do bairro visto de cima |
 | 1.3 | 30/11/2026 | Fase 2 (poses) | Folhas de 8 poses dos 5 pretendentes viraram sprites (53 expressões no total); Geraldo passa a usar a camiseta preta da folha |
 | 1.2 | 30/11/2026 | Fase 2 (motor) | Sprites trocados pela arte do dono do projeto (240×360, 6 expressões pintadas sobre o rosto original, chibi em medalhinha); visual da seção 4 atualizado; `@mostrar` com entrada `desliza` e `close` liberado; `@mapa`/`@reacao` com prefixo; `@final 0 demo`; decisão 12 |

@@ -63,10 +63,21 @@ Mesmo formato dos pretendentes (240×360, pés fora da tela).
 | `zepalha` | o espantalho do Arraiá, chapéu de palha e camisa xadrez | neutro |
 | `jessica` | Jéssica, 25, filha da Edilaine, numa moldura de videochamada | video |
 
-## Fundos ⏳
+## Fundos (12 ✅, o resto ⏳)
 
 `assets/fundos/<local>_<hora>.png` · **640×360** · sem arte, o jogo pinta um degradê na cor do lugar
 (mais escuro de noite). `preto` e `branco` o motor gera sozinho.
+
+Os prontos são desenhados por código em pixel art por `ferramentas/arte/gerar_cenarios.py`
+(cada lugar uma vez; a hora muda a vista das janelas, acende as lâmpadas e pinta a luz):
+
+```bash
+python3 ferramentas/arte/gerar_cenarios.py
+```
+
+Prontos: `padaria_manha`, `padaria_tarde`, `padaria_noite`, `rua_manha`, `rua_tarde`, `rua_noite`,
+`lanhouse_tarde`, `lanhouse_noite`, `floricultura_manha`, `floricultura_tarde`, `casa_b3nny_manha`,
+`casa_b3nny_noite`. Os outros da tabela abaixo continuam provisórios.
 
 | Fundo | Descrição |
 |---|---|
@@ -149,7 +160,7 @@ Mesmo formato dos pretendentes (240×360, pés fora da tela).
 | Arquivo | Status | Descrição |
 |---|---|---|
 | `assets/ui/icones/coracao.png`, `nota.png`, `estrela.png` | ✅ | ícones 8×8 que trocam ♥ ♪ ★ no texto (a fonte não tem esses símbolos) |
-| `assets/ui/mapa_bairro.png` | ⏳ | mapa do bairro 640×360 visto de cima: padaria (balcão, caixa e cozinha), floricultura ao lado, praça, Pixel Point do outro lado da praça. Sem arte, o jogo desenha um mapa simples |
+| `assets/ui/mapa_bairro.png` | ✅ | mapa do bairro 640×360 visto de cima (gerado por `gerar_cenarios.py`): padaria (balcão, caixa e cozinha), floricultura ao lado, praça com coreto, Pixel Point do outro lado da praça, casas e a kitnet do B3nny. Os botões do mapa ficam em cima dos prédios |
 | `assets/ui/ciumetro.png` | ➖ | rolo de macarrão em 4 estados (frio, morno, quente, pegando fogo); hoje é desenhado por código |
 | `assets/ui/papel_bilhete.png` | ➖ | papelzinho do bilhete; hoje é um painel creme |
 | ícones dos 5 ingredientes, moldura da Galeria, logo | ➖ | hoje são texto e painéis |

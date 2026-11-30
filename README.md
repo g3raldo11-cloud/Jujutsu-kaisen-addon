@@ -83,7 +83,18 @@ expressões por cima do rosto original (precisa de Python 3 com Pillow e NumPy):
 python3 ferramentas/arte/converter_personagens.py
 ```
 
-Detalhes e a lista do que ainda falta (fundos, CGs, música, efeitos) em
+As poses de meio corpo vêm das folhas de 8 poses em `arte_fonte/poses/` (o mesmo comando converte).
+
+### Cenários
+
+Os fundos (padaria, rua, lan house, floricultura e kitnet, em várias horas do dia) e o mapa do
+bairro são desenhados em pixel art por código:
+
+```bash
+python3 ferramentas/arte/gerar_cenarios.py
+```
+
+Detalhes e a lista do que ainda falta (outros fundos, CGs, música, efeitos) em
 [`docs/lista_de_assets.md`](docs/lista_de_assets.md).
 
 ### Escrevendo o roteiro
