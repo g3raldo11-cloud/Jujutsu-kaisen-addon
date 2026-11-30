@@ -3,7 +3,7 @@
 > **Fonte da verdade do projeto.** Personagens, variáveis, flags, nós, cronologia e plano de falas.
 > Se o roteiro (`.dlg`) contradizer esta bíblia, um dos dois está errado: corrija e registre no histórico (seção 19).
 >
-> Versão **1.2** · Fase 2 (motor e arte) · Retomada de sessão: ler `docs/progresso.md` e este arquivo.
+> Versão **1.3** · Fase 2 (motor e arte) · Retomada de sessão: ler `docs/progresso.md` e este arquivo.
 
 Legenda de status: ✅ escrito · 📝 planejado · ⚠️ decisão pendente de aprovação.
 
@@ -234,7 +234,7 @@ cida [emocionada]: No meu tempo... no meu tempo eu tinha com quem dançar.
 - **Gosta:** humor, gestos românticos, karaokê, pão de queijo (receita da mãe, Dona Nice, com o queijo da Tia Nena). **Odeia:** frieza, deboche com o sentimento dos outros.
 - **Arco:** namorou dois anos escondido com o Renan, que tinha vergonha de assumir. Quer ser escolhido de verdade, em público.
 - **Regra de escrita:** o humor dele vem da personalidade, nunca de piada sobre ser gay. A família apoia (Dona Nice é a fã número 1). O conflito da rota não é "sair do armário": é o medo de ser escondido de novo.
-- **Visual (arte do dono do projeto, a partir de uma foto de referência):** pele morena, rosto redondo, cabelo preto curto com volume em cima, sobrancelhas grossas; suéter escuro de gola V com as mangas dobradas por cima de uma camisa branca de gola (o dólmã fica na cozinha), calça escura larga, tênis branco. **Pose:** braços cruzados com cara de bravo, que desmancha na primeira gargalhada.
+- **Visual (arte do dono do projeto, a partir de uma foto de referência):** pele morena, rosto redondo, cabelo preto curto com volume em cima, sobrancelhas grossas, barbinha rala no queixo; camiseta preta lisa e calça escura (o dólmã fica na cozinha). **Pose:** braços cruzados com cara de bravo, que desmancha na primeira gargalhada.
 - **Plaquinha:** laranja-forno `#F0973C` · **blip:** 0,75 (grave e caloroso)
 - **Expressões:** `neutro`, `gargalhada`, `apaixonado`, `choro` (choro de novela), `envergonhado`, `serio`
 - **Final:** 3, *Fermento no Coração* (flag `assumiu_em_publico`)
@@ -1719,11 +1719,13 @@ A descrição visual de cada item (pra artista ou gerador de imagens) fica em `d
 
 | id | Expressões |
 |---|---|
-| `mel` | neutra, feliz, corada, triste, surpresa, determinada |
-| `cida` | neutra, brava, ciumenta, rindo, emocionada, desconfiada |
-| `geraldo` | neutro, gargalhada, apaixonado, choro, envergonhado, serio |
-| `stef` | neutra, convencida, irritada, empolgada, insegura, corada |
-| `edilaine` | neutra, sorriso, gargalhada, saudosa, emocionada, brava |
+| `mel` | neutra, feliz, emburrada, piscadinha, pensativa, brava, corada, triste, determinada, surpresa |
+| `cida` | neutra, desconfiada, bronca, pensativa, brava, encabulada, entediada, ciumenta, surpresa, rindo, emocionada |
+| `geraldo` | neutro, serio, animado, pensativo, bravo, envergonhado, entediado, orgulhoso, surpreso, gargalhada, apaixonado, choro |
+| `stef` | neutra, seria, empolgada, pensativa, irritada, corada, insegura, convencida, surpresa |
+| `edilaine` | neutra, seria, sorriso, pensativa, brava, encabulada, saudosa, orgulhosa, surpresa, gargalhada, emocionada |
+
+As poses de meio corpo vêm das **folhas de 8 poses** do dono do projeto (`arte_fonte/poses/<id>.webp`: braços cruzados, apontando, mão no queixo, bravo com 💢, mão na nuca, mão no rosto, olhos fechados de braços cruzados, susto com "!!"), convertidas por `ferramentas/arte/converter_poses.py` na mesma escala e com a cabeça no mesmo lugar do sprite de corpo inteiro. O Geraldo usa só a folha (camiseta preta); o neutro, a gargalhada, o apaixonado e o choro dele são pintados por cima das poses da folha.
 | NPCs | `juvenal` (neutro, fofocando, rindo), `farofa` (neutro, dormindo), `tadeu` (neutro, empolgado), `renan` (neutro, envergonhado), `valdir` (neutro), `turbo` (neutro, convencido), `zepalha` (neutro), `jessica` (video) |
 | Chibis do bilhete | `<id>_chibi.png` pros 5 pretendentes: medalhinha redonda 32×32 com o rosto e a cor do personagem |
 
@@ -1776,4 +1778,5 @@ Tudo abaixo já está aplicado nesta bíblia; se você vetar algum item, eu ajus
 |---|---|---|---|
 | 1.0 | 30/11/2026 | Fase 1 | Bíblia inicial: mundo, elenco, sistemas, flags, formato `.dlg`, cronograma dos 21 dias, rotas, escolhas ★, finais, plano de falas, testes e assets |
 | 1.1 | 30/11/2026 | Fase 2 (arte) | Visual final dos 5 pretendentes (roupas e poses; olhos e poses no estilo das referências de VN anime enviadas pelo usuário, sem copiar personagens de outro jogo), Geraldo baseado na foto de referência, sprites 200×320, fonte Pixel Operator instalada (sem ♥ ♪ ★ ª º: o motor troca ♥ ♪ ★ por ícones) |
+| 1.3 | 30/11/2026 | Fase 2 (poses) | Folhas de 8 poses dos 5 pretendentes viraram sprites (53 expressões no total); Geraldo passa a usar a camiseta preta da folha |
 | 1.2 | 30/11/2026 | Fase 2 (motor) | Sprites trocados pela arte do dono do projeto (240×360, 6 expressões pintadas sobre o rosto original, chibi em medalhinha); visual da seção 4 atualizado; `@mostrar` com entrada `desliza` e `close` liberado; `@mapa`/`@reacao` com prefixo; `@final 0 demo`; decisão 12 |

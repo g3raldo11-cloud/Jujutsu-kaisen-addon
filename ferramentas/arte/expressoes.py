@@ -484,15 +484,7 @@ ROSTOS = {
         "lagrimas": [(108, 50), (142, 54)],
         "enfeites": [(86, 22), (156, 18), (160, 40)],
         "original": "serio",
-        "receitas": {
-            "neutro": {"sobr": "neutra", "boca": "sorriso_leve"},
-            "gargalhada": {"olhos": "feliz", "sobr": "surpresa", "boca": "gargalhada"},
-            "apaixonado": {"olhos": "coracao", "sobr": "relaxada", "boca": "sorriso_aberto",
-                           "extras": ["rubor", "coracoes"]},
-            "choro": {"olhos": "choro", "sobr": "triste", "boca": "chorando", "extras": ["lagrimas"]},
-            "envergonhado": {"sobr": "preocupada", "boca": "ondulada",
-                             "extras": ["rubor_forte", "gota"]},
-        },
+        "receitas": {},  # o Geraldo vem todo da folha de poses (camiseta preta); ver DERIVADAS
     },
     "cida": {
         "pele": (233, 145, 110), "pele_sombra": (209, 111, 88),
@@ -515,9 +507,6 @@ ROSTOS = {
         "enfeites": [(104, 96), (176, 92), (180, 116)],
         "original": "desconfiada",
         "receitas": {
-            "neutra": {"sobr": "neutra", "boca": "reta"},
-            "brava": {"sobr": "muito_brava", "boca": "grito", "extras": ["veia"]},
-            "ciumenta": {"olhos": "meio", "sobr": "brava", "boca": "triste", "extras": ["sombra"]},
             "rindo": {"olhos": "feliz", "sobr": "erguida", "boca": "gargalhada"},
             "emocionada": {"olhos": "marejado", "sobr": "triste", "boca": "sorriso"},
         },
@@ -543,10 +532,6 @@ ROSTOS = {
         "original": "feliz",
         "receitas": {
             "neutra": {"boca": "sorriso"},
-            "corada": {"boca": "ondulada", "extras": ["rubor_forte", "gota"]},
-            "triste": {"olhos": "marejado", "sobr": "triste", "boca": "triste"},
-            "surpresa": {"sobr": "surpresa", "boca": "o", "extras": ["exclamacao"]},
-            "determinada": {"olhos": "brilho", "sobr": "brava", "boca": "sorriso_lado", "extras": ["estrelinhas"]},
         },
     },
     "stef": {
@@ -569,13 +554,7 @@ ROSTOS = {
         "lente": (108, 79, 124, 87),
         "enfeites": [(92, 58), (148, 52), (94, 96)],
         "original": "neutra",
-        "receitas": {
-            "convencida": {"boca": "sorriso_lado", "extras": ["brilho_oculos"]},
-            "irritada": {"olhos": "meio", "sobr": "brava", "boca": "triste", "extras": ["veia"]},
-            "empolgada": {"olhos": "brilho", "sobr": "erguida", "boca": "sorriso_aberto", "extras": ["estrelinhas"]},
-            "insegura": {"sobr": "preocupada", "boca": "ondulada", "extras": ["gota"]},
-            "corada": {"boca": "ondulada", "extras": ["rubor_forte"]},
-        },
+        "receitas": {},  # as outras emoções da Stef vêm da folha de poses
     },
     "edilaine": {
         "pele": (193, 107, 87), "pele_sombra": (166, 86, 73),
@@ -597,11 +576,8 @@ ROSTOS = {
         "enfeites": [(96, 38), (166, 36), (170, 60)],
         "original": "neutra",
         "receitas": {
-            "sorriso": {"boca": "sorriso_aberto"},
             "gargalhada": {"olhos": "feliz", "boca": "gargalhada"},
-            "saudosa": {"olhos": "fechado", "boca": "sorriso_leve"},
             "emocionada": {"olhos": "marejado", "boca": "sorriso"},
-            "brava": {"sobr": "muito_brava", "boca": "triste", "extras": ["veia"]},
         },
     },
 }
@@ -627,4 +603,51 @@ def gerar(nome, tela, desloc=None):
     saida = {P["original"]: Image.fromarray(base.copy(), "RGBA")}
     for emocao, receita in P["receitas"].items():
         saida[emocao] = Image.fromarray(aplicar(base, P, receita), "RGBA")
+    return saida
+
+
+# ------------------------------------------------------------------ derivadas das folhas de poses
+# Emoções que a folha de 8 poses não tem, pintadas por cima de uma pose dela.
+# (pose de origem, mapa do rosto nessa pose em px da tela 240x360, receita)
+_PELE_G = {"pele": (224, 131, 99), "pele_sombra": (209, 113, 91), "cilio": (25, 12, 20), "sobr": (40, 22, 30),
+           "pele_tons": [(224, 131, 99), (221, 127, 98), (224, 134, 102), (209, 113, 91), (198, 99, 81)],
+           "boca_linha": (128, 48, 50), "boca_dentro": (100, 30, 40), "lingua": (222, 108, 114)}
+
+DERIVADAS = {
+    "geraldo": {
+        # calmo: sobrancelhas relaxadas e meio sorriso por cima do "sério" (braços cruzados)
+        "neutro": ("serio", dict(_PELE_G, **{
+            "sobrancelhas": [
+                {"ini": (120, 42), "fim": (101, 41), "esp": 3, "apagar": [(98, 38, 123, 46)], "limiar": 150},
+                {"ini": (130, 45), "fim": (144, 43), "esp": 3, "apagar": [(128, 42, 146, 47)], "limiar": 150},
+            ],
+            "boca": {"c": (119, 70), "w": 12, "apagar": [(110, 67, 130, 75)]},
+        }), {"sobr": "neutra", "boca": "sorriso_leve"}),
+        # rindo alto: olhos ^^ e bocão por cima do "animado" (apontando)
+        "gargalhada": ("animado", dict(_PELE_G, **{
+            "olhos": [
+                {"c": (110, 49), "w": 15, "h": 5, "lado": -1, "apagar": [(101, 46, 118, 53)]},
+                {"c": (137, 52), "w": 12, "h": 5, "lado": 1, "apagar": [(130, 49, 144, 56)]},
+            ],
+            "boca": {"c": (120, 70), "w": 14, "apagar": [(110, 65, 131, 77)]},
+        }), {"olhos": "feliz", "boca": "gargalhada"}),
+        # apaixonado: o "sem graça" (mão na nuca, corado) com coraçõezinhos
+        "apaixonado": ("envergonhado", dict(_PELE_G, **{
+            "enfeites": [(148, 24), (157, 40), (139, 8)],
+        }), {"extras": ["coracoes"]}),
+        # choro: olhos fechados do "orgulhoso" com lágrimas escorrendo e boca de choro
+        "choro": ("orgulhoso", dict(_PELE_G, **{
+            "lagrimas": [(104, 48), (142, 44)], "lagrima_comp": 14,
+            "boca": {"c": (123, 61), "w": 9, "apagar": [(116, 58, 131, 64)]},
+        }), {"boca": "chorando", "extras": ["lagrimas"]}),
+    },
+}
+
+
+def derivadas(nome, poses):
+    saida = {}
+    for emocao, (pose, rosto, receita) in DERIVADAS.get(nome, {}).items():
+        P = dict(ROSTOS[nome])
+        P.update(rosto)
+        saida[emocao] = Image.fromarray(aplicar(np.array(poses[pose].convert("RGBA")), P, receita), "RGBA")
     return saida

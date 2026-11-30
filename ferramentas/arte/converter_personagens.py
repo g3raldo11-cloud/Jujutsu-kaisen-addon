@@ -133,8 +133,8 @@ def enquadrar(corpo):
 # medalhinha 32x32 (minigame do bilhete e mapa): recorte quadrado da cabeça, na emoção abaixo
 CABECA = {"geraldo": (90, 6, 156, 72), "cida": (98, 76, 176, 154), "mel": (56, 74, 130, 148),
           "stef": (88, 44, 154, 110), "edilaine": (94, 30, 164, 100)}
-EMOCAO_CHIBI = {"geraldo": "gargalhada", "cida": "desconfiada", "mel": "feliz", "stef": "convencida",
-                "edilaine": "sorriso"}
+EMOCAO_CHIBI = {"geraldo": "animado", "cida": "desconfiada", "mel": "feliz", "stef": "neutra",
+                "edilaine": "neutra"}
 COR = {"mel": "f06c8f", "cida": "9b6bc2", "geraldo": "f0973c", "stef": "2fc0d8", "edilaine": "6dbf5a"}
 
 
@@ -184,12 +184,22 @@ def main():
         previa = args[i + 1]
         del args[i:i + 2]
     ids = args or list(CONFIG)
-    import expressoes  # noqa: E402  (fica do lado deste arquivo)
+    import expressoes  # noqa: E402  (ficam do lado deste arquivo)
+    import converter_poses  # noqa: E402
     for nome, (tela, desloc) in bases(ids).items():
         pasta = os.path.join(DESTINO, nome)
         os.makedirs(pasta, exist_ok=True)
         imagens = expressoes.gerar(nome, tela, desloc)
+        if nome in converter_poses.CONFIG:  # folha de 8 poses: mesma cabeça, mesmo lugar
+            topo, cx, _, _ = converter_poses.ancora(np.array(tela), converter_poses.CONFIG[nome]["cabelo"])
+            poses = converter_poses.poses(nome, topo, cx)
+            imagens.update(poses)
+            imagens.update(expressoes.derivadas(nome, poses))
         imagens["chibi"] = medalhinha(nome, imagens[EMOCAO_CHIBI[nome]])
+        for arquivo in os.listdir(pasta):  # some com emoção que não existe mais
+            base_nome = arquivo.split(".")[0]
+            if arquivo.endswith((".png", ".png.import")) and base_nome[len(nome) + 1:] not in imagens:
+                os.remove(os.path.join(pasta, arquivo))
         for emocao, img in imagens.items():
             img.save(os.path.join(pasta, "%s_%s.png" % (nome, emocao)))
             if previa:

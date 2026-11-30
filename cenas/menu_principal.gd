@@ -3,7 +3,7 @@ extends Control
 
 const PainelSlots := preload("res://ui/painel_slots.gd")
 const PainelOpcoes := preload("res://ui/painel_opcoes.gd")
-const POSE_MENU := {"mel": "feliz", "cida": "desconfiada", "geraldo": "gargalhada", "stef": "convencida", "edilaine": "sorriso"}
+const POSE_MENU := {"mel": "feliz", "cida": "desconfiada", "geraldo": "gargalhada", "stef": "neutra", "edilaine": "neutra"}
 
 var _overlay: Control
 

@@ -27,13 +27,17 @@ Feitos a partir da **arte original do dono do projeto**, guardada em `arte_fonte
 python3 ferramentas/arte/converter_personagens.py
 ```
 
-| id | Arte original | Expressões (a 1ª em negrito é o desenho como veio) |
-|---|---|---|
-| `mel` | cabelo castanho ondulado com coque, polo creme com pãozinho, avental marrom, meias 7/8 listradas | **feliz**, neutra, corada, triste, surpresa, determinada |
-| `cida` | coque grisalho-lilás, óculos, casaco de tricô roxo, mãos na cintura | **desconfiada**, neutra, brava, ciumenta, rindo, emocionada |
-| `geraldo` | cabelo preto curto, suéter escuro sobre camisa branca, braços cruzados | **serio**, neutro, gargalhada, apaixonado, choro, envergonhado |
-| `stef` | cabelo roxo comprido, óculos, laço vermelho, caderno com gatinho, mochila | **neutra**, convencida, irritada, empolgada, insegura, corada |
-| `edilaine` | cabelo preto cacheado comprido, argolas, regata branca, jeans | **neutra**, sorriso, gargalhada, saudosa, emocionada, brava |
+Duas fontes de arte por personagem: o **corpo inteiro** (`arte_fonte/personagens/<id>.webp`) e a
+**folha de 8 poses** de meio corpo (`arte_fonte/poses/<id>.webp`, convertida por
+`ferramentas/arte/converter_poses.py` na mesma escala e com a cabeça no mesmo lugar).
+
+| id | Do corpo inteiro | Da folha de poses (na ordem da folha) | Pintadas por cima |
+|---|---|---|---|
+| `mel` | feliz (desenho original), neutra | emburrada, piscadinha, pensativa, brava, corada, triste, determinada, surpresa | — |
+| `cida` | desconfiada (original), rindo, emocionada | neutra, bronca, pensativa, brava, encabulada, entediada, ciumenta, surpresa | — |
+| `geraldo` | — (só a folha, de camiseta preta) | serio, animado, pensativo, bravo, envergonhado, entediado, orgulhoso, surpreso | neutro, gargalhada, apaixonado, choro |
+| `stef` | neutra (original) | seria, empolgada, pensativa, irritada, corada, insegura, convencida, surpresa | — |
+| `edilaine` | neutra (original), gargalhada, emocionada | seria, sorriso, pensativa, brava, encabulada, saudosa, orgulhosa, surpresa | — |
 
 Como funciona: `converter_personagens.py` tira o fundo (e os vãos entre cachos e braços), reduz pra
 pixel art limpa e põe os pés num "chão" abaixo da tela (quem é mais baixo aparece mais baixo).
