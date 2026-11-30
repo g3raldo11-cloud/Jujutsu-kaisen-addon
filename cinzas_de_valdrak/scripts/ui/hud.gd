@@ -118,7 +118,8 @@ func _process(delta: float) -> void:
 	var p: Player = Game.player
 	if p == null:
 		return
-	visible = Game.state == Game.State.PLAYING or Game.state == Game.State.DEAD
+	# Durante a abertura na vala comum o HUD fica escondido.
+	visible = (Game.state == Game.State.PLAYING or Game.state == Game.State.DEAD) and (Game.pdata.intro_done or p.move_state != Player.Move.SCRIPTED)
 	# Vida perdida recentemente fica amarela por 1 s antes de sumir (17.2).
 	if p.hp < _hp_shown:
 		if _hp_lag_t <= 0.0:
@@ -367,14 +368,12 @@ func _ability_glyph(ci: CanvasItem, i: int, c: Vector2, s: float, col: Color) ->
 			ci.draw_arc(c, s * 0.4, 2.0, 7.0, 16, col, 3.0)
 			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(s * 0.75, -s * 0.05), c + Vector2(s * 0.55, s * 0.35), c + Vector2(s * 1.0, s * 0.3)]), col)
 		4:
-			var pts := PackedVector2Array()
-			for k in range(20):
-				var a := PI * 0.5 + TAU * k / 20.0
-				var rr := s * 0.55
-				var pnt := c + Vector2(cos(a), sin(a)) * rr + Vector2(0, s * 0.2)
-				if k == 15:
-					pnt = c + Vector2(0, -s * 0.95)
-				pts.append(pnt)
+			# Gota de sangue: ponta em cima e arco embaixo.
+			var pts := PackedVector2Array([c + Vector2(0, -s * 1.0)])
+			var center := c + Vector2(0, s * 0.2)
+			for k in range(13):
+				var a := -PI * 0.5 + 0.62 + (TAU - 1.24) * float(k) / 12.0
+				pts.append(center + Vector2(cos(a), sin(a)) * s * 0.58)
 			ci.draw_colored_polygon(pts, col.lerp(Color("C02020"), 0.6))
 			ci.draw_polyline(pts + PackedVector2Array([pts[0]]), dark, 2.0)
 
@@ -500,10 +499,11 @@ func _draw_stealth_eye(ci: CanvasItem, p: Player, vs: Vector2) -> void:
 		var yy := sin(t * PI) * h
 		top.append(c + Vector2(x, -yy))
 		bottom.append(c + Vector2(x, yy))
-	var poly := top.duplicate()
-	for k in range(bottom.size() - 1, -1, -1):
-		poly.append(bottom[k])
-	ci.draw_colored_polygon(poly, Color(0.08, 0.06, 0.05, 0.85))
+	if h > 1.5:
+		var poly := top.duplicate()
+		for k in range(bottom.size() - 2, 0, -1):
+			poly.append(bottom[k])
+		ci.draw_colored_polygon(poly, Color(0.08, 0.06, 0.05, 0.85))
 	ci.draw_polyline(top, col, 2.5)
 	ci.draw_polyline(bottom, col, 2.5)
 	if open > 0.25:

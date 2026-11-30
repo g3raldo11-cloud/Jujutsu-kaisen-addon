@@ -52,6 +52,10 @@ theme/default_font_antialiasing=1
 3d_physics/layer_5="interacao"
 3d_physics/layer_6="gatilhos"
 
+[navigation]
+
+3d/merge_rasterizer_cell_scale=0.001
+
 [physics]
 
 common/physics_ticks_per_second=60

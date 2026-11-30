@@ -5,8 +5,8 @@ extends RefCounted
 ## vigia queimada, a ponte caída, o acampamento do Clã dos Trapos, carroças, a vala
 ## comum, a cabana do lenhador, pedras, grama e cenas de narrativa ambiental (3.11).
 
-const BARK := Color("2A2622")
-const BARK2 := Color("332C27")
+const BARK := Color("201D1B")
+const BARK2 := Color("2A2522")
 const WOOD := Color("5E4630")
 const WOOD_DARK := Color("3E2E20")
 const CHAR := Color("1E1A18")
@@ -104,7 +104,7 @@ func add_light(pos: Vector3, color: Color, energy: float, light_range: float, sh
 
 # ---------------------------------------------------------------- árvores
 ## Árvore morta com galhos em forma de garra; algumas com cordas e laços pendurados.
-func tree_variant(seed: int, ropes: int) -> MeshKit:
+static func tree_variant(seed: int, ropes: int) -> MeshKit:
 	var r := RandomNumberGenerator.new()
 	r.seed = seed
 	var kit := MeshKit.new()

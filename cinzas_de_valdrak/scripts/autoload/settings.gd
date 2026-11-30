@@ -161,6 +161,9 @@ func apply() -> void:
 		vp.scaling_3d_scale = clampf(float(values.render_scale), 0.5, 1.0)
 		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if values.fxaa else Viewport.SCREEN_SPACE_AA_DISABLED
 	Engine.time_scale = base_time_scale()
+	# Escala da interface (80% a 150%): afeta só os elementos 2D.
+	if is_inside_tree():
+		get_tree().root.content_scale_factor = clampf(float(values.hud_scale), 0.8, 1.5)
 
 
 func base_time_scale() -> float:

@@ -48,6 +48,7 @@ func _ready() -> void:
 	fm.set_shader_parameter("color_core", Color("FFF4D6"))
 	fm.set_shader_parameter("color_mid", Color("F2D08A"))
 	fm.set_shader_parameter("color_outer", Color("E0A040"))
+	fm.set_shader_parameter("intensity", 1.35)
 	flame.material_override = fm
 	flame.position = Vector3(0, 2.18, 0)
 	flame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

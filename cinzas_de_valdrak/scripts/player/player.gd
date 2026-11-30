@@ -1394,8 +1394,15 @@ func _update_body(delta: float) -> void:
 
 
 # ---------------------------------------------------------------- eventos
+var _last_level_fx := -10.0
+
+
 func _on_level_up(_lv: int) -> void:
 	full_restore()
+	# Vários níveis de uma vez (console de depuração): um efeito só.
+	if _time - _last_level_fx < 0.5:
+		return
+	_last_level_fx = _time
 	VFX.ember_column(global_position)
 	Audio.play("level_up", 0.0, 0.0, "SFX", true)
 	bark("BARK_LEVEL_UP")

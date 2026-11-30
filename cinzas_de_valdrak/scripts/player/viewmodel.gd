@@ -53,9 +53,9 @@ var has_weapon := true
 ## "r"/"l": [posição, rotação em graus (X, Y, Z)].
 const POSES := {
 	"hidden": {"r": [Vector3(0.45, -0.9, -0.4), Vector3(-10, 0, -10)], "l": [Vector3(-0.45, -0.95, -0.4), Vector3(0, 20, 0)]},
-	"idle": {"r": [Vector3(0.30, -0.32, -0.55), Vector3(-28, 0, 14)], "l": [Vector3(-0.36, -0.36, -0.52), Vector3(-5, 32, 6)]},
-	"idle_torch": {"r": [Vector3(0.30, -0.32, -0.55), Vector3(-28, 0, 14)], "l": [Vector3(-0.30, -0.36, -0.50), Vector3(-10, 0, -6)]},
-	"run": {"r": [Vector3(0.32, -0.38, -0.50), Vector3(-55, 0, 25)], "l": [Vector3(-0.38, -0.42, -0.48), Vector3(0, 40, 10)]},
+	"idle": {"r": [Vector3(0.34, -0.38, -0.60), Vector3(-34, -4, 16)], "l": [Vector3(-0.46, -0.50, -0.58), Vector3(-8, 52, 8)]},
+	"idle_torch": {"r": [Vector3(0.34, -0.38, -0.60), Vector3(-34, -4, 16)], "l": [Vector3(-0.34, -0.42, -0.54), Vector3(-10, 0, -6)]},
+	"run": {"r": [Vector3(0.36, -0.44, -0.54), Vector3(-60, 0, 28)], "l": [Vector3(-0.48, -0.56, -0.52), Vector3(0, 58, 12)]},
 	"light1_wind": {"r": [Vector3(0.46, -0.06, -0.42), Vector3(25, -10, -40)]},
 	"light1_end": {"r": [Vector3(-0.28, -0.44, -0.62), Vector3(-105, 0, 62)]},
 	"light2_wind": {"r": [Vector3(-0.22, -0.05, -0.46), Vector3(25, 10, 42)]},
@@ -117,7 +117,8 @@ func _build_viewport() -> void:
 	display.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(display)
 	cam = Camera3D.new()
-	cam.keep_aspect = Camera3D.KEEP_WIDTH
+	# FOV vertical de 60°: braços e armas com tamanho estável em qualquer proporção de tela.
+	cam.keep_aspect = Camera3D.KEEP_HEIGHT
 	cam.fov = FOV
 	cam.near = 0.02
 	cam.far = 10.0
@@ -188,11 +189,11 @@ func _build_model() -> void:
 	r_hand.add_child(sword)
 	var sk := MeshKit.new()
 	var rust := Color("6B5A50")
-	var steel := Color("8C8A86")
+	var steel := Color("6E6C68")
 	sk.cylinder(Transform3D(Basis(), Vector3(0, 0, 0)), 0.019, 0.019, 0.15, 8, Color("3A2818"))
 	sk.sphere(Transform3D(Basis(), Vector3(0, -0.095, 0)), 0.03, 4, 8, Color("4E4A46"), 0.0, 0.3)
 	sk.box(Transform3D(Basis(), Vector3(0, 0.09, 0)), Vector3(0.17, 0.03, 0.04), Color("4E4A46"), 0.0, 0.3)
-	sk.box(Transform3D(Basis(), Vector3(0, 0.46, 0)), Vector3(0.058, 0.70, 0.014), steel, 0.0, 0.35)
+	sk.box(Transform3D(Basis(), Vector3(0, 0.46, 0)), Vector3(0.052, 0.70, 0.012), steel, 0.0, 0.22)
 	sk.box(Transform3D(Basis(), Vector3(0.0, 0.46, 0.0)), Vector3(0.016, 0.66, 0.018), Color("6E6C68"), 0.0, 0.2)
 	sk.box(Transform3D(Basis(), Vector3(0.012, 0.30, 0.0)), Vector3(0.03, 0.09, 0.016), rust)
 	sk.box(Transform3D(Basis(), Vector3(-0.015, 0.58, 0.0)), Vector3(0.026, 0.07, 0.016), rust)
@@ -232,10 +233,12 @@ func _build_model() -> void:
 	torch.add_child(Mat.instance(tk.build(), mat, false))
 	flame_mi = MeshInstance3D.new()
 	var q := QuadMesh.new()
-	q.size = Vector2(0.18, 0.32)
-	q.center_offset = Vector3(0, 0.16, 0)
+	q.size = Vector2(0.1, 0.17)
+	q.center_offset = Vector3(0, 0.085, 0)
 	flame_mi.mesh = q
-	flame_mi.material_override = Mat.flame(1.7)
+	var tfm := Mat.flame(1.7)
+	tfm.set_shader_parameter("intensity", 1.25)
+	flame_mi.material_override = tfm
 	flame_mi.position = Vector3(0, 0.42, 0)
 	flame_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	torch.add_child(flame_mi)

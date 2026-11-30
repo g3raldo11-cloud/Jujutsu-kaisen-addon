@@ -27,6 +27,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	if DisplayServer.get_name() == "headless":
+		return
 	if active and base_node and tip_node:
 		var b := base_node.global_position
 		var t := tip_node.global_position

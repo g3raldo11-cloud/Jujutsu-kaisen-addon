@@ -748,7 +748,7 @@ func _process_charge(_delta: float) -> void:
 			continue
 		_charge_hits.append(e)
 		_charge_hit(e, a)
-		var stop := not pass_through or e.get("family") != "goblin" or _charge_hits.size() >= 3
+		var stop: bool = not pass_through or e.get("family") != "goblin" or _charge_hits.size() >= 3
 		if stop:
 			_end_ability()
 			return

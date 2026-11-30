@@ -118,7 +118,7 @@ func _load_dir(dir_path: String, is_sfx: bool) -> void:
 				sounds[base] = [stream]
 		else:
 			if "loop" in stream:
-				stream.loop = true
+				stream.loop = not base.contains("death")
 			music[base] = stream
 
 

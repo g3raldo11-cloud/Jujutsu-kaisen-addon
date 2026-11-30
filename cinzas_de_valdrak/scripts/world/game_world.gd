@@ -86,7 +86,7 @@ func _build_environment() -> void:
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	environment.tonemap_mode = Environment.TONE_MAPPER_ACES
-	environment.tonemap_exposure = 1.05
+	environment.tonemap_exposure = 1.0
 	environment.tonemap_white = 6.0
 	environment.glow_enabled = true
 	environment.glow_intensity = 0.4
@@ -431,12 +431,12 @@ func _bake_navmesh() -> void:
 	nav_region = NavigationRegion3D.new()
 	add_child(nav_region)
 	var src := NavigationMeshSourceGeometryData3D.new()
-	src.add_mesh(_terrain_mesh, Transform3D.IDENTITY)
+	src.add_faces(terrain.nav_faces(), Transform3D.IDENTITY)
 	src.add_faces(builder.nav_kit.faces(), Transform3D.IDENTITY)
 	var nm := NavigationMesh.new()
-	nm.agent_radius = 0.45
-	nm.agent_height = 1.3
-	nm.agent_max_climb = 0.45
+	nm.agent_radius = 0.5
+	nm.agent_height = 1.5
+	nm.agent_max_climb = 0.5
 	nm.agent_max_slope = 42.0
 	nm.cell_size = 0.25
 	nm.cell_height = 0.25

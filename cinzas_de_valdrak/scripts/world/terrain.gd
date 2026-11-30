@@ -198,6 +198,29 @@ func build_mesh() -> ArrayMesh:
 	return mesh
 
 
+## Triângulos do terreno (na ordem do Godot) para a malha de navegação.
+func nav_faces() -> PackedVector3Array:
+	var faces := PackedVector3Array()
+	faces.resize((RES - 1) * (RES - 1) * 6)
+	var n := 0
+	for j in range(RES - 1):
+		for i in range(RES - 1):
+			var x := float(i) - HALF
+			var z := float(j) - HALF
+			var a := Vector3(x, heights[j * RES + i], z)
+			var b := Vector3(x + 1.0, heights[j * RES + i + 1], z)
+			var c := Vector3(x, heights[(j + 1) * RES + i], z + 1.0)
+			var d := Vector3(x + 1.0, heights[(j + 1) * RES + i + 1], z + 1.0)
+			faces[n] = a
+			faces[n + 1] = b
+			faces[n + 2] = c
+			faces[n + 3] = b
+			faces[n + 4] = d
+			faces[n + 5] = c
+			n += 6
+	return faces
+
+
 func build_shape() -> HeightMapShape3D:
 	var s := HeightMapShape3D.new()
 	s.map_width = RES

@@ -6,9 +6,9 @@ enum State { MENU, LOADING, PLAYING, DEAD }
 
 var state: int = State.MENU
 var pdata: PlayerData = null
-var player: Node = null        ## Player (CharacterBody3D)
-var world: Node = null         ## GameWorld
-var hud: Node = null           ## HUD
+var player: Player = null      ## jogador (CharacterBody3D)
+var world: GameWorld = null    ## mundo da área de teste
+var hud: HUD = null
 var main: Node = null          ## Main (cena raiz)
 
 var _hitstop_until_usec: int = 0
