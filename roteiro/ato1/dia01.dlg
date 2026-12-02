@@ -1,4 +1,319 @@
-# PROVISÓRIO (só pra validar o lote do prólogo): o dia 1 de verdade entra no lote 2.
+# Dia 1 · domingo, 7 de junho · "Pão de Domingo" (bíblia, seção 10). Meta: 200 falas, 15 escolhas.
+# Manhã comum na padaria, mapa com 5 tardes (o jogador vê uma), noite em casa.
+
 == dia01_manha
-> (O dia 1 está sendo escrito.)
-@final 0 continua
+@dia 1
+@bg casa_b3nny_manha
+@musica tranquila
+@sfx despertador
+> 6h50. O despertador tocou com a vontade de quem não tem que levantar.
+> Domingo. Primeiro domingo na Vila Fermento. Pão de domingo é sagrado, disse a Dona Cida. Às sete.
+? (O despertador berra. Eu...)
+* Levanto na hora, feito soldado. {pontual += 1; ciume -= 3; cida += 1}
+    > Pulei do colchão, lavei o rosto e saí com o cabelo amassado de um lado só. Mas na hora.
+* "Mais cinco minutinhos..." {ciume += 2}
+    > Os cinco minutinhos viraram vinte e dois. Saí correndo de chinelo trocado.
+* Jogo o celular longe e levanto no susto. {pontual += 1; ciume -= 2; geraldo += 1}
+    > O celular voou, bateu na caixa "FRÁGIL" e parou de tocar. Levantei no susto, cabelo em pé.
+@bg padaria_manha
+@musica manha_padaria
+@sfx sino_porta
+> Fila de domingo na Doce Destino: metade do bairro de pijama, a outra metade de roupa de missa.
+[se pontual >= 1] > Cheguei às sete em ponto. Do caixa, a Dona Cida conferiu o relógio e fez um "hum" de aprovação.
+[se pontual == 0] > Cheguei às sete e vinte. Do caixa, a Dona Cida olhou o relógio, depois pra mim. Devagar.
+juvenal [fofocando]: Bom dia, moço do 42! Não fui eu que te contei, mas a Cida já sabe até o teu signo.
+b3nny: Eu nem sei o meu signo, Seu Juvenal.
+juvenal [rindo]: Ela sabe. Escorpião com ascendente em pão de queijo.
+@mostrar mel feliz centro
+mel [feliz]: Bom diiia! Domingo tem bolo de fubá e biscoito amanteigado fresquinho!
+@mostrar stef seria direita desliza
+stef [seria]: Bolacha amanteigada. O nome é bolacha.
+mel [surpresa]: É biscoito, Stef.
+stef [convencida]: É bolacha. Eu falo bolacha porque eu não sou como as outras.
+> E assim, às sete e cinco da manhã de domingo, começou a guerra.
+@mostrar cida neutra esquerda
+cida [bronca]: No meu tempo era tudo bolacha! Biscoito era coisa de rico!
+geraldo (Voz da cozinha): Eu amo os dois! Não me obriguem a escolher, eu sou um homem sensível!
+@sfx sino_porta
+edilaine (Voz da porta): Biscoito de polvilho, meu amor! O resto é discussão!
+> A padaria inteira se virou pra mim. Até o Seu Juvenal parou de contar moeda.
+mel [pensativa]: E você, moço do 42? Bolacha ou biscoito?
+? (A pergunta que divide famílias. Eu digo...)
+* "Bolacha." {lado_bolacha = "bolacha"; stef += 2; cida += 1}
+    stef [empolgada]: HA! Viu? O moço do 42 tem bom senso!
+    cida [rindo]: Bolacha. Igual no meu tempo. Gostei.
+    mel [emburrada]: Traidor de biscoito...
+* "Biscoito." {lado_bolacha = "biscoito"; mel += 2; edilaine += 1}
+    mel [feliz]: Isso! Biscoito! Ganhamos, Edi!
+    edilaine (Voz da porta): HAHAHA! Biscoito de polvilho é vida, meu amor!
+    stef [irritada]: Inacreditável. Nerfaram o bom senso deste bairro.
+* "Depende do recheio." {lado_bolacha = "muro"; geraldo += 2; trocadilhos += 1}
+    geraldo (Voz da cozinha): AH! Ele é do time do recheio! Que resposta cremosa!
+    stef [irritada]: Isso não é resposta. Isso é ficar em cima do muro.
+    b3nny: Em cima do muro. Recheado.
+> Em meio à guerra, a Mel olhou pra bandeja da vitrine.
+mel [triste]: Ah, não... Sobrou só um sonho.
+[se pediu_recomendacao_d0] mel [corada]: O sonho que eu te recomendei ontem! Lembra?
+stef [seria]: Eu ia pedir esse sonho. Quer dizer. Eu ia pedir um café. E talvez um sonho. Talvez.
+cida [pensativa]: Eu não tomei café hoje. Fiquei contando o troco do sábado.
+> Um sonho. Três olhares. A tensão de uma final de campeonato.
+? (O último sonho...)
+* Como ali mesmo, com toda a calma do mundo. {provou_sonho_d1 = true; mel += 2}
+    > Mordi. Creme de baunilha, geleia de morango e o açúcar grudando no nariz.
+    mel [feliz]: E aí? E aí?
+    b3nny: Mel, isso devia ser vendido com receita médica.
+    mel [corada]: Hihi! É da minha vó! Quer dizer, a receita! A vó não tá à venda!
+* Divido com a Stef, que também queria. {dividiu_sonho_stef_d1 = true; stef += 2; mel += 1}
+    > Parti o sonho no meio e dei a metade maior pra ela.
+    stef [corada]: ...Eu não pedi. Mas. Aceito. Por educação.
+    mel [feliz]: Ela comeu o doce básico! Viu, Stef? É bom!
+    stef [irritada]: Foi por educação, eu já disse.
+* Levo o sonho pra Dona Cida, que não tomou café. {sonho_pra_cida_d1 = true; cida += 2; ciume -= 2}
+    b3nny: Dona Cida, a senhora não tomou café. É seu.
+    cida [encabulada]: ...Hum. Ninguém me traz nada faz tempo. Obrigada, menino.
+    cida [neutra]: Mas não pensa que isso te livra de pagar o pão.
+@esconder todos
+geraldo (Voz da cozinha): Moço do 42! Volta mais tarde que eu vou assar a massa de segunda! Tô sentindo que você tem mão boa!
+juvenal [rindo]: Ih, olha só. Já tá sendo disputado. Não fui eu que reparei!
+> Saí da padaria com o pão de domingo debaixo do braço e a tarde inteira pela frente.
+> Na Vila Fermento, tarde livre quer dizer uma coisa: escolher onde passar.
+@mapa
+
+== dia01_tarde_balcao
+@bg padaria_tarde
+@musica tranquila
+@efeito {mel += 2; ciume += 2; nome_no_bolo_d1 = true}
+@mostrar mel determinada centro
+[se visitas_mel == 1] > Domingo à tarde, a padaria fica quieta. Só a Mel no balcão e o cheiro de açúcar.
+mel [determinada]: Um minutinho! Tô treinando o bico de confeitar pro curso. É muito difícil!
+> Ela segurava um saco de confeitar como quem desarma uma bomba. Em cima do balcão, um bolinho branco.
+mel [feliz]: Pronto! Fiz um de boas-vindas pra você!
+> Escrito em glacê rosa, com uma letra caprichada: "Bem-vindo, Benny". Com E.
+b3nny: Ficou lindo. Só que é com 3.
+mel [surpresa]: COM 3?! Ai, não! Ai, não, não, não! Eu escrevo errado o nome de todo mundo!
+mel [corada]: Semana passada eu escrevi "Juvenau" no bolo do Seu Juvenal. Com U.
+[se furou_fila_d0] mel [emburrada]: E... você furou a fila ontem. Mas eu já perdoei. Quase.
+? (Ela tá morrendo de vergonha...)
+* "A letra tá linda. O E até combina." {mel += 3}
+    mel [corada]: V-você acha? Eu treinei essa letra a semana toda...
+    b3nny: Bolo personalizado, letra artesanal, erro de digitação exclusivo. Peça única.
+* "É com 3. Mas pra você pode ser com E." {mel += 2; ciume += 2}
+    mel [corada]: P-pra mim pode? Ai. Ai, ai. Eu vou ali respirar e já volto.
+    > Ela foi até o estoque e voltou em três segundos, mais vermelha do que saiu.
+* "Me ensina a usar isso?" {mel += 2}
+    mel [feliz]: Ensino! Segura assim, aperta de leve e vai devagarinho...
+    > Escrevi "MEL". O M ficou bom. O E virou um caracol. O L fugiu do bolo e foi parar no balcão.
+    mel [feliz]: Hihi! Você escreve igual eu no primeiro dia. Tá ótimo!
+mel [neutra]: E agora? O que você vai fazer com o bolo?
+? (O bolo com o meu nome errado...)
+* Levo pra casa. Vai ser o meu primeiro móvel. {mel += 1}
+    mel [feliz]: Bolo não é móvel! Come, tá? Não deixa estragar!
+* Divido com todo mundo da padaria. {mel += 2; geraldo += 1}
+    > Cortei em fatias. O Geraldo saiu da cozinha cantando "é pique, é pique" mesmo sem ser aniversário de ninguém.
+    mel [feliz]: Você divide as coisas. Gosto de gente que divide.
+* Dou pra Dona Cida. {cida += 2; ciume -= 2}
+    > A Dona Cida recebeu o bolo, leu "Bem-vindo, Benny", corrigiu a caneta e escreveu um 3 por cima.
+    mel [pensativa]: Ela corrigiu o meu bolo... mas comeu tudo. Isso é um elogio, acho.
+mel [pensativa]: Sabe, o meu sonho é ter uma confeitaria só minha. Mas isso é segredo. Esquece que eu falei.
+mel [feliz]: Volta amanhã? Segunda tem cupcake novo!
+@esconder mel
+-> dia01_noite
+
+== dia01_tarde_caixa
+@bg caixa_tarde
+@musica tranquila
+@efeito {cida += 2; ciume -= 6}
+@mostrar cida entediada centro
+[se visitas_cida == 1] > Fui ao caixa sem comprar nada. Ela estranhou. Depois puxou um banquinho com o pé.
+cida [entediada]: Senta. Tá passando a reprise de "A Herdeira do Engenho". Capítulo 40.
+> Na TVzinha, uma mulher de chapéu enorme jogava um bolo de casamento na piscina.
+cida [bronca]: Essa é a Valquíria. A vilã. Uma desgraçada. Eu assisto pela quarta vez só pra xingar ela.
+> Enquanto a novela passava, ela contava moedas de dez centavos em pilhas perfeitas. Sem olhar.
+cida [neutra]: Regra da casa número um: pão francês sai às sete, às dez e às quatro. Quem chega atrasado come o de ontem.
+cida [neutra]: Regra número dois: não se mexe no caderninho. Regra número três: não se elogia a Valquíria.
+[se sonho_pra_cida_d1] cida [encabulada]: E... o sonho de hoje cedo tava bom. Não espalha.
+> Atrás do caixa, colado na parede, um retrato: um homem de bigode, sorrindo com uma bandeja de pão.
+? (A tarde no caixa...)
+* "Quem é esse moço da foto?" {cida += 3; viu_foto_arlindo = true}
+    cida [emocionada]: Arlindo. Meu marido. Ele fez a primeira fornada desta padaria. Eu vendi o primeiro pão.
+    cida [emocionada]: Quarenta anos este mês. Ele queria muito fazer uma festa de quarenta anos.
+    > Ela ficou olhando a foto um tempo. Depois voltou pras moedas. Contou a mesma pilha duas vezes.
+* "Essa Valquíria não presta mesmo." {cida += 2}
+    cida [rindo]: NÃO PRESTA! Finalmente alguém com bom gosto! Senta mais pra cá.
+    > Assistimos ao capítulo inteiro. A cada cena da Valquíria, ela batia o rolo de macarrão no balcão.
+* "No mercado do bairro de lá é mais barato, sabia?" {cida -= 1; ciume += 2}
+    cida [brava]: MERCADO?! Mercado vende pão de plástico, criatura!
+    cida [bronca]: Pode ir pro mercado, então. Vai. Eu espero você voltar chorando.
+cida [neutra]: E amanhã? Vai vir na hora ou vai comer pão de ontem?
+? (Antes de ir embora...)
+* "Amanhã eu chego cedo. Prometo." {cida += 1; ciume -= 2}
+    cida [desconfiada]: Promessa de cliente vale o mesmo que fiado. Mas tá anotado.
+* "Me conta mais da Valquíria?" {cida += 2}
+    cida [rindo]: Ah, menino, senta. Ela já envenenou dois maridos e um papagaio.
+    > Fiquei mais uma hora. Saí sabendo a árvore genealógica inteira do engenho.
+* "A senhora devia descansar um pouco." {cida -= 1}
+    cida [bronca]: Descansar é pra defunto, criatura. Eu descanso quando o pão francês aprender a se vender sozinho.
+cida [neutra]: Agora vai, que a novela vai voltar e eu não gosto de plateia no capítulo do casamento.
+> Saí. Do lado de fora, ouvi ela gritar "VALQUÍRIA, SUA COBRA!" pra TV.
+@esconder cida
+-> dia01_noite
+
+== dia01_tarde_cozinha
+@bg cozinha_tarde
+@musica tranquila
+@efeito {geraldo += 2; ciume += 1; sovou_massa_d1 = true}
+@mostrar geraldo animado centro
+[se visitas_geraldo == 1] > A porta da cozinha tinha uma placa: "PROIBIDO ENTRAR SEM CANTAR". Cantarolei. Ele abriu.
+geraldo [animado]: Meu bem! Chegou na hora! Vou preparar a massa de segunda. É a mais difícil da semana.
+geraldo [orgulhoso]: Massa de segunda é triste. Tem que sovar com carinho, senão ela não cresce.
+[se cantou_junto_d0] geraldo [apaixonado]: E você já provou que tem voz! Ontem, "dourado de paixão", eu ainda tô arrepiado.
+geraldo [neutro]: Lava a mão, põe o avental e escuta. Hoje a trilha é a "Balada do Pão Francês".
+geraldo [apaixonado]: ♪ Pão francês, pão francês, crocante por fora e macio de vez... ♪
+> Ele sovava cantando. A massa ia e voltava no ritmo, igual numa dança.
+? (A aula de sova...)
+* Sovo com vontade. Muita vontade. {geraldo += 2}
+    > Sovei com tanta força que a massa voou e grudou no teto. Ficamos os dois olhando pra cima.
+    geraldo [gargalhada]: HAHAHA! A massa fugiu! Meu bem, ela tá com medo de você!
+* Canto junto a balada. {geraldo += 3}
+    b3nny: ♪ ...e macio de veeez! ♪
+    geraldo [surpreso]: Você decorou o refrão em uma vez! Você é o parceiro de dueto que eu pedi pro forno!
+* Solto um trocadilho. {geraldo += 2; trocadilhos += 1}
+    b3nny: Essa massa tá precisando de um ombro amigo. Ou de um ombro de sova.
+    geraldo [gargalhada]: Ombro de SOVA! Anotado no meu caderninho de trocadilhos! Página 112!
+geraldo [neutro]: Pronto. Agora ela descansa. Massa também precisa de colo, sabia?
+? (Enquanto a massa descansa...)
+* "Por que você acorda às quatro da manhã?" {geraldo += 2}
+    geraldo [pensativo]: Porque às quatro a cidade ainda tá dormindo, e o forno é só meu.
+    geraldo [apaixonado]: É a hora que eu posso cantar alto sem ninguém achar exagero. Exagero é a minha língua materna.
+* "Você devia ser cantor de verdade." {geraldo += 3}
+    geraldo [envergonhado]: Ai, para... para não, continua! Mas para! Ai, meu coração de fermento.
+    geraldo [pensativo]: Um dia eu canto num palco grande. Um palco com luz e tudo. Um dia.
+* Roubo um pão de queijo da bandeja. {geraldo += 1}
+    geraldo [bravo]: EI! Ladrão de pão de queijo!
+    geraldo [gargalhada]: Brincadeira. Pega mais um. Ninguém sai da minha cozinha com fome.
+geraldo [orgulhoso]: Amanhã de manhã essa massa vai virar o pão que você vai comer. Fomos nós dois que fizemos, meu bem.
+@esconder geraldo
+-> dia01_noite
+
+== dia01_tarde_lanhouse
+@bg lanhouse_tarde
+@musica lanhouse
+@efeito {stef += 2; jogou_stef_d1 = true}
+@mostrar stef convencida centro
+[se visitas_stef == 1] > A Pixel Point fica do outro lado da praça: PCs antigos, pôsteres de jogo e luz de todas as cores.
+stef [convencida]: Olha só. O moço da camiseta errada. Veio apanhar?
+[se discutiu_games_d0] stef [empolgada]: O cara da planilha de mortes! Senta no PC 08. O 07 é meu. Ninguém toca no 07.
+stef [seria]: Ranqueada de "Pancadaria Celestial". Melhor de três. Quem perder paga o café.
+> Escolhi o personagem mais forte da lista. Ela escolheu um monge pequenininho com uma frigideira.
+> Perdi a primeira em quarenta segundos. A segunda em vinte e cinco. A terceira, nem vi acontecer.
+stef [convencida]: GG. Fácil. Você joga igual quem lê o manual depois de perder.
+? (Eu perdi feio. Eu...)
+* "Me ensina?" {stef += 3}
+    stef [surpresa]: ...Ninguém nunca me pede pra ensinar. Geralmente pedem pra eu parar de ganhar.
+    stef [empolgada]: Tá. Primeira lição: nunca, NUNCA ataque de frente. Senta direito.
+* "Eu deixei você ganhar." {stef += 1}
+    stef [irritada]: Deixou. Claro. Revanche. AGORA.
+    > Perdi a revanche em dezoito segundos. Recorde mundial de derrota, segundo ela.
+* "Você é muito boa nisso." {stef += 2}
+    stef [corada]: Eu sei. Quer dizer. Obrigada. Quer dizer. Eu sei.
+@mostrar stef neutra centro
+stef [neutra]: Eu jogo aqui porque a internet de casa é horrível. E porque eu ajudo o Seu Tadeu a manter os PCs vivos.
+? (Enquanto ela arrumava os cabos...)
+* "E o seu trabalho? Você programa o quê?" {stef += 2}
+    stef [seria]: Sistema de boleto. Eu faço o código que gera o boleto que você esquece de pagar.
+    stef [irritada]: Ninguém respeita quem programa boleto. Mas sem mim o país para. Pensa nisso.
+* "Esse setup é muito bonito." {stef += 1}
+    stef [convencida]: Teclado mecânico, mouse de seis botões e um adesivo de gato. Configuração de elite.
+* "Tá, mas você já comeu hoje?" {stef += 1}
+    stef [pensativa]: ...Café conta?
+    b3nny: Não.
+    stef [irritada]: Então não. Para de me olhar assim, parece a minha mãe.
+stef [neutra]: Volta outro dia. Se quiser perder de novo. Eu não ligo. Tanto faz.
+> Ela falou "tanto faz" já abrindo um lugar pra mim no PC 08.
+@esconder stef
+-> dia01_noite
+
+== dia01_tarde_floricultura
+@bg floricultura_tarde
+@musica forro
+@efeito {edilaine += 2; ciume += 2; tem_muda = true}
+@mostrar edilaine sorriso centro
+[se visitas_edilaine == 1] > A Flores da Edi por dentro: baldes de flor, um rádio tocando forró e cheiro de bolo saindo da copa.
+edilaine [sorriso]: Ai, meu amor! Chegou bem na hora do bolo de fubá!
+[se deu_bom_dia_edi_d0] edilaine [gargalhada]: O moço do bom-dia mais alto da rua! Senta, senta!
+[se mentiu_alergia_d0] edilaine [surpresa]: Mas e a sua alergia, meu amor? Quer que eu abra a janela?
+[se mentiu_alergia_d0] > Eu tinha esquecido completamente da alergia que eu não tenho. Espirrei por educação.
+edilaine [neutra]: Domingo é dia de buquê. Todo mundo compra flor no domingo. Pra mãe, pra namorada, pra sogra brava.
+edilaine [gargalhada]: Isso me lembra a minha tia Lurdinha! Ela casou com o moço do gás, sabia? Foi assim...
+? (Começou o causo...)
+* Ouço o causo até o fim. {edilaine += 3; ouviu_causo = true}
+    edilaine [gargalhada]: ...aí o botijão vazou, ela desmaiou e acordou nos braços dele. Casaram em três meses!
+    edilaine [sorriso]: Quarenta anos de casados. Até hoje ele chega em casa e grita "olha o gás!".
+    > Eu ri tanto que derrubei o bolo de fubá. Ela riu mais ainda e me deu outro pedaço.
+* Conto um causo da minha família. {edilaine += 2}
+    b3nny: Minha tia Ivone foi expulsa de um bingo por ganhar três vezes seguidas.
+    edilaine [gargalhada]: HAHAHA! Expulsa por ganhar! Eu ia adorar a sua tia Ivone, meu amor!
+* "Edi, eu tô meio com pressa..." {edilaine -= 2; pressa += 1}
+    edilaine [seria]: Ah. Tá com pressa. Tudo bem, meu amor. Todo mundo tá com pressa hoje em dia.
+    > Ela sorriu. Mas o sorriso desligou um pouquinho, igual lâmpada quando a energia oscila.
+edilaine [sorriso]: Ah! Espera! Eu separei uma coisa pra você.
+> Ela me deu um vasinho com um broto de girassol. Dois centímetros de folha e muita esperança.
+edilaine [orgulhosa]: É uma muda de girassol. O nome dela é Solzinho. Rega de noite, um copinho só.
+? (Eu ganhei uma planta. Uma planta viva. Minha.)
+* Recebo o Solzinho com cerimônia. {edilaine += 2}
+    > Segurei o vaso com as duas mãos, igual quem recebe um troféu. A Edi aplaudiu.
+    b3nny: Solzinho, prometo te dar uma vida digna.
+* "Edi, eu mato até cacto." {edilaine += 1}
+    edilaine [gargalhada]: HAHAHA! Ninguém mata cacto, meu amor! Cacto é imortal!
+    b3nny: Eu matei dois.
+    edilaine [surpresa]: ...Dois? Rega o Solzinho com cuidado, então. Ele é sensível.
+* "Que flor é essa, exatamente?" {edilaine += 2}
+    edilaine [saudosa]: Girassol. Ele vira a cabeça pro sol o dia inteiro. Igual gente que procura carinho.
+    edilaine [sorriso]: Ai, olha eu filosofando de domingo! Vai, leva, leva!
+edilaine [sorriso]: E volta pra me contar como ele tá, viu? Planta gosta de visita. Gente também.
+@esconder edilaine
+-> dia01_noite
+
+== dia01_noite
+@bg casa_b3nny_noite
+@musica noite_em_casa
+> Domingo à noite. A kitnet parecia um pouquinho menos vazia.
+[se tem_muda] > O Solzinho estava na janela, virado pra luz do poste. Achando que era o sol, coitado.
+@sfx celular
+mae: Filho! Boa noite! E aí, como foi o domingo?
+[se desligou_mae_d0] mae: Caiu de novo a ligação ontem, né? Engraçado, a minha nunca cai.
+[se desligou_mae_d0] b3nny: É o... túnel. Da kitnet.
+[se mentiu_pra_mae_d0] mae: E a omelete de ervas finas? Liguei pra sua tia e ela disse que você não sabe nem fritar ovo.
+[se mentiu_pra_mae_d0] b3nny: A tia exagera.
+[se contou_verdade_mae_d0] mae: Mandei a marmita pelo correio. Chega em cinco dias úteis. Esquenta antes, tá?
+[se contou_verdade_mae_d0] > Uma marmita. Pelo correio. Em cinco dias úteis. Eu já sentia o cheiro do problema.
+[se queimou_ovo_d0] mae: E ovo, filho, é fogo baixo. Fogo BAIXO. Não precisa queimar a casa.
+[se comeu_ketchup_d0] mae: E para de comer ketchup de colher. Eu sei que você comeu. Mãe sabe.
+mae: Fez amigos, filho? Me conta. Tem alguém legal aí nesse bairro?
+? (Quem eu conto pra minha mãe?)
+* "Tem a Mel, da padaria. Ela faz uns sonhos que são uma obra de arte." {mel += 1}
+    mae: Uma moça que faz doce! Filho, casa logo. Brincadeira. Mas casa.
+* "Tem a Dona Cida, a dona da padaria. Ela é brava, mas é justa." {cida += 1; ciume -= 1}
+    mae: Mulher brava e justa. Gostei dela. Obedece, viu?
+* "Tem o Geraldo, o padeiro. Ele canta pra massa crescer." {geraldo += 1}
+    mae: Canta pra massa! Que coisa linda! Pede pra ele cantar pra você crescer também, filho.
+* "Tem a Stef, da lan house. Ela me humilhou num jogo de luta." {stef += 1}
+    mae: Humilhou? Então é boa no que faz. Aprende com ela.
+* "Tem a Edi, da floricultura. Ela chama todo mundo de meu amor." {edilaine += 1}
+    mae: Florista que chama de meu amor! Gente boa, então. Eu conheço pelo jeito de falar.
+mae: Bom. Já comeu hoje, né? Então dorme cedo. Te amo.
+b3nny: Também te amo, mãe.
+> Desliguei. A rua tava quieta. Só o rádio da floricultura, baixinho, tocando um forró de despedida.
+? (Antes de dormir...)
+* Ponho o despertador pra chegar cedo na padaria. {cida += 1; ciume -= 1}
+    > Programei três despertadores. A Dona Cida ia ter orgulho. Ou ia anotar no caderninho.
+* Procuro receita de sonho de padaria no celular. {mel += 1}
+    > Assisti a um vídeo inteiro de alguém fazendo sonho. Fiquei com fome e com saudade da vitrine.
+* Ouço a "Balada do Pão Francês" de cabeça. {geraldo += 1}
+    > A música não saía da minha cabeça. "Crocante por fora e macio de vez." Que verso.
+* Jogo uma partida de "Masmorra Infinita". {stef += 1}
+    > Morri pro Rei Torresmo pela sexagésima quarta vez. Anotei na planilha. Pensei na Stef rindo de mim.
+* [se tem_muda] Rego o Solzinho, um copinho só. {edilaine += 1; muda_regada += 1}
+    > Reguei o Solzinho. Ele não disse nada, mas eu achei que ficou mais em pé.
+> Primeiro domingo na Vila Fermento: aprovado. Nota quatro de cinco. Perdeu um ponto pela fila.
+-> dia02_manha

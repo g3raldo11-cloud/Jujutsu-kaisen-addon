@@ -1,0 +1,87 @@
+# Extras (bíblia 13.2): cenas curtas chamadas com @chamar de vários dias. Meta: 15 falas, 7 escolhas.
+# Todo nó termina em @voltar.
+
+== extra_fofoca_1
+@efeito {ciume += 3; fofoca_1 = true}
+juvenal [fofocando]: Cida! Ontem eu vi o moço do 42 lá na lan house. Com a menina do café amargo. Não fui eu que te contei!
+cida [ciumenta]: Na lan house. Do outro lado da praça. Hum.
+? (A Dona Cida me olha por cima dos óculos.)
+* Nego tudo. "Não era eu, Seu Juvenal tá ficando ruim de vista." {ciume += 2}
+    cida [desconfiada]: O Juvenal enxerga uma formiga do outro lado da rua, criatura. Mente melhor.
+* Confirmo. "Fui jogar com a Stef, sim. Perdi feio." {cida += 1}
+    cida [neutra]: Pelo menos é honesto. E perdeu. Bem feito.
+* Suborno o Seu Juvenal com uma coxinha. {ciume -= 2}
+    juvenal [rindo]: Pensando bem... era outro moço. Bem mais feio. Obrigado pela coxinha!
+@voltar
+
+== extra_fofoca_2
+@efeito {ciume += 3; fofoca_2 = true}
+juvenal [fofocando]: Cida, Cida! O moço do 42 voltou na lan house! Passou a tarde inteira lá! Não fui eu, hein!
+cida [ciumenta]: De novo. Lá do outro lado da praça, onde eu não enxergo. Que conveniente.
+? (De novo pego pela rádio-fofoca do bairro...)
+* "Eu tava ajudando a Stef com o computador." {cida += 1}
+    cida [desconfiada]: Computador. Hum. No meu tempo a gente ajudava a carregar farinha.
+* "A senhora tava com saudade, Dona Cida?" {cida += 1; ciume -= 2}
+    cida [encabulada]: S-saudade? Ô, criatura convencida! Vai pegar teu pão, vai!
+* Dou outra coxinha pro Seu Juvenal. {ciume -= 1}
+    juvenal [rindo]: Esse moço entende de diplomacia! Cida, era um gato. Eu confundi com um gato.
+@voltar
+
+== extra_fofoca_3
+@efeito {ciume += 3; fofoca_3 = true}
+juvenal [fofocando]: Cida, você não sabe da maior! O 42 foi pra lan house de novo! Já é a terceira vez!
+cida [bronca]: TERCEIRA. Eu tô contando, Juvenal. Tá tudo aqui no caderninho.
+? (Ela tá contando. Num caderninho.)
+* "Dona Cida, a senhora quer ir comigo um dia? Tem jogo de baralho lá." {cida += 2; ciume -= 3}
+    cida [surpresa]: Baralho? Na lan house? ...Tem buraco?
+    b3nny: Deve ter.
+    cida [pensativa]: Hum. Vou pensar. Não tô prometendo nada.
+* "Eu gosto de lá. Mas eu venho aqui todo dia, né?" {cida += 1}
+    cida [neutra]: Todo dia. Isso é verdade. Tá anotado também.
+* Fico calado e como o meu pão. {ciume += 1}
+    > Comi o pão em silêncio. O caderninho fez barulho de página virando.
+@voltar
+
+== extra_alerta_ciume_50
+@efeito {viu_alerta_ciume_50 = true}
+> A Dona Cida tirou o rolo de macarrão do gancho. E começou a passar um pano nele. Devagar. Olhando pra mim.
+cida [ciumenta]: Tá brilhando, né? Eu limpo ele todo dia. Pra quando precisar.
+? (O Ciúmetro tá bem quente...)
+* Sorrio amarelo e elogio o rolo. {cida += 1; ciume -= 3}
+    b3nny: É um rolo muito bonito, Dona Cida. Clássico. Bem conservado.
+    cida [rindo]: Hum. Bajulador. Mas é bonito mesmo.
+* Finjo que não vi. {ciume += 1}
+    > Olhei pro teto. O teto não me salvou.
+@voltar
+
+== extra_alerta_ciume_75
+@efeito {viu_alerta_ciume_75 = true}
+> A Dona Cida abriu o caderninho. Lambeu a ponta do lápis. Escreveu alguma coisa, bem devagar, sem tirar os olhos de mim.
+cida [ciumenta]: Não é nada não. Só anotando umas coisas. Coisas que eu vejo.
+? (O Ciúmetro tá quase pegando fogo...)
+* Passo a manhã inteira ajudando no caixa. {cida += 2; ciume -= 5}
+    cida [encabulada]: ...Tá. Pode ficar. Mas não mexe nas moedas de dez, que eu já contei.
+* "Dona Cida, o que a senhora tá escrevendo?" {ciume += 1}
+    cida [desconfiada]: Receita de bolo. De bolo de gente que some pra outros cantos.
+@voltar
+
+== extra_farofa
+> Em cima de um saco de farinha, um gato laranja dormia de barriga pra cima. Coberto de farinha. Feliz.
+cida [bronca]: Esse gato. Farofa. Eu odeio esse gato. Não sei quem deixa ele entrar.
+> Debaixo do caixa dela tinha uma latinha de sardinha aberta. Ninguém comentou.
+? (O Farofa ronrona como um motor velho...)
+* Faço carinho na barriga dele. {cida += 1; ciume -= 1}
+    > Ele me deixou fazer carinho. Depois mordeu de leve. Depois deixou de novo.
+    cida [encabulada]: ...Ele não deixa ninguém fazer isso. Hum. Não que eu me importe.
+* Dou um pedacinho de pão pra ele. {geraldo += 1}
+    geraldo (Voz da cozinha): Dá a casquinha, que ele ama a casquinha! Igual eu!
+    > O Farofa comeu a casquinha e me olhou como quem assina um contrato de amizade.
+@voltar
+
+== extra_solzinho
+# Primeira visita à floricultura depois do dia 1: a Edi dá o Solzinho (bíblia 3.3).
+@efeito {tem_muda = true}
+edilaine [orgulhosa]: Ah! Espera aí! Toda gente nova da rua ganha uma muda. Essa aqui é sua.
+> Ela me deu um vasinho com um broto de girassol. Dois centímetros de folha e muita esperança.
+edilaine [sorriso]: O nome dele é Solzinho. Rega de noite, um copinho só. Ele vai crescer junto com você.
+@voltar

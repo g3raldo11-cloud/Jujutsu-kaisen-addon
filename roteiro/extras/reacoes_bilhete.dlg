@@ -1,0 +1,79 @@
+# Reações ao bilhete (bíblia 13.1). Chamadas por @reacao na manhã seguinte: reacao_dNN_<vencedor>.
+# Molde: chegada (vencedor +3; ciúme +3, ou -6 se a vencedora for a Cida), uma escolha curta, @voltar.
+# Meta do arquivo: 135 falas, 25 escolhas (dias 3, 5, 7, 11 e 14).
+
+# ------------------------------------------------------------ dia 3 (bilhete #1): quem escreveu isso?
+
+== reacao_d03_mel
+@efeito {mel += 3; ciume += 3}
+@mostrar mel corada centro
+mel [corada]: Moço do 42! O bilhete de hoje... Tinha tanta palavra doce! Foi você que escreveu, né?
+mel [corada]: Eu li no saquinho de uma cliente e quase deixei a bandeja cair.
+[se inseguro_d0] mel [feliz]: E você dizendo que só sabia escrever sobre chinelo! Ficou lindo!
+> Ela segurava um saquinho de pão vazio, dobrado com cuidado, como quem guarda uma carta.
+? (A Mel achou que o bilhete era pra ela...)
+* "Escrevi pensando nos seus doces, sim." {mel += 1; ciume += 1}
+    mel [corada]: Nos meus doces... Ai. Eu vou guardar esse saquinho no meu caderno.
+* "Foi pro bairro todo. Mas que bom que você gostou." {mel += 1}
+    mel [feliz]: Pro bairro todo! Então eu sou a parte do bairro que gostou mais.
+@esconder mel
+@voltar
+
+== reacao_d03_cida
+@efeito {cida += 3; ciume -= 6}
+@mostrar cida emocionada centro
+cida [emocionada]: Menino do 42. O bilhete de hoje. Tinha palavra de antigamente. Palavra de padaria de verdade.
+cida [emocionada]: Eu li em voz alta pro Juvenal. Ele chorou. Eu não. Entrou farinha no meu olho.
+[se inseguro_d0] cida [neutra]: E você com medo de não saber escrever. Escreve, sim. Igual gente de antigamente.
+> Ela guardou o saquinho dentro do caderninho de fiado. Na página do Arlindo.
+? (A Dona Cida guardou o bilhete...)
+* "Escrevi pensando no Seu Arlindo." {cida += 1; ciume -= 2}
+    cida [emocionada]: ...Ele ia gostar de você. Ele gostava de gente que lembra dos outros.
+* "A padaria que me inspirou, Dona Cida." {cida += 1}
+    cida [rindo]: A padaria! Claro. Quarenta anos de padaria inspiram até chinelo.
+@esconder cida
+@voltar
+
+== reacao_d03_geraldo
+@efeito {geraldo += 3; ciume += 3}
+@mostrar geraldo apaixonado centro
+geraldo [apaixonado]: MEU BEM! O bilhete de hoje! Tinha palavra que pede música! Esse bilhete tem trilha sonora!
+geraldo [choro]: Eu li e já compus a melodia. Ficou um bolero. Tô chorando desde as seis da manhã.
+[se inseguro_d0] geraldo [animado]: E ainda disse que só escrevia sobre chinelo! Que chinelo poético é esse?
+> Ele cantou o bilhete inteiro pra fila. Ficou bonito. Bonito demais pra um saquinho de pão.
+? (O Geraldo transformou o bilhete em música...)
+* "Canta de novo? Eu quero gravar." {geraldo += 1}
+    geraldo [gargalhada]: Grava! Isso vai pro meu álbum! Faixa 43: "Bilhete do Saquinho"!
+* "Escrevi pensando na sua cozinha." {geraldo += 1; ciume += 1}
+    geraldo [envergonhado]: Na minha cozinha... Ai, para. Vou ali sovar uma massa pra disfarçar.
+@esconder geraldo
+@voltar
+
+== reacao_d03_stef
+@efeito {stef += 3; ciume += 3}
+@mostrar stef convencida centro
+stef [convencida]: O bilhete de hoje tinha cheiro de controle e café preto. Quem escreveu joga. Admite.
+> Ela segurava o bilhete como quem segura um troféu de campeonato.
+[se inseguro_d0] stef [seria]: Pra quem "só escreve chinelo", até que você tem vocabulário. Nível intermediário.
+? (O que eu digo?)
+* "Fui eu. Escrevi pensando em você." {stef += 1; ciume += 1}
+    stef [corada]: ...GG. Digo. Tanto faz. Obrigada.
+* "Foi o algoritmo do pão." {stef += 1}
+    stef [empolgada]: O algoritmo do pão. Eu respeito. Me passa o código-fonte depois.
+@esconder stef
+@voltar
+
+== reacao_d03_edilaine
+@efeito {edilaine += 3; ciume += 3}
+@mostrar edilaine emocionada centro
+edilaine [emocionada]: Ai, meu amor! O bilhete de hoje! Eu li e saí correndo da loja pra te procurar!
+edilaine [emocionada]: Tinha abraço, tinha quintal, tinha cafuné... Parecia escrito pela minha mãe.
+[se inseguro_d0] edilaine [gargalhada]: Eu não falei? Quem escreve chinelo escreve qualquer coisa! Chinelo é a vida!
+> Ela me abraçou na frente da padaria inteira. O Ciúmetro da Dona Cida deu um pulinho.
+? (A Edi tá com os olhos cheios d'água...)
+* "Escrevi pensando em você, Edi." {edilaine += 1; ciume += 1}
+    edilaine [encabulada]: Em mim? Ai, para. Vou colar na geladeira, do lado da foto da Jéssica.
+* "Escrevi pra rua inteira. A rua que você cuida." {edilaine += 1}
+    edilaine [sorriso]: A rua que eu cuido... Que coisa bonita de dizer, meu amor.
+@esconder edilaine
+@voltar

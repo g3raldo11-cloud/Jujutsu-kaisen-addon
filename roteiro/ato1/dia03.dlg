@@ -1,0 +1,308 @@
+# Dia 3 · terça, 9 de junho · "O Dia da Farinha" (bíblia, seção 10). Meta: 200 falas, 15 escolhas.
+# Começa com a reação ao bilhete #1 (@reacao -> reacao_d03_<vencedor>).
+
+== dia03_manha
+@dia 3
+@bg casa_b3nny_manha
+@musica tranquila
+@sfx despertador
+> Terça. 6h50. O despertador tocou. Lá fora, um caminhão buzinou três vezes.
+? (O despertador e o caminhão, em dueto...)
+* Levanto na hora. Hoje eu vou ser pontual. {pontual += 1; ciume -= 3; cida += 1}
+    > Pulei da cama, vesti a calça do lado certo de primeira e saí. Um milagre de terça-feira.
+* "Mais cinco minutinhos..." {ciume += 2}
+    > Sonhei que era um pão francês. Acordei atrasado e com fome. Faz sentido.
+* Caio do colchão de susto com a buzina. {pontual += 1; ciume -= 2; geraldo += 1}
+    > Rolei do colchão direto pro chão. O colchão fica no chão. Foi uma queda de dois centímetros, mas doeu na alma.
+@bg padaria_manha
+@musica manha_padaria
+[se pontual >= 2] > A Dona Cida já me esperava com o relógio na mão. "Duas vezes na hora. Tá virando costume."
+[se pontual <= 1] > Na porta da padaria, a Dona Cida olhou o relógio, depois pra mim, depois pro caderninho.
+> Mas hoje ninguém falava de horário. Todo mundo falava do bilhete. O primeiro em cinco anos.
+@reacao
+[se visitou_stef_d02 and visitas_stef == 1] @chamar extra_fofoca_1
+[se visitou_stef_d02 and visitas_stef == 2 and not fofoca_2] @chamar extra_fofoca_2
+[se ciume >= 75 and not viu_alerta_ciume_75] @chamar extra_alerta_ciume_75
+[se ciume >= 50 and not viu_alerta_ciume_50] @chamar extra_alerta_ciume_50
+@sfx porta
+> Aí o caminhão estacionou na frente da padaria. E descarregou. Na calçada. Trinta sacos de farinha.
+@mostrar cida bronca centro
+cida [bronca]: O motorista foi embora! Largou tudo na calçada! Se chover, perdemos a farinha do mês!
+cida [bronca]: Todo mundo! Mel, Geraldo, Juvenal, você aí do 42! Pra dentro com essa farinha! AGORA!
+juvenal [neutro]: Eu tenho setenta e quatro anos, Cida.
+cida [bronca]: Então carrega devagar, Juvenal!
+@mostrar geraldo animado direita desliza
+geraldo [animado]: ♪ Farinha, farinha, vem pra cozinha... ♪ Olha, meu bem, eu levo três de uma vez!
+> Ele pôs três sacos no ombro e saiu cantando, como quem carrega três travesseiros.
+@sfx sino_porta
+@mostrar stef seria esquerda desliza
+stef [seria]: Ouvi gritarem "farinha" da praça. Dá licença.
+> A Stef, um metro e meio de pura teimosia, levantou um saco de vinte e cinco quilos sem nem dobrar o joelho direito.
+stef [convencida]: Eu não sou como as outras. Eu faço supino.
+? (A minha vez de carregar farinha...)
+* Tento levar dois sacos de uma vez, pra impressionar. {carregou_farinha_d3 = true; geraldo += 2}
+    > Levantei o primeiro. Levantei o segundo. Dei um passo. O segundo passo foi direto pro chão, com saco e tudo.
+    > Uma nuvem branca subiu. Quando baixou, eu estava todo branco, parecendo um fantasma de padaria.
+    geraldo [gargalhada]: HAHAHA! Ele virou pão! Meu bem, você virou um pão de forma!
+    geraldo [envergonhado]: Mas foi corajoso! Dois sacos! Ninguém tenta dois! Eu respeito a tentativa!
+* Seguro a porta pra todo mundo passar. {cida += 2; ciume -= 2}
+    > Segurei a porta. Vinte e nove sacos passaram por ela. Eu me senti o porteiro mais útil da história.
+    cida [neutra]: Isso. Alguém com cabeça. Porta aberta, ninguém tropeça. Muito bem.
+* Filmo tudo pro grupo do bairro. {stef += 1; cida -= 1}
+    > Filmei a Stef levantando o saco em câmera lenta. Mandei no "Vila Fermento Unida". Viralizou no grupo.
+    stef [convencida]: Pode postar. Marca o meu supino.
+    cida [bronca]: Filmando?! Larga esse celular e pega um saco, criatura!
+> Em vinte minutos, a farinha estava toda no estoque. E nós, todos brancos de farinha. Até o Farofa.
+juvenal [rindo]: Parece um baile de fantasma! Eu vim de pão de queijo e vou embora de pão de queijo empanado!
+cida [neutra]: Trinta sacos. Ninguém se machucou. Ninguém roubou. Hum. Esse bairro ainda presta.
+stef [seria]: Eu carreguei sete. Só pra constar. Alguém anota.
+cida [desconfiada]: Já anotei, menina. Tá tudo no caderninho. Sete sacos, um supino.
+@mostrar geraldo animado direita
+geraldo [gargalhada]: Gente, olha a cara do Farofa! Ele tá orgulhoso! Ele acha que carregou também!
+> O Farofa, sentado em cima do último saco, lambia a pata com a dignidade de um chefe de obra.
+@esconder geraldo
+@esconder geraldo
+@mostrar mel feliz esquerda
+mel [feliz]: Ufa! Todo mundo merece um café! Moço do 42, me ajuda a servir?
+? (Café pra galera. Quem eu sirvo primeiro?)
+* Café preto sem açúcar pra Stef. {lembrou_cafe_sem_acucar = true; stef += 3}
+    > Levei o café preto, sem açúcar, do jeitinho que ela pediu no primeiro dia.
+    stef [surpresa]: ...Você lembrou. Sem açúcar. Ninguém lembra do meu pedido.
+    [se mentiu_cafe_d0] stef [convencida]: E você também toma sem açúcar, né? Brinda comigo. Amargo com amargo.
+    [se mentiu_cafe_d0] > Brindei e tomei um gole. Era o pior café da minha vida. Sorri. Sou um ator.
+* Café com leite pra Mel. {mel += 2}
+    mel [corada]: Pra mim? Mas eu que sirvo os cafés... ninguém serve café pra mim!
+    > Ela segurou a xícara com as duas mãos, igual quem segura um passarinho.
+* Um pingado pra Dona Cida. {cida += 2; ciume -= 2}
+    cida [encabulada]: Pingado. Do jeito que o Arlindo fazia. Pouco leite, muito café.
+    cida [neutra]: ...Hum. Tá bom. Pode ficar com o troco. Brincadeira, não tem troco.
+@esconder todos
+> Saí da padaria branco de farinha, com café na alma e a tarde livre.
+@mapa
+
+== dia03_tarde_balcao
+@bg padaria_tarde
+@musica tranquila
+@efeito {mel += 2; ciume += 2; viu_caderno_rosa_d3 = true}
+@mostrar mel surpresa centro
+[se visitas_mel == 1] > A Mel no balcão, à tarde, debruçada sobre alguma coisa. Tão concentrada que nem me viu chegar.
+> Quando eu entrei, ela fechou um caderno rosa e escondeu debaixo do balcão. Rápido. Rápido demais.
+mel [surpresa]: Oi! Oi! Nada! Eu tava... tava conferindo o estoque de granulado. É isso. Granulado.
+[se visitou_mel_d02] mel [feliz]: Ah! E eu passei na prova dos cupcakes! O que parecia o Farofa tirou nota dez!
+? (Ela escondeu um caderno rosa. Eu...)
+* Finjo que não vi nada. {mel += 3}
+    > Pedi um café e falei do tempo. Ela respirou aliviada, igual quem escapa de um assalto.
+    mel [corada]: O-obrigada. Por... por falar do tempo. Eu adoro o tempo.
+* Pergunto com jeito. {mel += 1}
+    b3nny: É um diário? Não precisa mostrar. Só fiquei curioso.
+    mel [pensativa]: É... é um caderno de ideias. De doces. E de... coisas. Um dia eu mostro. Talvez.
+* Tento espiar quando ela se vira. {mel -= 2}
+    > Ela se virou pra pegar um pano. Eu me inclinei. Ela se virou de volta. Ficamos os dois paralisados.
+    mel [brava]: Ei! Não pode! Isso é particular!
+mel [neutra]: Desculpa a confusão. Você queria alguma coisa?
+? (Mudando de assunto...)
+* "A sua letra no bolo de domingo era linda." {mel += 2}
+    [se nome_no_bolo_d1] mel [corada]: Mesmo com o E? Ai, você é gentil demais. Eu treino letra toda noite.
+    mel [feliz]: Minha vó dizia que letra bonita é carinho que a gente vê.
+* "E o curso, como tá?" {mel += 2}
+    mel [determinada]: Puxado! Mas eu amo. Essa semana é massa folhada. Trezentas camadas. Eu contei.
+* "Me vê um sonho pra viagem?" {mel += 1}
+    mel [feliz]: Um sonho pra viagem, saindo! Com açúcar extra, que hoje eu tô devendo uma.
+mel [pensativa]: Sabe, todo mundo acha que confeitar é só fazer bonito. Mas tem muita conta. Muita química.
+mel [determinada]: Se o fermento passa um grama, o bolo sobe demais e racha. Um grama! Doce é coisa de precisão.
+b3nny: Igual descrição de chinelo. Uma palavra a mais e ninguém compra.
+mel [feliz]: Hihi! A gente é parecido! A gente faz coisa pequena com muito cuidado!
+> Ela embrulhou o meu sonho num papel com um lacinho. Ninguém faz laço em papel de sonho. Ela faz.
+@esconder mel
+-> dia03_noite
+
+== dia03_tarde_caixa
+@bg caixa_tarde
+@musica tranquila
+@efeito {cida += 2; ciume -= 6}
+@mostrar cida pensativa centro
+[se visitas_cida == 1] > A Dona Cida no caixa, à tarde, com um álbum de fotos aberto no colo. Ela me chamou com a cabeça.
+cida [pensativa]: Achei o álbum da inauguração arrumando o estoque. Por causa da farinha. Senta.
+> Fotos amarelas: a fachada nova, o primeiro forno, uma fila de gente de calça boca de sino.
+cida [emocionada]: Esse aqui é o Arlindo no primeiro dia. Ele escrevia os bilhetes de madrugada, antes da fornada.
+cida [emocionada]: Ele dizia que o pão alimenta a barriga e o bilhete alimenta o resto.
+[se bilhete_animado_d0] cida [neutra]: Você ficou animado com o bilhete. Igual ele. Ele também começou empolgado.
+[se bilhete_vencedor == "cida"] cida [encabulada]: E... o bilhete de hoje. Eu li três vezes. Tinha cheiro de antigamente.
+? (O álbum da inauguração...)
+* "Posso ver mais fotos?" {cida += 3; viu_foto_arlindo = true}
+    cida [rindo]: Pode. Olha essa. O Arlindo fantasiado de pão francês no aniversário de cinco anos.
+    > Um homem de bigode dentro de uma fantasia de pão, fazendo joia pra câmera. A Dona Cida riu sozinha.
+* "Vocês pareciam muito felizes." {cida += 3}
+    cida [emocionada]: Éramos. Com farinha até no cabelo e conta pra pagar. Mas éramos.
+    cida [emocionada]: Feliz não é quando tá tudo certo, criatura. É quando tem alguém do lado pra dar errado junto.
+* "E a novela, Dona Cida? Hoje tem capítulo?" (Mudo de assunto.) {cida -= 1}
+    cida [neutra]: ...Tem. Tem capítulo. Pode ir, se quiser.
+    > Ela fechou o álbum devagar. Eu me senti um sapato no meio de uma missa.
+cida [neutra]: Bom. Tem bilhete amanhã de novo? Não, amanhã é quarta. Bilhete é quarta à noite.
+? (Antes de ir...)
+* "Vou caprichar nos bilhetes. Prometo." {cida += 2}
+    cida [neutra]: Capricha. Ele caprichava. Tem que ser frase que caiba no saquinho e no coração.
+* "Como vocês se conheceram?" {cida += 2; ciume -= 2}
+    cida [rindo]: Num baile. Ele pisou no meu pé onze vezes. Na décima segunda, eu casei com ele.
+* "Ele tinha um bigode e tanto, hein?" {cida += 1}
+    cida [rindo]: Bigode de respeito! Ele penteava com escova de dente. Uma escova só pro bigode!
+cida [neutra]: Olha essa outra. O primeiro cliente da Doce Destino. Março de 1986.
+> Na foto, um rapaz magrinho de boina, sorrindo com um pão doce na mão.
+b3nny: Esse é o... Seu Juvenal?
+cida [rindo]: O próprio. Comprou fiado no primeiro dia. Até hoje não pagou. Tá aqui no caderninho.
+> Ela fechou o álbum com cuidado, como quem fecha a porta de um quarto onde alguém dorme.
+@esconder cida
+-> dia03_noite
+
+== dia03_tarde_cozinha
+@bg cozinha_tarde
+@musica triste
+@efeito {geraldo += 2; ciume += 1}
+@mostrar geraldo pensativo centro
+[se visitas_geraldo == 1] > A cozinha estava quieta. Só o rádio velho tocando uma novela de rádio, daquelas antigas.
+geraldo [pensativo]: Shhh. Senta. É "Amor de Forno a Lenha". Capítulo 87. Ela vai descobrir tudo hoje.
+> No rádio, a mocinha gritava: "Você me escondeu, Adalberto! Por anos! Como se eu fosse um segredo de família!"
+> O Geraldo parou de sovar. A mão ficou parada no meio da massa.
+geraldo [choro]: Ai. Ai, essa doeu. Desculpa, meu bem. É que eu choro com novela. Choro com tudo, na verdade.
+geraldo [choro]: É que... já me esconderam uma vez. Do mesmo jeitinho. Como se eu fosse um segredo.
+> Ele riu no meio do choro. Aquele riso de quem tenta guardar a coisa de volta na caixa.
+[se sovou_massa_d1] geraldo [envergonhado]: Logo na frente do meu parceiro de sova. Que vergonha.
+? (O Geraldo chorando na frente da massa...)
+* Consolo ele. {geraldo += 3; chorou_junto_d3 = true}
+    > Pus a mão no ombro dele. Ele apoiou a cabeça na minha mão um segundo, igual gato.
+    geraldo [apaixonado]: Obrigado, meu bem. Você tem mão boa. Boa de sova e boa de ombro.
+* Choro junto, porque a novela é triste mesmo. {geraldo += 3; chorou_junto_d3 = true}
+    > Chorei. Eu nem sabia quem era o Adalberto, mas chorei por ele. Contra ele. Por todo mundo.
+    geraldo [gargalhada]: Você tá chorando mais que eu! Meu Deus, achei a minha alma gêmea de novela!
+* Faço uma piada pra quebrar o clima. {geraldo += 1}
+    b3nny: O Adalberto devia ter assumido logo. Ninguém esconde um pão de queijo desses.
+    geraldo [envergonhado]: ...Hah. É. Ninguém devia. Obrigado, meu bem.
+geraldo [neutro]: Pronto. Passou. Já tô bem. A massa nem percebeu. Massa é discreta.
+? (Antes de voltar pra massa...)
+* "Aqui ninguém te esconde, Geraldo." {geraldo += 2}
+    geraldo [apaixonado]: ...Eu sei. Aqui todo mundo me ouve cantar, quer queira, quer não. Hahaha!
+* Ofereço um lenço. {geraldo += 2}
+    > Dei um guardanapo da padaria. Ele assoou o nariz com a força de um trombone.
+    geraldo [gargalhada]: Esse guardanapo vai pro meu museu. "Guardanapo do dia do Adalberto".
+* "Esconderam como?" {geraldo += 1}
+    geraldo [serio]: Ah, meu bem. Outro dia eu conto. Hoje é dia de pão, não de ferida.
+geraldo [pensativo]: Sabe quem nunca me escondeu? A minha mãe. A Dona Nice. Ela conta pra cidade inteira que o filho dela é padeiro e canta.
+geraldo [gargalhada]: Ela tem um grupo de áudio só com as minhas músicas. Duzentas pessoas. Metade é parente.
+geraldo [apaixonado]: Pronto, passou mesmo. Vem, me ajuda a modelar o pão de leite. Faz uma bolinha assim, ó.
+> Modelamos vinte e quatro pãezinhos. Os meus pareciam batatas. Ele disse que eram "rústicos".
+@esconder geraldo
+-> dia03_noite
+
+== dia03_tarde_lanhouse
+@bg lanhouse_tarde
+@musica lanhouse
+@efeito {stef += 2}
+@mostrar stef empolgada centro
+[se visitas_stef == 1] > A Pixel Point à tarde: no fundo da lan house, uma mesa com dados, mapas e um senhor de colete.
+stef [empolgada]: Você chegou no dia certo. Terça é RPG. O Seu Tadeu é o mestre. Senta.
+tadeu (Seu Tadeu): Bem-vindo a "Lendas de Farinhópolis", jovem viajante! O reino onde o trigo é ouro e o fermento, magia!
+stef [convencida]: Eu sou a Paladina Stefânia. Anã. Escudo de frigideira. Não ri.
+> Ninguém riu. Ela é a pessoa mais séria que eu já vi segurando um dado de vinte lados.
+[se patinho_de_borracha_d2] stef [neutra]: Esse é o pato. Digo, o B3nny. Ele achou um bug ontem. Pode confiar nele.
+tadeu (Seu Tadeu): Escolha a sua classe, viajante!
+? (A minha classe em Farinhópolis...)
+* Bardo, que toca alaúde e conta piada. {stef += 1; classe_rpg = "bardo"}
+    stef [empolgada]: Bardo! O que conta piada pro dragão! Tá. Mas se morrer cantando, eu não ressuscito.
+* Bárbaro, que bate primeiro e pergunta depois. {stef += 2; classe_rpg = "barbaro"}
+    stef [convencida]: Bárbaro. Clássico. Vai na frente e apanha por mim. Gostei.
+* Clérigo, que cura o grupo. {stef += 3; classe_rpg = "clerigo"}
+    stef [empolgada]: FINALMENTE alguém que cura! Ninguém nunca quer ser clérigo! Eu te amo! Digo. Eu te respeito!
+tadeu (Seu Tadeu): E qual é o nome do seu herói?
+? (O nome do meu personagem...)
+* "Pão-ladino, o Crocante." {stef += 1; trocadilhos += 1}
+    stef [irritada]: Isso é um trocadilho. Você trouxe um trocadilho pra minha mesa de RPG.
+    tadeu (Seu Tadeu): Eu gostei! Mais dez de carisma pro Pão-ladino!
+* "Valdorin, Filho da Tempestade." {stef += 2}
+    stef [empolgada]: Valdorin! Isso é nome de quem tem uma história trágica! Eu quero saber a história trágica!
+* "B3nny. Com 3." {stef += 1}
+    stef [seria]: Você botou o seu nome. No RPG. Você não entendeu a proposta. Mas é honesto.
+tadeu (Seu Tadeu): Vocês entram na Caverna do Fermento Ancestral. Ao longe, ouve-se um ronco. É o Dragão de Massa Podre!
+stef [empolgada]: Fica atrás de mim! Escudo de frigideira, ativar!
+> Rolei o dado. Deu um. O meu herói tropeçou numa pedra e caiu dentro da boca do dragão.
+stef [irritada]: Você caiu na BOCA do dragão. Com um dado de um. Isso é talento.
+> Jogamos três horas. Eu morri duas vezes. A Stef me ressuscitou nas duas, reclamando muito.
+stef [neutra]: Mesma hora, terça que vem. Não falta. A mesa precisa de... alguém pra morrer.
+@esconder stef
+-> dia03_noite
+
+== dia03_tarde_floricultura
+@bg floricultura_tarde
+@musica forro
+@efeito {edilaine += 2; ciume += 2}
+@mostrar edilaine gargalhada centro
+[se visitas_edilaine == 1] > A floricultura tinha um rádio no último volume. Um forró tão animado que até as rosas pareciam balançar.
+[se not tem_muda] @chamar extra_solzinho
+edilaine [gargalhada]: Ai, meu amor! Essa é a minha música! Vem cá, vem dançar!
+b3nny: Eu não sei dançar forró, Edi.
+edilaine [sorriso]: Ninguém sabe no começo! É dois pra lá, dois pra cá e muito coração no meio!
+? (A Edi estendeu a mão no meio dos baldes...)
+* Danço. E piso no pé dela. Várias vezes. {edilaine += 3; aprendeu_forro_d3 = true}
+    > Pisei no pé dela na primeira, na terceira e na sétima. Ela gargalhava a cada pisada.
+    edilaine [gargalhada]: HAHAHA! Isso! Pisar no pé é o batismo do forró, meu amor!
+* "Eu não sei dançar mesmo, Edi..." {edilaine += 1}
+    edilaine [sorriso]: Então fica olhando e batendo palma. Palma também é dança. Dança sentada.
+* Finjo que sei, faço um giro e caio no balde. {edilaine += 2; aprendeu_forro_d3 = true}
+    > Fiz um giro. Um giro lindo. Que terminou comigo sentado num balde de crisântemos.
+    edilaine [gargalhada]: AHAHAHA! O moço plantou a si mesmo! Agora tem que regar!
+edilaine [sorriso]: Ai, que tarde boa. Faz tempo que eu não danço aqui. Desde que a Jéssica foi embora.
+[se falou_da_jessica_d2] edilaine [saudosa]: Ela dançava comigo aqui, todo sábado. Você lembrou de perguntar dela ontem. Isso foi bonito.
+? (Depois da dança...)
+* "Quem te ensinou a dançar assim?" {edilaine += 2; ouviu_causo = true}
+    edilaine [gargalhada]: O Tio Zico! Ele dançava muito mal, mas com alma! Dizia que pé errado com amor é passo novo!
+* "Me dá outra aula outro dia?" {edilaine += 2}
+    edilaine [sorriso]: Dou! Sábado tem o Arraiá. Até lá você vai pisar no pé de todo mundo com elegância.
+* "Você dança melhor que todo mundo desse bairro." {edilaine += 2}
+    edilaine [encabulada]: Ai, para. Para não, continua. Mas para, que eu fico sem graça, meu amor!
+edilaine [sorriso]: Senta aí que tem bolo de fubá quentinho. Hoje eu fiz com erva-doce. Receita da minha avó.
+> Comemos sentados nos baldes virados, ouvindo o rádio. Ela cantou junto o refrão, alto, desafinado e feliz.
+edilaine [saudosa]: Sábado tem o Arraiá. Eu faço as flores todo ano. Mas faz tempo que ninguém me tira pra dançar.
+edilaine [gargalhada]: Ai, olha eu falando! Esquece! Come o bolo, meu amor, que esfria!
+@esconder edilaine
+-> dia03_noite
+
+== dia03_noite
+@bg casa_b3nny_noite
+@musica noite_em_casa
+> Terça à noite. Tomei um banho e saiu farinha do meu cabelo até a água ficar transparente.
+@sfx mensagem
+> 22h. O grupo "Vila Fermento Unida" apitou. Uma mensagem nova.
+> Era a Dona Cida. Uma figurinha de "BOM DIA" com um gatinho e uma xícara brilhante. Às dez da noite.
+> Em seguida, o Seu Juvenal: "Cida, é de noite." A Dona Cida: "Eu sei. É bom dia pra amanhã."
+? (O grupo do bairro pede uma resposta...)
+* Mando uma figurinha de bom dia de volta. Também às dez da noite. {cida += 1; ciume -= 1}
+    > Mandei a mesma figurinha. A Dona Cida respondeu com um coração. O grupo inteiro ficou em choque.
+* "Boa noite, vizinhos!" {edilaine += 1}
+    > A Edi respondeu na hora com doze florzinhas, três corações e um "boa noite, meu amor!!!".
+* Mando um meme de padaria no privado da Stef. {stef += 1}
+    > Ela respondeu "kkkkkkkk" e, um minuto depois, "não ri, foi um erro de digitação".
+* "Quem faz o melhor bolo do bairro?" {mel += 1}
+    > Em dois minutos, quarenta pessoas marcaram a Mel. Ela mandou um áudio rindo de vergonha.
+* Solto um trocadilho no grupo. {geraldo += 1; trocadilhos += 1}
+    > Escrevi: "Boa noite pra quem é de massa e pra quem é de recheio." O Geraldo respondeu com um áudio de aplausos.
+@sfx celular
+mae: Filho! Mandaram no grupo da família um vídeo de um moço caindo com saco de farinha. É você?
+[se carregou_farinha_d3] b3nny: ...Como chegou no grupo da família?
+[se carregou_farinha_d3] mae: Uma vizinha sua é amiga da prima da sua tia. Você tá famoso, filho. Branquinho, mas famoso.
+[se not carregou_farinha_d3] b3nny: Não, mãe. Hoje eu fui um cidadão exemplar. Não caí em lugar nenhum.
+mae: Filho, você tá feliz aí? De verdade? Pode falar com a mãe.
+b3nny: Tô, mãe. Tô gostando daqui. As pessoas são... estranhas. Mas do jeito bom.
+mae: Estranho do jeito bom é o melhor tipo de gente. Seu pai era assim.
+mae: Tá bom. Come alguma coisa e dorme. Te amo.
+? (Antes de dormir...)
+* Separo uma roupa limpa pra chegar arrumado amanhã. {cida += 1; ciume -= 1}
+    > Escolhi a camisa menos amassada. A Dona Cida ia perceber. Ela percebe tudo.
+* Escrevo umas palavras doces no caderno, pensando na Mel. {mel += 1}
+    > Caderno de bilhetes, página nova: "morango", "sonho", "glacê". Sorri sozinho que nem bobo.
+* Assisto ao último capítulo de "Amor de Forno a Lenha" na internet. {geraldo += 1}
+    > O Adalberto pediu perdão no final. Eu mandei pro Geraldo. Ele respondeu: "EU SABIA!!! CHOREI DE NOVO".
+* Penso na ficha do meu personagem de RPG. {stef += 1}
+    > Desenhei o meu herói num guardanapo. Ficou parecendo uma batata com espada. A Stef ia rir.
+* [se tem_muda] Rego o Solzinho. {edilaine += 1; muda_regada += 1}
+    > Reguei o Solzinho. Ele já tem três folhas. Contei duas vezes, igual a Dona Cida com as moedas.
+> Dormi pensando em farinha, em café e num álbum de fotos amarelas.
+-> dia04_manha

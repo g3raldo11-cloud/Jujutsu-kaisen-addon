@@ -9,7 +9,7 @@
 |---|---|---|
 | 1 | Bíblia: personagens, variáveis, flags, cronograma, rotas, ★, finais, plano de falas | ✅ concluída (v1.1) |
 | 2 | Motor: projeto, autoloads, parser, palco, menus, save/load, opções, debug, validador, demo | ✅ concluída (esperando o "ok" pra Fase 3) |
-| 3 | Prólogo, Ato 1 e minigame do bilhete (lotes de até ~400 falas) | 🚧 em andamento (lote 1: prólogo ✅) |
+| 3 | Prólogo, Ato 1 e minigame do bilhete (lotes de até ~400 falas) | 🚧 em andamento (prólogo ✅, dias 1–4 ✅) |
 | 4 | Arraiá e Atos 2 e 3, uma rota por vez | ⏳ |
 | 5 | Os 7 finais, galeria e final secreto | ⏳ |
 | 6 | Polimento, balanceamento com bots, revisão e exportação | ⏳ |
@@ -19,10 +19,10 @@
 | Arquivo | Meta falas | Escritas | Meta escolhas | Escritas | Status |
 |---|---|---|---|---|---|
 | `roteiro/prologo.dlg` | 300 | 296 | 15 | 15 | ✅ |
-| `roteiro/ato1/dia01.dlg` | 200 | 0 | 15 | 0 | 📝 |
-| `roteiro/ato1/dia02.dlg` | 200 | 0 | 15 | 0 | 📝 |
-| `roteiro/ato1/dia03.dlg` | 200 | 0 | 15 | 0 | 📝 |
-| `roteiro/ato1/dia04.dlg` | 200 | 0 | 15 | 0 | 📝 |
+| `roteiro/ato1/dia01.dlg` | 200 | 191 | 15 | 15 | ✅ |
+| `roteiro/ato1/dia02.dlg` | 200 | 173 | 15 | 15 | ✅ |
+| `roteiro/ato1/dia03.dlg` | 200 | 170 | 15 | 15 | ✅ |
+| `roteiro/ato1/dia04.dlg` | 200 | 161 | 15 | 15 | ✅ |
 | `roteiro/ato1/dia05.dlg` | 200 | 0 | 15 | 0 | 📝 |
 | `roteiro/ato1/dia06.dlg` | 200 | 0 | 15 | 0 | 📝 |
 | `roteiro/arraia.dlg` | 200 | 0 | 10 | 0 | 📝 |
@@ -44,8 +44,8 @@
 | `roteiro/finais/final5_edilaine.dlg` | 40 | 0 | 0 | 0 | 📝 |
 | `roteiro/finais/final6_pao_dormido.dlg` | 40 | 0 | 0 | 0 | 📝 |
 | `roteiro/finais/final7_secreto.dlg` | 110 | 0 | 3 | 0 | 📝 |
-| `roteiro/extras/reacoes_bilhete.dlg` | 135 | 0 | 25 | 0 | 📝 |
-| `roteiro/extras/extras.dlg` | 15 | 0 | 7 | 0 | 📝 |
+| `roteiro/extras/reacoes_bilhete.dlg` | 135 | 29 | 25 | 5 | 🚧 (dia 3 ✅) |
+| `roteiro/extras/extras.dlg` | 15 | 36 | 7 | 6 | 🚧 (fofocas, alertas, Farofa, Solzinho ✅; `extra_pos_final7` na Fase 5) |
 | **Total** | **5.000** | **0** | **300** | **0** | |
 | `roteiro/demo.dlg` (fora da contagem) | ~60 | 60 | ~2 | 2 | ✅ Fase 2 |
 
@@ -82,5 +82,6 @@ Prólogo (`roteiro/prologo.dlg`), Ato 1 (`roteiro/ato1/dia01–06.dlg`) e as rea
 |---|---|---|---|
 | 30/11/2026 | Fase 1 | `docs/biblia.md` v1.0 e este arquivo | — (ainda sem código) |
 | 30/11/2026 | Fase 2 (arte) | Fonte Pixel Operator; sprites estilo VN anime dos 5 pretendentes (Geraldo a partir de foto de referência); bíblia v1.1 | — (Godot bloqueado) |
+| 02/12/2026 | Fase 3, lotes 2 e 3 | Dias 1 a 4 (manhã, 5 tardes, noite; bilhetes #1 e #2), reações do dia 3, extras (fofocas do Juvenal, alertas do Ciúmetro, Farofa, Solzinho) | 0 erros; os dias 2–4 ficaram abaixo de 200 falas (compensar nos dias 5–6); bots "perfeitos" já em 71–76 de afeto no dia 4 (rever) |
 | 30/11/2026 | Fase 3, lote 1 | Prólogo completo (8 cenas, 15 escolhas, flags do 6.1); fim provisório "Continua no Arraiá..." (`@final 0 continua`); bots parciais no validador | 0 erros; avisos: flags do prólogo ainda sem callback (entram no Ato 1 e nas rotas) |
 | 30/11/2026 | Fase 2 (motor) | Motor completo, telas, demo de 60 falas, validador, teste de fumaça e prints; sprites trocados pela arte do dono do projeto (30 expressões + 5 chibis); bíblia v1.2 | Godot 4.7.2: 0 erros, 13 avisos (só assets provisórios); demo 200/200 partidas ok; fumaça ok |

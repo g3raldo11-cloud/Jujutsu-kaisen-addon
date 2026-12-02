@@ -1,0 +1,298 @@
+# Dia 4 · quarta, 10 de junho · "Pane na Maquininha" (bíblia, seção 10). Meta: 200 falas, 15 escolhas.
+# À noite: bilhete #2.
+
+== dia04_manha
+@dia 4
+@bg padaria_manha
+@musica manha_padaria
+@sfx sino_porta
+> Quarta-feira. Dia de pão de leite, segundo a lousa. E, segundo o destino, dia de caos.
+[se visitou_stef_d03 and visitas_stef == 1] @chamar extra_fofoca_1
+[se visitou_stef_d03 and visitas_stef == 2 and not fofoca_2] @chamar extra_fofoca_2
+[se visitou_stef_d03 and visitas_stef >= 3 and not fofoca_3] @chamar extra_fofoca_3
+[se ciume >= 75 and not viu_alerta_ciume_75] @chamar extra_alerta_ciume_75
+[se ciume >= 50 and not viu_alerta_ciume_50] @chamar extra_alerta_ciume_50
+> A fila estava normal. Gente de crachá, o Seu Juvenal de boina. Aí a maquininha de cartão fez "pi-pi-pi" e apagou.
+@mostrar cida brava centro
+cida [brava]: Não! Não, não, não! A maquininha morreu! Logo na quarta do pão de leite!
+cida [bronca]: No meu tempo era dinheiro vivo! Dinheiro VIVO! Ninguém dependia dessa tal de tecnologia!
+juvenal [fofocando]: Eu pago em dinheiro, Cida. Moeda por moeda. Não fui eu que quebrei.
+> A fila dobrou. Depois triplicou. Gente olhando o relógio. Gente sem dinheiro vivo olhando pro teto.
+@mostrar mel triste esquerda
+mel [triste]: Dona Cida, o pessoal tá indo embora... a fornada vai sobrar... ai, ai, ai...
+> A Mel correu pro estoque. Dava pra ouvir um choro baixinho entre os sacos de farinha.
+@sfx sino_porta
+@mostrar stef seria direita desliza
+stef [seria]: O que tá acontecendo? A fila tá chegando na praça. Eu achei que era show.
+stef [pensativa]: Ah. Maquininha. Me dá isso aqui. Alguém tem um clipe de papel?
+cida [desconfiada]: Clipe? Vai consertar com clipe? Isso é coisa de bruxa, criatura.
+? (Três crises ao mesmo tempo. Quem eu ajudo primeiro?)
+* A Stef, que já tá abrindo a maquininha. {ajudou_stef_maquininha_d4 = true; stef += 2}
+    > Segurei a lanterna do celular enquanto ela cutucava a máquina com o clipe. Ela nem piscava.
+    stef [seria]: Mais pra esquerda. Isso. Agora não respira.
+    > Não respirei. Achei que ia desmaiar. Valeu a pena.
+* A Dona Cida, que tá prestes a jogar a maquininha na rua. {acalmou_cida_d4 = true; cida += 2; ciume -= 3}
+    b3nny: Dona Cida, respira. A senhora já passou por quarenta anos de crise. Isso é só uma maquininha.
+    cida [pensativa]: ...Quarenta anos. Inflação, apagão, a reforma da cozinha. É. Isso é só uma maquininha.
+    cida [neutra]: Tá. Tô calma. Mas se ela não voltar em cinco minutos, eu jogo na rua.
+* A Mel, que tá chorando no estoque. {consolou_mel_d4 = true; mel += 2}
+    > Fui até o estoque. Ela estava sentada num saco de farinha, abraçada nos joelhos.
+    mel [triste]: É que eu sempre acho que a culpa é minha. Mesmo quando é da maquininha.
+    b3nny: A culpa é da maquininha, Mel. Eu vi. Ela fez "pi-pi-pi" sozinha.
+    mel [corada]: ...Hihi. "Pi-pi-pi". Tá bom. Tô voltando.
+@mostrar geraldo animado esquerda desliza
+geraldo [animado]: Calma, povo! Calma! Pão de queijo de cortesia pra quem esperar com paciência!
+geraldo [orgulhoso]: Fila com pão de queijo não é fila, é evento! É festa! É quase um show!
+> A fila parou de reclamar no segundo pão de queijo. Mas continuava enorme.
+? (A fila continua dando a volta no quarteirão...)
+* Faço senha com papel de pão, do jeito antigo. {cida += 1; mel += 1}
+    > Escrevi números em papel de pão, de um a quarenta. A fila virou organizada. A Dona Cida ficou impressionada.
+    cida [neutra]: Senha de papel de pão. Hum. O Arlindo fazia isso em dia de festa.
+* Canto com o Geraldo pra distrair o povo. {geraldo += 2}
+    geraldo [apaixonado]: ♪ Pão de leite, pão de leite, enquanto espera, se deleite! ♪
+    > Cantei junto. A fila bateu palma. Uma senhora pediu bis. Viramos atração.
+* "Quem tiver dinheiro vivo, por aqui!" {cida += 2}
+    > Abri uma fila só de dinheiro vivo. Andou rapidinho. A Dona Cida me olhou como quem olha um herdeiro.
+    cida [rindo]: Dinheiro vivo! Viu? Viu?! O antigo nunca falha!
+@sfx confirma
+> A maquininha fez "pi" de novo. Mas um "pi" feliz. A tela acendeu.
+stef [convencida]: Era o cabo. Tava solto. Sempre é o cabo. A humanidade inteira sofre por causa de cabo solto.
+cida [bronca]: Pois eu digo que a culpa é dessa tal de tecnologia! No meu tempo nada disso acontecia!
+? ("Culpa dessa tal de tecnologia!")
+* Concordo com a Dona Cida. {cida += 2; stef -= 1}
+    b3nny: A senhora tem razão. Dinheiro vivo nunca solta o cabo.
+    stef [irritada]: Eu acabei de salvar a padaria com um clipe e o crédito vai pro dinheiro vivo. Inacreditável.
+* Defendo a Stef: foi ela que consertou. {stef += 2; cida -= 1}
+    b3nny: Dona Cida, a tecnologia quebrou, mas quem consertou foi a Stef. Com um clipe. Isso é arte.
+    stef [corada]: ...Arte. Tá. Não precisa exagerar. Mas pode continuar.
+* "Na verdade, era só o cabo." {stef += 1; cida += 1}
+    cida [desconfiada]: O cabo. Hum. Então a culpa é do cabo. Vou brigar com o cabo.
+    stef [neutra]: Justo. Briga com o cabo, Dona Cida. Ele merece.
+@esconder stef
+@esconder geraldo
+@mostrar mel neutra esquerda
+> Quando a fila acabou, a padaria parecia ter passado por um furacão. As flores da Edi estavam caídas no chão.
+? (Depois do caos...)
+* Recolho as flores que caíram das mesinhas. {edilaine += 2}
+    > Juntei as margaridas e pus de volta nos copinhos. A Edi, da vitrine ao lado, mandou um beijo no ar.
+* Pago um pão de queijo pro Seu Juvenal, que esperou com paciência. {geraldo += 1; cida += 1}
+    juvenal [rindo]: Ô, moço bom! Agora eu conto pra todo mundo que você é o melhor do 42! Não fui eu!
+* Conto uma piada pra Mel parar de chorar de vez. {mel += 2}
+    b3nny: Mel, sabe o que a maquininha disse pro cabo? "Sem você eu não funciono."
+    mel [feliz]: HAHAHA! Que boba! Ai, que piada boba! Hihi! Funcionou, eu parei de chorar!
+@esconder todos
+cida [neutra]: Muito bem. Sobrevivemos. Quarenta anos e a primeira vez que uma maquininha quase me mata.
+geraldo (Voz da cozinha): Eu achei lindo! A padaria inteira cantando! Devia quebrar mais vezes!
+cida [bronca]: NÃO devia, Geraldo!
+> Saí da padaria sentindo que tinha sobrevivido a uma guerra. Uma guerra de pão de leite.
+@mapa
+
+== dia04_tarde_balcao
+@bg padaria_tarde
+@musica romance
+@efeito {mel += 2; ciume += 2}
+@mostrar mel determinada centro
+[se visitas_mel == 1] > A Mel no balcão, à tarde, com uma travessa coberta por um pano de prato florido.
+mel [determinada]: Chegou na hora! Eu fiz um bolo. Não é qualquer bolo. É o bolo de morango da Vó Zezé.
+mel [pensativa]: A receita é dela. Eu nunca consegui fazer igual. Sempre falta alguma coisa.
+[se consolou_mel_d4] mel [corada]: E... obrigada por hoje cedo. No estoque. Você foi o único que foi lá.
+> Ela tirou o pano devagar. Um bolo alto, com morango por cima e um creme que brilhava.
+mel [neutra]: Prova e fala a verdade. Do jeito que você descreveria pra loja.
+? (O bolo da Vó Zezé...)
+* "Textura aveludada, recheio generoso, ideal para momentos especiais." {mel += 2; descricao_bolo = "anuncio"}
+    mel [feliz]: Hihi! Parece etiqueta de bolo chique! Eu vou escrever isso no cardápio!
+* "Tem gosto de abraço de vó." {mel += 3; descricao_bolo = "abraco"}
+    mel [corada]: ...Abraço de vó. É isso. É exatamente isso que ela fazia.
+    > Ela virou de costas um segundo. Quando voltou, os olhos estavam molhados e o sorriso, enorme.
+* "Tá muito bom. Mas falta alguma coisa, né?" {mel += 1; descricao_bolo = "honesta"}
+    mel [surpresa]: Você sentiu também? Falta! Eu sei que falta! Um azedinho, um cheirinho, sei lá!
+    mel [pensativa]: A vó tinha um segredo. Ela nunca escreveu. Ou escreveu e eu nunca achei.
+mel [neutra]: Ela me ensinou a confeitar quando eu tinha sete anos. Em cima de um banquinho.
+? (A Mel olhando pro bolo...)
+* "Me passa a receita?" {mel += 1}
+    mel [feliz]: Não posso! É segredo da vó! Mas eu posso fazer de novo. Quantas vezes você quiser.
+* "Me dá outro pedaço?" {mel += 2}
+    mel [feliz]: Outro pedaço! Ai, que bom! Pode pegar dois! Bolo bom é bolo que acaba!
+* "Você vai ser famosa com esse bolo." {mel += 2}
+    mel [corada]: Famosa? Eu? Imagina... Uma plaquinha rosa já tava bom. Um dia. Quem sabe.
+mel [pensativa]: A vó dizia que bolo é igual gente: se você abrir o forno antes da hora, ele murcha.
+mel [neutra]: Então eu espero. Espero o bolo, espero o curso, espero a hora certa de tudo.
+b3nny: E quando é a hora certa?
+mel [triste]: ...Eu não sei. Acho que ninguém nunca me disse.
+> Ela cobriu o resto do bolo com o pano florido, devagarinho, como quem cobre alguém que dorme.
+@esconder mel
+-> dia04_noite
+
+== dia04_tarde_caixa
+@bg caixa_tarde
+@musica comedia
+@efeito {cida += 2; ciume -= 6}
+@mostrar cida bronca centro
+[se visitas_cida == 1] > O caixa à tarde. A Dona Cida estava sentada na pontinha do banco, o olho grudado na TVzinha.
+cida [bronca]: Hoje é o último capítulo de "A Herdeira do Engenho". E eu não posso largar o caixa. Que tragédia.
+cida [pensativa]: Quarenta capítulos esperando a Valquíria ter o que merece. E eu aqui, contando troco.
+[se acalmou_cida_d4] cida [encabulada]: E hoje cedo você me acalmou com a maquininha. Hum. Não esqueço.
+? (O último capítulo da novela...)
+* "Deixa que eu cubro o caixa. A senhora assiste lá dentro." {cida += 3; ciume -= 4; cobriu_caixa_d4 = true}
+    cida [surpresa]: Você? No MEU caixa? ...Tá. Mas não mexe no caderninho. E pão francês é sessenta centavos.
+    > Fiquei uma hora no caixa. Errei três trocos, dei um pão de graça e vendi um sonho como se fosse bolo.
+    > De lá de dentro, eu ouvia a Dona Cida gritando com a TV. No final, ouvi ela chorando. E aplaudindo.
+* Assisto junto com ela, no celular, aqui mesmo. {cida += 2}
+    > Apoiei o celular na caixa registradora. Assistimos espremidos, entre um troco e outro.
+    cida [rindo]: Olha a cara dela! Olha a cara da Valquíria! Bem feito! BEM FEITO!
+* "Eu já vi o final. Ela termina presa num moinho." {cida -= 3}
+    cida [brava]: O QUÊ?! Você me contou o final?! Criatura! Quarenta capítulos!
+    cida [bronca]: Fora do meu caixa! Fora! Volta quando tiver aprendido a respeitar uma novela!
+cida [emocionada]: Pronto. Acabou. A Valquíria foi presa e a Herdeira ficou com o engenho. Que capítulo...
+? (Depois do fim da novela...)
+* "Que vilã, hein? Vai fazer falta." {cida += 2}
+    cida [rindo]: Vai! A gente odeia, mas faz falta! Igual o Juvenal quando viaja.
+* "Quando tiver outra novela, eu cubro o caixa de novo." {cida += 1; ciume -= 2}
+    cida [encabulada]: ...Promete? Tem novela nova segunda que vem. "O Destino da Doceira".
+* Choro junto, porque o final foi lindo. {cida += 2}
+    > Chorei. Ela me deu um lencinho de pano bordado com "A.M.", e ficou com outro.
+    cida [emocionada]: Chora, criatura. Novela boa é pra isso. Pra gente chorar o que não chora na vida.
+cida [pensativa]: O Arlindo assistia comigo. Ele torcia pros vilões, só pra me provocar. Dizia que vilão também tem mãe.
+cida [rindo]: Na novela das oito, ele torceu pro sequestrador. Eu fiquei três dias sem falar com ele.
+> Ela riu sozinha da lembrança. Depois desligou a TV e ficou olhando a tela apagada um tempo.
+@esconder cida
+-> dia04_noite
+
+== dia04_tarde_cozinha
+@bg cozinha_tarde
+@musica tranquila
+@efeito {geraldo += 2; ciume += 1; receita_nice_d4 = true}
+@mostrar geraldo orgulhoso centro
+[se visitas_geraldo == 1] > A cozinha cheirava a queijo. Muito queijo. Um cheiro que abraça a gente pelo nariz.
+geraldo [orgulhoso]: Meu bem! Hoje é dia sagrado. Pão de queijo da receita da Dona Nice, minha mãe.
+geraldo [pensativo]: Com o queijo que a Tia Nena faz lá em Minas. Meia-cura. Chega de ônibus, embrulhado em jornal.
+[se chorou_junto_d3] geraldo [envergonhado]: E obrigado por ontem. Pelo choro. Ninguém nunca chorou comigo antes.
+> Ele tirou do forno uma assadeira de pão de queijo. Dourados, rachadinhos por cima, perfeitos.
+? (O pão de queijo da Dona Nice...)
+* "Isso é o melhor pão de queijo do universo." {geraldo += 2}
+    geraldo [apaixonado]: Do UNIVERSO! Vou mandar áudio pra minha mãe! Ela vai botar no grupo da família!
+* "Me passa a receita?" {geraldo += 1}
+    geraldo [serio]: Ah, meu bem, essa não. Segredo de família. Nem a Dona Cida sabe. E ela sabe tudo.
+* Como cinco de uma vez. {geraldo += 3}
+    > Comi cinco. Seguidos. Ele me olhava com a emoção de um pai vendo o filho dar o primeiro passo.
+    geraldo [choro]: Cinco! Ele comeu cinco! Eu vou chorar! É o maior elogio que existe!
+geraldo [pensativo]: Sabe, a minha mãe sempre disse que eu ia cantar num palco grande. Com luz, com plateia.
+geraldo [envergonhado]: Mas eu canto no karaokê do Tião e pra massa. A massa é uma plateia ótima. Nunca vaia.
+? (O sonho do palco grande...)
+* "Você vai cantar num palco grande ainda. Eu sei." {geraldo += 3}
+    geraldo [apaixonado]: ...Você fala como se fosse certeza. Ai, meu fermento. Ninguém fala assim comigo.
+* "Canta no Arraiá! Tem palquinho!" {geraldo += 2}
+    geraldo [surpreso]: No Arraiá? Com o bairro inteiro olhando? ...Eu vou pensar. Vou pensar MUITO.
+* "Palco é superestimado. A massa é que é público fiel." {geraldo -= 1}
+    geraldo [serio]: É... é verdade. A massa é fiel. Mas, sabe, às vezes a gente quer uma plateia que aplaude.
+geraldo [neutro]: Leva uns pão de queijo pra casa. Pra janta. Eu sei que você janta ketchup.
+b3nny: Quem te contou?
+geraldo [gargalhada]: O Juvenal! Quem mais? Ele disse que não foi ele, então foi ele!
+@esconder geraldo
+-> dia04_noite
+
+== dia04_tarde_lanhouse
+@bg lanhouse_tarde
+@musica lanhouse
+@efeito {stef += 2; jogo_da_stef_d4 = true}
+@mostrar stef insegura centro
+[se visitas_stef == 1] > A Pixel Point no fim da tarde. A Stef sozinha no PC 07, mexendo num jogo que eu nunca tinha visto.
+stef [insegura]: Ah. É você. Tá. Senta. Eu vou te mostrar uma coisa. Mas se rir, eu te bano da lan house.
+stef [neutra]: É o meu jogo. "Bolacha ou Biscoito: O Jogo". Duas facções brigando pelo nome certo.
+[se lado_bolacha == "bolacha"] stef [convencida]: Você é do time Bolacha. Óbvio. Você tem bom gosto.
+[se lado_bolacha == "biscoito"] stef [seria]: Você é do time Biscoito. O time inimigo. Vai jogar com os vilões.
+[se lado_bolacha == "muro"] stef [irritada]: E você é do muro. No jogo, o muro é um chefão. É você.
+[se ajudou_stef_maquininha_d4] stef [corada]: E, ahn... valeu pela lanterna hoje cedo. Você não respirou direitinho.
+> Na tela, bolachinhas de pixel lutando contra biscoitinhos de pixel. Com espadas. Era a coisa mais fofa do mundo.
+? (O jogo secreto da Stef...)
+* Dou uma opinião sincera. {stef += 2}
+    b3nny: Tá muito legal. Só o pulo tá meio duro. Parece que o personagem pula com sono.
+    stef [pensativa]: ...Pula com sono. É. Tá com sono mesmo. Vou mexer na gravidade. Anotado.
+* Zero a primeira fase de primeira. {stef += 1}
+    > Zerei. De primeira. Ela ficou me olhando com a boca aberta.
+    stef [irritada]: Você zerou a fase que eu demorei três semanas pra fazer. Em dois minutos. Tá muito fácil. Que ódio.
+* Elogio a arte dos personagens. {stef += 2}
+    stef [corada]: A arte é minha. Eu desenhei cada bolacha. Pixel por pixel. Demorou um mês.
+? (Depois de jogar...)
+* "E se tivesse um terceiro time? O time Torrada." {stef += 2}
+    stef [empolgada]: TIME TORRADA! O pão que se queimou e virou outra coisa! Isso é genial. Vou roubar.
+* "Me bota no jogo como personagem?" {stef += 1}
+    stef [convencida]: Posso. Você vai ser um NPC. Um vendedor de chinelo. Diz "ideal para o verão" e some.
+* "Isso podia ser vendido, Stef. Sério." {stef += 3}
+    stef [insegura]: ...Você acha? Ninguém nunca jogou isso. Só eu. E agora você.
+    stef [corada]: Não conta pra ninguém. Ainda não. Mas... obrigada. De verdade.
+stef [neutra]: O Seu Tadeu acha que eu fico aqui por causa da internet. E é. Mas também é porque aqui ninguém me acha estranha.
+stef [convencida]: Aqui todo mundo é estranho. Eu sou só a mais competente dos estranhos.
+> Ela salvou o jogo três vezes seguidas, por garantia. Depois mais uma.
+@esconder stef
+-> dia04_noite
+
+== dia04_tarde_floricultura
+@bg floricultura_tarde
+@musica forro
+@efeito {edilaine += 2; ciume += 2}
+@mostrar edilaine sorriso centro
+[se visitas_edilaine == 1] > A floricultura no fim da tarde. A Edi atendia um cliente de terno, com o sorriso de sempre.
+[se not tem_muda] @chamar extra_solzinho
+edilaine [sorriso]: Boa tarde, meu amor! Que flor vai querer hoje?
+> O cliente nem olhou pra ela. Apontou umas rosas, jogou o dinheiro no balcão e saiu. Sem um bom-dia. Sem um obrigado.
+@mostrar edilaine seria centro
+edilaine [seria]: ...Hum. Nem um bom-dia.
+> A Edi ficou parada, segurando o troco que ele não esperou. O sorriso dela tinha ido embora junto com ele.
+? (O cliente grosso ainda tá na calçada...)
+* Vou atrás dele e peço, com educação, um bom-dia pra ela. {edilaine += 3; defendeu_edi_d4 = true}
+    b3nny: Moço! Esqueceu uma coisa. O bom-dia. Ela te deu um. É educado devolver.
+    > Ele ficou vermelho, voltou até a porta e falou um "boa tarde" baixinho. A Edi riu de surpresa.
+    edilaine [gargalhada]: HAHAHA! Ai, meu amor, você é doido! Ninguém nunca fez isso por mim!
+* Dou um "BOA TARDE!" bem alto pro cliente, lá da porta. {edilaine += 2}
+    > Gritei. Ele levou um susto tão grande que derrubou uma rosa. A Edi riu baixinho atrás de mim.
+* Finjo que não vi nada. {edilaine -= 2}
+    > Olhei pras margaridas. A Edi fungou um pouquinho e foi pra copa. Eu me senti o cliente de terno.
+edilaine [saudosa]: Sabe, meu amor... eu dou bom-dia pra rua inteira. Todo dia. Mas tem dia que ninguém devolve.
+[se deu_bom_dia_edi_d0] edilaine [sorriso]: Você devolveu no primeiro dia. Bem alto. Eu lembro.
+? (A Edi tá chateada...)
+* Compro uma flor pra ela. Pra ela mesma. {edilaine += 2}
+    edilaine [surpresa]: Pra mim? Uma flor da minha própria loja? Ai, meu amor, que coisa mais doida e mais linda!
+* Conto uma piada pra ela rir. {edilaine += 2}
+    b3nny: Por que a rosa não dá bom-dia? Porque ela é cheia de espinho.
+    edilaine [gargalhada]: HAHAHA! Que horror de piada! Ai, funcionou. Funcionou, meu amor.
+* "Deixa pra lá, Edi. Gente assim não vale a pena." {pressa += 1}
+    edilaine [seria]: É... deixa pra lá. É o que todo mundo diz. A gente vai deixando, deixando...
+edilaine [neutra]: Bom. Florista que fica triste murcha a loja inteira. Vou fazer um café.
+edilaine [sorriso]: Sabe o que a minha mãe dizia? "Quem planta bom-dia colhe boa-tarde." Nem sempre colhe. Mas planta.
+> Ela ligou o rádio de novo. O forró voltou. Aos pouquinhos, o sorriso dela também.
+@esconder edilaine
+-> dia04_noite
+
+== dia04_noite
+@bg casa_b3nny_noite
+@musica noite_em_casa
+> Quarta à noite. Escrevi descrição de quatro chinelos e um chinelo de dedo com estampa de abacaxi.
+[se cobriu_caixa_d4] > Ainda devia três trocos errados pra Dona Cida. Ela anotou no caderninho. Com data e hora.
+[se contou_verdade_mae_d0] @sfx porta
+[se contou_verdade_mae_d0] > Bateram na porta. O carteiro, com uma caixa térmica. "Marmita? Pelo correio? Moço, primeira vez na vida."
+[se contou_verdade_mae_d0] > Arroz, feijão, bife e um bilhete: "Come tudo. Te amo. Mãe." Comi tudo. Chorei um pouco.
+[se mentiu_pra_mae_d0] > Minha mãe mandou uma foto: um livro de receitas aberto na página "Omelete com ervas finas". Recado dado.
+@sfx celular
+mae: Filho! Hoje é quarta, né? Dia de bilhete! Lê pra mim o que você vai escrever!
+b3nny: Mãe, eu ainda não escrevi.
+mae: Então escreve uma palavra pra mim. Uma só. Uma bonita. Tchau, te amo!
+> Ela desligou antes de eu responder. Ela faz isso. É a vingança por todas as ligações que caíram.
+@sfx mensagem
+> No grupo do bairro, o Seu Juvenal mandou um áudio: "A maquininha da Cida quebrou e o 42 salvou o dia". Não foi ele.
+> A Edi respondeu com um girassol. A Mel, com um bolinho. A Stef corrigiu: "foi o cabo". O Geraldo mandou um áudio cantando.
+? (Antes de dormir...)
+* Separo a camisa mais arrumada pra amanhã. {cida += 1; ciume -= 1}
+    > Camisa passada com a mão, porque eu não tenho ferro. Ficou com marca de dedo. Mas ficou.
+* Procuro no celular como se faz bolo de morango. {mel += 1}
+    > Descobri que existem seiscentas receitas de bolo de morango. Nenhuma tinha gosto de abraço de vó.
+* Ouço o áudio de pão de queijo que o Geraldo mandou. {geraldo += 1}
+    > Era a Dona Nice, mãe dele, dizendo "obrigada por gostar do meu pão de queijo, filho do 42". Fofura absoluta.
+* Testo o jogo da bolacha no celular, mentalmente. {stef += 1}
+    > Fiquei imaginando o time Torrada. Uma torrada guerreira, queimada nas bordas, com cicatriz de manteiga.
+* [se tem_muda] Rego o Solzinho. {edilaine += 1; muda_regada += 1}
+    > Reguei o Solzinho. Tem quatro folhas. Uma delas parece que tá acenando. Deve ser o vento.
+> Abri o caderno. Bilhete número dois. Esse já não dava medo. Dava aquele frio bom na barriga.
+@bilhete
+> Pronto. No saquinho. Amanhã alguém vai abrir o pão e encontrar um pedacinho de mim. Que estranho. Que bonito.
+-> dia05_manha
