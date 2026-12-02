@@ -63,7 +63,7 @@ func proximo() -> Dictionary:
 			continue
 		match ins["tipo"]:
 			"fala":
-				return {"tipo": "fala", "personagem": ins["personagem"], "nome": ins["nome"], "emocao": ins["emocao"],
+				return {"tipo": "fala", "personagem": ins["personagem"], "nome": estado.interpolar(ins["nome"]), "emocao": ins["emocao"],
 					"texto": estado.interpolar(ins["texto"]), "id": ins["id"]}
 			"narracao":
 				return {"tipo": "narracao", "texto": estado.interpolar(ins["texto"]), "id": ins["id"]}

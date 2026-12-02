@@ -29,14 +29,14 @@ mel [triste]: E-eu... é que... é o favorito das crianças...
 > A Mel apertou o avental. Os olhos dela brilharam do jeito ruim, do jeito de quem segura choro.
 [se dividiu_sonho_stef_d1] > Ontem a Stef comeu metade do sonho da Mel e lambeu o açúcar do dedo. Eu vi. Eu lembro.
 ? (A treta tá armada no balcão...)
-* Defendo a Mel. {defendeu_mel_d2 = true; mel += 2; stef -= 1}
+* Defendo a Mel. {defendeu_mel_d2 = true; mel += 1; stef -= 1}
     b3nny: Stef, o cupcake é das crianças. E criança tem o melhor gosto do mundo. Pergunta pra qualquer uma.
     stef [irritada]: ...Tá. Tá bom. Não falo mais do cupcake. Hoje.
     mel [corada]: O-obrigada...
-* Rio com a Stef. {riu_com_stef_d2 = true; stef += 2; mel -= 2}
+* Rio com a Stef. {riu_com_stef_d2 = true; stef += 1; mel -= 2}
     > Ri. A Stef riu junto e bateu a mão na minha. A Mel foi pro estoque sem dizer nada.
     stef [convencida]: Finalmente alguém com senso de humor nessa padaria.
-* Solto um trocadilho pra apaziguar. {geraldo += 2; trocadilhos += 1}
+* Solto um trocadilho pra apaziguar. {trocadilhos += 1}
     b3nny: Gente, sem briga. Aqui é padaria, não pão-dalheira.
     geraldo (Voz da cozinha): PÃO-DALHEIRA! Alguém me segura que eu vou desmaiar de orgulho!
     > A Mel riu. A Stef revirou os olhos, mas o canto da boca dela subiu. Missão cumprida.
@@ -44,13 +44,13 @@ mel [triste]: E-eu... é que... é o favorito das crianças...
 geraldo [gargalhada]: Bom dia, meu povo! Bom dia, moço do 42! Você é o fermento do meu dia!
 > Ele disse isso alto. Na frente da fila inteira. Segurando uma bandeja de pão de queijo.
 ? ("Você é o fermento do meu dia." Na frente de todo mundo.)
-* Devolvo com outro trocadilho. {geraldo += 2; trocadilhos += 1}
+* Devolvo com outro trocadilho. {geraldo += 1; trocadilhos += 1}
     b3nny: E você é o pão de queijo da minha segunda-feira. Salva o dia.
     geraldo [apaixonado]: Ai! Ai! Segura a bandeja, Mel, que eu tô fraco!
-* Fico vermelho que nem pimentão. {geraldo += 1; mel += 1}
+* Fico vermelho que nem pimentão. {geraldo += 1}
     mel [feliz]: Hihi, ficou vermelho! Ficou vermelho igual o meu cupcake!
     geraldo [envergonhado]: Ai, desculpa, meu bem. Eu falo antes de pensar. É genético.
-* "Fermento faz crescer, né? Tô crescendo aqui." {geraldo += 2; ciume += 2}
+* "Fermento faz crescer, né? Tô crescendo aqui." {geraldo += 1; ciume += 2}
     geraldo [gargalhada]: AHAHAHA! Ele cresceu! Meu Deus, esse menino é bom demais!
     > Lá do caixa, o rolo de macarrão bateu no balcão duas vezes. Um aviso.
 @esconder geraldo
@@ -60,13 +60,13 @@ cida [bronca]: Ô, Geraldo! Volta pra cozinha, que pão de queijo não se assa s
 geraldo (Voz da cozinha): Já fui, Dona Cida! Já tô indo! Já voltei!
 cida [neutra]: Muito bem. Muita conversa, muito trocadilho. E a conta? Pão, café e um cupcake rosa. Cinco e vinte.
 ? (A conta.)
-* Pago com o trocado certinho. {cida += 2}
+* Pago com o trocado certinho. {cida += 1}
     > Contei moeda por moeda e entreguei cinco e vinte exatos. Ela conferiu. Duas vezes.
     cida [neutra]: Trocado certo. Cliente bom é cliente com trocado. Anotado.
 * "Dona Cida, posso pagar amanhã? Fiado?" {cida -= 1}
     cida [bronca]: Fiado? FIADO? Fiado aqui só com dez anos de casa, criatura!
     cida [desconfiada]: E você tem quarenta e oito horas de casa.
-* Pago o café da Stef também. {stef += 2; ciume += 1}
+* Pago o café da Stef também. {stef += 1; ciume += 1}
     stef (Voz da porta): ...Você pagou o meu café? Por quê? Isso é um tipo de estratégia?
     > Ela saiu sem esperar resposta. Mas olhou pra trás duas vezes.
 @sfx sino_porta
@@ -75,11 +75,11 @@ edilaine [sorriso]: Bom dia, Doce Destino! Flor nova nas mesinhas! Hoje é marga
 > A Edi entrou carregando um balde de flores maior do que ela, equilibrado no quadril.
 mel [feliz]: Bom dia, Edi! Ah, eu tenho curso hoje à noite. Prova de cupcake.
 ? (Hora de ir embora...)
-* Seguro a porta pra Edi passar com as flores. {edilaine += 2}
+* Seguro a porta pra Edi passar com as flores. {edilaine += 1}
     edilaine [gargalhada]: Ai, que cavalheiro! Igualzinho o Tio Zico! Ele segurava a porta até pra gato!
 * Pego o último pão de queijo da bandeja. {geraldo += 1}
     geraldo (Voz da cozinha): O último é do moço do 42! Já tava separado no meu coração!
-* Desejo boa sorte pra Mel na prova. {mel += 2}
+* Desejo boa sorte pra Mel na prova. {mel += 1}
     b3nny: Boa sorte na prova, Mel. Você vai arrasar no cupcake.
     mel [corada]: V-vou tentar! Ai, você lembrou! Obrigada!
 edilaine [neutra]: Ai, segunda-feira... Bom trabalho pra todo mundo, meu amor. Hoje eu adubo a loja inteira.
@@ -118,7 +118,10 @@ mel [determinada]: Agora falta decorar os últimos três. Bico fino, mão firme.
 * Conto da minha infância enquanto ela decora. {mel += 2}
     b3nny: Minha mãe fazia bolo de caneca no micro-ondas todo sábado. Explodia sempre.
     mel [feliz]: Explodia?! Ai, eu ia amar a sua mãe! Bolo que explode tem alma!
+    mel [pensativa]: A minha vó nunca deixou nada explodir. Mas ela dizia que bolo que racha é bolo que riu.
 mel [pensativa]: Sabe o que a minha vó dizia? "Doce feito com pressa tem gosto de pressa."
+> O Farofa apareceu do nada e lambeu o glacê do cupcake de ovelha. A Mel fingiu que não viu. Eu também.
+mel [neutra]: A prova é hoje à noite. A professora é francesa e diz "non" pra tudo. Até pra "bom dia".
 mel [feliz]: Prontinho. Doze cupcakes da infância. Se eu passar na prova, um é seu.
 b3nny: E se não passar?
 mel [determinada]: Se não passar, eu como os doze de tristeza e faço outros doze amanhã.
@@ -138,9 +141,11 @@ cida [bronca]: Não que eu vá morrer. Mas se.
 cida [neutra]: No meu tempo era tudo no caderninho. Olha aqui.
 > Ela tirou de baixo do balcão um caderno grosso, de capa dura, amarelado. "FIADO", escrito à mão.
 cida [neutra]: Quarenta anos de fiado. Todo mundo do bairro já passou por essas páginas.
+[se furou_fila_d0] cida [desconfiada]: Você já tá aqui, inclusive. Sábado. "Fura-fila do 42". Com caneta vermelha.
 ? (O famoso caderninho de fiado...)
 * "Qual é o fiado mais antigo?" {cida += 2}
     cida [rindo]: Juvenal. 1987. Um pão doce. Até hoje ele diz que vai pagar na semana que vem.
+    juvenal (Voz da porta): Eu ouvi isso, Cida! Semana que vem eu pago! E não fui eu que comi!
 * "Posso entrar no caderninho também?" {cida += 1; ciume -= 2}
     cida [desconfiada]: Pra entrar no caderninho tem que ter dez anos de casa. Mas...
     cida [encabulada]: ...eu posso abrir uma página nova. Só pra anotar o seu nome. Sem fiado.
@@ -154,9 +159,10 @@ cida [neutra]: Agora me ajuda a conferir o dia. Eu leio, você soma.
 * Leio os apelidos dos clientes no caderninho. {cida += 1}
     > "Moça do Pão de Ló", "Rapaz da Bicicleta Azul", "Senhora que Reclama do Troco (não é a Lurdes)".
     cida [rindo]: Ninguém tem nome aqui. Tem apelido. É mais fácil de lembrar.
-* "A senhora lembra de todo mundo, né?" {cida += 3}
+* "A senhora lembra de todo mundo, né?" {cida += 2}
     cida [emocionada]: Lembro. De todo mundo que passou. Dos que mudaram e dos que se foram.
     cida [emocionada]: Alguém tem que lembrar, criatura. Senão a gente some.
+cida [pensativa]: O Arlindo dizia que caderninho de fiado é caderno de confiança. Quem anota confia que o outro volta.
 cida [neutra]: Pronto. Fechou o dia. Sobrou um pão francês. Leva. Não é presente, é pra não estragar.
 > Ela embrulhou o pão com um cuidado que não combinava nada com o "não é presente".
 @esconder cida
@@ -170,6 +176,7 @@ cida [neutra]: Pronto. Fechou o dia. Sobrou um pão francês. Leva. Não é pres
 [se visitas_geraldo == 1] > Entrei na cozinha cantarolando, por via das dúvidas. Ele aplaudiu antes de eu terminar.
 geraldo [orgulhoso]: Meu bem! Você chegou bem na hora da tradição de segunda!
 geraldo [animado]: Batalha de trocadilhos! Quem rir primeiro lava as formas. Valendo!
+mel (Voz do balcão): Semana passada você perdeu pra você mesmo, Geraldo! Lavou as formas sozinho!
 [se trocadilhos >= 2] geraldo [surpreso]: Mas cuidado comigo, que eu tô sabendo que você já soltou uns trocadilhos por aí.
 geraldo [animado]: Eu começo: "Essa massa tá tão boa que eu vou pedir ela em casamento. Vai ser um pão-mance."
 ? (A batalha de trocadilhos começou...)
@@ -191,7 +198,10 @@ geraldo [envergonhado]: Você... quer ir? Não precisa cantar. Só bater palma. 
 * "Só se tiver pão de queijo." {geraldo += 2}
     geraldo [orgulhoso]: Vai ter. Eu levo um pote escondido na bolsa. O Tião finge que não vê.
 geraldo [pensativo]: Sabe que eu canto lá faz nove anos? Toda quinta. Faça chuva, faça sol, faça gripe.
+geraldo [serio]: A rádio do bairro recusou a minha fita. Duas vezes. Disseram que "bolero de massa" não é gênero musical.
+geraldo [gargalhada]: Ainda não é, meu bem. AINDA NÃO.
 geraldo [apaixonado]: Um dia eu ainda canto uma música minha lá. Uma que eu escrevi. Quando eu tiver coragem.
+> Saí da cozinha com farinha na sobrancelha e um trocadilho preso na cabeça. "Pão-mance". Não saía mais.
 @esconder geraldo
 -> dia02_noite
 
@@ -209,6 +219,9 @@ stef [seria]: Isso se chama "patinho de borracha". O programador explica o probl
 b3nny: E eu sou o pato.
 stef [convencida]: Você é o pato. Parabéns pela promoção.
 > Ela explicou. Eu não entendi nada. Mas fiz cara de pato atento.
+tadeu (Seu Tadeu): Stef, o PC 03 travou de novo! O menino tá chorando porque perdeu a partida!
+stef [irritada]: Agora não, Seu Tadeu! Eu tô com um pato aqui! Um problema por vez!
+[se mentiu_cafe_d0] stef [convencida]: Pelo menos você é um pato que toma café sem açúcar. Igual eu. Paladar de programador.
 ? (Ser um bom patinho de borracha...)
 * Repito a explicação dela com as minhas palavras. {stef += 3; patinho_de_borracha_d2 = true}
     b3nny: Então... o boleto vence no dia 31, mas junho só tem 30 dias? E aí o sistema surta?
@@ -224,7 +237,7 @@ stef [empolgada]: Resolvido. Três horas de bug e era um dia que não existe. Od
     > Ela bateu na minha mão sem pensar. Depois olhou pra mão como se ela tivesse traído o dono.
 * Peço pra ela me explicar o que mais ela programa. {stef += 2}
     stef [empolgada]: Quer mesmo saber? Tenho um jogo meu também. Mas esse é segredo. Outro dia.
-* "Você devia fazer jogos em vez de boleto." {stef += 3}
+* "Você devia fazer jogos em vez de boleto." {stef += 2}
     stef [corada]: ...Eu faço. Quer dizer. Eu tento. Escondido. Ninguém sabe.
     stef [seria]: E vai continuar ninguém sabendo. Entendeu, pato?
 stef [neutra]: ...Valeu, pato. Sério. Volta amanhã, se o bug voltar. Ou se você quiser apanhar no jogo.
@@ -242,8 +255,10 @@ stef [neutra]: ...Valeu, pato. Sério. Volta amanhã, se o bug voltar. Ou se voc
 edilaine [sorriso]: Ai, meu amor! Chegou no dia do adubo! Pega uma luva aí, que segunda é dia de sujar a mão.
 [se ouviu_causo] edilaine [gargalhada]: E não me deixa contar causo, que hoje eu tenho muito trabalho! ...Mas se você pedir eu conto.
 [se tem_muda and muda_regada >= 1] edilaine [orgulhosa]: E o Solzinho? Regou? Ah, regou! Tô vendo na sua cara de pai orgulhoso!
+[se aceitou_flor_d0] edilaine [sorriso]: E a florzinha de boas-vindas? Tá num copo d'água? Tá, né? Me diz que tá.
 > Enquanto a gente misturava terra, ela apontou pra uma foto presa no espelho: uma moça de cachecol numa ponte.
 edilaine [saudosa]: Essa é a Jéssica. Minha filha. Mora em Lisboa faz dois anos. Lá é frio e as flores são caras.
+edilaine [orgulhosa]: Foi a primeira da família a fazer faculdade. Vendi muita rosa pra pagar aquele diploma, viu?
 ? (A filha que mora longe...)
 * "Me conta da Jéssica." {edilaine += 3; falou_da_jessica_d2 = true}
     edilaine [emocionada]: Ela é engenheira, meu amor. Faz ponte. A minha menina faz ponte!
@@ -258,11 +273,12 @@ edilaine [sorriso]: Vem cá. Me dá um abraço. Eu tô precisando de um abraço 
 ? (A Edi abriu os braços...)
 * Aceito o abraço. {edilaine += 2}
     > Ela me abraçou do jeito que abraça planta: com cuidado e com força ao mesmo tempo.
-* Abraço de volta com força. {edilaine += 3}
+* Abraço de volta com força. {edilaine += 2}
     > Abracei forte. Ela riu no meu ombro e deu tapinhas nas minhas costas. Tinha cheiro de terra e de bolo.
     edilaine [emocionada]: Ai, meu amor. Esse foi um abraço de verdade. Faz tempo que eu não ganho um.
 * Fujo do abraço, sem jeito. {edilaine -= 1}
     edilaine [seria]: Ah. Tímido pra abraço. Tudo bem, meu amor. Fica pra próxima.
+edilaine [neutra]: A Tia Lurdinha dizia que abraço é igual adubo: ninguém gosta de pedir, mas tudo cresce melhor com ele.
 edilaine [sorriso]: Agora vai lavar essa mão, que adubo não é perfume. E leva um pedaço de bolo pra viagem.
 > Saí com terra nas unhas, cheiro de alecrim e um bolo de fubá embrulhado em guardanapo de florzinha.
 @esconder edilaine
@@ -281,6 +297,7 @@ cida (Áudio da Dona Cida): ...Ah. Menino do 42. É a Cida. Amanhã sai o primei
 cida (Áudio da Dona Cida): Capricha, criatura. O bairro todo vai ler. Não me envergonha.
 > O resto do áudio foram dois minutos de barulho de bolsa, a TV ao fundo e um "como desliga isso, Juvenal".
 > Ela gravou com o celular de cabeça pra baixo. Dava pra ouvir a novela melhor do que ela.
+> No fundo, a vilã da novela gritava "VOCÊ NÃO VAI FICAR COM O ENGENHO!". E a Dona Cida, baixinho: "vai sim, Valquíria".
 ? (Antes de dormir...)
 * Respondo o áudio com um "Pode deixar, Dona Cida!" {cida += 1; ciume -= 2}
     > Ela respondeu com uma figurinha de rosa com glitter escrito "Boa Noite Abençoada". Às 21h03.
@@ -296,6 +313,7 @@ cida (Áudio da Dona Cida): Capricha, criatura. O bairro todo vai ler. Não me e
 mae: Filho, é rapidinho. Só pra saber: já comeu?
 b3nny: Comi, mãe. Pão com ketchup.
 mae: Isso não é janta, isso é castigo. Amanhã come uma salada. Pelo menos uma folha.
+[se contou_verdade_mae_d0] mae: E a marmita, chegou? Não? Vou ligar no correio. Vou ligar até alguém atender.
 > Prometi uma folha. Não especifiquei de quê. Talvez de papel.
 > Abri o caderno. Primeiro bilhete da Doce Destino em cinco anos. Sem pressão. Nenhuma. Zero.
 > Funciona assim: são oito rodadas. Em cada uma aparecem quatro palavras, e eu escolho uma pro bilhete.

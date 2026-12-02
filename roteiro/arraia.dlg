@@ -1,0 +1,10 @@
+# PROVISÓRIO: o Arraiá da Doce Destino (dia 7) entra na Fase 4. Até lá, a história para aqui.
+== arraia_inicio
+@esconder todos
+@bg arraia_noite
+@musica arraia
+> Sábado, 13 de junho. Dia de Santo Antônio, o santo casamenteiro.
+> Bandeirinhas no quintal da Doce Destino, cheiro de milho e de quentão, e o $nome_espantalho de pé no portão.
+> E a quadrilha, onde cada um dança com o seu par.
+[se segredo_quadrilha] > E o Seu Juvenal, de microfone na mão, doido pra anunciar o "segredo" do moço do 42.
+@final 0 continua

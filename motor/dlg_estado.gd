@@ -8,7 +8,7 @@ const LIMITADOS: Array[String] = ["mel", "cida", "geraldo", "stef", "edilaine", 
 const PREFIXOS_NUMERICOS: Array[String] = ["visitas_", "bilhetes_"]
 const TEXTOS: Array[String] = ["rota", "bilhete_vencedor", "nome_espantalho", "lado_bolacha", "classe_rpg",
 	"descricao_bolo", "resposta_rant", "pao_coracao", "roupa_espantalho", "roupa_arraia", "arraia_chuva",
-	"verso_geraldo", "canja_d16", "usuario"]
+	"verso_geraldo", "canja_d16", "usuario", "contou_pra_mae"]
 const PALAVRAS_RESERVADAS: Array[String] = ["and", "or", "not", "true", "false", "null", "in", "PI", "TAU", "INF", "NAN"]
 
 var vars: Dictionary = {}

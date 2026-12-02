@@ -3,7 +3,7 @@
 > **Fonte da verdade do projeto.** Personagens, variáveis, flags, nós, cronologia e plano de falas.
 > Se o roteiro (`.dlg`) contradizer esta bíblia, um dos dois está errado: corrija e registre no histórico (seção 19).
 >
-> Versão **1.4** · Fase 2 (motor e arte) · Retomada de sessão: ler `docs/progresso.md` e este arquivo.
+> Versão **1.5** · Fase 3 (prólogo e Ato 1) · Retomada de sessão: ler `docs/progresso.md` e este arquivo.
 
 Legenda de status: ✅ escrito · 📝 planejado · ⚠️ decisão pendente de aprovação.
 
@@ -197,7 +197,7 @@ b3nny: Eu sei cozinhar, juro. Miojo conta?
 - **Segredo:** o *Caderno de Sonhos* (desenhos da loja, receitas da vó e, na rota dela, os bilhetes do B3nny colados nas páginas).
 - **Visual (arte do dono do projeto):** cabelo castanho-avermelhado comprido e ondulado, com um coque bagunçado no alto e presilha rosa; olhos castanhos grandes; bochechas sempre rosadas; camisa polo creme de manga curta com gola marrom e um pãozinho bordado no peito; avental marrom com bolso; saia pregueada marrom-escura; meias 7/8 brancas com duas listras marrons; tênis branco com estampa de pãozinho. **Pose:** mãos pra trás, inclinada pra frente com a cabeça de lado, sorrindo ("Bom diiia!").
 - **Plaquinha:** rosa-morango `#F06C8F` · **blip:** 1,35 (agudo e rápido)
-- **Expressões:** `neutra`, `feliz`, `corada`, `triste`, `surpresa`, `determinada`
+- **Expressões:** `neutra`, `feliz`, `corada`, `triste`, `surpresa`, `determinada` · lista completa (com as poses) na seção 17
 - **Final:** 1, *Sonho de Padaria* (flag `mel_acreditou_no_sonho`)
 
 ```
@@ -217,7 +217,7 @@ mel [determinada]: Um dia vai ter uma plaquinha rosa escrito "Sonhos da Mel". Um
 - **Tom do romance:** carinho, novela no sofá, baile, mãos dadas, beijo na testa no final. A graça vem da personalidade dela (dramática, novelesca, mandona), **nunca de piada sobre idade**.
 - **Visual (arte do dono do projeto):** cabelo grisalho-lilás preso num coque; óculos retangulares de aro marrom; brinquinho dourado; rugas de quem já viu de tudo; casaco de tricô roxo aberto com bolsos; blusa rosa; saia longa roxo-escura; chinelo. O rolo de macarrão fica no caixa (não aparece no sprite). **Pose:** mãos na cintura, cara fechada e olhar de lado (de olho em tudo).
 - **Plaquinha:** lilás `#9B6BC2` · **blip:** 0,85
-- **Expressões:** `neutra`, `brava`, `ciumenta` (olhar de canto), `rindo`, `emocionada`, `desconfiada`
+- **Expressões:** `neutra`, `brava`, `ciumenta` (olhar de canto), `rindo`, `emocionada`, `desconfiada` · lista completa (com as poses) na seção 17
 - **Final:** 2, *Massa Madre* (flag `cida_aprendeu_a_confiar` e ciúme < 50)
 
 ```
@@ -236,7 +236,7 @@ cida [emocionada]: No meu tempo... no meu tempo eu tinha com quem dançar.
 - **Regra de escrita:** o humor dele vem da personalidade, nunca de piada sobre ser gay. A família apoia (Dona Nice é a fã número 1). O conflito da rota não é "sair do armário": é o medo de ser escondido de novo.
 - **Visual (arte do dono do projeto, a partir de uma foto de referência):** pele morena, rosto redondo, cabelo preto curto com volume em cima, sobrancelhas grossas, barbinha rala no queixo; camiseta preta lisa e calça escura (o dólmã fica na cozinha). **Pose:** braços cruzados com cara de bravo, que desmancha na primeira gargalhada.
 - **Plaquinha:** laranja-forno `#F0973C` · **blip:** 0,75 (grave e caloroso)
-- **Expressões:** `neutro`, `gargalhada`, `apaixonado`, `choro` (choro de novela), `envergonhado`, `serio`
+- **Expressões:** `neutro`, `gargalhada`, `apaixonado`, `choro` (choro de novela), `envergonhado`, `serio` · lista completa (com as poses) na seção 17
 - **Final:** 3, *Fermento no Coração* (flag `assumiu_em_publico`)
 
 ```
@@ -256,7 +256,7 @@ geraldo [apaixonado]: ♪ Sova, sova, coração, que a massa sente a emoção...
 - **Regra de escrita:** o jogo satiriza a *atitude* "pick me" com carinho; a graça é a pose desmoronando, nunca humilhar a Stef. Ninguém do elenco faz piada com a altura dela; quando um NPC faz, o jogo trata como errado. Ela mesma pode brincar com isso nos termos dela (ex.: joga de paladina anã no RPG).
 - **Visual (arte do dono do projeto):** cabelo roxo bem comprido e liso com presilha; olhos violeta; óculos retangulares de aro preto; camisa branca de manga curta com laço vermelho; saia pregueada azul-marinho; meias 7/8 escuras; mocassim; mochila preta; caderno com um gatinho na capa (onde ela anota as builds). Adulta, sem traços infantilizados. **Pose:** ajeitando os óculos com uma mão e abraçando o caderno com a outra.
 - **Plaquinha:** ciano-neon `#2FC0D8` · **blip:** 1,50 (agudo, "digitado")
-- **Expressões:** `neutra`, `convencida`, `irritada`, `empolgada`, `insegura`, `corada`
+- **Expressões:** `neutra`, `convencida`, `irritada`, `empolgada`, `insegura`, `corada` · lista completa (com as poses) na seção 17
 - **Final:** 4, *Player 2* (flag `stef_fez_as_pazes_com_mel`)
 
 ```
@@ -274,7 +274,7 @@ stef [insegura]: ...Você acha que alguém escolheria eu em vez da Mel? Pergunta
 - **Arco:** dá amor pra todo mundo, mas não se acha digna de receber. Aprende a aceitar cuidado.
 - **Visual (arte do dono do projeto):** pele negra, cabelo preto bem comprido e cacheado, argolas douradas grandes, regata branca, cinto marrom de fivela dourada, calça jeans larga, tênis branco. O avental de florista e a tesoura de poda ficam na loja. **Pose:** mãos na cintura, olhar confiante (o "vem cá, meu amor!" sai no sorriso).
 - **Plaquinha:** verde-folha `#6DBF5A` · **blip:** 1,00
-- **Expressões:** `neutra`, `sorriso`, `gargalhada`, `saudosa`, `emocionada`, `brava`
+- **Expressões:** `neutra`, `sorriso`, `gargalhada`, `saudosa`, `emocionada`, `brava` · lista completa (com as poses) na seção 17
 - **Final:** 5, *Recheio de Amor* (flag `edilaine_aceitou_cuidado`)
 
 ```
@@ -380,6 +380,20 @@ Escondido do jogador (sem números na tela). Começa em 10, vai de 0 a 100.
 | Jogador espalhado (visita todo mundo um pouco) | 25–38 | — (espantalho) | — |
 
 O afeto ≥ 70 é o teste "você prestou atenção". O portão de verdade de cada final bom é a flag do ★3.
+
+**Valores finais do Ato 1 (rebalanceamento do lote 4).** As tabelas por dia da seção 10 mostram a intenção; os
+números que valem são os dos `.dlg`, que seguem o orçamento acima:
+
+- manhã: no máximo +2 por pretendente (o pão de coração do dia 6 vale +2; o resto da manhã do dia 6 dá no máximo +1 por pessoa);
+- despertador (dias 1, 3 e 5): sem afeto, só `pontual` e ciúme;
+- tarde: chegada +2, escolha A até +3, escolha B até +2;
+- noite: "Antes de dormir" +1; "Quem eu conto pra minha mãe?" (d1) grava `contou_pra_mae` sem afeto; o grupo do bairro (d3) só mexe no ciúme e em `trocadilhos`; a roupa do espantalho (d5) +1;
+- reação ao bilhete: chegada +3, escolha +1;
+- prólogo: no máximo +8 por pretendente.
+
+Medido pelo validador no fim do dia 6: bot apaixonado mel 87, cida 87, geraldo 88, stef 82, edilaine 80 (ciúme 0–24);
+bot galinha 17–38 (ninguém chega a 40 antes do Arraiá); 1000 partidas aleatórias com média 23–29. Com a reação #3
+(+4) e a barraca (+3), o apaixonado chega na quadrilha com 87–95.
 
 ### 5.3 Ciúme e Ciúmetro
 
@@ -594,6 +608,7 @@ Contadores e textos:
 | `roupa_espantalho` (id de quem emprestou a roupa) | noite do dia 5 | Arraiá |
 | `resposta_rant` (`concordou`, `questionou`, `mudou`) | tarde da lan house, dia 5 | Stef d12 |
 | `pao_coracao` (id) | manhã do dia 6 | d08 da rota escolhida, Cida d15 |
+| `contou_pra_mae` (id) | noite do dia 1 ("Quem eu conto pra minha mãe?") | a mãe, na noite do dia 3 |
 
 Flags:
 
@@ -628,7 +643,9 @@ Flags:
 | `mel_contou_sonho_d5` | tarde balcão d5 | Mel d11 |
 | `foto_quadrilha_d5` | tarde caixa d5 | Cida d18 |
 | `foi_karaoke_d5` | tarde cozinha d5 (Bar do Tião) | Geraldo d12 |
-| `coroa_de_flores_d5` | tarde floricultura d5 | Arraiá, Edilaine d08 |
+| `coroa_de_flores_d5` | tarde floricultura d5 | tarde floricultura d6, Arraiá, Edilaine d08 |
+| `segredo_quadrilha` | manhã d6: "É segredo" pro Juvenal | Arraiá (o Juvenal quer anunciar o segredo no microfone) |
+| `devolveu_rosa_d6` | manhã d6: devolveu a rosa pra Edi | tarde floricultura d6, rota Edilaine |
 
 As visitas do Dia dos Namorados usam as flags automáticas `visitou_<id>_d06` (citadas no d14 de cada rota).
 
@@ -708,7 +725,7 @@ Pequenas adições pra o roteiro de 5.000 falas ficar legível e com menos erro.
 | E2 | **Sub-bloco de opção** | linhas com 4 espaços (ou tab) logo abaixo de um `*` | resposta de 1–3 falas sem criar nó (evita centenas de nós minúsculos). Depois do sub-bloco, segue abaixo da escolha. Sub-bloco não pode ter outra escolha dentro |
 | E3 | Condição em qualquer linha | `[se furou_fila_d0] mel [brava]: Você furou a fila!` | callbacks de uma linha só |
 | E4 | Nome exibido | `geraldo (Voz da cozinha) [neutro]: ...` | vozes fora de cena e "???" com o blip certo |
-| E5 | Interpolação | `$usuario`, `$nome_espantalho` (`$$` = cifrão literal; "R$ 2,50" não interpola) | nome do jogador no Final 7, nome do espantalho |
+| E5 | Interpolação | `$usuario`, `$nome_espantalho` (`$$` = cifrão literal; "R$ 2,50" não interpola); vale no texto, nas perguntas, nas opções e no nome exibido | nome do jogador no Final 7, nome do espantalho |
 | E6 | BBCode limitado | `[b]`, `[i]`, `[color=#hex]`, `[wave]`, `[shake]` | ênfase cômica; o limite de 140 conta só o texto visível |
 | E7 | `@dia N` | `@dia 3` | vinheta do dia, `dia = N` e autosave |
 | E8 | `@efeito {…}` | `@efeito {mel += 2; ciume += 2}` | efeito sem escolha (ex.: chegada numa tarde) |
@@ -977,6 +994,8 @@ Arquivos `roteiro/ato1/dia01.dlg` … `dia06.dlg` · meta **200 falas / 15 escol
 - A tarde começa com `@efeito` de chegada (afeto +2 e ciúme da tabela 5.3) e termina em `-> diaNN_noite`.
 - **"Antes de dormir"** (toda noite): uma opção por pretendente, sempre +1 pra pessoa. A da Edi só aparece com `[se tem_muda]` e rega o Solzinho (`muda_regada += 1`). A da Cida também baixa o ciúme em 1–2.
 - Cada tarde tem pelo menos uma linha de callback (`[se ...]`) de uma escolha anterior.
+- Do dia 2 em diante, se o B3nny ainda não tem a muda, a tarde da floricultura chama `extra_solzinho` (`[se not tem_muda]`).
+- ⚠️ Os valores de afeto das tabelas abaixo são a intenção original; os finais estão nos `.dlg` (ver 5.2, "Valores finais do Ato 1").
 
 ### Dia 1 · domingo, 7/jun · "Pão de Domingo"
 
@@ -998,7 +1017,7 @@ Arquivos `roteiro/ato1/dia01.dlg` … `dia06.dlg` · meta **200 falas / 15 escol
 | Pixel Point | Ranqueada de *Pancadaria Celestial*. Ela desafia. Ele perde feio | "Me ensina?" (stef +3) · "Eu deixei você ganhar" (stef +1, pede revanche) · "Você é muito boa nisso" (stef +2) | perguntar do trabalho dela (stef +2) · elogiar o setup (stef +1) · "Tá, mas você já comeu hoje?" (stef +1) | `jogou_stef_d1` |
 | Floricultura | Buquês de domingo. O causo da Tia Lurdinha. Bolo de fubá. Na 1ª visita: ganha o Solzinho | ouvir o causo até o fim (edilaine +3, `ouviu_causo`) · contar um causo da família dele (edilaine +2) · apressar (edilaine −2, `pressa += 1`) | aceitar o Solzinho com cerimônia (edilaine +2) · "Eu mato até cacto" (edilaine +1) · perguntar o nome da flor (edilaine +2) | `tem_muda` |
 
-**Noite** (`casa_b3nny_noite`): a mãe liga de novo (callbacks de E2 do prólogo). E1 "Fez amigos, filho?" → citar a Mel, a Cida, o Geraldo, a Stef ou a Edi (+1 pra quem foi citado). E2 "Antes de dormir".
+**Noite** (`casa_b3nny_noite`): a mãe liga de novo (callbacks de E2 do prólogo). E1 "Fez amigos, filho?" → citar a Mel, a Cida, o Geraldo, a Stef ou a Edi (grava `contou_pra_mae`; a mãe pergunta dessa pessoa na noite do dia 3). E2 "Antes de dormir".
 
 ### Dia 2 · segunda, 8/jun · "Treta no Balcão"
 
@@ -1076,7 +1095,7 @@ Arquivos `roteiro/ato1/dia01.dlg` … `dia06.dlg` · meta **200 falas / 15 escol
 |---|---|---|
 | E1 | Despertador | igual ao dia 1 |
 | E2 | A tarefa | aceitar com orgulho → cida +2 · reclamar → cida −1, geraldo +1 ("espantalho é arte!") · pedir pra ajudar a Mel na comida → mel +2, ciume +2 |
-| E3 | O nome do espantalho | "Zé Palha" → cida +1 · "Palhaçildo" → geraldo +1 · "Sir Espantalhão III" → stef +1 · "Benny com E" → mel +1 (todas gravam `nome_espantalho`) |
+| E3 | O nome do espantalho | "Zé Palha" → cida +1 · "Palhaçildo" → geraldo +1 · "Sir Espantalhão III" → stef +1 · "Benny com E" → mel +1 · "Seu Girassol" → edilaine +1 (todas gravam `nome_espantalho`) |
 
 **Tardes:**
 
@@ -1096,10 +1115,10 @@ Arquivos `roteiro/ato1/dia01.dlg` … `dia06.dlg` · meta **200 falas / 15 escol
 
 | # | Situação | Opções → efeito |
 |---|---|---|
-| E1 | "Vai chamar quem pra quadrilha?" | "Ainda não sei" → ciume −1 · "Segredo" → ciume +2, mel +1, stef +1 · trocadilho → geraldo +2, `trocadilhos += 1` · "Vou com o espantalho" → cida +2 (ela ri pela primeira vez) |
-| E2 | Comprar um pão de coração pra alguém | Mel / Dona Cida / Geraldo / Stef / Edi → `pao_coracao = "<id>"`, +3 pra pessoa, ciume +2 (ou ciume −5 se for a Cida) |
-| E3 | A Edi dá uma rosa pra cada cliente | aceitar (edilaine +2) · dar a rosa pra Mel (mel +2, edilaine +1) · devolver a rosa pra Edi (edilaine +3) |
-| E4 | O Geraldo pergunta se o B3nny tem "um amor" | "tenho um pão de queijo" → geraldo +2 · "ainda não" → mel +1, stef +1 · "tenho a padaria inteira" → cida +1, ciume −2 |
+| E1 | "Vai chamar quem pra quadrilha?" | "Ainda não sei" → ciume −1 · "Segredo" → ciume +2, `segredo_quadrilha` · trocadilho → geraldo +1, `trocadilhos += 1` · "Vou com o espantalho" → cida +1 (ela ri pela primeira vez) |
+| E2 | Comprar um pão de coração pra alguém | Mel / Dona Cida / Geraldo / Stef / Edi → `pao_coracao = "<id>"`, +2 pra pessoa, ciume +2 (ou ciume −5 se for a Cida) |
+| E3 | A Edi dá uma rosa pra cada cliente | aceitar (edilaine +1) · dar a rosa pra Mel (mel +1, edilaine +1) · devolver a rosa pra Edi (edilaine +1, `devolveu_rosa_d6`) |
+| E4 | O Geraldo pergunta se o B3nny tem "um amor" | "tenho um pão de queijo" → geraldo +1 · "ainda não" → ciume +1 (a Mel, a Stef e a Cida param tudo pra ouvir) · "tenho a padaria inteira" → ciume −3 |
 
 **Tardes** (cada um sozinho do seu jeito; as visitas ficam em `visitou_<id>_d06`):
 
@@ -1118,6 +1137,8 @@ Arquivos `roteiro/ato1/dia01.dlg` … `dia06.dlg` · meta **200 falas / 15 escol
 ## 11. Arraiá da Doce Destino (dia 7)
 
 Arquivo `roteiro/arraia.dlg` · meta **200 falas / 10 escolhas** · sábado, 13 de junho, dia de Santo Antônio · fundo `arraia_noite` · música `arraia`.
+
+Até a Fase 4, `arraia.dlg` tem só um `arraia_inicio` provisório (4 falas) que termina em `@final 0 continua` ("Continua no Arraiá...").
 
 | Nó | O que acontece | Falas | Escolhas |
 |---|---|---|---|
@@ -1538,7 +1559,7 @@ stef [convencida]: "Save", "combo", "respawn"... Esse bilhete foi escrito pra mi
 
 Nos dias 11 e 14, a parte que muda com a rota usa linhas `[se rota == "<id>"]`. Exemplo de opção de tentação: `* [se rota != "stef"] Aceitar o convite dela pra jogar a dois. {flertes_fora += 1; stef += 2; tentacao_stef_d11 = true}`. Sempre há uma opção que recusa com jeito.
 
-### 13.2 Extras (7 nós)
+### 13.2 Extras (8 nós)
 
 | Nó | Quando é chamado | O que acontece | Falas · escolhas |
 |---|---|---|---|
@@ -1546,6 +1567,7 @@ Nos dias 11 e 14, a parte que muda com a rota usa linhas `[se rota == "<id>"]`. 
 | `extra_alerta_ciume_50` | primeira manhã com `ciume >= 50` | a Cida afia o rolo de macarrão olhando pra ele | 2 · 1 |
 | `extra_alerta_ciume_75` | primeira manhã com `ciume >= 75` | a Cida abre o caderninho e anota alguma coisa, devagar | 2 · 1 |
 | `extra_farofa` | manhã do dia 2, se o Farofa estiver dormindo no saco de farinha | fazer carinho (a Cida finge que não viu, mas gosta) ou dar um pedaço de pão | 1 · 1 |
+| `extra_solzinho` | tarde da floricultura nos dias 2–6, `[se not tem_muda]` (no dia 1 a muda vem na própria cena) | a Edi dá a muda de girassol (`tem_muda = true`) e ensina a regar | 3 · 0 |
 | `extra_pos_final7` | prólogo, se `p_final7_visto` | a Cida olha pra tela: "Você de novo, $usuario? Hum. Entra, que o pão tá saindo." | 1 · 1 |
 
 ---
@@ -1731,7 +1753,7 @@ As poses de meio corpo vêm das **folhas de 8 poses** do dono do projeto (`arte_
 
 Total: 30 sprites de pretendentes + 14 de NPCs + 5 chibis.
 
-**Fundos** · `assets/fundos/<local>_<hora>.png` · a lista completa está na seção 3.1 (33 fundos, contando `preto` e `branco`, que o motor pode gerar sozinho). Padaria, rua, Pixel Point, Flores da Edi e kitnet (12 versões de hora) e o mapa do bairro já existem, desenhados em pixel art por `ferramentas/arte/gerar_cenarios.py`.
+**Fundos** · `assets/fundos/<local>_<hora>.png` · a lista completa está na seção 3.1 (33 fundos, contando `preto` e `branco`, que o motor pode gerar sozinho). Já existem 17, desenhados em pixel art por `ferramentas/arte/gerar_cenarios.py`: padaria, rua, Pixel Point, Flores da Edi, kitnet, caixa (manhã e tarde), cozinha (tarde), Bar do Tião (noite) e o quintal do Arraiá (noite, com a fogueira cenográfica), além do mapa do bairro.
 
 **CGs** · `assets/cgs/`: `final_1.png` … `final_5.png`, `final_6.png` (sozinho), `final_6_flagra.png`, `final_7.png` (8 imagens, 640×360).
 
@@ -1778,6 +1800,7 @@ Tudo abaixo já está aplicado nesta bíblia; se você vetar algum item, eu ajus
 |---|---|---|---|
 | 1.0 | 30/11/2026 | Fase 1 | Bíblia inicial: mundo, elenco, sistemas, flags, formato `.dlg`, cronograma dos 21 dias, rotas, escolhas ★, finais, plano de falas, testes e assets |
 | 1.1 | 30/11/2026 | Fase 2 (arte) | Visual final dos 5 pretendentes (roupas e poses; olhos e poses no estilo das referências de VN anime enviadas pelo usuário, sem copiar personagens de outro jogo), Geraldo baseado na foto de referência, sprites 200×320, fonte Pixel Operator instalada (sem ♥ ♪ ★ ª º: o motor troca ♥ ♪ ★ por ícones) |
+| 1.5 | 02/12/2026 | Fase 3, lote 4 | Dias 5 e 6, reações do dia 5 e o Arraiá provisório; Ato 1 com 1145 falas; rebalanceamento do afeto (5.2) e novas flags `contou_pra_mae`, `segredo_quadrilha`, `devolveu_rosa_d6` (6.2); 5º nome do espantalho, "Seu Girassol"; `extra_solzinho` (13.2); nome exibido aceita `$variavel` (7.2); fundos do caixa, da cozinha, do Bar do Tião e do quintal do Arraiá (17) |
 | 1.4 | 30/11/2026 | Fase 2 (cenários) | Primeiros fundos em pixel art (padaria, rua, Pixel Point, Flores da Edi, kitnet; manhã/tarde/noite) e o mapa do bairro visto de cima |
 | 1.3 | 30/11/2026 | Fase 2 (poses) | Folhas de 8 poses dos 5 pretendentes viraram sprites (53 expressões no total); Geraldo passa a usar a camiseta preta da folha |
 | 1.2 | 30/11/2026 | Fase 2 (motor) | Sprites trocados pela arte do dono do projeto (240×360, 6 expressões pintadas sobre o rosto original, chibi em medalhinha); visual da seção 4 atualizado; `@mostrar` com entrada `desliza` e `close` liberado; `@mapa`/`@reacao` com prefixo; `@final 0 demo`; decisão 12 |

@@ -1,4 +1,325 @@
-# PROVISÓRIO (só pra validar o lote 3): o dia 5 de verdade entra no lote 4.
+# Dia 5 · quinta, 11 de junho · "Preparativos" (bíblia, seção 10). Meta: 200 falas, 15 escolhas.
+# Começa com a reação ao bilhete #2. A Cida divide as tarefas do Arraiá; o B3nny fica com o espantalho.
+
 == dia05_manha
-> (O dia 5 está sendo escrito.)
-@final 0 continua
+@dia 5
+@bg casa_b3nny_manha
+@musica tranquila
+@sfx despertador
+> Quinta. 6h50. Dois dias pro Arraiá. O despertador tocou com cheiro de festa junina. Ou era o vizinho fazendo pipoca.
+? (O despertador, pela terceira vez na semana...)
+* Levanto na hora. Já virou hábito. {pontual += 1; ciume -= 3}
+    > Levantei, lavei o rosto e saí. Nem acreditei. Eu sou uma pessoa matinal agora? Quem sou eu?
+* "Mais cinco minutinhos..." {ciume += 2}
+    > Acordei com o celular vibrando. Era uma figurinha de despertador mandada pela Dona Cida. Às 7h15.
+* Levanto no pulo e bato a cabeça na caixa "LIVROS". {pontual += 1; ciume -= 2}
+    > Bati a cabeça. Doeu. Mas cheguei na hora, com um galo na testa, igual personagem de desenho.
+@bg padaria_manha
+@musica manha_padaria
+[se pontual >= 3] > Três vezes na hora. A Dona Cida me cumprimentou com a cabeça. Isso é praticamente um abraço, vindo dela.
+[se pontual < 3] > A Dona Cida estava na porta com o caderninho aberto. Ela não disse nada. Só virou a página.
+> Mas o assunto da padaria era outro: o bilhete de ontem.
+@reacao
+[se visitou_stef_d04 and visitas_stef == 1] @chamar extra_fofoca_1
+[se visitou_stef_d04 and visitas_stef == 2 and not fofoca_2] @chamar extra_fofoca_2
+[se visitou_stef_d04 and visitas_stef >= 3 and not fofoca_3] @chamar extra_fofoca_3
+[se ciume >= 75 and not viu_alerta_ciume_75] @chamar extra_alerta_ciume_75
+[se ciume >= 50 and not viu_alerta_ciume_50] @chamar extra_alerta_ciume_50
+@mostrar cida bronca centro
+cida [bronca]: Atenção, todo mundo! Reunião do Arraiá! Agora! Larga esse pão de queijo, Juvenal!
+juvenal [neutro]: Eu tô no meio da mordida, Cida.
+cida [bronca]: Termina a mordida e presta atenção!
+> A Dona Cida tirou do avental uma lista escrita à mão, em papel de pão, com letra de professora.
+> O Farofa dormia em cima das listas dos anos anteriores. A Dona Cida tirou ele de lá com um "xô" que era quase um carinho.
+@mostrar edilaine sorriso direita
+cida [neutra]: Edilaine: flores, bandeirinhas e a coroa da rainha do milho. Como todo ano.
+edilaine [gargalhada]: Ai, que honra! Esse ano vai ter girassol até no banheiro, já avisei!
+@mostrar mel feliz esquerda
+cida [neutra]: Mel e Geraldo: comida. Pé de moleque, cocada, canjica, pinhão e o quentão sem álcool pra quem pedir.
+geraldo (Voz da cozinha): E o pão de queijo! Ninguém esquece do pão de queijo!
+mel [feliz]: Eu faço o bolo de milho! E o correio elegante! Eu adoro o correio elegante!
+cida [neutra]: Stef: o som. Caixa, microfone e aquela música de quadrilha que não pode faltar.
+stef (Voz da porta): Eu ouvi! Vou montar uma playlist. Com remix. Não discute, Dona Cida.
+cida [neutra]: Juvenal: microfone. Como todo ano. E sem contar fofoca no microfone. Como todo ano.
+juvenal [rindo]: Não prometo nada.
+cida [neutra]: E eu fico no bingo. Como todo ano. Quem roubar na cartela leva bronca no microfone.
+juvenal [fofocando]: Ano passado o Seu Nonato marcou o 22 sem sair o 22. Ficou três meses sem bingo. Não fui eu que vi.
+cida [pensativa]: E o menino do 42...
+> A Dona Cida baixou os óculos e me olhou por cima das lentes. O bairro inteiro prendeu a respiração.
+cida [desconfiada]: Você vai fazer o espantalho.
+b3nny: O espantalho?
+cida [neutra]: Todo Arraiá tem um espantalho na entrada. O Arlindo que fazia. Agora é você. Pano, palha e capricho.
+juvenal [fofocando]: O do Arlindo tinha bigode de vassoura e chapéu de couro. Espantava urubu da cidade vizinha. Não fui eu que medi.
+? (A minha tarefa no Arraiá: o espantalho.)
+* Aceito com orgulho. "Vai ser o espantalho mais bonito da história." {cida += 1}
+    cida [rindo]: O mais bonito! Hah! O do Arlindo tinha bigode. Vai ter que caprichar.
+* Reclamo. "Por que eu fico com o espantalho?" {cida -= 1; geraldo += 1}
+    cida [bronca]: Porque você é novo e não sabe fazer canjica, criatura.
+    geraldo (Voz da cozinha): Espantalho é arte, meu bem! É escultura! É ARTE!
+* "Posso ajudar a Mel na comida, em vez disso?" {mel += 1; ciume += 2}
+    mel [corada]: A-ajudar na comida? Comigo? Eu ia adorar... mas a Dona Cida já decidiu, né?
+    cida [ciumenta]: Já decidi. Espantalho. E longe da cozinha. Hum.
+cida [pensativa]: O Arlindo levava uma semana fazendo o espantalho. Conversava com ele, de noite. Achava que eu não via.
+cida [neutra]: E todo espantalho tem nome. O do Arlindo se chamava Seu Pedrinho. Como vai ser o seu?
+? (O nome do espantalho...)
+* "Zé Palha." Clássico. {nome_espantalho = "Zé Palha"; cida += 1}
+    cida [neutra]: Zé Palha. Nome de gente direita. Aprovado.
+* "Palhaçildo." {nome_espantalho = "Palhaçildo"; geraldo += 1}
+    geraldo (Voz da cozinha): PALHAÇILDO! É um nome de artista! Ele vai ter carreira!
+* "Sir Espantalhão III." {nome_espantalho = "Sir Espantalhão III"; stef += 1}
+    stef (Voz da porta): "Terceiro"? Cadê o primeiro e o segundo? Isso tem lore. Eu respeito.
+* "Benny. Com E." {nome_espantalho = "Benny com E"; mel += 1}
+    mel [corada]: Com E! Igual no bolo! Ai, que lindo, ele lembrou do bolo!
+* "Seu Girassol." {nome_espantalho = "Seu Girassol"; edilaine += 1}
+    edilaine [gargalhada]: Seu Girassol! Ai, meu amor, vou fazer um chapéu de girassol pra ele!
+cida [neutra]: Então tá. $nome_espantalho. Sábado ele tem que estar na entrada, de pé e apresentável.
+juvenal [fofocando]: E vai ter quadrilha, hein? Quem vai dançar com quem? Não fui eu que perguntei.
+> Ninguém respondeu. Mas todo mundo olhou pra todo mundo. A Mel ficou vermelha. A Edi assobiou.
+geraldo (Voz da cozinha): Eu danço com quem me chamar! Eu sou um homem livre! Livre e sem par!
+stef (Voz da porta): Eu não danço. Eu cuido do som. O som não precisa de par.
+> E a Dona Cida não disse nada. Só ajeitou os óculos. Duas vezes.
+@esconder todos
+> Saí da padaria com uma lista de compras: palha, pano velho, barbante. E um nome: $nome_espantalho.
+[se pontual >= 3] > Na saída, a Dona Cida me deu tchau. Com a mão. Uma mão inteira. O Juvenal quase caiu da cadeira.
+@mapa
+
+== dia05_tarde_balcao
+@bg padaria_tarde
+@musica romance
+@efeito {mel += 2; ciume += 2; mel_contou_sonho_d5 = true}
+@mostrar mel pensativa centro
+[se visitas_mel == 1] > A Mel no balcão, à tarde, cortando papel de seda em forma de coração. Pro correio elegante do Arraiá.
+mel [pensativa]: Oi! Me ajuda a cortar? Eu preciso de duzentos corações até sábado. Faltam cento e noventa e quatro.
+[se nome_espantalho == "Benny com E"] mel [feliz]: E o Benny com E já tem lugar garantido no Arraiá! Na entrada! Com bigodinho de glacê!
+> Cortamos corações em silêncio por um tempo. Ela cortava perfeito. Os meus pareciam batatas apaixonadas.
+[se mel >= 25] mel [corada]: Posso te contar uma coisa? Mas é segredo. Segredo de verdade.
+[se mel >= 25] mel [determinada]: Eu quero ter a minha própria confeitaria. "Sonhos da Mel". Com plaquinha rosa e tudo.
+[se mel < 25] mel [neutra]: Sabe, às vezes eu penso em ter uma loja só minha. Mas é bobagem. Esquece.
+[se viu_caderno_rosa_d3] mel [corada]: Aquele caderno rosa que eu escondi... são desenhos da loja. Das vitrines. Dos doces.
+[se descricao_bolo == "abraco"] mel [feliz]: E o bolo da vó ia ser o carro-chefe. Aquele que tem gosto de abraço. Foi você que disse.
+? (O sonho da Mel...)
+* "Qual seria o primeiro doce da vitrine?" {mel += 3}
+    mel [feliz]: O sonho! Claro! Um sonho de verdade na vitrine de uma loja chamada Sonhos. Entendeu? É um trocadilho!
+    > O Geraldo ia amar esse trocadilho. Ela sabia. Riu sozinha antes de terminar.
+* "Você vai conseguir, Mel. Eu sei." {mel += 2}
+    mel [corada]: Você fala como se fosse fácil... Mas é bom ouvir. Ninguém nunca me fala isso assim.
+* "E a Dona Cida? Ela sabe?" {mel -= 1}
+    mel [triste]: ...Não. E nem pode saber. Ela me deu o primeiro emprego. Ela me trata como neta.
+    mel [triste]: Se eu for embora, ela vai achar que eu abandonei ela. Igual todo mundo abandona.
+mel [neutra]: Desculpa, falei demais. É que você escuta de um jeito que dá vontade de contar as coisas.
+mel [pensativa]: O curso de confeitaria termina em dezembro. Aí eu vou ter o diploma. E nenhuma desculpa.
+mel [triste]: É isso que dá medo, sabe? Quando acabar a desculpa, vai ser só eu e o sonho. Sem ninguém pra culpar se der errado.
+[se descricao_bolo == "honesta"] mel [determinada]: E eu vou descobrir o que falta no bolo da vó. Você disse que faltava. Eu vou achar.
+mel [corada]: E não conta pra Dona Cida. Por favor. Nem pro Juvenal. PRINCIPALMENTE pro Juvenal.
+? (Antes de voltar aos corações de papel...)
+* "Quando abrir, eu quero ser o primeiro cliente." {mel += 2}
+    mel [feliz]: O primeiro cliente! Combinado! Vai ter o seu nome na parede. Escrito certo, prometo. Com 3.
+* Sugiro um nome pra loja. "Doce Sonho da Mel"? {mel += 1}
+    mel [pensativa]: Doce Sonho da Mel... É fofo! Mas "Sonhos da Mel" é o nome desde que eu tinha nove anos.
+* "Eu ajudo a pintar a placa. Rosa, né?" {mel += 2}
+    mel [corada]: Rosa-morango! Com letra cursiva! Você... você ia mesmo ajudar? Ai. Ai, ai.
+> Voltamos aos corações. Ela cantarolava baixinho. No meio da pilha, escondido, ela recortou um coração com um "3" no meio.
+mel [determinada]: Cento e oitenta e oito corações. Bora! Sábado tem Arraiá e eu quero ver esse bairro inteiro apaixonado!
+@esconder mel
+-> dia05_noite
+
+== dia05_tarde_caixa
+@bg caixa_tarde
+@musica tranquila
+@efeito {cida += 2; ciume -= 6; foto_quadrilha_d5 = true}
+@mostrar cida pensativa centro
+[se visitas_cida == 1] > O caixa à tarde. A Dona Cida tinha espalhado fotos antigas pelo balcão, todas de festa junina.
+cida [pensativa]: Tô escolhendo a foto pro mural do Arraiá. Todo ano tem um mural com os Arraiás antigos. Senta.
+> Bandeirinhas em preto e branco. Fogueiras amareladas. Gente de chapéu de palha e bigode pintado.
+[se viu_caderninho_d2] cida [pensativa]: Foto é igual o caderninho de fiado que eu te mostrei, sabe? É pra ninguém sumir.
+cida [emocionada]: Olha essa. 1988. Eu e o Arlindo dançando a quadrilha. Ele de dente pintado. Eu de trança.
+> Na foto, uma moça de trança e vestido de chita girava de mão dada com um rapaz de bigode, os dois rindo de boca aberta.
+cida [neutra]: Essa aqui é de 1993. O Marcinho com sete anos, de chapéu de palha e dente pintado. Chorou a quadrilha inteira.
+cida [pensativa]: Hoje ele mora em Curitiba. Liga no Natal. Diz que festa junina lá é diferente. Festa junina é festa junina, criatura.
+[se viu_foto_arlindo] cida [rindo]: Você já conhece o bigode. Esse é o mesmo bigode. Ele não mudava o bigode por nada.
+[se cobriu_caixa_d4] cida [encabulada]: E... obrigada por ontem. Pela novela. Eu nunca tinha visto um final de novela sem estar no caixa.
+? (A foto da quadrilha de 1988...)
+* "A senhora dançava muito bem, Dona Cida." {cida += 3}
+    cida [encabulada]: Dançava. Ganhei concurso de quadrilha em 1991. Tenho a faixa guardada até hoje.
+* "Esse Arraiá vai ser o melhor de todos." {cida += 2}
+    cida [neutra]: Vai ter que ser. É o último antes da padaria fazer quarenta anos. Tem que ser bonito.
+* "Quer dançar a quadrilha comigo este ano?" {cida += 3; ciume -= 4}
+    cida [surpresa]: Eu? Dançar? Ô, criatura... eu tenho sessenta e oito anos de joelho.
+    cida [encabulada]: ...Vou pensar. Não tô prometendo. Mas vou pensar.
+cida [neutra]: Faz tempo que eu não danço. Desde ele. Dançar sozinha não tem graça. Quadrilha é de par.
+cida [emocionada]: O Arlindo dançava pisando no meu pé. Toda vez. E pedia desculpa toda vez. Quarenta anos de desculpa.
+? (O mural do Arraiá...)
+* Ajudo a escolher a foto pro mural. {cida += 2}
+    > Escolhemos a de 1988. A do giro. Ela colou com fita crepe no centro do mural, bem alinhada.
+    cida [emocionada]: Essa mesma. Pra todo mundo ver que aqui já foi lugar de dançar.
+* "Qual era a música preferida de vocês?" {cida += 2}
+    cida [emocionada]: "Pedacinho de Lua". Uma moda antiga, de rádio. Ele cantava errado a letra todinha.
+    cida [rindo]: Cantava "pedacinho de rua". Eu nunca corrigi. Ficou sendo a nossa.
+* "Hoje em dia ninguém dança assim." {cida += 1}
+    cida [bronca]: Ninguém dança porque ninguém chama, criatura! Dança é convite. Hoje ninguém convida ninguém.
+cida [neutra]: Pronto. Agora vai, que eu tenho que contar a farinha. E não conta pra ninguém que eu falei de dança.
+> Quando saí, ela ajeitava a foto de 1988 no mural. Com a ponta do dedo, alisou a trança da moça da foto.
+@esconder cida
+-> dia05_noite
+
+== dia05_tarde_cozinha
+@bg bar_tiao_noite
+@musica serenata
+@efeito {geraldo += 2; ciume += 1; foi_karaoke_d5 = true}
+@mostrar geraldo apaixonado centro
+> No fim da tarde, o Geraldo me puxou pela manga: "Quinta é dia de karaokê no Bar do Tião! Vem!"
+> O Bar do Tião: luzinhas de Natal o ano inteiro, um palquinho do tamanho de uma mesa e um microfone com fita isolante.
+[se convite_karaoke_d2] geraldo [apaixonado]: Você veio! Você prometeu na segunda e veio! Ai, eu vou cantar melhor hoje!
+> Na parede, fotos de todas as quintas. Em quase todas, o Geraldo no palquinho, de olho fechado, cantando pro bar meio vazio.
+tiao (Seu Tião): Geraldo! O de sempre? A do bolero?
+geraldo [orgulhoso]: A do bolero, Tião! Hoje eu canto a minha! "Bolero da Massa Mole"! Composição própria!
+> Ele subiu no palquinho. As luzinhas de Natal piscaram. O bar inteiro fez silêncio.
+geraldo [apaixonado]: ♪ Ai, massa mole, por que me deixas assim? Eu te sovei com carinho e você cresceu longe de mim... ♪
+geraldo [choro]: ♪ Massa mole, massa mole, coração que não endurece... quem ama sova com calma, quem tem pressa não merece... ♪
+? (O Geraldo cantando com a alma...)
+* Canto junto o refrão. {geraldo += 3}
+    > "MASSA MOLE, MASSA MOLE!" Cantei. Desafinado. O bar inteiro cantou comigo no segundo refrão.
+    geraldo [gargalhada]: O BAR CANTOU! O bar nunca canta comigo! Meu bem, você é um amuleto!
+* Torço de pé em cima da cadeira. {geraldo += 2}
+    > Subi na cadeira e gritei "LINDO!" a cada verso. O Seu Tião pediu pra eu descer. Não desci.
+* Peço "a do pão francês" no final. {geraldo += 2}
+    geraldo [surpreso]: A Balada do Pão Francês? Você lembra?! Saindo! Tião, solta a base!
+[se trocadilhos >= 3] geraldo [orgulhoso]: Tião, esse aqui é o rei do trocadilho da Vila Fermento! Eu conto todos! Tenho planilha!
+tiao (Seu Tião): Nove anos que esse menino canta aqui toda quinta. Nunca faltou. Cantou até com febre de trinta e nove.
+geraldo [envergonhado]: Foi trinta e oito e meio, Tião. Não exagera. Mas cantei. Cantei bonito.
+geraldo [neutro]: Agora você. Sobe. O karaokê do Tião é democrático. Todo mundo canta, quem sabe e quem não sabe.
+? (O microfone com fita isolante na minha frente...)
+* Faço um dueto desafinado com ele. {geraldo += 2}
+    > Cantamos juntos uma música de novela. Eu errei a letra inteira. Ele fez a segunda voz da minha letra errada.
+    geraldo [apaixonado]: Isso foi o pior dueto da história desse bar. E o mais feliz. Obrigado, meu bem.
+* Filmo ele cantando de novo, pra Dona Nice. {geraldo += 2}
+    > Gravei o bis. Ele mandou pra mãe na hora. Ela respondeu com um áudio chorando: "meu filho é um artista".
+* "Amanhã eu acordo cedo, vou indo." {geraldo -= 1}
+    geraldo [serio]: Ah. Já? Tá bom, meu bem. Vai com Deus. Eu fico pra cantar mais uma. Pras cadeiras.
+    > Na porta, olhei pra trás. Ele cantava de olho fechado pro bar quase vazio. Do mesmo jeito. Com a mesma vontade.
+geraldo [pensativo]: Sabe, aqui é o único palco que eu tenho. Mas é bom. As luzinhas são de Natal, mas o coração é de São João.
+geraldo [apaixonado]: Um dia eu canto "Fermento no Coração" aqui. Ainda não tá pronta. Música boa é igual massa: tem que descansar.
+@esconder geraldo
+-> dia05_noite
+
+== dia05_tarde_lanhouse
+@bg lanhouse_tarde
+@musica lanhouse
+@efeito {stef += 2}
+@mostrar stef irritada centro
+[se visitas_stef == 1] > A Pixel Point no fim da tarde. A Stef enrolando cabos de som, montando o equipamento do Arraiá.
+stef [irritada]: Sabe o que a Mel fez hoje? Nada. Ela não fez nada. Ela só existiu. E todo mundo gostou.
+stef [irritada]: Ela é tão... normal. Todo mundo gosta dela. Ela não precisa nem tentar. Ela sorri e pronto.
+stef [insegura]: Eu tenho que ser a melhor em tudo pra alguém reparar. Ela só faz um cupcake rosa.
+stef [irritada]: Hoje na reunião a Dona Cida falou "Stef: o som". Seco. Pra Mel ela falou "Mel e Geraldo: comida". Com carinho.
+stef [seria]: Tá, foi igual. Mas eu senti o carinho na vírgula. Na vírgula da Mel tinha carinho.
+[se jogo_da_stef_d4] stef [corada]: E ontem eu mexi no jogo da bolacha até as três da manhã. Por sua culpa. Você jogou, agora eu quero terminar.
+[se riu_com_stef_d2] stef [seria]: E não adianta você rir comigo na segunda e achar que eu tô bem. Eu tô ótima. Tá.
+[se defendeu_mel_d2] stef [seria]: E eu sei que você defendeu ela na segunda. Tudo bem. Todo mundo defende a Mel.
+? (A Stef desabafando sobre a Mel...)
+* Concordo com ela. "A Mel é meio sem graça mesmo." {stef += 2; mel -= 1; resposta_rant = "concordou"}
+    stef [convencida]: VIU? Finalmente alguém concorda! Ela é muito... muito rosa.
+    > Ela sorriu. Mas eu fiquei com um gosto estranho na boca. A Mel sempre sorri pra mim.
+* "Por que você se compara tanto com ela?" {stef += 1; resposta_rant = "questionou"}
+    stef [insegura]: Eu não me comparo! Eu só... eu só... observo. Com dados. E gráficos.
+    stef [pensativa]: ...Tá. Talvez eu me compare. Um pouquinho. Isso foi uma pergunta muito chata, sabia?
+* Mudo de assunto: "Bora jogar uma?" {stef += 2; resposta_rant = "mudou"}
+    stef [empolgada]: Bora! Eu preciso bater em alguém. Digitalmente. Senta.
+? (Depois do desabafo...)
+* "Revanche de Pancadaria Celestial?" {stef += 2}
+    > Perdi de novo. Mas durei quarenta segundos inteiros. Ela ficou orgulhosa de mim. Disse que é evolução.
+* "E no Arraiá, você vai fazer o quê, além do som?" {stef += 1}
+    stef [seria]: Som. Só som. Eu não danço quadrilha. Quadrilha é muito... muito par. Muito coreografado.
+    stef [insegura]: ...A não ser que alguém chame. Mas ninguém chama. Tanto faz.
+* "Você vai arrasar no som do Arraiá." {stef += 2}
+    stef [corada]: Vou mesmo. Fiz um remix de quadrilha com música de chefão de videogame. Ninguém tá preparado.
+tadeu (Seu Tadeu): Stef, a caixa de som do Arraiá tá pronta? A Cida ligou três vezes. Três! A Cida nunca liga!
+stef [convencida]: Tá pronta, Seu Tadeu. Grave turbinado. Esse Arraiá vai tremer até a Teimosa.
+[se classe_rpg == "clerigo"] stef [neutra]: E a campanha de Farinhópolis continua semana que vem. O grupo precisa do clérigo. Não some.
+stef [neutra]: Valeu por escutar. Você é um bom pato. Já falei isso? Você é um bom pato.
+@esconder stef
+-> dia05_noite
+
+== dia05_tarde_floricultura
+@bg floricultura_tarde
+@musica forro
+@efeito {edilaine += 2; ciume += 2; coroa_de_flores_d5 = true}
+@mostrar edilaine sorriso centro
+[se visitas_edilaine == 1] > A floricultura virou fábrica: coroas de flores pra todo lado, girassol pendurado, fitas coloridas no chão.
+[se not tem_muda] @chamar extra_solzinho
+edilaine [sorriso]: Ai, meu amor, chegou na hora! Me ajuda com as coroas? Faltam trinta pro Arraiá!
+> Ela trançava flores e fita sem olhar, conversando, igual vó fazendo crochê.
+edilaine [gargalhada]: A coroa da rainha do milho vai ter girassol! A Dona Cida disse que é exagero. Exagero é pouca flor, meu amor!
+edilaine [neutra]: Sabe que eu fiz a coroa da noiva no meu próprio casamento? Com as flores do quintal da minha mãe.
+edilaine [saudosa]: Vinte anos de casada com o Valdir. E sabe quantas flores ele me deu nesses vinte anos?
+edilaine [seria]: Nenhuma. Nenhuma, meu amor. Eu, florista. Nunca ganhei uma flor do meu marido.
+[se ouviu_causo] edilaine [gargalhada]: Isso é o contrário do causo da Tia Lurdinha! Ela ganhou um botijão e um marido!
+? (A história do divórcio...)
+* Ouço quieto, só fazendo as coroas junto. {edilaine += 3}
+    > Não falei nada. Só trancei as flores do meu lado. Ela falou mais um pouco e depois suspirou, aliviada.
+    edilaine [sorriso]: Obrigada por não falar nada, meu amor. Às vezes a gente só precisa que alguém fique.
+* "Ele não sabia o que tava perdendo." {edilaine += 2}
+    edilaine [encabulada]: Ai, para. Mas é verdade, né? Eu sou uma ótima pessoa pra se dar flor. Eu cuido delas!
+* "Quer que eu te dê uma flor?" {edilaine += 2}
+    edilaine [gargalhada]: HAHAHA! Comprando flor da minha própria loja pra me dar? Ai, meu amor, que coisa doida!
+    > Ela riu e mudou de assunto. Mas ficou mexendo numa rosa vermelha um tempão, sem trançar.
+edilaine [neutra]: A Jéssica disse que em Lisboa também tem festa de santo. Santo Antônio. Com sardinha assada e manjericão.
+edilaine [saudosa]: Mandou foto. Tava linda, do outro lado do oceano, com uma flor no cabelo que não fui eu que pus.
+edilaine [sorriso]: Pronto, uma coroa nova. Essa é pra você. Experimenta.
+? (Uma coroa de flores...)
+* Experimento a coroa. {edilaine += 2}
+    > Pus a coroa. Ela bateu palma. Disse que eu parecia um santo de procissão. Não sei se foi elogio.
+* Faço uma coroa pra ela, do jeito que ela ensinou. {edilaine += 2}
+    > Trancei uma coroa torta de margarida e pus na cabeça dela. Ela ficou parada, olhando no espelho.
+    edilaine [emocionada]: ...Ninguém nunca fez uma coroa pra mim. Eu faço pra todo mundo, sabia?
+    > Ela não tirou a coroa torta da cabeça. Atendeu três clientes com ela. Os três elogiaram.
+* "Flor no cabelo não combina comigo, Edi." {edilaine -= 1}
+    edilaine [seria]: Combina com todo mundo, meu amor. Flor não escolhe cabeça. Mas tudo bem.
+[se aprendeu_forro_d3] edilaine [sorriso]: E no Arraiá tem forró, hein? Você já sabe pisar no pé com elegância. Tá pronto.
+edilaine [gargalhada]: Agora vai, que eu tenho vinte e nove coroas pra fazer e você me distrai!
+@esconder edilaine
+-> dia05_noite
+
+== dia05_noite
+@bg casa_b3nny_noite
+@musica noite_em_casa
+> Quinta à noite. A kitnet virou ateliê: palha no chão, barbante, um cabo de vassoura e um saco de batata pra cabeça.
+> Montei o $nome_espantalho no meio da sala. Ficou de pé na terceira tentativa. Na quarta, caiu em cima de mim.
+b3nny: Calma, $nome_espantalho. A gente vai fazer bonito no sábado.
+> O $nome_espantalho não respondeu. Mas a cabeça de saco de batata pendeu pro lado, como quem escuta.
+b3nny: Você acha que alguém vai querer dançar comigo, $nome_espantalho?
+> Silêncio. Uma palhinha caiu do braço dele. Decidi que aquilo era um "sim".
+> Antes de mais nada, tranquei a porta. Duas vezes. Vai que o $nome_espantalho resolve sair pra passear de madrugada.
+> Faltava a roupa. E no grupo do bairro, quando eu pedi pano velho, todo mundo respondeu ao mesmo tempo.
+? (Com que roupa vai o $nome_espantalho?)
+* O avental velho da Mel, cheio de manchinha de morango. {mel += 1; roupa_espantalho = "mel"}
+    > A Mel deixou o avental na minha porta com um bilhetinho: "pro espantalho mais fofo do Arraiá".
+* O lenço vermelho do Geraldo, que ele usava no karaokê. {geraldo += 1; roupa_espantalho = "geraldo"}
+    > O Geraldo mandou o lenço por um motoboy. Com um áudio: "ele vai ter estilo, meu bem".
+* O moletom velho da Stef, de "Pancadaria Celestial". {stef += 1; roupa_espantalho = "stef"}
+    > A Stef deixou o moletom na portaria com um recado: "não é presente. É empréstimo. É emprestado."
+* Uma flor da Edi pro chapéu de palha. {edilaine += 1; roupa_espantalho = "edilaine"}
+    > A Edi veio pessoalmente, pôs um girassol no chapéu e deu um beijo na testa de saco de batata.
+* Os óculos de reserva da Dona Cida. {cida += 1; ciume -= 1; roupa_espantalho = "cida"}
+    > A Dona Cida mandou os óculos pelo Juvenal, embrulhados em papel de pão: "devolve sem arranhão".
+> O $nome_espantalho ficou pronto. Ele me olhava do canto da sala, com uma cara de quem já viu muita coisa.
+@sfx celular
+mae: Filho, tá fazendo o quê? Que barulho é esse de palha?
+b3nny: Tô montando um espantalho, mãe. Pro Arraiá da padaria.
+mae: Um espantalho? Na kitnet? Filho, você tá bem? ...Manda foto.
+> Mandei a foto. Ela respondeu: "Ele é mais organizado que você." Justo.
+mae: E a festa é sábado? Vai ter quadrilha? Filho, você não dançou nem no casamento da sua prima.
+b3nny: Eu vou aprender, mãe.
+mae: Aprende com o espantalho. Ele já tem mais jeito.
+? (Antes de dormir...)
+* Separo uma roupa caipira pro Arraiá, pra não fazer feio com a Dona Cida. {cida += 1; ciume -= 1}
+    > Camisa xadrez, chapéu de palha e um bigode desenhado com lápis de olho. Ensaiei a cara de quadrilha no espelho.
+* Corto mais corações de papel pro correio elegante da Mel. {mel += 1}
+    > Cortei vinte corações. Ficaram tortos. Guardei numa sacola pra levar pra ela amanhã.
+* Treino o refrão do "Bolero da Massa Mole". {geraldo += 1}
+    > "Massa mole, massa mole..." Cantei até o vizinho bater na parede. Bateu no ritmo, pelo menos.
+* Ouço o remix de quadrilha que a Stef mandou. {stef += 1}
+    > Era a música de quadrilha com batida de chefão final. Viciante. Ouvi onze vezes.
+* [se tem_muda] Rego o Solzinho. {edilaine += 1; muda_regada += 1}
+    > Reguei o Solzinho. Ele já está do tamanho da minha mão. Encostei ele perto do $nome_espantalho, pra fazer companhia.
+-> dia06_manha

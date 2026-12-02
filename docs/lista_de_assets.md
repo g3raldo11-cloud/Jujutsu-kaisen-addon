@@ -63,7 +63,7 @@ Mesmo formato dos pretendentes (240×360, pés fora da tela).
 | `zepalha` | o espantalho do Arraiá, chapéu de palha e camisa xadrez | neutro |
 | `jessica` | Jéssica, 25, filha da Edilaine, numa moldura de videochamada | video |
 
-## Fundos (12 ✅, o resto ⏳)
+## Fundos (17 ✅, o resto ⏳)
 
 `assets/fundos/<local>_<hora>.png` · **640×360** · sem arte, o jogo pinta um degradê na cor do lugar
 (mais escuro de noite). `preto` e `branco` o motor gera sozinho.
@@ -77,7 +77,8 @@ python3 ferramentas/arte/gerar_cenarios.py
 
 Prontos: `padaria_manha`, `padaria_tarde`, `padaria_noite`, `rua_manha`, `rua_tarde`, `rua_noite`,
 `lanhouse_tarde`, `lanhouse_noite`, `floricultura_manha`, `floricultura_tarde`, `casa_b3nny_manha`,
-`casa_b3nny_noite`. Os outros da tabela abaixo continuam provisórios.
+`casa_b3nny_noite`, `caixa_manha`, `caixa_tarde`, `cozinha_tarde`, `bar_tiao_noite`, `arraia_noite`.
+Os outros da tabela abaixo continuam provisórios.
 
 | Fundo | Descrição |
 |---|---|
@@ -85,15 +86,15 @@ Prontos: `padaria_manha`, `padaria_tarde`, `padaria_noite`, `rua_manha`, `rua_ta
 | `rua_manha`, `rua_tarde`, `rua_noite` | Rua do Fermento: poste com fiação, vitrines da padaria e da floricultura lado a lado |
 | `padaria_manha`, `padaria_tarde`, `padaria_noite` | salão da Doce Destino: balcão de vidro com doces, caixa com TV pequena, foto antiga, mesinhas |
 | `balcao_manha`, `balcao_tarde` | close da vitrine de doces da Mel, bandejas de sonho |
-| `caixa_manha`, `caixa_tarde` | close do caixa: registradora antiga, caderninho de fiado, TVzinha, rolo de macarrão pendurado |
-| `cozinha_madrugada`, `cozinha_manha`, `cozinha_tarde` | cozinha: forno de lastro, masseira, rádio velho, sacos de farinha |
+| `caixa_manha`, `caixa_tarde` ✅ | close do caixa: registradora antiga, caderninho de fiado, rolo de macarrão no balcão, TVzinha, retrato do Seu Arlindo, placa "Fiado só amanhã", porta de vidro com o sino |
+| `cozinha_madrugada`, `cozinha_manha`, `cozinha_tarde` (✅ só a tarde) | cozinha: forno de lastro, azulejo com faixa azul, rádio velho, o pote da Teimosa, sacos de farinha com o Farofa, mesa de inox |
 | `camara_fria_noite` | câmara fria: porta de inox, prateleiras, fumacinha gelada |
-| `arraia_noite` | quintal dos fundos no Arraiá: bandeirinhas, barracas, fogueira cenográfica |
+| `arraia_noite` ✅ | quintal dos fundos no Arraiá: faixa "Arraiá da Doce Destino", bandeirinhas, barracas, portão com o espantalho, fogueira cenográfica |
 | `lanhouse_tarde`, `lanhouse_noite` | Pixel Point: PCs antigos com luz colorida, pôsteres de jogos inventados, sofá remendado |
 | `floricultura_manha`, `floricultura_tarde` | Flores da Edi: baldes de flores, balcão de madeira, rádio, vitrine virada pra padaria |
 | `praca_tarde`, `praca_noite` | praça: coreto, bancos, sorveteria, ponto de ônibus, sapataria com placa "Aluga-se" |
 | `fogueira_noite` | praça no São João: fogueira, quentão, barracas |
-| `bar_tiao_noite` | Bar do Tião: karaokê, palquinho, luzinhas de Natal |
+| `bar_tiao_noite` ✅ | Bar do Tião: karaokê, palquinho com microfone de fita isolante, luzinhas de Natal, fotos das quintas |
 | `galpao_noite` | Forró do Galpão: salão de forró com sanfoneiro |
 | `casa_cida_noite` | sala da Cida: paninhos de crochê, TV de tubo, fotos do Seu Arlindo |
 | `quintal_edi_tarde` | quintal da Edi: horta, capuchinhas, varal, cadeira de fio |

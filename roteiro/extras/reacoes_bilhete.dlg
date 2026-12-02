@@ -77,3 +77,80 @@ edilaine [emocionada]: Tinha abraço, tinha quintal, tinha cafuné... Parecia es
     edilaine [sorriso]: A rua que eu cuido... Que coisa bonita de dizer, meu amor.
 @esconder edilaine
 @voltar
+
+# ------------------------------------------------------------ dia 5 (bilhete #2): por que mexeu comigo
+
+== reacao_d05_mel
+@efeito {mel += 3; ciume += 3}
+@mostrar mel corada centro
+mel [corada]: Bom dia! O bilhete de ontem... eu li no ônibus, indo pro curso. E chorei. Um pouquinho. Muito.
+mel [pensativa]: É que a minha vó escrevia bilhete pra mim na lancheira. Todo dia. Com uma letra miudinha.
+mel [triste]: Ela morreu quando eu tinha quinze anos. Ninguém nunca mais escreveu coisa doce pra mim.
+[se nome_no_bolo_d1] mel [feliz]: Eu escrevo o nome dos outros nos bolos pra ver se alguém sente o que eu sentia com a lancheira.
+? (A Mel lembrou da avó com o bilhete...)
+* "Eu escrevo de novo. Todo bilhete que eu puder." {mel += 1; ciume += 1}
+    mel [corada]: Promete? Ai, não, não precisa prometer. Mas se prometer, eu vou acreditar.
+* "A sua vó ia ter orgulho de você, Mel." {mel += 1}
+    mel [emburrada]: Não fala isso de manhã, que eu choro e o rímel escorre na massa! ...Obrigada.
+@esconder mel
+@voltar
+
+== reacao_d05_cida
+@efeito {cida += 3; ciume -= 6}
+@mostrar cida emocionada centro
+cida [emocionada]: Menino. O bilhete de ontem. Eu li no caixa, sozinha, antes de abrir a porta.
+cida [emocionada]: Tinha uma palavra que o Arlindo usava. Eu não ouvia ela em voz alta fazia cinco anos.
+cida [neutra]: Eu li em voz alta. Pra padaria vazia. Pra ver se ela ainda tinha o som dele. Tinha.
+[se elogiou_pao_frances_d0] cida [encabulada]: E você foi o primeiro a elogiar o meu pão francês em anos. Hum. Tá virando costume você me agradar.
+? (A Dona Cida, com os olhos marejados atrás dos óculos...)
+* "Vou continuar escrevendo do jeito que ele escrevia." {cida += 1; ciume -= 2}
+    cida [emocionada]: Do jeito dele não. Do seu jeito. Ele ia querer que fosse do seu jeito.
+* "Me conta uma palavra que ele usava?" {cida += 1}
+    cida [rindo]: "Freguesia". Ele chamava o bairro de freguesia. "Bom dia, freguesia!" Todo santo dia.
+@esconder cida
+@voltar
+
+== reacao_d05_geraldo
+@efeito {geraldo += 3; ciume += 3}
+@mostrar geraldo pensativo centro
+geraldo [pensativo]: Meu bem, eu li o bilhete de ontem na hora do forno. E fiquei quieto. Eu. Quieto. Imagina.
+geraldo [serio]: Tinha uma palavra ali que me lembrou de uma pessoa que nunca teve coragem de dizer o meu nome em voz alta.
+geraldo [apaixonado]: Mas o bilhete dizia em voz alta. Pro bairro todo. E isso me deu uma coisa boa no peito.
+[se cantou_junto_d0] geraldo [gargalhada]: Você é o mesmo que cantou "dourado de paixão" comigo no primeiro dia. Claro que ia escrever bonito.
+? (O Geraldo, quieto pela primeira vez...)
+* "Ninguém aqui vai ter vergonha de dizer o seu nome, Geraldo." {geraldo += 1}
+    geraldo [choro]: ...Ai. Ai, meu fermento. Vou ali chorar na massa. Ela gosta, deixa ela mais macia.
+* "Quer transformar o bilhete numa música?" {geraldo += 1}
+    geraldo [animado]: Quero! Já tô compondo! "Bilhete de Quinta", em ritmo de xote! Volta à tarde que eu canto!
+@esconder geraldo
+@voltar
+
+== reacao_d05_stef
+@efeito {stef += 3; ciume += 3}
+@mostrar stef pensativa centro
+stef [pensativa]: Eu li o bilhete de ontem. Ele usava palavra de jogo. Do jeito certo. Sem errar o termo.
+stef [insegura]: Sabe quantas vezes alguém falou da minha área sem ser pra me zoar? Quase nunca.
+stef [seria]: "Ah, ela é a menina dos joguinhos." Não é joguinho. É arte. É código. É muito trabalho.
+[se discutiu_games_d0] stef [convencida]: Mas você sabe disso. Você tem uma planilha de mortes. Você entende o sofrimento.
+? (A Stef levando o bilhete a sério...)
+* "Jogo é arte, Stef. E você é artista." {stef += 1}
+    stef [corada]: ...Isso é muito brega. E eu vou lembrar disso pro resto da vida. Odeio você. Obrigada.
+* "Quem zoa jogo nunca zerou nada difícil." {stef += 1}
+    stef [convencida]: EXATO. Ninguém que zoa jogo passou do Rei Torresmo sem tomar dano.
+@esconder stef
+@voltar
+
+== reacao_d05_edilaine
+@efeito {edilaine += 3; ciume += 3}
+@mostrar edilaine saudosa centro
+edilaine [saudosa]: Ai, meu amor... O bilhete de ontem. Eu li em voz alta no vídeo com a Jéssica, lá em Lisboa.
+edilaine [emocionada]: Ela chorou do lado de lá. Eu chorei do lado de cá. O oceano inteiro no meio, e o bilhete no meio do oceano.
+edilaine [sorriso]: Ela disse: "Mãe, quem escreveu isso conhece você." E eu disse: "Conhece, filha. Ele mora aqui do lado."
+[se falou_da_jessica_d2] edilaine [gargalhada]: E ela sabe quem você é! Eu já contei que você perguntou dela!
+? (A Edi, a Jéssica e o bilhete...)
+* "Manda um beijo pra Jéssica por mim." {edilaine += 1}
+    edilaine [gargalhada]: Mando! Ela vai querer te conhecer! Prepara, que ela faz entrevista que nem a Dona Cida!
+* "Escrevi pensando em quem cuida de todo mundo." {edilaine += 1; ciume += 1}
+    edilaine [encabulada]: Quem cuida de todo mundo... Ai, meu amor. Ninguém nunca disse isso assim pra mim.
+@esconder edilaine
+@voltar

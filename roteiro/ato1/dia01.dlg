@@ -9,11 +9,11 @@
 > 6h50. O despertador tocou com a vontade de quem não tem que levantar.
 > Domingo. Primeiro domingo na Vila Fermento. Pão de domingo é sagrado, disse a Dona Cida. Às sete.
 ? (O despertador berra. Eu...)
-* Levanto na hora, feito soldado. {pontual += 1; ciume -= 3; cida += 1}
+* Levanto na hora, feito soldado. {pontual += 1; ciume -= 3}
     > Pulei do colchão, lavei o rosto e saí com o cabelo amassado de um lado só. Mas na hora.
 * "Mais cinco minutinhos..." {ciume += 2}
     > Os cinco minutinhos viraram vinte e dois. Saí correndo de chinelo trocado.
-* Jogo o celular longe e levanto no susto. {pontual += 1; ciume -= 2; geraldo += 1}
+* Jogo o celular longe e levanto no susto. {pontual += 1; ciume -= 2}
     > O celular voou, bateu na caixa "FRÁGIL" e parou de tocar. Levantei no susto, cabelo em pé.
 @bg padaria_manha
 @musica manha_padaria
@@ -39,15 +39,15 @@ edilaine (Voz da porta): Biscoito de polvilho, meu amor! O resto é discussão!
 > A padaria inteira se virou pra mim. Até o Seu Juvenal parou de contar moeda.
 mel [pensativa]: E você, moço do 42? Bolacha ou biscoito?
 ? (A pergunta que divide famílias. Eu digo...)
-* "Bolacha." {lado_bolacha = "bolacha"; stef += 2; cida += 1}
+* "Bolacha." {lado_bolacha = "bolacha"; stef += 1; cida += 1}
     stef [empolgada]: HA! Viu? O moço do 42 tem bom senso!
     cida [rindo]: Bolacha. Igual no meu tempo. Gostei.
     mel [emburrada]: Traidor de biscoito...
-* "Biscoito." {lado_bolacha = "biscoito"; mel += 2; edilaine += 1}
+* "Biscoito." {lado_bolacha = "biscoito"; mel += 1; edilaine += 1}
     mel [feliz]: Isso! Biscoito! Ganhamos, Edi!
     edilaine (Voz da porta): HAHAHA! Biscoito de polvilho é vida, meu amor!
     stef [irritada]: Inacreditável. Nerfaram o bom senso deste bairro.
-* "Depende do recheio." {lado_bolacha = "muro"; geraldo += 2; trocadilhos += 1}
+* "Depende do recheio." {lado_bolacha = "muro"; geraldo += 1; trocadilhos += 1}
     geraldo (Voz da cozinha): AH! Ele é do time do recheio! Que resposta cremosa!
     stef [irritada]: Isso não é resposta. Isso é ficar em cima do muro.
     b3nny: Em cima do muro. Recheado.
@@ -58,17 +58,17 @@ stef [seria]: Eu ia pedir esse sonho. Quer dizer. Eu ia pedir um café. E talvez
 cida [pensativa]: Eu não tomei café hoje. Fiquei contando o troco do sábado.
 > Um sonho. Três olhares. A tensão de uma final de campeonato.
 ? (O último sonho...)
-* Como ali mesmo, com toda a calma do mundo. {provou_sonho_d1 = true; mel += 2}
+* Como ali mesmo, com toda a calma do mundo. {provou_sonho_d1 = true; mel += 1}
     > Mordi. Creme de baunilha, geleia de morango e o açúcar grudando no nariz.
     mel [feliz]: E aí? E aí?
     b3nny: Mel, isso devia ser vendido com receita médica.
     mel [corada]: Hihi! É da minha vó! Quer dizer, a receita! A vó não tá à venda!
-* Divido com a Stef, que também queria. {dividiu_sonho_stef_d1 = true; stef += 2; mel += 1}
+* Divido com a Stef, que também queria. {dividiu_sonho_stef_d1 = true; stef += 1; mel += 1}
     > Parti o sonho no meio e dei a metade maior pra ela.
     stef [corada]: ...Eu não pedi. Mas. Aceito. Por educação.
     mel [feliz]: Ela comeu o doce básico! Viu, Stef? É bom!
     stef [irritada]: Foi por educação, eu já disse.
-* Levo o sonho pra Dona Cida, que não tomou café. {sonho_pra_cida_d1 = true; cida += 2; ciume -= 2}
+* Levo o sonho pra Dona Cida, que não tomou café. {sonho_pra_cida_d1 = true; cida += 1; ciume -= 2}
     b3nny: Dona Cida, a senhora não tomou café. É seu.
     cida [encabulada]: ...Hum. Ninguém me traz nada faz tempo. Obrigada, menino.
     cida [neutra]: Mas não pensa que isso te livra de pagar o pão.
@@ -185,7 +185,7 @@ geraldo [neutro]: Pronto. Agora ela descansa. Massa também precisa de colo, sab
 * "Por que você acorda às quatro da manhã?" {geraldo += 2}
     geraldo [pensativo]: Porque às quatro a cidade ainda tá dormindo, e o forno é só meu.
     geraldo [apaixonado]: É a hora que eu posso cantar alto sem ninguém achar exagero. Exagero é a minha língua materna.
-* "Você devia ser cantor de verdade." {geraldo += 3}
+* "Você devia ser cantor de verdade." {geraldo += 2}
     geraldo [envergonhado]: Ai, para... para não, continua! Mas para! Ai, meu coração de fermento.
     geraldo [pensativo]: Um dia eu canto num palco grande. Um palco com luz e tudo. Um dia.
 * Roubo um pão de queijo da bandeja. {geraldo += 1}
@@ -291,15 +291,15 @@ mae: Filho! Boa noite! E aí, como foi o domingo?
 [se comeu_ketchup_d0] mae: E para de comer ketchup de colher. Eu sei que você comeu. Mãe sabe.
 mae: Fez amigos, filho? Me conta. Tem alguém legal aí nesse bairro?
 ? (Quem eu conto pra minha mãe?)
-* "Tem a Mel, da padaria. Ela faz uns sonhos que são uma obra de arte." {mel += 1}
+* "Tem a Mel, da padaria. Ela faz uns sonhos que são uma obra de arte." {contou_pra_mae = "mel"}
     mae: Uma moça que faz doce! Filho, casa logo. Brincadeira. Mas casa.
-* "Tem a Dona Cida, a dona da padaria. Ela é brava, mas é justa." {cida += 1; ciume -= 1}
+* "Tem a Dona Cida, a dona da padaria. Ela é brava, mas é justa." {contou_pra_mae = "cida"; ciume -= 1}
     mae: Mulher brava e justa. Gostei dela. Obedece, viu?
-* "Tem o Geraldo, o padeiro. Ele canta pra massa crescer." {geraldo += 1}
+* "Tem o Geraldo, o padeiro. Ele canta pra massa crescer." {contou_pra_mae = "geraldo"}
     mae: Canta pra massa! Que coisa linda! Pede pra ele cantar pra você crescer também, filho.
-* "Tem a Stef, da lan house. Ela me humilhou num jogo de luta." {stef += 1}
+* "Tem a Stef, da lan house. Ela me humilhou num jogo de luta." {contou_pra_mae = "stef"}
     mae: Humilhou? Então é boa no que faz. Aprende com ela.
-* "Tem a Edi, da floricultura. Ela chama todo mundo de meu amor." {edilaine += 1}
+* "Tem a Edi, da floricultura. Ela chama todo mundo de meu amor." {contou_pra_mae = "edilaine"}
     mae: Florista que chama de meu amor! Gente boa, então. Eu conheço pelo jeito de falar.
 mae: Bom. Já comeu hoje, né? Então dorme cedo. Te amo.
 b3nny: Também te amo, mãe.

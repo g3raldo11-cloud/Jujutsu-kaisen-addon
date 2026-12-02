@@ -8,11 +8,11 @@
 @sfx despertador
 > Terça. 6h50. O despertador tocou. Lá fora, um caminhão buzinou três vezes.
 ? (O despertador e o caminhão, em dueto...)
-* Levanto na hora. Hoje eu vou ser pontual. {pontual += 1; ciume -= 3; cida += 1}
+* Levanto na hora. Hoje eu vou ser pontual. {pontual += 1; ciume -= 3}
     > Pulei da cama, vesti a calça do lado certo de primeira e saí. Um milagre de terça-feira.
 * "Mais cinco minutinhos..." {ciume += 2}
     > Sonhei que era um pão francês. Acordei atrasado e com fome. Faz sentido.
-* Caio do colchão de susto com a buzina. {pontual += 1; ciume -= 2; geraldo += 1}
+* Caio do colchão de susto com a buzina. {pontual += 1; ciume -= 2}
     > Rolei do colchão direto pro chão. O colchão fica no chão. Foi uma queda de dois centímetros, mas doeu na alma.
 @bg padaria_manha
 @musica manha_padaria
@@ -40,12 +40,12 @@ stef [seria]: Ouvi gritarem "farinha" da praça. Dá licença.
 > A Stef, um metro e meio de pura teimosia, levantou um saco de vinte e cinco quilos sem nem dobrar o joelho direito.
 stef [convencida]: Eu não sou como as outras. Eu faço supino.
 ? (A minha vez de carregar farinha...)
-* Tento levar dois sacos de uma vez, pra impressionar. {carregou_farinha_d3 = true; geraldo += 2}
+* Tento levar dois sacos de uma vez, pra impressionar. {carregou_farinha_d3 = true; geraldo += 1}
     > Levantei o primeiro. Levantei o segundo. Dei um passo. O segundo passo foi direto pro chão, com saco e tudo.
     > Uma nuvem branca subiu. Quando baixou, eu estava todo branco, parecendo um fantasma de padaria.
     geraldo [gargalhada]: HAHAHA! Ele virou pão! Meu bem, você virou um pão de forma!
     geraldo [envergonhado]: Mas foi corajoso! Dois sacos! Ninguém tenta dois! Eu respeito a tentativa!
-* Seguro a porta pra todo mundo passar. {cida += 2; ciume -= 2}
+* Seguro a porta pra todo mundo passar. {cida += 1; ciume -= 2}
     > Segurei a porta. Vinte e nove sacos passaram por ela. Eu me senti o porteiro mais útil da história.
     cida [neutra]: Isso. Alguém com cabeça. Porta aberta, ninguém tropeça. Muito bem.
 * Filmo tudo pro grupo do bairro. {stef += 1; cida -= 1}
@@ -61,19 +61,18 @@ cida [desconfiada]: Já anotei, menina. Tá tudo no caderninho. Sete sacos, um s
 geraldo [gargalhada]: Gente, olha a cara do Farofa! Ele tá orgulhoso! Ele acha que carregou também!
 > O Farofa, sentado em cima do último saco, lambia a pata com a dignidade de um chefe de obra.
 @esconder geraldo
-@esconder geraldo
 @mostrar mel feliz esquerda
 mel [feliz]: Ufa! Todo mundo merece um café! Moço do 42, me ajuda a servir?
 ? (Café pra galera. Quem eu sirvo primeiro?)
-* Café preto sem açúcar pra Stef. {lembrou_cafe_sem_acucar = true; stef += 3}
+* Café preto sem açúcar pra Stef. {lembrou_cafe_sem_acucar = true; stef += 1}
     > Levei o café preto, sem açúcar, do jeitinho que ela pediu no primeiro dia.
     stef [surpresa]: ...Você lembrou. Sem açúcar. Ninguém lembra do meu pedido.
     [se mentiu_cafe_d0] stef [convencida]: E você também toma sem açúcar, né? Brinda comigo. Amargo com amargo.
     [se mentiu_cafe_d0] > Brindei e tomei um gole. Era o pior café da minha vida. Sorri. Sou um ator.
-* Café com leite pra Mel. {mel += 2}
+* Café com leite pra Mel. {mel += 1}
     mel [corada]: Pra mim? Mas eu que sirvo os cafés... ninguém serve café pra mim!
     > Ela segurou a xícara com as duas mãos, igual quem segura um passarinho.
-* Um pingado pra Dona Cida. {cida += 2; ciume -= 2}
+* Um pingado pra Dona Cida. {cida += 1; ciume -= 2}
     cida [encabulada]: Pingado. Do jeito que o Arlindo fazia. Pouco leite, muito café.
     cida [neutra]: ...Hum. Tá bom. Pode ficar com o troco. Brincadeira, não tem troco.
 @esconder todos
@@ -89,6 +88,7 @@ mel [feliz]: Ufa! Todo mundo merece um café! Moço do 42, me ajuda a servir?
 > Quando eu entrei, ela fechou um caderno rosa e escondeu debaixo do balcão. Rápido. Rápido demais.
 mel [surpresa]: Oi! Oi! Nada! Eu tava... tava conferindo o estoque de granulado. É isso. Granulado.
 [se visitou_mel_d02] mel [feliz]: Ah! E eu passei na prova dos cupcakes! O que parecia o Farofa tirou nota dez!
+[se provou_sonho_d1] mel [feliz]: E o sonho de domingo? Você comeu com calma, né? Eu vi. Sonho comido com calma é sonho feliz.
 ? (Ela escondeu um caderno rosa. Eu...)
 * Finjo que não vi nada. {mel += 3}
     > Pedi um café e falei do tempo. Ela respirou aliviada, igual quem escapa de um assalto.
@@ -98,7 +98,9 @@ mel [surpresa]: Oi! Oi! Nada! Eu tava... tava conferindo o estoque de granulado.
     mel [pensativa]: É... é um caderno de ideias. De doces. E de... coisas. Um dia eu mostro. Talvez.
 * Tento espiar quando ela se vira. {mel -= 2}
     > Ela se virou pra pegar um pano. Eu me inclinei. Ela se virou de volta. Ficamos os dois paralisados.
+    > Na capa do caderno, em letra caprichada, dava pra ler só uma palavra: "Sonhos". O resto ela cobriu com a mão.
     mel [brava]: Ei! Não pode! Isso é particular!
+> Do caixa, a Dona Cida olhou pro balcão. Depois pra mim. Depois pro balcão de novo. Anotou alguma coisa.
 mel [neutra]: Desculpa a confusão. Você queria alguma coisa?
 ? (Mudando de assunto...)
 * "A sua letra no bolo de domingo era linda." {mel += 2}
@@ -203,6 +205,8 @@ stef [empolgada]: Você chegou no dia certo. Terça é RPG. O Seu Tadeu é o mes
 tadeu (Seu Tadeu): Bem-vindo a "Lendas de Farinhópolis", jovem viajante! O reino onde o trigo é ouro e o fermento, magia!
 stef [convencida]: Eu sou a Paladina Stefânia. Anã. Escudo de frigideira. Não ri.
 > Ninguém riu. Ela é a pessoa mais séria que eu já vi segurando um dado de vinte lados.
+tadeu (Seu Tadeu): A Stefânia é a única paladina anã que já salvou o reino quatro vezes. A mesa inteira deve a vida a ela.
+stef [corada]: Cinco vezes, Seu Tadeu. Mas quem tá contando.
 [se patinho_de_borracha_d2] stef [neutra]: Esse é o pato. Digo, o B3nny. Ele achou um bug ontem. Pode confiar nele.
 tadeu (Seu Tadeu): Escolha a sua classe, viajante!
 ? (A minha classe em Farinhópolis...)
@@ -226,6 +230,7 @@ stef [empolgada]: Fica atrás de mim! Escudo de frigideira, ativar!
 > Rolei o dado. Deu um. O meu herói tropeçou numa pedra e caiu dentro da boca do dragão.
 stef [irritada]: Você caiu na BOCA do dragão. Com um dado de um. Isso é talento.
 > Jogamos três horas. Eu morri duas vezes. A Stef me ressuscitou nas duas, reclamando muito.
+[se classe_rpg == "clerigo"] > E eu curei ela três vezes. Ela agradeceu as três, baixinho, como quem confessa um crime.
 stef [neutra]: Mesma hora, terça que vem. Não falta. A mesa precisa de... alguém pra morrer.
 @esconder stef
 -> dia03_noite
@@ -240,6 +245,7 @@ stef [neutra]: Mesma hora, terça que vem. Não falta. A mesa precisa de... algu
 edilaine [gargalhada]: Ai, meu amor! Essa é a minha música! Vem cá, vem dançar!
 b3nny: Eu não sei dançar forró, Edi.
 edilaine [sorriso]: Ninguém sabe no começo! É dois pra lá, dois pra cá e muito coração no meio!
+> Ela aumentou o rádio. A moça do salão do lado bateu na parede. A Edi bateu de volta, no ritmo do forró.
 ? (A Edi estendeu a mão no meio dos baldes...)
 * Danço. E piso no pé dela. Várias vezes. {edilaine += 3; aprendeu_forro_d3 = true}
     > Pisei no pé dela na primeira, na terceira e na sétima. Ela gargalhava a cada pisada.
@@ -259,6 +265,8 @@ edilaine [sorriso]: Ai, que tarde boa. Faz tempo que eu não danço aqui. Desde 
 * "Você dança melhor que todo mundo desse bairro." {edilaine += 2}
     edilaine [encabulada]: Ai, para. Para não, continua. Mas para, que eu fico sem graça, meu amor!
 edilaine [sorriso]: Senta aí que tem bolo de fubá quentinho. Hoje eu fiz com erva-doce. Receita da minha avó.
+[se defendeu_mel_d2] edilaine [sorriso]: E o Juvenal me contou que você defendeu os cupcakes da Mel ontem. Gente que defende doce é gente boa.
+[se aprendeu_forro_d3] edilaine [orgulhosa]: E já tá sabendo o dois pra lá, dois pra cá! No Arraiá você vai fazer bonito, meu amor.
 > Comemos sentados nos baldes virados, ouvindo o rádio. Ela cantou junto o refrão, alto, desafinado e feliz.
 edilaine [saudosa]: Sábado tem o Arraiá. Eu faço as flores todo ano. Mas faz tempo que ninguém me tira pra dançar.
 edilaine [gargalhada]: Ai, olha eu falando! Esquece! Come o bolo, meu amor, que esfria!
@@ -274,16 +282,20 @@ edilaine [gargalhada]: Ai, olha eu falando! Esquece! Come o bolo, meu amor, que 
 > Era a Dona Cida. Uma figurinha de "BOM DIA" com um gatinho e uma xícara brilhante. Às dez da noite.
 > Em seguida, o Seu Juvenal: "Cida, é de noite." A Dona Cida: "Eu sei. É bom dia pra amanhã."
 ? (O grupo do bairro pede uma resposta...)
-* Mando uma figurinha de bom dia de volta. Também às dez da noite. {cida += 1; ciume -= 1}
+* Mando uma figurinha de bom dia de volta. Também às dez da noite. {ciume -= 2}
     > Mandei a mesma figurinha. A Dona Cida respondeu com um coração. O grupo inteiro ficou em choque.
-* "Boa noite, vizinhos!" {edilaine += 1}
+* "Boa noite, vizinhos!" {ciume -= 1}
     > A Edi respondeu na hora com doze florzinhas, três corações e um "boa noite, meu amor!!!".
-* Mando um meme de padaria no privado da Stef. {stef += 1}
+    > E a Dona Cida mandou um joinha. Um joinha da Dona Cida vale mais que doze florzinhas.
+* Mando um meme de padaria no privado da Stef. {ciume += 1}
     > Ela respondeu "kkkkkkkk" e, um minuto depois, "não ri, foi um erro de digitação".
-* "Quem faz o melhor bolo do bairro?" {mel += 1}
+    > No grupo, a Dona Cida escreveu: "Tem gente online que não responde o grupo." Ela vê até o "online".
+* "Quem faz o melhor bolo do bairro?" {ciume += 2}
     > Em dois minutos, quarenta pessoas marcaram a Mel. Ela mandou um áudio rindo de vergonha.
-* Solto um trocadilho no grupo. {geraldo += 1; trocadilhos += 1}
+    > A Dona Cida não marcou ninguém. Só escreveu: "O pão francês também é do bairro." E saiu do grupo. E voltou.
+* Solto um trocadilho no grupo. {trocadilhos += 1}
     > Escrevi: "Boa noite pra quem é de massa e pra quem é de recheio." O Geraldo respondeu com um áudio de aplausos.
+    > A Dona Cida mandou uma figurinha de "kkkk". Ninguém no bairro sabe se ela sabe o que significa.
 @sfx celular
 mae: Filho! Mandaram no grupo da família um vídeo de um moço caindo com saco de farinha. É você?
 [se carregou_farinha_d3] b3nny: ...Como chegou no grupo da família?
@@ -292,6 +304,13 @@ mae: Filho! Mandaram no grupo da família um vídeo de um moço caindo com saco 
 mae: Filho, você tá feliz aí? De verdade? Pode falar com a mãe.
 b3nny: Tô, mãe. Tô gostando daqui. As pessoas são... estranhas. Mas do jeito bom.
 mae: Estranho do jeito bom é o melhor tipo de gente. Seu pai era assim.
+[se contou_pra_mae == "mel"] mae: E a moça dos sonhos? A Mel? Leva ela pra tomar um sorvete, filho. Quem faz doce merece ganhar doce.
+[se contou_pra_mae == "cida"] mae: E a Dona Cida, brava e justa? Tá obedecendo? Mulher assim a gente não contraria, filho. A gente aprende.
+[se contou_pra_mae == "geraldo"] mae: E o Geraldo que canta pra massa? Pede pra ele gravar uma música pra mim. Eu ponho de toque no celular.
+[se contou_pra_mae == "stef"] mae: E a moça que te humilhou no jogo? Já ganhou dela? Não? Treina, filho. A mãe acredita em você.
+[se contou_pra_mae == "edilaine"] mae: E a Edi da floricultura? Manda um abraço pra ela. Quem chama todo mundo de meu amor tem coração grande.
+b3nny: A senhora lembra de tudo, hein, mãe?
+mae: Mãe lembra até do que você não contou, filho.
 mae: Tá bom. Come alguma coisa e dorme. Te amo.
 ? (Antes de dormir...)
 * Separo uma roupa limpa pra chegar arrumado amanhã. {cida += 1; ciume -= 1}

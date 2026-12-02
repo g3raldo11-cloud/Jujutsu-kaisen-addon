@@ -899,12 +899,429 @@ def mapa_bairro():
     return c.finalizar()
 
 
+def caixa(hora):
+    """O caixa da Dona Cida: registradora antiga, caderninho de fiado e rolo de macarrão no balcão,
+    retrato do Seu Arlindo, TVzinha da novela, calendário e a porta de vidro com o sino."""
+    c = Cena(hora)
+    # papel de parede creme com florzinha lilás, rodameio de madeira e lambri lilás
+    c.ret(0, 0, W - 1, 177, cor("efe2cf"))
+    for i, y in enumerate(range(18, 108, 16)):
+        for x in range(8 + (i % 2) * 12, W, 24):
+            for dx, dy in ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1)):
+                c.px(x + dx, y + dy, cor("b99ad0") if (dx, dy) == (0, 0) else cor("d4c0e2"))
+    c.ret(0, 110, W - 1, 115, cor("8a5634"))
+    c.linha([(0, 110), (W - 1, 110)], cor("c48a5c"))
+    c.listras(0, 116, W - 1, 177, cor("b99ad0"), cor("a987c2"), passo=14, larg=2)
+    c.ret(0, 0, W - 1, 7, cor("c9a28a"))
+    c.linha([(0, 8), (W - 1, 8)], cor("fff0e0"))
+    c.sombrear(0, 9, W - 1, 28, 0.2)
+    # calendário de junho com o sábado 13 marcado
+    c.ret(24, 22, 92, 98, cor("fbf7ee"))
+    c.borda(24, 22, 92, 98, cor("9a8a76"))
+    c.ret(25, 23, 91, 36, cor("d0463c"))
+    c.texto(58, 26, "JUNHO", cor("ffffff"), centro=True)
+    for k in range(35):
+        gx, gy = 28 + (k % 7) * 9, 41 + (k // 7) * 11
+        c.ret(gx, gy, gx + 6, gy + 7, cor("e6ddd0"))
+        if k == 12:   # sábado, 13: Arraiá
+            c.borda(gx - 1, gy - 1, gx + 7, gy + 8, cor("d0463c"))
+    c.ret(56, 18, 60, 22, cor("7a7a7a"))
+    # prateleira com a TVzinha da novela (antena de coelho)
+    c.prateleira(104, 196, 104)
+    c.ret(116, 66, 184, 103, cor("3b3b40"))
+    c.ret(120, 70, 170, 98, cor("6aa1c9"))
+    c.ret(120, 86, 170, 98, cor("c9a86a"))
+    c.elipse(134, 74, 150, 90, cor("e8b0a0"))
+    c.px(178, 74, cor("e8323f"))
+    for k in range(3):
+        c.ret(175, 80 + k * 5, 180, 82 + k * 5, cor("5a5a60"))
+    c.linha([(150, 66), (136, 46)], cor("8a8f94"))
+    c.linha([(150, 66), (166, 44)], cor("8a8f94"))
+    c.lampadas.append((146, 84, 40, cor("8ab8e0"), 0.35))
+    # retrato do Seu Arlindo (moldura oval dourada, foto sépia, bigode e bandeja de pão)
+    c.elipse(206, 24, 262, 100, cor("c9a24a"), cor("7a5a1a"))
+    c.elipse(211, 29, 257, 95, cor("d9c3a0"))
+    c.ret(222, 70, 246, 95, cor("f4efe6"))
+    c.elipse(224, 40, 244, 64, cor("b08a64"))
+    c.ret(225, 38, 243, 44, cor("5a4632"))
+    c.linha([(228, 57), (240, 57)], cor("3a2a1a"), 2)
+    c.ret(214, 72, 254, 75, cor("8a7458"))
+    for bx in (218, 228, 238, 246):
+        c.elipse(bx, 67, bx + 7, 72, cor("a8784a"))
+    c.linha([(250, 30), (258, 22)], cor("3f7a3a"))
+    c.elipse(254, 18, 262, 26, cor("e8b0c8"))
+    # placa "Fiado só amanhã" e relógio
+    c.ret(380, 24, 486, 66, cor("8a5634"))
+    c.borda(380, 24, 486, 66, cor("4a2e1c"))
+    c.linha([(381, 25), (485, 25)], cor("b07448"))
+    c.texto(433, 27, "FIADO SÓ", cor("fff1d6"), grande=True, centro=True)
+    c.texto(433, 45, "AMANHÃ", cor("fff1d6"), grande=True, centro=True)
+    c.linha([(394, 24), (433, 12), (472, 24)], cor("3a2a22"))
+    c.relogio(433, 90, 12)
+    # porta de vidro com a rua, plaquinha ABERTO e o sino
+    def vista(x0, y0, x1, y1):
+        c.ceu(x0, y0, x1, y1)
+        c.tijolos(x0, y0 + 70, x1, y1 - 20, cor("d8b4a0"), cor("c49d88"), cor("cfa892"), alt=7, larg=16)
+        for k, tx in enumerate(range(x0, x1, 12)):
+            c.ret(tx, y0 + 64, tx + 11, y0 + 74, cor("6dbf5a") if k % 2 else cor("f6f3e8"))
+        c.ret(x0, y1 - 20, x1, y1, cor("9aa0a6"))
+        c.linha([(x0, y1 - 20), (x1, y1 - 20)], cor("c4c9cd"))
+    c.ret(500, 14, 620, 177, cor("8a5634"))
+    c.janela(510, 26, 610, 174, vista, moldura=cor("8a5634"), sombra=cor("5a3a28"), divisoes=(1, 1))
+    c.linha([(535, 26), (560, 64)], cor("3a2a22"))
+    c.linha([(585, 26), (560, 64)], cor("3a2a22"))
+    c.ret(536, 64, 584, 80, cor("fbf7ee"))
+    c.borda(536, 64, 584, 80, cor("9a8a76"))
+    c.texto(560, 68, "ABERTO", cor("d0463c"), centro=True)
+    c.poli([(553, 12), (567, 12), (571, 22), (549, 22)], cor("d9a520"))
+    c.linha([(549, 22), (571, 22)], cor("8a6410"))
+    c.ret(558, 22, 562, 25, cor("8a6410"))
+    c.ret(558, 6, 562, 11, cor("5a3a28"))
+    if not c.noite:
+        c.feixes.append([(510, 178), (610, 178), (520, 262), (400, 262)])
+    # balcão do caixa
+    c.ret(0, 178, W - 1, 186, cor("d9c7b0"))
+    c.linha([(0, 178), (W - 1, 178)], cor("f4ead8"))
+    c.linha([(0, 186), (W - 1, 186)], cor("9a8a76"))
+    c.madeira(0, 187, W - 1, H - 1, cor("a86b45"), cor("7a4a30"), cor("c48a5c"), tabua=18, semente=8)
+    c.ret(0, 187, W - 1, 191, cor("9b6bc2"))
+    c.sombrear(0, 192, W - 1, 210, 0.25)
+    # rolo de macarrão (o primeiro presente do Arlindo)
+    c.ret(40, 166, 48, 172, cor("8a5a2a"))
+    c.ret(116, 166, 124, 172, cor("8a5a2a"))
+    c.elipse(46, 162, 118, 176, cor("d9a86a"), cor("8a5a2a"))
+    c.linha([(54, 165), (110, 165)], cor("f2d29a"))
+    c.sombrear(42, 176, 124, 178, 0.3, False)
+    # caderninho de fiado, aberto, com a caneta
+    c.poli([(146, 176), (204, 176), (210, 160), (152, 160)], cor("efe1b8"))
+    c.linha([(178, 160), (175, 176)], cor("b8a274"))
+    for k in range(4):
+        c.linha([(156 + k, 164 + k * 3), (172 + k, 164 + k * 3)], cor("6a6a9a"))
+        c.linha([(183 + k, 164 + k * 3), (200 + k, 164 + k * 3)], cor("6a6a9a"))
+    c.texto(150, 150, "FIADO", cor("8a5634"))
+    c.linha([(196, 158), (214, 150)], cor("2a4a9a"), 2)
+    # pratinho de moedas
+    c.elipse(270, 170, 300, 178, cor("e6e2d6"), cor("9a9a9a"))
+    for mx in (276, 284, 290):
+        c.elipse(mx, 170, mx + 5, 174, cor("d9b44a"))
+    # registradora antiga
+    c.poli([(372, 177), (486, 177), (478, 132), (380, 132)], cor("3f7f7a"))
+    c.linha([(380, 132), (478, 132)], cor("8ac6c0"))
+    c.ret(392, 104, 466, 132, cor("2f5f5a"))
+    c.ret(398, 110, 460, 126, cor("1e2a24"))
+    c.texto(402, 113, "R$2,50", cor("9be37a"))
+    for kx in range(388, 470, 11):
+        for ky in (140, 152):
+            c.elipse(kx, ky, kx + 7, ky + 7, cor("f4efe6"), cor("8a8478"))
+    c.ret(372, 166, 486, 177, cor("2f5f5a"))
+    c.ret(420, 168, 440, 171, cor("d9c7b0"))
+    c.linha([(492, 150), (492, 132)], cor("8a8f94"), 2)
+    c.elipse(488, 126, 496, 134, cor("d0463c"))
+    # pote de balas
+    c.ret(522, 150, 556, 177, cor("dfeef2"))
+    c.borda(522, 150, 556, 177, cor("9ab0b6"))
+    c.ret(520, 144, 558, 150, cor("d0463c"))
+    rnd = random.Random(9)
+    for _ in range(40):
+        c.px(rnd.randint(524, 554), rnd.randint(158, 175),
+             [cor("e8506e"), cor("f2c14e"), cor("6dbf5a"), cor("4aa3df")][rnd.randint(0, 3)])
+    return c.finalizar()
+
+
+def cozinha(hora):
+    """A cozinha do Geraldo: forno de lastro com a fornada dourando, azulejo branco com faixa azul,
+    rádio, potes (e a Teimosa, que ninguém mexe), sacos de farinha com o Farofa e a mesa de inox."""
+    c = Cena(hora)
+    c.ret(0, 0, W - 1, 186, cor("f4f4ee"))
+    for x in range(0, W, 16):
+        c.linha([(x, 10), (x, 186)], cor("d8dad4"))
+    for y in range(10, 187, 16):
+        c.linha([(0, y), (W - 1, y)], cor("d8dad4"))
+    for x in range(0, W, 16):   # faixa de azulejo azul
+        c.ret(x + 1, 107, x + 15, 121, cor("dfe9f4"))
+        c.poli([(x + 8, 108), (x + 14, 114), (x + 8, 120), (x + 2, 114)], cor("3f6fb0"))
+        c.px(x + 8, 114, cor("f4f4ee"))
+    c.ret(0, 0, W - 1, 9, cor("b8bcb4"))
+    c.sombrear(0, 10, W - 1, 30, 0.2)
+    # janela alta (direita)
+    c.janela(566, 26, 626, 76, lambda x0, y0, x1, y1: c.ceu(x0, y0, x1, y1), divisoes=(1, 1))
+    if not c.noite:
+        c.feixes.append([(566, 84), (626, 84), (560, 186), (470, 186)])
+    # forno de lastro com duas portas e a fornada
+    c.ret(14, 44, 200, 186, cor("b8bec4"))
+    c.borda(14, 44, 200, 186, cor("6a7076"))
+    c.ret(14, 44, 200, 58, cor("8a9096"))
+    for k, dx in enumerate((40, 70, 100, 130)):
+        c.elipse(dx, 47, dx + 9, 56, cor("2a2e32"))
+        c.px(dx + 4, 48 + k % 3, cor("e6e6e6"))
+    c.ret(160, 47, 190, 55, cor("1e2a24"))
+    c.texto(162, 47, "220°", cor("f2803c"))
+    for y0 in (66, 128):
+        c.ret(26, y0, 188, y0 + 50, cor("9aa0a6"))
+        c.borda(26, y0, 188, y0 + 50, cor("5a6066"))
+        c.ret(36, y0 + 8, 178, y0 + 40, cor("3a1e10"))
+        c.degrade(38, y0 + 10, 176, y0 + 38, [cor("5a2a10"), cor("c0581e"), cor("f2a040")])
+        for bx in range(42, 172, 20):
+            c.elipse(bx, y0 + 26, bx + 15, y0 + 34, cor("c47b3e"), cor("7a4320"))
+            c.linha([(bx + 4, y0 + 28), (bx + 10, y0 + 28)], cor("f2cf95"))
+        c.ret(46, y0 + 2, 168, y0 + 5, cor("e6e6e6"))
+    # varal de utensílios
+    c.ret(214, 26, 300, 29, cor("8a9096"))
+    for k, ux in enumerate(range(222, 296, 16)):
+        c.linha([(ux, 29), (ux, 58 + (k % 2) * 8)], cor("6a7076"), 2)
+        if k % 3 == 0:
+            c.elipse(ux - 5, 56, ux + 5, 66, cor("6a7076"))
+        elif k % 3 == 1:
+            c.elipse(ux - 4, 62, ux + 4, 74, cor("d9dde0"), cor("6a7076"))
+        else:
+            c.ret(ux - 4, 58, ux + 4, 70, cor("8a9096"))
+    # prateleiras (direita): rádio, a Teimosa e os potes
+    c.prateleira(430, 630, 96)
+    c.ret(446, 72, 500, 95, cor("d0463c"))
+    c.borda(446, 72, 500, 95, cor("6b2418"))
+    c.elipse(450, 76, 466, 92, cor("3a2a22"))
+    c.ret(470, 77, 494, 84, cor("f2e6c4"))
+    c.linha([(494, 72), (510, 56)], cor("8a8f94"))
+    c.ret(512, 58, 568, 95, cor("e6eef0"))
+    c.borda(512, 58, 568, 95, cor("9ab0b6"))
+    c.ret(514, 74, 566, 94, cor("efe2c6"))
+    for bx, by in ((520, 80), (534, 86), (552, 78), (544, 89), (558, 85)):
+        c.elipse(bx, by, bx + 4, by + 3, cor("fff6e0"))
+    c.ret(508, 52, 572, 58, cor("8a5634"))
+    c.ret(515, 61, 565, 71, cor("fbf7ee"))
+    c.borda(515, 61, 565, 71, cor("d0463c"))
+    c.texto(540, 62, "TEIMOSA", cor("d0463c"), centro=True)
+    c.prateleira(430, 630, 150)
+    for k, (rot, tampa, dentro) in enumerate((("FUBÁ", "f2c14e", "f2d27a"), ("AÇÚCAR", "e8506e", "fbf7ee"),
+                                              ("COCO", "4aa3df", "ffffff"), ("SAL", "6dbf5a", "eef0f2"))):
+        px0 = 436 + k * 48
+        c.ret(px0, 114, px0 + 42, 149, cor("e6eef0"))
+        c.borda(px0, 114, px0 + 42, 149, cor("9ab0b6"))
+        c.ret(px0 + 2, 128, px0 + 40, 148, cor(dentro))
+        c.ret(px0 - 1, 109, px0 + 43, 114, cor(tampa))
+        c.texto(px0 + 21, 117, rot, cor("5a3a28"), centro=True)
+    # sacos de farinha empilhados, com o Farofa dormindo em cima
+    for sx, sy in ((300, 150), (334, 150), (316, 124)):
+        c.elipse(sx, sy, sx + 40, sy + 36, cor("efe6d2"), cor("b8a888"))
+        c.texto(sx + 20, sy + 14, "TRIGO", cor("8a6a3a"), centro=True)
+    c.elipse(320, 110, 350, 126, cor("e0a040"), cor("8a5a1a"))
+    c.poli([(344, 112), (350, 104), (352, 114)], cor("e0a040"))
+    c.poli([(338, 112), (341, 104), (346, 112)], cor("e0a040"))
+    c.linha([(320, 120), (306, 124)], cor("c08030"), 2)
+    for k in range(3):
+        c.linha([(326 + k * 6, 112), (328 + k * 6, 118)], cor("c08030"))
+    # mesa de inox com massa, rolo e pão de queijo
+    c.ret(0, 186, W - 1, 194, cor("d9dde0"))
+    c.linha([(0, 186), (W - 1, 186)], cor("ffffff"))
+    c.ret(0, 195, W - 1, H - 1, cor("aab0b6"))
+    for x in range(0, W, 64):
+        c.linha([(x + 20, 196), (x + 4, 260)], cor("c8ced2"))
+    c.sombrear(0, 195, W - 1, 214, 0.3)
+    c.elipse(40, 162, 110, 188, cor("f4ead6"), cor("c8b890"))
+    c.elipse(54, 166, 76, 172, cor("fffaf0"))
+    c.ret(120, 176, 196, 182, cor("d9a86a"))
+    c.ret(112, 177, 120, 181, cor("8a5a2a"))
+    c.ret(196, 177, 204, 181, cor("8a5a2a"))
+    c.poli([(456, 166), (596, 166), (606, 186), (446, 186)], cor("6a7076"))
+    c.linha([(456, 166), (596, 166)], cor("9aa0a6"))
+    for k in range(6):
+        c.pao_de_queijo(464 + k * 22, 166)
+    for k in range(6):
+        c.pao_de_queijo(456 + k * 24, 175)
+    rnd = random.Random(12)
+    for _ in range(120):   # farinha espalhada na mesa
+        c.px(rnd.randint(20, 220), rnd.randint(180, 194), cor("ffffff"))
+    return c.finalizar()
+
+
+def bar_tiao(hora):
+    """Bar do Tião: luzinhas de Natal o ano inteiro, palquinho do tamanho de uma mesa, microfone com
+    fita isolante, TV do karaokê, balcão com garrafas, fotos das quintas e mesas de plástico."""
+    c = Cena(hora)
+    c.ret(0, 0, W - 1, 130, cor("2f5d50"))
+    c.listras(0, 0, W - 1, 130, cor("2f5d50"), cor("2b564a"), passo=20, larg=2)
+    c.madeira(0, 131, W - 1, 200, cor("7a4a30"), cor("5a3420"), cor("9a6a48"), tabua=10, horizontal=True, semente=4)
+    c.ret(0, 128, W - 1, 131, cor("c48a5c"))
+    c.ret(0, 0, W - 1, 6, cor("1e3a32"))
+    # placa pintada e prateleira de garrafas (esquerda)
+    c.ret(22, 44, 186, 76, cor("e8d4a0"))
+    c.borda(22, 44, 186, 76, cor("5a3420"))
+    c.texto(104, 51, "BAR DO TIÃO", cor("b8402a"), grande=True, centro=True)
+    c.prateleira(18, 190, 120)
+    for k, bx in enumerate(range(26, 184, 16)):
+        vidro = [cor("3f7a3a"), cor("8a5a2a"), cor("cfe6ee"), cor("d0463c")][k % 4]
+        c.ret(bx, 98, bx + 8, 119, vidro)
+        c.ret(bx + 3, 90, bx + 5, 98, vidro)
+        c.px(bx + 2, 102, cor("ffffff"))
+    c.prateleira(18, 190, 160)
+    for k, bx in enumerate(range(26, 184, 22)):
+        c.ret(bx, 146, bx + 12, 159, cor("f4efe6"))
+        c.borda(bx, 146, bx + 12, 159, cor("b8b0a0"))
+    # fotos das quintas (dos dois lados do meio)
+    rnd = random.Random(6)
+    for fx, fy in ((206, 84), (240, 96), (210, 122), (392, 86), (418, 108), (396, 140)):
+        c.ret(fx, fy, fx + 22, fy + 26, cor("fbf7ee"))
+        c.ret(fx + 2, fy + 2, fx + 20, fy + 18, cor("3a2a3a"))
+        c.elipse(fx + 8, fy + 5, fx + 14, fy + 11, cor("c9a070"))
+        c.ret(fx + 7, fy + 11, fx + 15, fy + 18, [cor("f0973c"), cor("e8506e"), cor("4aa3df")][rnd.randint(0, 2)])
+        c.px(fx + 17, fy + 6, cor("fff3c4"))
+    # TV do karaokê e caixa de som
+    c.ret(470, 52, 606, 132, cor("1a1a1e"))
+    c.ret(476, 58, 600, 124, cor("2a4ab0"))
+    c.degrade(478, 60, 598, 122, [cor("1e2f80"), cor("3a5ad0")])
+    c.texto(538, 62, "KARAOKE", cor("f2c14e"), centro=True)
+    for k, larg in enumerate((96, 80, 104)):
+        y = 82 + k * 12
+        c.ret(538 - larg // 2, y, 538 + larg // 2, y + 5, cor("ffffff") if k == 0 else cor("9ab0f0"))
+    c.ret(492, 82, 520, 87, cor("f2c14e"))
+    c.ret(530, 132, 546, 140, cor("1a1a1e"))
+    c.lampadas.append((538, 92, 110, cor("6a8aff"), 0.5))
+    c.ret(600, 132, 636, 196, cor("1e1e22"))
+    c.borda(600, 132, 636, 196, cor("4a4a52"))
+    for cy0, r in ((150, 10), (180, 7)):
+        c.elipse(618 - r, cy0 - r, 618 + r, cy0 + r, cor("3a3a42"), cor("5a5a62"))
+        c.elipse(618 - 3, cy0 - 3, 618 + 3, cy0 + 3, cor("1a1a1e"))
+    # palquinho com o microfone de fita isolante
+    c.ret(440, 196, W - 1, 210, cor("8a3a2a"))
+    c.linha([(440, 196), (W - 1, 196)], cor("c46a4a"))
+    c.ret(440, 210, W - 1, 214, cor("5a2418"))
+    c.linha([(520, 196), (520, 140)], cor("8a8f94"), 2)
+    c.linha([(512, 196), (528, 196)], cor("8a8f94"), 2)
+    c.elipse(514, 128, 526, 142, cor("3a3a42"), cor("1a1a1e"))
+    for ty in (152, 166, 178):
+        c.ret(518, ty, 522, ty + 3, cor("101010"))
+    c.lampadas.append((520, 150, 120, cor("ffcf7a"), 0.45))
+    # luzinhas de Natal em zigue-zague
+    cores_luz = [cor("ff4a4a"), cor("6dff6a"), cor("ffe04a"), cor("4ab0ff"), cor("ff7ad0")]
+    pontos = [(0, 14), (80, 34), (160, 16), (240, 36), (320, 18), (400, 36), (480, 16), (560, 34), (639, 14)]
+    for (ax, ay), (bx2, by2) in zip(pontos, pontos[1:]):
+        c.linha([(ax, ay), (bx2, by2)], cor("1a2a22"))
+        for k in range(1, 8):
+            t = k / 8
+            lx, ly = int(ax + (bx2 - ax) * t), int(ay + (by2 - ay) * t) + 2
+            luz = cores_luz[(lx // 10) % len(cores_luz)]
+            c.elipse(lx - 2, ly, lx + 2, ly + 4, luz)
+            if k % 2 == 0:
+                c.lampadas.append((lx, ly + 2, 26, luz, 0.6))
+    # chão e mesas de plástico
+    c.xadrez(0, 214, W - 1, H - 1, cor("3a3036"), cor("30282c"), 20)
+    c.ret(0, 200, 439, 213, cor("4a3a3a"))
+    for mx in (60, 300):
+        c.ret(mx, 216, mx + 70, 222, cor("e8c020"))
+        c.ret(mx + 4, 222, mx + 66, 226, cor("b89010"))
+        c.linha([(mx + 8, 226), (mx + 4, 260)], cor("b89010"), 3)
+        c.linha([(mx + 62, 226), (mx + 66, 260)], cor("b89010"), 3)
+        c.ret(mx - 26, 226, mx - 4, 250, cor("d0463c"))
+        c.ret(mx + 74, 226, mx + 96, 250, cor("d0463c"))
+    c.sombrear(0, 200, W - 1, 262, 0.3, False)
+    return c.finalizar()
+
+
+def arraia(hora):
+    """O Arraiá no quintal dos fundos da Doce Destino: os fundos da padaria com a faixa da festa,
+    bandeirinhas em fileiras, barraquinhas, o portão com o espantalho e a fogueira cenográfica
+    (lenha com papel celofane e uma lâmpada dentro), no chão de terra batida."""
+    c = Cena(hora)
+    c.ceu(0, 0, W - 1, 150)
+    if c.noite:
+        c.elipse(566, 14, 590, 38, cor("fff6d0"))
+        c.elipse(572, 12, 594, 34, cor("1f2a55"))
+    # muros dos vizinhos (com a copa de uma mangueira) e os fundos da padaria
+    c.ret(0, 112, W - 1, 200, cor("c9b8a0"))
+    c.tijolos(0, 116, W - 1, 200, cor("cdb79c"), cor("b8a288"), cor("c2ab90"), alt=8, larg=18, semente=7)
+    c.ret(0, 110, W - 1, 115, cor("9a8a76"))
+    for cx0, cy0 in ((40, 96), (78, 84), (600, 92)):
+        c.elipse(cx0 - 34, cy0 - 26, cx0 + 34, cy0 + 26, cor("2f5a2a"))
+        c.elipse(cx0 - 22, cy0 - 30, cx0 + 18, cy0 + 4, cor("3f7a3a"))
+    c.ret(170, 58, 470, 200, cor("e6cdb4"))
+    c.tijolos(170, 58, 470, 200, cor("d8b4a0"), cor("c49d88"), cor("cfa892"), alt=7, larg=16, semente=2)
+    c.ret(166, 52, 474, 58, cor("8a5634"))
+    c.ret(296, 128, 344, 200, cor("8a5634"))          # porta dos fundos, aberta e iluminada
+    c.ret(300, 132, 340, 200, cor("ffd98a"))
+    c.lampadas.append((320, 168, 90, cor("ffcf7a"), 0.55))
+    c.ret(372, 120, 430, 160, cor("ffd98a"))           # janela da cozinha
+    c.borda(372, 120, 430, 160, cor("8a5634"))
+    c.linha([(401, 120), (401, 160)], cor("8a5634"))
+    c.lampadas.append((401, 140, 60, cor("ffcf7a"), 0.45))
+    c.ret(204, 124, 262, 160, cor("5a6a8a"))           # janelinha do estoque, apagada
+    c.borda(204, 124, 262, 160, cor("8a5634"))
+    # faixa de pano da festa
+    c.poli([(186, 68), (454, 68), (450, 94), (190, 94)], cor("fbf2dc"))
+    c.linha([(186, 68), (454, 68)], cor("c8b890"))
+    c.texto(320, 72, "ARRAIÁ DA DOCE DESTINO", cor("b8402a"), grande=True, centro=True)
+    for kx in (186, 454):
+        c.linha([(kx, 68), (kx + (6 if kx < 300 else -6), 52)], cor("5a4a3a"))
+    # postes e bandeirinhas em três fileiras
+    for px0 in (6, 630):
+        c.ret(px0, 18, px0 + 4, 200, cor("5a4a3a"))
+    for y, curva in ((22, 14), (40, 12), (58, 10)):
+        c.bandeirinhas(8, 320, y, curva)
+        c.bandeirinhas(320, 632, y, curva)
+    for k in range(0, W, 32):
+        c.lampadas.append((k + 16, 34, 34, cor("ffd98a"), 0.45))
+    # barraquinhas encostadas nos muros
+    def barraca(x0, x1, nome, c1, c2):
+        for k, tx in enumerate(range(x0, x1, 10)):
+            c.poli([(tx, 126), (min(x1, tx + 10), 126), (min(x1, tx + 10), 138), (tx, 138)], c1 if k % 2 else c2)
+        c.ret(x0 + 4, 138, x0 + 7, 200, cor("8a5634"))
+        c.ret(x1 - 7, 138, x1 - 4, 200, cor("8a5634"))
+        c.madeira(x0, 172, x1, 200, cor("a86b45"), cor("7a4a30"), cor("c48a5c"), tabua=12, horizontal=True)
+        c.ret(x0 + 10, 144, x1 - 10, 158, cor("fbf7ee"))
+        c.texto((x0 + x1) // 2, 147, nome, cor("8a3a2a"), centro=True)
+        c.lampadas.append(((x0 + x1) // 2, 150, 60, cor("ffcf7a"), 0.5))
+    barraca(14, 104, "CORREIO", cor("e8506e"), cor("fff4e0"))
+    barraca(484, 562, "QUENTÃO", cor("f2c14e"), cor("b8402a"))
+    barraca(562, 634, "BINGO", cor("9b6bc2"), cor("fff4e0"))
+    for k in range(4):
+        c.coracao(24 + k * 18, 182)
+    # portão de madeira com o espantalho na entrada
+    c.ret(112, 118, 166, 200, cor("6b4a2a"))
+    for gx in range(114, 166, 8):
+        c.ret(gx, 122, gx + 5, 200, cor("9a6a3a"))
+    c.linha([(112, 150), (166, 150)], cor("5a3a1a"), 2)
+    c.linha([(140, 138), (140, 200)], cor("7a5a2a"), 2)
+    c.linha([(126, 158), (154, 158)], cor("7a5a2a"), 2)
+    c.ret(132, 154, 148, 182, cor("c0503a"))
+    c.elipse(133, 138, 147, 154, cor("d9c08a"), cor("8a6a3a"))
+    c.poli([(126, 140), (154, 140), (146, 132), (134, 132)], cor("e8c050"))
+    c.px(137, 145, cor("3a2a1a"))
+    c.px(143, 145, cor("3a2a1a"))
+    for k in range(5):
+        c.linha([(126 + k, 158), (123 + k, 164)], cor("e8c050"))
+    # chão de terra batida com serragem
+    c.ret(0, 200, W - 1, H - 1, cor("8a6a4a"))
+    rnd = random.Random(14)
+    for _ in range(900):
+        x, y = rnd.randint(0, W - 1), rnd.randint(201, H - 1)
+        c.px(x, y, cor("a8865e") if rnd.random() < 0.6 else cor("745638"))
+    for _ in range(160):
+        x, y = rnd.randint(0, W - 1), rnd.randint(204, H - 1)
+        c.px(x, y, cor("e8d4a0"))
+    # fogueira cenográfica: lenha empilhada, papel celofane e uma lâmpada dentro
+    fx = 560
+    for k in range(5):
+        c.linha([(fx - 34 + k * 4, 254), (fx + 10 + k * 4, 224 + k * 2)], cor("6b3f26"), 4)
+        c.linha([(fx + 34 - k * 4, 254), (fx - 10 - k * 4, 224 + k * 2)], cor("7a4a30"), 4)
+    for pts, cel in (([(fx - 24, 238), (fx - 14, 208), (fx - 6, 222), (fx, 192), (fx + 8, 216), (fx + 14, 202), (fx + 24, 238)], "e8402a"),
+                     ([(fx - 14, 238), (fx - 6, 216), (fx, 204), (fx + 6, 218), (fx + 14, 238)], "f28a2a"),
+                     ([(fx - 6, 238), (fx, 218), (fx + 6, 238)], "f2d040")):
+        c.poli(pts, cor(cel))
+        c.linha(pts + [pts[0]], mistura(cor(cel), cor("ffffff"), 0.45))
+    c.lampadas.append((fx, 222, 190, cor("ff9a4a"), 0.65))
+    c.sombrear(0, 200, W - 1, 214, 0.25)
+    return c.finalizar()
+
+
 LUGARES = {
     "padaria": (padaria, ["manha", "tarde", "noite"]),
     "rua": (rua, ["manha", "tarde", "noite"]),
     "lanhouse": (lanhouse, ["tarde", "noite"]),
     "floricultura": (floricultura, ["manha", "tarde"]),
     "casa_b3nny": (casa_b3nny, ["manha", "noite"]),
+    "caixa": (caixa, ["manha", "tarde"]),
+    "cozinha": (cozinha, ["tarde"]),
+    "bar_tiao": (bar_tiao, ["noite"]),
+    "arraia": (arraia, ["noite"]),
 }
 
 

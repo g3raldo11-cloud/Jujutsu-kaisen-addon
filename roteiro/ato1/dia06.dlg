@@ -1,0 +1,330 @@
+# Dia 6 · sexta, 12 de junho · "Dia dos Namorados" (bíblia, seção 10). Meta: 200 falas, 15 escolhas.
+# Cada tarde é alguém sozinho do seu jeito (as visitas ficam em visitou_<id>_d06). À noite: bilhete #3.
+
+== dia06_manha
+@dia 6
+@bg padaria_manha
+@musica romance
+@sfx sino_porta
+> Sexta-feira, 12 de junho. Dia dos Namorados. A vitrine da Doce Destino amanheceu cheia de pão em forma de coração.
+> Tinha coração de pão doce, coração de pão de queijo, coração de sonho. Até a placa da porta ganhou um coração.
+> O Farofa dormia no saco de farinha com um laço vermelho no pescoço. Alguém tinha decorado o gato. Ninguém assumiu.
+[se visitou_stef_d05 and visitas_stef == 1] @chamar extra_fofoca_1
+[se visitou_stef_d05 and visitas_stef == 2 and not fofoca_2] @chamar extra_fofoca_2
+[se visitou_stef_d05 and visitas_stef >= 3 and not fofoca_3] @chamar extra_fofoca_3
+[se ciume >= 75 and not viu_alerta_ciume_75] @chamar extra_alerta_ciume_75
+[se ciume >= 50 and not viu_alerta_ciume_50] @chamar extra_alerta_ciume_50
+@mostrar cida desconfiada centro
+cida [desconfiada]: Dia dos Namorados. Data inventada pelo comércio pra vender pão de coração.
+cida [neutra]: Mas vende. Então eu faço. Pão de coração, dois e cinquenta. Romance não tem desconto.
+juvenal [fofocando]: Sabe quem inventou o pão de coração aqui? O Arlindo. Comprava um pra ela todo ano. E pagava. Não fui eu que contei.
+cida [brava]: JUVENAL! Vai contar a vida dos outros lá na praça!
+> A Dona Cida voltou a contar as moedas. Moedas que ela já tinha contado. Duas vezes.
+@mostrar mel feliz esquerda
+mel [feliz]: Bom diiia! Feliz Dia dos Namorados! Pros namorados e pros que ainda vão namorar!
+> A Mel estava com uma presilha nova: um coraçãozinho rosa. A Stef, que entrava, revirou os olhos pra presilha.
+@mostrar stef seria direita
+stef [seria]: Café preto. Sem açúcar. Sem coração. Sem data comemorativa. Obrigada.
+mel [feliz]: Quer um pão de coração, Stef? O primeiro é por conta da casa!
+stef [irritada]: Não. Eu não participo de evento sazonal. ...Ele vem recheado de quê?
+cida [desconfiada]: Goiabada. E não é por conta da casa coisa nenhuma, Mel. Dois e cinquenta.
+juvenal [fofocando]: Ô, moço do 42! Amanhã é o Arraiá! E aí? Vai chamar QUEM pra quadrilha?
+> Ele perguntou bem alto. A padaria inteira congelou.
+> A Mel parou de embrulhar um pão. O Geraldo parou de cantar na cozinha. A Dona Cida parou de contar moeda.
+> E todo mundo fingiu que não estava ouvindo. Com muita, muita força.
+? ("Vai chamar quem pra quadrilha?" O bairro inteiro esperando...)
+* "Ainda não sei, Seu Juvenal." {ciume -= 1}
+    juvenal [neutro]: Ainda não sabe! Ouviu, Cida? Ele ainda não sabe!
+    cida [neutra]: Ouvi. Todo mundo ouviu. Juvenal, compra o seu pão e vai embora.
+* "É segredo." {ciume += 2; segredo_quadrilha = true}
+    juvenal [fofocando]: Segredo! Tem alguém, então! Não fui eu que concluí!
+    > A Mel ficou vermelha. Lá da porta, a Stef tossiu como quem engasga com café.
+* Respondo com um trocadilho. {geraldo += 1; trocadilhos += 1}
+    b3nny: Quem vai comigo? Depende de quem tiver mais fermento no coração.
+    geraldo (Voz da cozinha): FERMENTO NO CORAÇÃO! Eu tô passando mal aqui! Isso é nome de música!
+* "Vou com o espantalho." {cida += 1}
+    cida [rindo]: HAHAHA! Com o espantalho! Ô, criatura... HAHAHA!
+    > A Dona Cida riu. Riu de verdade, de olho fechado, segurando no balcão. A fila inteira olhou, chocada.
+    juvenal [neutro]: Faz cinco anos que eu não vejo a Cida rir desse jeito. Não fui eu que reparei.
+mel [neutra]: Ah, e ó: quem comprar pão de coração ganha um saquinho de papel vermelho. Pra dar pra alguém especial.
+? (Comprar um pão de coração... pra quem?)
+* Pra Mel, que faz todo mundo sorrir. {pao_coracao = "mel"; mel += 2; ciume += 2}
+    mel [corada]: P-pra mim? O pão que eu mesma fiz? Ai. Ai, ai. Eu vou guardar pra sempre. Mentira, eu vou comer. Mas devagar.
+* Pra Dona Cida, que não ganha presente faz tempo. {pao_coracao = "cida"; cida += 2; ciume -= 5}
+    cida [surpresa]: Pra mim? Um pão de coração? Na minha própria padaria?
+    cida [encabulada]: ...Hum. Data inventada pelo comércio. Mas... obrigada, menino. Vou guardar o saquinho.
+* Pro Geraldo, que fez todos esses corações. {pao_coracao = "geraldo"; geraldo += 2; ciume += 2}
+    geraldo (Voz da cozinha): PRA MIM?! Mel, segura o forno, que eu vou desmaiar no chão de farinha!
+* Pra Stef, que finge que odeia essa data. {pao_coracao = "stef"; stef += 2; ciume += 2}
+    stef [corada]: ...Isso é um pão de coração. Você comprou um pão de coração. Pra mim. Por quê?
+    stef [seria]: Não responde. Eu vou comer. Por educação. E porque tô com fome. Só por isso.
+* Pra Edi, que dá flor pra todo mundo e nunca ganha nada. {pao_coracao = "edilaine"; edilaine += 2; ciume += 2}
+    > Levei o pão até a floricultura ao lado. A Edi abriu o saquinho e cobriu a boca com a mão.
+    edilaine [emocionada]: Ai, meu amor... Um pão de coração. Pra mim. Eu vou chorar no meio dos girassóis.
+@esconder todos
+@mostrar edilaine sorriso direita
+@sfx sino_porta
+> A Edi entrou com um balde cheio de rosas vermelhas. Uma pra cada cliente da fila. Presente da floricultura.
+edilaine [sorriso]: Feliz Dia dos Namorados, meu povo! Uma rosa pra cada um! Ninguém fica sem flor hoje!
+> Até o Seu Juvenal ganhou uma. Pôs atrás da orelha e passou a manhã dizendo que estava "comprometido com a primavera".
+edilaine [sorriso]: Toma, meu amor. A sua.
+? (Uma rosa da Edi...)
+* Aceito a rosa. {edilaine += 1}
+    > Prendi a rosa no bolso da camisa. A Edi ajeitou a rosa com dois tapinhas, igual mãe arrumando roupa de festa.
+* Dou a rosa pra Mel. {mel += 1; edilaine += 1}
+    @mostrar mel corada esquerda
+    mel [corada]: Pra mim? Uma rosa? Ai... Obrigada! Edi, você viu? Ele me deu a sua rosa!
+    edilaine [gargalhada]: Vi! Flor que passa de mão em mão é a que mais floresce, meu amor!
+* Devolvo a rosa pra Edi: "Essa é sua." {edilaine += 1; devolveu_rosa_d6 = true}
+    edilaine [surpresa]: Pra mim? A rosa que eu trouxe? Mas eu sou a florista...
+    edilaine [emocionada]: ...Ninguém nunca devolveu. Ai, meu amor. Vou pôr no copinho do balcão. Do meu lado.
+@esconder todos
+@mostrar geraldo animado centro
+geraldo [animado]: Meu bem! Deixa eu te perguntar uma coisa, que hoje é o dia: você tem um amor?
+geraldo [apaixonado]: Pode falar. Eu sou um túmulo. Um túmulo que canta, mas um túmulo.
+? ("Você tem um amor?")
+* "Tenho. Um pão de queijo." {geraldo += 1}
+    geraldo [gargalhada]: HAHAHA! A resposta certa! O meu pão de queijo também te ama, meu bem!
+* "Ainda não." {ciume += 1}
+    geraldo [pensativo]: Ainda não. "Ainda". Gostei do "ainda". O "ainda" é cheio de esperança.
+    > Do balcão, a Mel deixou cair uma colher. Da porta, a Stef parou de olhar o celular.
+    > E do caixa, a Dona Cida parou de contar moeda. De novo. E anotou alguma coisa no caderninho.
+* "Tenho a padaria inteira." {ciume -= 3}
+    cida (Voz do caixa): Ouvi isso. Tá anotado. "A padaria inteira." Bom menino.
+    geraldo [apaixonado]: A padaria inteira! Ai, que resposta de novela das seis!
+@esconder geraldo
+geraldo (Voz da cozinha): ♪ Fermento no coração, cresce, cresce sem razão... ♪ Não ouve ainda! Tá crescendo! Tá na fôrma!
+> Saí da padaria com o coração meio apertado. Dia dos Namorados num bairro onde todo mundo parece estar sozinho.
+@mapa
+
+== dia06_tarde_balcao
+@bg padaria_tarde
+@musica romance
+@efeito {mel += 2; ciume += 2}
+@mostrar mel neutra centro
+[se visitas_mel == 1] > A Mel no balcão, embrulhando biscoitos de coração pros casais que passavam. Um atrás do outro.
+mel [neutra]: Mais um pacote pro moço da bicicleta azul! Pra namorada dele! Ai, que fofo!
+> Ela embrulhava cada pacote com um laço perfeito. Os casais saíam de mão dada. Ela ficava.
+mel [triste]: Duzentos biscoitos de coração. Nenhum é pra mim. Faz parte, né? Quem faz o doce não come o doce.
+[se pao_coracao == "mel"] mel [corada]: Quer dizer... hoje eu ganhei um pão de coração. De você. Então hoje eu comi doce.
+[se consolou_mel_d4] mel [pensativa]: Você foi no estoque naquele dia da maquininha. Ninguém mais foi. Eu lembro disso.
+[se mel_contou_sonho_d5] mel [corada]: E ontem eu te contei da Sonhos da Mel. Passei a noite imaginando a vitrine no Dia dos Namorados.
+[se mel_contou_sonho_d5] mel [feliz]: Tudo de coração! Sonho de coração, bolo de coração, até a plaquinha rosa em forma de coração!
+? (A Mel sozinha no Dia dos Namorados...)
+* Compro um biscoito de coração. Pra ela. {mel += 3}
+    > Paguei um biscoito e devolvi pra ela, por cima do balcão. Ela ficou olhando o biscoito sem entender.
+    mel [corada]: O cliente compra o biscoito... e dá pra atendente? Isso pode? Ai. Ai, pode. Pode sim.
+* "Você merece um biscoito desses também, Mel." {mel += 2}
+    mel [corada]: Mereço? É... é que ninguém nunca... Ai, vou embrulhar mais um, que eu tô ficando vermelha.
+* Ajudo a embalar os pacotes. {mel += 2}
+    > Embalei cinquenta pacotes. Os meus laços pareciam nós de marinheiro. Ela disse que eram "laços rústicos".
+mel [neutra]: A Vó Zezé dizia que Dia dos Namorados é dia de quem ama qualquer coisa. Ela amava o forno dela.
+mel [feliz]: Então hoje eu tô comemorando com a minha batedeira. Ela nunca me deixou na mão. Só uma vez, mas a culpa foi da tomada.
+mel [pensativa]: Sabe, amanhã tem o Arraiá. Eu vou cuidar do correio elegante. Entregar bilhete de amor dos outros.
+mel [triste]: Todo ano eu entrego uns cem. E todo ano eu torço pra ter um com o meu nome. Nem que seja escrito errado.
+? (Antes de ir...)
+* "Me mostra as bandeirinhas que você costurou?" {mel += 2}
+    mel [feliz]: Mostro! Tão no estoque! Duzentas! Eu costurei uma com um morango só pra mim. Não conta pra ninguém.
+* Brinco de "casal de clientes" com ela. {mel += 2}
+    b3nny: Boa tarde, eu e a minha namorada imaginária queremos dois biscoitos de coração.
+    mel [feliz]: HIHI! Sua namorada imaginária quer com granulado? Ela tem cara de quem gosta de granulado!
+    mel [corada]: ...E volta sempre, viu? Vocês dois. A gente gosta de casal que volta.
+* "Você vai no Arraiá? Pra se divertir, não só pra trabalhar?" {mel += 1}
+    mel [pensativa]: Pra me divertir? Hum... Eu nunca pensei nisso. Eu sempre vou pra trabalhar. Quem sabe esse ano.
+@esconder mel
+-> dia06_noite
+
+== dia06_tarde_caixa
+@bg caixa_tarde
+@musica triste
+@efeito {cida += 2; ciume -= 6}
+@mostrar cida pensativa centro
+[se visitas_cida == 1] > O caixa à tarde. A Dona Cida estava polindo o rolo de macarrão com um paninho. Devagar. Com carinho.
+cida [pensativa]: Senta. Hoje a padaria tá cheia de casal. Eu fico aqui, de vela. Quarenta anos de vela.
+cida [neutra]: E nem faz essa cara. O Juvenal já te contou do pão de coração. O Juvenal conta tudo pra todo mundo.
+cida [emocionada]: Todo dia 12 o Arlindo entrava na fila, igual cliente. Comprava um pão de coração e me dava no caixa. E pagava.
+[se foto_quadrilha_d5] cida [encabulada]: E a foto de 1988 já tá no mural. O Juvenal disse que eu tava bonita. Ele mente muito. Dessa vez eu deixei.
+> Ela passava o pano no rolo de macarrão como quem lustra uma joia. O rolo brilhava.
+b3nny: Dona Cida... por que a senhora anda sempre com esse rolo?
+cida [emocionada]: ...Foi o primeiro presente que o Arlindo me deu. 1985. A gente não tinha dinheiro pra aliança.
+cida [emocionada]: Ele me deu um rolo de macarrão de madeira e disse: "com esse aqui a gente vai abrir uma padaria".
+cida [emocionada]: Todo mundo acha que é pra bater nos outros. Eu nunca bati em ninguém. Eu seguro ele porque ele segurou a gente.
+[se viu_foto_arlindo] > Eu olhei pro retrato do Seu Arlindo, ali atrás do caixa. O bigode. A bandeja de pão. Agora fazia sentido.
+? (O rolo de macarrão era uma lembrança...)
+* "Por isso a senhora não larga ele." {cida += 3}
+    cida [emocionada]: Não largo. Quando eu seguro, parece que ele tá aqui, me dizendo pra não fechar a padaria.
+* Peço pra segurar o rolo. Com cuidado. {cida += 2; ciume -= 2}
+    > Ela pensou um pouco. Depois me entregou o rolo com as duas mãos. Era mais leve do que eu imaginava.
+    cida [neutra]: Segura direito. Não é arma. É história.
+    > Na ponta do rolo, quase apagado, tinha um "A + C" riscado com faca de pão. Ela viu que eu vi. Não disse nada.
+* Fico em silêncio, do lado dela. {cida += 3}
+    > Não falei nada. Fiquei ali, sentado no banquinho. Ela continuou lustrando o rolo. Às vezes, silêncio é companhia.
+cida [pensativa]: Cinco anos sem ele. O Marcinho liga no Natal. O Juvenal aparece todo dia, mas o Juvenal é o Juvenal.
+cida [desconfiada]: E agora tem um menino do 42 no meu banquinho, ouvindo história de padaria antiga. Hum. Que padaria estranha.
+[se pao_coracao == "cida"] cida [encabulada]: Que me compra pão de coração na fila. Igual a ele. E pagou, né? Pagou. Eu vi.
+cida [neutra]: Pronto. Chega de choradeira, que amanhã tem Arraiá e eu tenho que contar a canjica.
+? (Antes de ir...)
+* "A senhora não tá sozinha, Dona Cida." {cida += 2; ciume -= 2}
+    cida [emocionada]: ...Ô, criatura. Não fala assim, que eu tenho sessenta e oito anos e choro fácil.
+* "Amanhã eu vou no Arraiá. Prometo." {cida += 2}
+    cida [neutra]: Vai mesmo. É obrigatório. Você é o dono do espantalho.
+* Conto uma piada pra ela rir. {cida += 2}
+    b3nny: Sabe por que o pão francês não namora? Porque ele é muito casca-grossa.
+    cida [rindo]: Ô, criatura besta! HAHAHA! O Arlindo ia gostar de você. Ele contava piada ruim também.
+@esconder cida
+-> dia06_noite
+
+== dia06_tarde_cozinha
+@bg cozinha_tarde
+@musica romance
+@efeito {geraldo += 2; ciume += 1}
+@mostrar geraldo choro centro
+[se visitas_geraldo == 1] > A cozinha no fim da tarde. O forno desligado, o rádio quieto. E o Geraldo vendo um filme no celular, chorando.
+geraldo [choro]: Ai, meu bem, chegou bem na hora do meu ritual. Dia dos Namorados, eu vejo um filme romântico sozinho.
+geraldo [choro]: Filme romântico, choro e pão de queijo. Todo ano. É a minha tradição. É um pouco triste. Mas é minha.
+> Na telinha do celular, um casal se reencontrava numa estação de trem, debaixo de chuva.
+[se receita_nice_d4] geraldo [neutro]: Fiz de novo o pão de queijo da Dona Nice, aquele de quarta. Ritual de Dia dos Namorados pede pão de queijo de mãe.
+[se chorou_junto_d3] geraldo [envergonhado]: Você já me viu chorando por novela de rádio. Então eu nem preciso fingir que é cebola.
+[se foi_karaoke_d5] geraldo [apaixonado]: E ontem, no Tião, você subiu no palquinho comigo. Ainda tô com aquele dueto na cabeça. Do jeito bom.
+> No filme, a moça largava a mala no chão e corria pela plataforma. O Geraldo sabia as falas. Falava junto, baixinho.
+? (O ritual do Geraldo...)
+* Sento e assisto junto. {geraldo += 3}
+    > Sentei num saco de farinha do lado dele. Assistimos ao filme até o fim. Ele chorou. Eu chorei. O Farofa dormiu.
+    geraldo [choro]: Olha, olha! Agora ele corre! Ele vai correr! ...Correu. Ai, que homem. Que homem de cinema.
+* Trago pipoca de padaria: pão de queijo picadinho. {geraldo += 2}
+    geraldo [gargalhada]: PIPOCA DE PÃO DE QUEIJO! Meu bem, você inventou uma coisa! Vou patentear!
+* Zoo o filme: "Ninguém pega trem na chuva sem guarda-chuva." {geraldo += 1}
+    geraldo [bravo]: É CINEMA, meu bem! No cinema a chuva é emoção! Guarda-chuva é coisa de quem não ama!
+    geraldo [gargalhada]: ...Mas é verdade, ninguém leva guarda-chuva. Eles vão pegar uma gripe danada.
+geraldo [pensativo]: Sabe o que eu queria? Só uma vez, alguém me escolhendo assim. Na frente de todo mundo. Numa estação de trem.
+geraldo [envergonhado]: Ou numa padaria. Serve padaria. Não precisa ser estação. Eu não sou exigente.
+geraldo [serio]: Eu já fui escolhido uma vez, sabia? Mas escondido. Dois anos escondido, em restaurante longe, de boné e óculos escuros.
+geraldo [neutro]: Escolher escondido não vale, meu bem. Agora eu só aceito ser escolhido de dia. De frente. E com pão de queijo.
+? (O desejo do Geraldo...)
+* "Um dia alguém vai te escolher assim, Geraldo." {geraldo += 2}
+    geraldo [apaixonado]: ...Você fala com uma certeza... Ai, meu fermento. Para, que eu já tô chorando de novo.
+* "Esse filme merecia um final melhor. Ele devia cantar pra ela." {geraldo += 2}
+    geraldo [gargalhada]: Ele devia CANTAR! Isso! Musical! Eu ia escrever esse final! "Bolero da Estação"!
+* Choro mais alto que ele. {geraldo += 2}
+    > Chorei tão alto que ele parou de chorar pra me consolar. Ficamos rindo e fungando ao mesmo tempo.
+    geraldo [gargalhada]: Você ganhou! Você chora mais que eu! Ninguém nunca tinha me vencido!
+geraldo [neutro]: Feliz Dia dos Namorados, meu bem. Pra você e pro seu pão de queijo. Vocês formam um casal lindo.
+@esconder geraldo
+-> dia06_noite
+
+== dia06_tarde_lanhouse
+@bg lanhouse_tarde
+@musica lanhouse
+@efeito {stef += 2}
+@mostrar stef seria centro
+[se visitas_stef == 1] > A Pixel Point vazia. Todo mundo tinha ido namorar. Só a Stef no PC 07, com cara de quem venceu o mundo.
+stef [seria]: Dia dos Namorados é evento de NPC. Quest secundária. Ninguém que se respeita faz.
+stef [pensativa]: ...Só que no "Masmorra Infinita" tem um evento de casal hoje. Se jogar em dupla, ganha uma skin exclusiva.
+stef [insegura]: A skin é um par de asas de dragão. É muito boa. Eu quero muito. Mas precisa de um par.
+stef [corada]: Então... você quer ser o meu par? No jogo. Só pela skin. É uma relação estritamente profissional.
+[se classe_rpg == "barbaro"] stef [convencida]: Igual no RPG: você vai na frente e apanha por mim. Bárbaro bom é bárbaro que apanha.
+[se classe_rpg == "bardo"] stef [neutra]: E se for morrer, não canta. Bardo que canta morrendo dá azar no evento.
+[se lembrou_cafe_sem_acucar] stef [seria]: E você lembrou do meu café na terça. Então você é confiável. Pra skin.
+? (O evento de casal do jogo...)
+* "Topo. Pela skin." {stef += 3}
+    stef [empolgada]: Isso! Senta no PC 08! Você vai de mago, eu vou de guerreira. Não morre, não morre, NÃO MORRE!
+    > Ela de guerreira, eu de mago. Toda vez que eu levava dano, ela gritava "NÃO, O MEU MAGO!" pra lan house inteira.
+    > Não morri. Pela primeira vez na vida. Ganhamos as asas. Ela gritou tão alto que o Seu Tadeu veio ver.
+* "Só se for oficial. Par de verdade, no jogo." {stef += 2; ciume += 1}
+    stef [corada]: O-oficial?! No jogo! Só no jogo! ...Tá. Oficial. No jogo. Para de sorrir assim.
+* "Desculpa, Stef. Hoje não dá." {stef -= 1}
+    stef [seria]: Tá. Tudo bem. Eu sabia. Eu jogo sozinha mesmo. Eu sempre jogo sozinha.
+    > Ela colocou o fone e se virou pra tela. O evento de casal ficou piscando no canto, sem ninguém.
+tadeu (Seu Tadeu): Stef, fecha a lan house quando acabar o evento? Vou jantar com a patroa. Trinta e cinco anos de casado!
+stef [seria]: Vai, Seu Tadeu. E leva flor. A Edi tá vendendo buquê até pra quem não tem namorada.
+[se resposta_rant == "questionou"] stef [pensativa]: E a sua pergunta de ontem, de por que eu me comparo com a Mel... Pensei nela a noite toda. Odeio você.
+[se resposta_rant == "concordou"] stef [insegura]: E ontem você concordou comigo sobre a Mel. Na hora foi bom. Depois ficou esquisito. Esquece.
+stef [neutra]: ...Valeu por ter vindo. Hoje a lan house tava silenciosa demais.
+? (Depois do jogo...)
+* "Você jogou muito bem, Stef." {stef += 2}
+    stef [convencida]: Eu sei. Mas é bom ouvir. Fala mais uma vez. Pro registro.
+* "Eu gostei de hoje. De verdade." {stef += 2}
+    stef [corada]: ...Eu também. Não conta pra ninguém. Principalmente pra Mel.
+* "Revanche de Pancadaria, pra fechar o dia?" {stef += 1}
+    stef [empolgada]: Revanche! Agora você vai ver o que é Dia dos Namorados de verdade: violência digital!
+@esconder stef
+-> dia06_noite
+
+== dia06_tarde_floricultura
+@bg floricultura_tarde
+@musica triste
+@efeito {edilaine += 2; ciume += 2}
+@mostrar edilaine saudosa centro
+[se visitas_edilaine == 1] > A floricultura no fim do Dia dos Namorados: baldes vazios, pétalas no chão, papel celofane pra todo lado.
+[se not tem_muda] @chamar extra_solzinho
+edilaine [saudosa]: Trezentos buquês, meu amor. Vendi trezentos buquês hoje. Recorde da loja.
+edilaine [saudosa]: Trezentos buquês pra namorada, pra esposa, pra mãe, pro crush. E nenhum pra mim.
+[se aceitou_flor_d0] edilaine [pensativa]: A florzinha de boas-vindas ainda tá viva? Diz que tá. Hoje eu preciso ouvir que alguma flor ficou com alguém.
+edilaine [gargalhada]: HAHAHA! Que piada, né? A florista mais requisitada do bairro e nenhuma flor no vaso.
+> Ela riu. Mas o riso saiu meio rachado, igual xícara velha.
+edilaine [gargalhada]: Sabe o que o Valdir me dava no Dia dos Namorados? Panela. Vinte anos, vinte panelas. Tenho panela pra emprestar.
+edilaine [saudosa]: Panela boa, viu? Antiaderente. Mas panela não tem cheiro, meu amor. Flor tem.
+[se defendeu_edi_d4] edilaine [sorriso]: Você me defendeu daquele cliente grosso na quarta. Ninguém nunca tinha feito isso. Eu lembro.
+[se devolveu_rosa_d6] edilaine [emocionada]: E a rosa que você me devolveu hoje cedo tá ali no copinho. A única que eu não vendi. Essa é minha.
+[se coroa_de_flores_d5] edilaine [sorriso]: E as trinta coroas ficaram prontas! As tortas são as que você trançou. Ficaram as mais bonitas.
+? (A Edi sem flor no Dia dos Namorados...)
+* Monto um buquê pra ela com as sobras. {edilaine += 3}
+    > Juntei as flores que sobraram: duas rosas quebradas, uma margarida torta, um girassol de pescoço dobrado.
+    > Amarrei com fita. Ficou feio. Ficou o buquê mais feio do bairro. Entreguei pra ela.
+    edilaine [emocionada]: ...É o buquê mais bonito que eu já ganhei. É o único, mas é o mais bonito.
+* Ajudo a fechar a loja. {edilaine += 2}
+    > Varri as pétalas, juntei os celofanes, guardei os baldes. Ela cantava baixinho enquanto contava o caixa.
+    edilaine [gargalhada]: Você varre igual o Tio Zico dançava: tudo errado, mas com alma! HAHAHA, ai, ai!
+* Sento e escuto ela falar. {edilaine += 2}
+    edilaine [saudosa]: A Jéssica mandou uma foto de Lisboa. Ela ganhou flor do namorado. Português. Engenheiro também.
+    edilaine [sorriso]: Fico feliz por ela. Muito feliz. Pelo menos uma Santos ganhou flor hoje.
+edilaine [neutra]: Bom! Chega de drama, que amanhã é dia de Arraiá e eu tenho trinta coroas pra entregar.
+? (Antes de ir embora...)
+* "Edi, você merece ganhar flor. Todo dia." {edilaine += 2}
+    edilaine [encabulada]: Ai, meu amor... Quem planta não colhe, dizem. Mas obrigada por dizer.
+* "Vai no Arraiá pra dançar, não só pra decorar, tá?" {edilaine += 2}
+    edilaine [gargalhada]: Dançar! Eu! Só se alguém me tirar pra dançar. E ninguém tira a florista, meu amor.
+* "Prometo regar o Solzinho todo dia. Ele vai virar um girassol enorme." {edilaine += 1}
+    [se muda_regada >= 3] edilaine [orgulhosa]: Você já rega todo dia! Eu sei! Dá pra ver no seu jeito de falar dele!
+    edilaine [sorriso]: Quando ele florir, me traz pra ver. Planta gosta de visita. A florista também.
+@esconder edilaine
+-> dia06_noite
+
+== dia06_noite
+@bg casa_b3nny_noite
+@musica noite_em_casa
+> Sexta à noite. Dia dos Namorados. Jantei pão de coração com ketchup. Romance é isso.
+> O $nome_espantalho, no canto da sala, me olhava com a dignidade de quem vai pra festa amanhã.
+[se roupa_espantalho == "mel"] > De avental da Mel, cheio de manchinha de morango, ele parecia um confeiteiro aposentado. De palha.
+[se roupa_espantalho == "geraldo"] > Com o lenço vermelho do Geraldo no pescoço, ele parecia cantor de bolero em turnê de despedida.
+[se roupa_espantalho == "stef"] > O moletom da Stef sobrou nele. "Pancadaria Celestial" no peito. Um espantalho que joga ranqueada.
+[se roupa_espantalho == "edilaine"] > O girassol da Edi no chapéu continuava aberto. Virado pra lâmpada, achando que era o sol.
+[se roupa_espantalho == "cida"] > De óculos da Dona Cida, ele vigiava a sala inteira. Arrumei a cama sem ninguém mandar. Por via das dúvidas.
+b3nny: E aí, $nome_espantalho? Amanhã é o grande dia.
+> Ele não respondeu. Ele é um espantalho. Mas pareceu nervoso. Ou eu que estava nervoso.
+@sfx celular
+mae: Filho, Feliz Dia dos Namorados! Ganhou alguma coisa? Deu alguma coisa? Me conta tudo!
+[se pao_coracao != ""] b3nny: Dei um pão de coração, mãe.
+[se pao_coracao != ""] mae: UM PÃO DE CORAÇÃO! Pra quem?! Não, não fala. Fala. Não fala! Ai, meu filho tá crescendo!
+[se pao_coracao == ""] b3nny: Ganhei uma rosa da florista. Ela deu pra todo mundo.
+mae: Amanhã tem a festa, né? Vai bonito. Penteia esse cabelo. E dança, filho. Dança com alguém.
+b3nny: Vou dançar com o espantalho, mãe.
+mae: Se for o espantalho, tudo bem. Mas penteia o cabelo do espantalho também.
+mae: E manda foto. Da fogueira, da quadrilha, do seu par. Seja moça, moço ou espantalho. Mãe não escolhe, filho. Mãe torce.
+? (Antes de dormir...)
+* Separo os sapatos pra quadrilha e engraxo, pra Dona Cida não reclamar. {cida += 1; ciume -= 2}
+    > Engraxei o sapato com pasta de dente, porque eu não tenho graxa. Brilhou. Cheirou a menta.
+* Escrevo "boa sorte no correio elegante" pra Mel. {mel += 1}
+    > Ela respondeu com um coração cor-de-rosa e um "você também vai ganhar bilhetinho, aposto".
+* Mando pro Geraldo o meu final alternativo do filme da estação. {geraldo += 1}
+    > Ele respondeu com um áudio de três minutos cantando o "Bolero da Estação". Inventado na hora.
+* Equipo as asas de dragão no jogo e mando print pra Stef. {stef += 1}
+    > Ela respondeu: "ficou bom em você. a skin. a skin ficou boa." E depois: "não lê isso de novo".
+* [se tem_muda] Rego o Solzinho. {edilaine += 1; muda_regada += 1}
+    > Reguei o Solzinho. Tem um botãozinho nascendo no topo. Um girassol em miniatura. Quase chorei.
+> Abri o caderno. O último bilhete antes do Arraiá. Amanhã, quem ler vai me procurar no meio da festa.
+@bilhete
+> Pronto. O terceiro bilhete foi pro saquinho. Amanhã tem bandeirinha, fogueira, quadrilha. E par.
+> Deitei e fiquei olhando pro teto. Quem eu chamo amanhã? Quem vai querer dançar comigo?
+[se tem_muda] > Na janela, o Solzinho virou um pouquinho pro lado da floricultura. O $nome_espantalho, no canto, não virou pra lugar nenhum.
+-> arraia_inicio

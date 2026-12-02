@@ -159,7 +159,7 @@ mel [feliz]: Bom dia! O que vai ser hoje?
 * "Um pão francês, por favor." {cida += 1}
     mel [neutra]: Um pão francês! Clássico. A Dona Cida vai gostar de saber.
     > O nome "Dona Cida" saiu no tom de quem fala de uma rainha. Ou do chefão final de um jogo.
-* "O que você recomenda?" {mel += 2; pediu_recomendacao_d0 = true}
+* "O que você recomenda?" {mel += 1; pediu_recomendacao_d0 = true}
     mel [surpresa]: E-eu? Recomendar?
     mel [corada]: B-bom... o sonho. O sonho é meu. Digo, eu que faço. É receita da minha vó.
     mel [feliz]: Tem creme de baunilha e uma geleia de morango que eu mesma faço! Leva um?
@@ -179,7 +179,7 @@ mel [corada]: Desculpa! É que quase ninguém olha pra mim enquanto eu conto tro
     > Lá do caixa veio um barulho seco. Tipo um rolo de macarrão encostando no balcão.
 * "Obrigado, Mel." (Li no crachá.) {mel += 1}
     mel [feliz]: De nada! Ah, você leu o crachá! Quase ninguém lê o crachá.
-* "Atendimento cinco estrelas. Recomendo." (Voz de anúncio.) {mel += 2}
+* "Atendimento cinco estrelas. Recomendo." (Voz de anúncio.) {mel += 1}
     b3nny: Atendimento ágil, sorriso garantido. Nota cinco. Voltaria com certeza.
     mel [feliz]: Hihi! Você fala igual propaganda de rádio! Faz de novo!
     > Fiz de novo. Ela riu de novo. Foi a melhor avaliação que eu já escrevi na vida.
@@ -269,7 +269,7 @@ mel [triste]: ...É de morango.
 stef [seria]: Exatamente. Morango é a configuração de fábrica dos doces.
 > A Mel apertou o avental com as duas mãos. A Stef tomou o café amargo como quem ganha uma discussão.
 ? (O clima esquentou mais que o forno...)
-* Defendo o cupcake. Cupcake rosa é arte. {mel += 2; stef -= 1}
+* Defendo o cupcake. Cupcake rosa é arte. {mel += 1; stef -= 1}
     b3nny: Cupcake rosa é clássico. E clássico não é básico. Clássico é jogo zerado.
     mel [feliz]: Obrigada! Viu, Stef? Ele zerou.
     stef [irritada]: Ninguém fala "zerado" desse jeito. Tsc.
@@ -327,7 +327,7 @@ cida [neutra]: E o pão? Já provou? Tá bom ou não tá?
 * "É o melhor pão francês que eu já comi na vida." {cida += 2; ciume -= 4; elogiou_pao_frances_d0 = true}
     cida [encabulada]: Hum. Quarenta anos de receita. Claro que é o melhor.
     cida [neutra]: ...Mas obrigada. Faz tempo que ninguém fala do pão francês. Só do sonho.
-* "É bom! Mas aquele sonho da Mel..." {mel += 2; cida -= 2; ciume += 4}
+* "É bom! Mas aquele sonho da Mel..." {mel += 1; cida -= 2; ciume += 4}
     cida [ciumenta]: O sonho. Sempre o sonho. Quarenta anos fazendo pão e o povo só fala do sonho.
     > A palavra "sonho" saiu da boca dela como quem cospe um caroço de azeitona.
 * "Pão é pão, né?" {cida -= 3}
@@ -382,7 +382,7 @@ mel [pensativa]: Dona Cida... e se o moço do 42 escrevesse? Ele escreve.
 cida [pensativa]: Você escreve, né? Escreve chinelo. Bilhete é parecido: é curto e tem que caber num pé.
 cida [neutra]: Toda noite você escreve uma frase. Eu imprimo e boto nos saquinhos do dia seguinte. Topa?
 ? (Escrever os bilhetes da padaria. Pro bairro inteiro ler.)
-* "Topo! Vai ser o melhor bilhete da história dos saquinhos!" {cida += 2; bilhete_animado_d0 = true}
+* "Topo! Vai ser o melhor bilhete da história dos saquinhos!" {cida += 1; bilhete_animado_d0 = true}
     cida [rindo]: Hah! Empolgado. O Arlindo também era assim no começo.
 * "Topo, se tiver pão de graça." {cida += 1; geraldo += 1}
     cida [desconfiada]: Um pão por bilhete. Francês. Sonho não, nem começa.

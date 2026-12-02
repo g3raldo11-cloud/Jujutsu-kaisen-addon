@@ -11,8 +11,8 @@ Romance leve, comédia, um Ciúmetro em forma de rolo de macarrão e sete finais
 |---|---|
 | ![Palco](docs/capturas/palco.png) | ![Bilhete no saquinho](docs/capturas/bilhete.png) |
 
-> **Status:** Fase 2 de 6 concluída (motor, telas, sprites e uma demo de 60 falas).
-> O roteiro de verdade (prólogo, atos, rotas e finais) vem nas próximas fases.
+> **Status:** Fase 3 de 6 concluída: o prólogo e o Ato 1 inteiro (dias 1 a 6, com o mapa do bairro e
+> três bilhetes) já dão pra jogar, até o "Continua no Arraiá...". O Arraiá, as rotas e os finais vêm nas próximas fases.
 > Planejamento completo em [`docs/biblia.md`](docs/biblia.md); andamento em [`docs/progresso.md`](docs/progresso.md).
 
 ## Como jogar
@@ -21,7 +21,7 @@ Romance leve, comédia, um Ciúmetro em forma de rolo de macarrão e sete finais
 2. Abra o Godot, clique em **Importar** e escolha o arquivo `project.godot` desta pasta.
 3. Aperte **F5** (ou o botão ▶).
 
-No menu, **Novo jogo** começa a história (enquanto o prólogo não existe, ele abre a demo) e
+No menu, **Novo jogo** começa a história (prólogo e Ato 1, até o Arraiá). Rodando pelo editor, o botão
 **Demo do motor** mostra tudo o que o motor sabe fazer.
 
 ### Controles
@@ -87,8 +87,8 @@ As poses de meio corpo vêm das folhas de 8 poses em `arte_fonte/poses/` (o mesm
 
 ### Cenários
 
-Os fundos (padaria, rua, lan house, floricultura e kitnet, em várias horas do dia) e o mapa do
-bairro são desenhados em pixel art por código:
+Os fundos (padaria, caixa, cozinha, rua, lan house, floricultura, kitnet, Bar do Tião e o quintal do
+Arraiá, em várias horas do dia) e o mapa do bairro são desenhados em pixel art por código:
 
 ```bash
 python3 ferramentas/arte/gerar_cenarios.py
