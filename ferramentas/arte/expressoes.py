@@ -644,6 +644,37 @@ DERIVADAS = {
 }
 
 
+# ------------------------------------------------------------------ acerto dos mapas
+# O recorte pelo contorno (recorte.py, 02/12/2026) deixou o sprite 1 a 2 px mais largo e o
+# personagem andou um pouco na tela. Os mapas de rosto acima foram medidos no recorte antigo:
+# aqui eles andam junto (dx, dy), medido comparando o sprite antigo com o novo.
+_COORD = {"c", "ini", "fim", "gota", "veia", "susto", "bochechas", "lagrimas", "enfeites", "amostra",
+          "apagar", "sombra", "lente", "caixa_meio"}
+
+
+def deslocar(v, dx, dy, chave=None):
+    """Cópia do mapa do rosto com todas as coordenadas andando (dx, dy)."""
+    if isinstance(v, dict):
+        return {k: deslocar(x, dx, dy, k) for k, x in v.items()}
+    if isinstance(v, list):
+        return [deslocar(x, dx, dy, chave) for x in v]
+    if isinstance(v, tuple) and chave in _COORD and all(isinstance(x, int) for x in v):
+        if len(v) == 2:
+            return (v[0] + dx, v[1] + dy)
+        if len(v) == 4:
+            return (v[0] + dx, v[1] + dy, v[2] + dx, v[3] + dy)
+    return v
+
+
+AJUSTE = {"cida": (1, 0), "mel": (-1, 0)}
+AJUSTE_DERIVADAS = {("geraldo", "neutro"): (1, 0), ("geraldo", "choro"): (2, 0)}
+for _nome, (_dx, _dy) in AJUSTE.items():
+    ROSTOS[_nome] = deslocar(ROSTOS[_nome], _dx, _dy)
+for (_nome, _emocao), (_dx, _dy) in AJUSTE_DERIVADAS.items():
+    _pose, _rosto, _receita = DERIVADAS[_nome][_emocao]
+    DERIVADAS[_nome][_emocao] = (_pose, deslocar(_rosto, _dx, _dy), _receita)
+
+
 def derivadas(nome, poses):
     saida = {}
     for emocao, (pose, rosto, receita) in DERIVADAS.get(nome, {}).items():

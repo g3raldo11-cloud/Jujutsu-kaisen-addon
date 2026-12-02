@@ -3,7 +3,7 @@
 > **Fonte da verdade do projeto.** Personagens, variáveis, flags, nós, cronologia e plano de falas.
 > Se o roteiro (`.dlg`) contradizer esta bíblia, um dos dois está errado: corrija e registre no histórico (seção 19).
 >
-> Versão **1.6** · Fase 3 (prólogo e Ato 1) · Retomada de sessão: ler `docs/progresso.md` e este arquivo.
+> Versão **1.7** · Fase 3 (prólogo e Ato 1) · Retomada de sessão: ler `docs/progresso.md` e este arquivo.
 
 Legenda de status: ✅ escrito · 📝 planejado · ⚠️ decisão pendente de aprovação.
 
@@ -1738,7 +1738,7 @@ Não depende de autoloads: usa o parser como `class_name` e um executor "sem pal
 
 A descrição visual de cada item (pra artista ou gerador de imagens) fica em `docs/lista_de_assets.md` (Fase 2). Asset que não existe vira placeholder (imagem) ou silêncio + aviso no console (áudio).
 
-**Sprites** (240×360 = altura inteira da tela base; corpo inteiro com os pés num "chão" abaixo da tela, então aparece da cabeça à coxa e quem é mais baixo aparece mais baixo; ficam em y = 0 no palco) · `assets/personagens/<id>/<id>_<emocao>.png` · **arte original do dono do projeto** (`arte_fonte/personagens/<id>.webp`, corpo inteiro), convertida por `ferramentas/arte/converter_personagens.py` (tira o fundo, reduz pra pixel art limpa e enquadra) e com as expressões pintadas por cima do rosto original por `ferramentas/arte/expressoes.py`. A expressão em que cada um foi desenhado fica igual ao desenho: Mel `feliz`, Cida `desconfiada`, Geraldo `serio`, Stef `neutra`, Edilaine `neutra`.
+**Sprites** (240×360 = altura inteira da tela base; corpo inteiro com os pés num "chão" abaixo da tela, então aparece da cabeça à coxa e quem é mais baixo aparece mais baixo; ficam em y = 0 no palco) · `assets/personagens/<id>/<id>_<emocao>.png` · **arte original do dono do projeto** (`arte_fonte/personagens/<id>.webp`, corpo inteiro), convertida por `ferramentas/arte/converter_personagens.py` (recorta pelo contorno com `recorte.py`, sem abrir buraco dentro do desenho; reduz pra pixel art limpa e enquadra) e com as expressões pintadas por cima do rosto original por `ferramentas/arte/expressoes.py`. A expressão em que cada um foi desenhado fica igual ao desenho: Mel `feliz`, Cida `desconfiada`, Geraldo `serio`, Stef `neutra`, Edilaine `neutra`.
 
 | id | Expressões |
 |---|---|
@@ -1801,6 +1801,7 @@ Tudo abaixo já está aplicado nesta bíblia; se você vetar algum item, eu ajus
 |---|---|---|---|
 | 1.0 | 30/11/2026 | Fase 1 | Bíblia inicial: mundo, elenco, sistemas, flags, formato `.dlg`, cronograma dos 21 dias, rotas, escolhas ★, finais, plano de falas, testes e assets |
 | 1.1 | 30/11/2026 | Fase 2 (arte) | Visual final dos 5 pretendentes (roupas e poses; olhos e poses no estilo das referências de VN anime enviadas pelo usuário, sem copiar personagens de outro jogo), Geraldo baseado na foto de referência, sprites 200×320, fonte Pixel Operator instalada (sem ♥ ♪ ★ ª º: o motor troca ♥ ♪ ★ por ícones) |
+| 1.7 | 02/12/2026 | Fase 3 (recorte) | Recorte de todos os sprites refeito pelo contorno (`recorte.py`): sem buraco no cabelo, poses da folha separadas pelo traço entre elas (sem corte reto), frestas pequenas entre mechas tapadas; mapas de rosto das expressões pintadas acertados (17) |
 | 1.6 | 02/12/2026 | Fase 3 (personagens secundários) | Sprites dos secundários a partir da arte do dono do projeto (Juvenal, a mãe do B3nny, Tadeu, Renan, Tião, Dênis e Dóris, Jéssica em videochamada); Valdir só por áudio; `turbo` vira `denis` e `doris` (+ `turbo` em coro); o Juvenal troca a boina pela bengala e o Tadeu, o colete pela camisa listrada; estampas de outros jogos trocadas pelo raio da dupla (4.7, 17) |
 | 1.5 | 02/12/2026 | Fase 3, lote 4 | Dias 5 e 6, reações do dia 5 e o Arraiá provisório; Ato 1 com 1145 falas; rebalanceamento do afeto (5.2) e novas flags `contou_pra_mae`, `segredo_quadrilha`, `devolveu_rosa_d6` (6.2); 5º nome do espantalho, "Seu Girassol"; `extra_solzinho` (13.2); nome exibido aceita `$variavel` (7.2); fundos do caixa, da cozinha, do Bar do Tião e do quintal do Arraiá (17) |
 | 1.4 | 30/11/2026 | Fase 2 (cenários) | Primeiros fundos em pixel art (padaria, rua, Pixel Point, Flores da Edi, kitnet; manhã/tarde/noite) e o mapa do bairro visto de cima |

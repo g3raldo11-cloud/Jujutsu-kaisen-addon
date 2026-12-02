@@ -7,17 +7,21 @@ Uso (na raiz do projeto):
 Entrada: arte_fonte/personagens/<id>.webp  (corpo inteiro, 1024x1536, fundo preto ou transparente)
 Saída:   assets/personagens/<id>/<id>_<emocao>.png  (240x360 = altura inteira da tela base 640x360)
 
-Passos: tira o fundo (e os vãos fechados entre cachos e braços), come a franja roxa do recorte,
-reduz por média de área até a altura do personagem, reduz a paleta (pixel art limpa, sem
-anti-serrilhado), escurece o contorno e encaixa numa tela de 240x360 com os pés num "chão"
-abaixo da tela (enquadramento de VN: da cabeça até a coxa; a caixa de texto cobre o resto).
+Passos: recorta pelo contorno (recorte.py: só o fundo de fora sai, nada vira buraco dentro do
+desenho, e o brilho roxo em volta é descascado), reduz por média de área até a altura do
+personagem, reduz a paleta (pixel art limpa, sem anti-serrilhado), escurece o contorno e encaixa
+numa tela de 240x360 com os pés num "chão" abaixo da tela (enquadramento de VN: da cabeça até a
+coxa; a caixa de texto cobre o resto).
 As expressões são pintadas por cima do rosto original (ver expressoes.py).
 """
 import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import recorte  # noqa: E402
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 FONTE = os.path.join(RAIZ, "arte_fonte", "personagens")
@@ -26,59 +30,23 @@ DESTINO = os.path.join(RAIZ, "assets", "personagens")
 TELA_W, TELA_H = 240, 360
 CHAO = 463  # y dos pés (abaixo da tela): quem é mais baixo aparece mais baixo
 
-# altura do corpo inteiro em px do jogo, franja comida (px da fonte), buracos, cores da paleta
+# altura do corpo inteiro em px do jogo, cores da paleta e o maior furo (px do jogo) que é tapado
+# por dentro do personagem: quem tem cabelo comprido e solto tem fresta maior entre as mechas
 CONFIG = {
-    "geraldo": {"altura": 455, "franja": 3, "buracos": False, "cores": 44},
-    "edilaine": {"altura": 437, "franja": 4, "buracos": False, "cores": 44},
-    "stef": {"altura": 424, "franja": 4, "buracos": True, "cores": 44},
-    "mel": {"altura": 413, "franja": 3, "buracos": True, "cores": 44},
-    "cida": {"altura": 390, "franja": 3, "buracos": True, "cores": 44},
+    "geraldo": {"altura": 455, "cores": 44, "furos": 120},
+    "edilaine": {"altura": 437, "cores": 44, "furos": 300},
+    "stef": {"altura": 424, "cores": 44, "furos": 300},
+    "mel": {"altura": 413, "cores": 44, "furos": 300},
+    "cida": {"altura": 390, "cores": 44, "furos": 120},
 }
 
 
-def _filtro(mascara, filtro):
-    return np.array(Image.fromarray((mascara * 255).astype(np.uint8)).filter(filtro)) > 127
-
-
-def _encher_pela_borda(img_l, alvo, valor):
-    """Pinta com `valor` tudo que tem a cor `alvo` e encosta na borda da imagem."""
-    w, h = img_l.size
-    for x in range(0, w, 3):
-        for y in (0, h - 1):
-            if img_l.getpixel((x, y)) == alvo:
-                ImageDraw.floodfill(img_l, (x, y), valor)
-    for y in range(0, h, 3):
-        for x in (0, w - 1):
-            if img_l.getpixel((x, y)) == alvo:
-                ImageDraw.floodfill(img_l, (x, y), valor)
-
-
-def _buracos(rgb, limiar=20, raio=4):
-    """Vãos pretos fechados (entre cachos, entre braço e corpo). Linhas finas ficam."""
-    escuro = rgb.max(axis=2) < limiar
-    im = Image.fromarray((escuro * 255).astype(np.uint8)).convert("L")
-    _encher_pela_borda(im, 255, 100)
-    fechado = np.array(im) == 255
-    k = 2 * raio + 1
-    return _filtro(_filtro(fechado, ImageFilter.MinFilter(k)), ImageFilter.MaxFilter(k))
-
-
 def mascara(nome):
-    """Devolve (rgb, máscara do personagem) na resolução da fonte."""
-    cfg = CONFIG[nome]
-    a = np.array(Image.open(os.path.join(FONTE, nome + ".webp")).convert("RGBA")).astype(int)
-    rgb = a[:, :, :3]
-    if (a[:, :, 3] < 128).mean() > 0.2:  # fundo transparente
-        fundo = a[:, :, 3] < 128
-    else:  # fundo preto: enche a partir da borda, com a parede engrossada pra não vazar
-        parede = _filtro(rgb.max(axis=2) > 28, ImageFilter.MaxFilter(5))
-        im = Image.fromarray(((parede) * 255).astype(np.uint8)).convert("L")
-        _encher_pela_borda(im, 0, 128)
-        fundo = _filtro(np.array(im) == 128, ImageFilter.MaxFilter(5))
-        if cfg["buracos"]:
-            fundo |= _buracos(rgb)
-    fundo = _filtro(fundo, ImageFilter.MaxFilter(2 * cfg["franja"] + 1))
-    return rgb, ~fundo
+    """Devolve (rgb, máscara do personagem) na resolução da fonte, recortado pelo contorno."""
+    rgba = np.array(Image.open(os.path.join(FONTE, nome + ".webp")).convert("RGBA"))
+    fundo = "transparente" if (rgba[:, :, 3] < 128).mean() > 0.2 else "preto"
+    m = recorte.maior_pedaco(recorte.mascara(rgba, fundo))
+    return rgba[:, :, :3].astype(int), m
 
 
 def reduzir(nome):
@@ -114,7 +82,7 @@ def reduzir(nome):
     escuro = (cores.astype(np.float32) * 0.42 + np.array([18, 8, 16]) * 0.58).astype(np.uint8)
     cores[borda] = escuro[borda]
     final = np.dstack([cores, np.where(alfa, 255, 0).astype(np.uint8)])
-    return Image.fromarray(final, "RGBA")
+    return Image.fromarray(recorte.fechar_furos(final, cfg["furos"]), "RGBA")
 
 
 def enquadrar(corpo):

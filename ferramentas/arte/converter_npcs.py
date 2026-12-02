@@ -16,11 +16,12 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import converter_personagens as cp  # noqa: E402
 import expressoes as ex  # noqa: E402
+import recorte  # noqa: E402
 
 RAIZ = cp.RAIZ
 FONTE = os.path.join(RAIZ, "arte_fonte", "npcs")
@@ -34,76 +35,27 @@ CONFIG = {
     "tadeu": {"arquivo": "tadeu", "fundo": "preto", "altura": 436},
     "renan": {"arquivo": "renan", "fundo": "preto", "altura": 452},
     "tiao": {"arquivo": "tiao", "fundo": "transparente", "altura": 446, "centro": "corpo"},
-    "denis": {"arquivo": "turbo", "fundo": "branco", "altura": 448, "lado": "esquerda", "franja": 4},
+    "denis": {"arquivo": "turbo", "fundo": "branco", "altura": 448, "lado": "esquerda"},
     # o cabelo da Dóris prende fundo branco entre as mechas (só da cintura pra cima: a meia listrada fica)
-    "doris": {"arquivo": "turbo", "fundo": "branco", "altura": 420, "lado": "direita", "franja": 4, "vaos_ate_y": 760},
+    "doris": {"arquivo": "turbo", "fundo": "branco", "altura": 420, "lado": "direita", "vaos_ate_y": 760, "furos": 300},
 }
 
 
 def mascara(cfg):
-    """(rgb, máscara do personagem) na resolução da fonte."""
-    a = np.array(Image.open(os.path.join(FONTE, cfg["arquivo"] + ".webp")).convert("RGBA")).astype(int)
-    rgb = a[:, :, :3]
-    if cfg["fundo"] == "transparente":
-        fundo = a[:, :, 3] < 128
-    else:
-        parede = rgb.max(axis=2) > 28 if cfg["fundo"] == "preto" else rgb.min(axis=2) < 232
-        parede = cp._filtro(parede, ImageFilter.MaxFilter(5))
-        im = Image.fromarray((parede * 255).astype(np.uint8)).convert("L")
-        cp._encher_pela_borda(im, 0, 128)
-        fundo = cp._filtro(np.array(im) == 128, ImageFilter.MaxFilter(5))
-        if cfg["fundo"] == "preto" and cfg.get("buracos", True):  # vãos pretos fechados (entre braço e corpo)
-            ys = np.where((~fundo).any(axis=1))[0]
-            buracos = cp._buracos(rgb)
-            buracos[: ys.min() + int(0.25 * (ys.max() - ys.min()))] = False  # na cabeça, o preto é olho
-            fundo |= buracos
-        if cfg["fundo"] == "branco" and cfg.get("vaos_ate_y"):  # vãos fechados de fundo branco
-            fundo |= _vaos_brancos(rgb, ate_y=cfg["vaos_ate_y"])
-    fundo = cp._filtro(fundo, ImageFilter.MaxFilter(2 * cfg.get("franja", 3) + 1))
-    m = ~fundo
-    if cfg.get("lado"):
-        m = _metade(m, cfg["lado"])
-    return rgb, m
-
-
-def _vaos_brancos(rgb, area_min=40, ate_y=None):
-    """Regiões de branco puro fechadas (fundo preso entre mechas de cabelo), acima de `ate_y`."""
-    branco = rgb.min(axis=2) >= 248
-    if ate_y is not None:
-        branco[ate_y:, :] = False
-    saida = np.zeros(branco.shape, bool)
-    vistos = np.zeros(branco.shape, bool)
-    h, w = branco.shape
-    for y0, x0 in zip(*np.where(branco)):
-        if vistos[y0, x0]:
-            continue
-        pilha, pts = [(y0, x0)], []
-        vistos[y0, x0] = True
-        while pilha:
-            cy, cx = pilha.pop()
-            pts.append((cy, cx))
-            for ny, nx in ((cy + 1, cx), (cy - 1, cx), (cy, cx + 1), (cy, cx - 1)):
-                if 0 <= ny < h and 0 <= nx < w and branco[ny, nx] and not vistos[ny, nx]:
-                    vistos[ny, nx] = True
-                    pilha.append((ny, nx))
-        if len(pts) >= area_min:
-            ys, xs = zip(*pts)
-            saida[list(ys), list(xs)] = True
-    return saida
-
-
-def _metade(m, lado):
-    """Separa a dupla: corta na coluna mais vazia do meio da folha."""
-    w = m.shape[1]
-    meio = slice(int(w * 0.38), int(w * 0.62))
-    colunas = m[:, meio].sum(axis=0)
-    corte = int(w * 0.38) + int(np.argmin(colunas))
-    saida = np.zeros_like(m)
-    if lado == "esquerda":
-        saida[:, :corte] = m[:, :corte]
-    else:
-        saida[:, corte:] = m[:, corte:]
-    return saida
+    """(rgb, máscara do personagem) na resolução da fonte, recortado pelo contorno (recorte.py)."""
+    rgba = np.array(Image.open(os.path.join(FONTE, cfg["arquivo"] + ".webp")).convert("RGBA"))
+    m = recorte.mascara(rgba, cfg["fundo"], vaos_ate_y=cfg.get("vaos_ate_y"))
+    m = recorte.sem_ilhas(m, 60)
+    if cfg.get("lado"):  # a dupla: cada pixel vai pro irmão mais perto andando por dentro do desenho
+        h, w = m.shape
+        sementes = []
+        for fx in (0.25, 0.72):
+            sem = np.zeros_like(m)
+            sem[int(h * 0.15):int(h * 0.40), int(w * fx) - 30:int(w * fx) + 30] = True
+            sementes.append(sem)
+        rot = recorte.separar(m, sementes)
+        m = rot == (1 if cfg["lado"] == "esquerda" else 2)
+    return rgba[:, :, :3].astype(int), recorte.maior_pedaco(m)
 
 
 def _vizinhos_vazios(alfa):
@@ -113,24 +65,6 @@ def _vizinhos_vazios(alfa):
     v[:, 1:] |= ~alfa[:, :-1]
     v[:, :-1] |= ~alfa[:, 1:]
     return v
-
-
-def _fiapos_escuros(rgb, alfa, limiar=24, desde_y=90):
-    """Pixels quase pretos ligados ao lado de fora: sobra do fundo presa entre braço e corpo.
-    Só do pescoço pra baixo (desde_y): no rosto, o preto do olho encosta na borda e não é fundo."""
-    escuro = alfa & (rgb.max(axis=2) < limiar)
-    escuro[:desde_y, :] = False
-    tirar = np.zeros_like(alfa)
-    fila = list(zip(*np.where(escuro & _vizinhos_vazios(alfa))))
-    for y, x in fila:
-        tirar[y, x] = True
-    while fila:
-        y, x = fila.pop()
-        for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
-            if 0 <= ny < alfa.shape[0] and 0 <= nx < alfa.shape[1] and escuro[ny, nx] and not tirar[ny, nx]:
-                tirar[ny, nx] = True
-                fila.append((ny, nx))
-    return tirar
 
 
 def _sem_ilhas(alfa, minimo=24):
@@ -173,17 +107,15 @@ def reduzir(cfg):
     out = np.zeros((th, tw, 4), np.uint8)
     for c in range(3):
         out[:, :, c] = np.clip(media(rgb[:, :, c] * m) / np.maximum(peso, 1e-6), 0, 255)
-    alfa = peso >= 0.5
-    if cfg["fundo"] == "preto":
-        alfa &= ~_fiapos_escuros(out[:, :, :3], alfa)
-    alfa = _sem_ilhas(alfa)
+    alfa = _sem_ilhas(peso >= 0.5)
     q = Image.fromarray(out[:, :, :3]).quantize(colors=cfg.get("cores", 40), method=Image.Quantize.MEDIANCUT,
                                                 kmeans=4, dither=Image.Dither.NONE)
     cores = np.array(q.convert("RGB"))
     borda = alfa & _vizinhos_vazios(alfa)
     escuro = (cores.astype(np.float32) * 0.42 + np.array([18, 8, 16]) * 0.58).astype(np.uint8)
     cores[borda] = escuro[borda]
-    return Image.fromarray(np.dstack([cores, np.where(alfa, 255, 0).astype(np.uint8)]), "RGBA")
+    final = np.dstack([cores, np.where(alfa, 255, 0).astype(np.uint8)])
+    return Image.fromarray(recorte.fechar_furos(final, cfg.get("furos", 120)), "RGBA")
 
 
 def enquadrar(corpo, centro="cabeca"):
@@ -218,9 +150,9 @@ RAIO = [
     "###.......",
 ]
 ESTAMPA = {  # janela onde procurar a estampa antiga, cor do raio, luz, contorno, escudo
-    "denis": {"janela": (92, 100, 150, 156), "raio": (255, 212, 72), "luz": (255, 244, 170),
+    "denis": {"janela": (80, 95, 170, 168), "raio": (255, 212, 72), "luz": (255, 244, 170),
               "linha": (120, 70, 20), "escudo": (196, 58, 52), "escudo_linha": (104, 26, 30)},
-    "doris": {"janela": (88, 132, 134, 182), "raio": (244, 118, 176), "luz": (255, 196, 224),
+    "doris": {"janela": (80, 118, 160, 200), "raio": (244, 118, 176), "luz": (255, 196, 224),
               "linha": (120, 36, 78), "escudo": None},
 }
 
@@ -262,7 +194,7 @@ def trocar_estampa(tela, nome):
         buraco[ys.min() - 1:ys.max() + 2, xs.min() - 1:xs.max() + 2] = True  # com a carinha preta dentro
         buraco &= opaco
     else:
-        alvo = ((r > 170) & (b > g + 15)) | ((r > 170) & (g < 70) & (b < 100))
+        alvo = ((r > 140) & (b > g + 10) & (r > g + 30)) | ((r > 140) & (g < 80) & (b < 110))
         alvo &= opaco & janela
         ys, xs = np.where(alvo)
         # na janela do peito, tudo o que não é camiseta escura, pele ou estrelinha é o desenho antigo
@@ -388,6 +320,10 @@ ROSTOS = {
         "receitas": {"sorriso": {"olhos": "feliz", "boca": "sorriso"}},
     },
 }
+# recorte novo pelo contorno: os mapas acima foram medidos no recorte antigo (ver expressoes.AJUSTE)
+AJUSTE = {"juvenal": (1, 0), "tadeu": (0, 1), "renan": (-1, 0), "denis": (1, 0), "doris": (-1, 0), "mae": (-1, 0)}
+for _nome, (_dx, _dy) in AJUSTE.items():
+    ROSTOS[_nome] = ex.deslocar(ROSTOS[_nome], _dx, _dy)
 ORIGINAL = {"tiao": "neutro"}  # quem não tem mapa do rosto: nome da emoção do desenho
 _FIXO = {"boca_dentro": (90, 30, 40), "lingua": (214, 104, 104), "sobrancelhas": [],
          "veia": (0, 0), "lagrimas": [], "enfeites": []}

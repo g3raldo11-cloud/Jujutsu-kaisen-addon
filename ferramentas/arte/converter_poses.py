@@ -6,27 +6,35 @@ Saída:   imagens 240x360 no mesmo enquadramento dos sprites de corpo inteiro (c
 Como a folha corta o corpo na altura do quadril, a parte de baixo é completada esticando a última
 faixa de roupa até o pé da tela (fica quase toda atrás da caixa de texto).
 
+Recorte (recorte.py): a folha é recortada pelo contorno (nada vira buraco dentro do desenho) e
+as figuras que se encostam são separadas pelo traço desenhado entre elas (mascaras_das_figuras).
+
 As 8 poses da folha, na ordem: 1 braços cruzados · 2 apontando · 3 mão no queixo · 4 bravo (💢) ·
 5 mão na nuca, sem graça · 6 mão no rosto, desanimado · 7 olhos fechados, braços cruzados · 8 susto.
 """
 import os
 from collections import deque
 
+import sys
+
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import recorte  # noqa: E402
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 FOLHAS = os.path.join(RAIZ, "arte_fonte", "poses")
 TELA_W, TELA_H = 240, 360
 
 # escala da folha pro jogo (cabeça do mesmo tamanho do sprite de corpo inteiro), cor do cabelo
-# (pra achar o centro da cabeça sem confundir com braço levantado), cores da paleta, buracos
+# (pra achar o centro da cabeça sem confundir com braço levantado), cores da paleta
 CONFIG = {
-    "cida": {"escala": 0.40, "cabelo": (184, 168, 214), "cores": 48, "buracos": True},
-    "mel": {"escala": 0.41, "cabelo": (150, 62, 48), "cores": 48, "buracos": True},
-    "edilaine": {"escala": 0.395, "cabelo": (48, 22, 34), "cores": 48, "buracos": False},
-    "stef": {"escala": 0.395, "cabelo": (88, 36, 138), "cores": 48, "buracos": True},
-    "geraldo": {"escala": 0.41, "cabelo": (34, 26, 30), "cores": 48, "buracos": False},
+    "cida": {"escala": 0.40, "cabelo": (184, 168, 214), "cores": 48, "furos": 120},
+    "mel": {"escala": 0.41, "cabelo": (150, 62, 48), "cores": 48, "furos": 300},
+    "edilaine": {"escala": 0.395, "cabelo": (48, 22, 34), "cores": 48, "furos": 300},
+    "stef": {"escala": 0.395, "cabelo": (88, 36, 138), "cores": 48, "furos": 300},
+    "geraldo": {"escala": 0.41, "cabelo": (34, 26, 30), "cores": 48, "furos": 120},
 }
 
 # pose da folha (1 a 8) -> emoção do jogo
@@ -42,39 +50,6 @@ EMOCOES = {
     "geraldo": {1: "serio", 2: "animado", 3: "pensativo", 4: "bravo", 5: "envergonhado", 6: "entediado",
                 7: "orgulhoso", 8: "surpreso"},
 }
-
-
-def _filtro(m, f):
-    return np.array(Image.fromarray((m * 255).astype(np.uint8)).filter(f)) > 127
-
-
-def _encher_pela_borda(img_l, alvo, valor):
-    w, h = img_l.size
-    for x in range(0, w, 3):
-        for y in (0, h - 1):
-            if img_l.getpixel((x, y)) == alvo:
-                ImageDraw.floodfill(img_l, (x, y), valor)
-    for y in range(0, h, 3):
-        for x in (0, w - 1):
-            if img_l.getpixel((x, y)) == alvo:
-                ImageDraw.floodfill(img_l, (x, y), valor)
-
-
-def mascara(rgb, buracos=True, limiar=8, franja=3):
-    """Fundo preto puro: enche pela borda (parede engrossada pra não vazar em roupa escura),
-    tira vãos pretos fechados (entre cachos, braço e corpo) e come a franja do recorte."""
-    mx = rgb.max(axis=2)
-    parede = _filtro(mx > limiar, ImageFilter.MaxFilter(5))
-    im = Image.fromarray((parede * 255).astype(np.uint8)).convert("L")
-    _encher_pela_borda(im, 0, 128)
-    fundo = _filtro(np.array(im) == 128, ImageFilter.MaxFilter(5))
-    if buracos:
-        escuro = Image.fromarray(((mx <= limiar) * 255).astype(np.uint8)).convert("L")
-        _encher_pela_borda(escuro, 255, 100)
-        fechado = np.array(escuro) == 255
-        fundo |= _filtro(_filtro(fechado, ImageFilter.MinFilter(9)), ImageFilter.MaxFilter(9))
-    fundo = _filtro(fundo, ImageFilter.MaxFilter(2 * franja + 1))
-    return ~fundo
 
 
 def reduzir(rgb, m, escala):
@@ -136,92 +111,205 @@ def ancora(rgba, cor_cabelo, faixa=0.11, tol=60):
     return int(topo), float(np.nonzero(sel)[1].mean()), rot, principal
 
 
-def cortes_das_fileiras(m):
-    """Linha de corte entre as duas fileiras em cada coluna: o vão mais vazio perto do meio
-    (o coque de baixo sobe além da metade da folha)."""
+def _casas(m, faixa=24):
+    """(casa, perto): rótulo do lugar de cada figura na folha (1..8) e quem está a menos de
+    `faixa` px de uma divisa entre casas. 4 colunas iguais; a divisa entre as fileiras é a linha
+    mais vazia perto do meio de cada coluna (o coque de baixo sobe além dela)."""
     h, w = m.shape
-    cortes = []
+    casa = np.zeros((h, w), np.int16)
+    perto = np.zeros((h, w), bool)
     for col in range(4):
         x0, x1 = col * w // 4, (col + 1) * w // 4
         perfil = m[:, x0 + (x1 - x0) // 5: x1 - (x1 - x0) // 5].sum(axis=1)
         a, b = int(h * 0.40), int(h * 0.58)
-        cortes.append(a + int(np.argmin(perfil[a:b])))
-    return cortes
+        corte = a + int(np.argmin(perfil[a:b]))
+        casa[:corte, x0:x1] = col + 1
+        casa[corte:, x0:x1] = 5 + col
+        perto[max(0, corte - faixa):corte + faixa, x0:x1] = True
+        if col:
+            perto[:, max(0, x0 - faixa):x0 + faixa] = True
+    return casa, perto
 
 
-def separar_figuras(r, cortes, escala):
-    """Na folha inteira já reduzida: acha o corpo de cada uma das 8 células (maior pedaço com o
-    centro dentro dela; se duas figuras se encostam, corta no vão), e dá cada enfeite pequeno
-    (💢, !!, gotinha, risquinhos) pra figura mais próxima. Devolve 8 máscaras."""
-    h, w = r.shape[:2]
-    alfa = r[:, :, 3] > 0
-    rot, tam = componentes(alfa)
-    centros = {}
-    for n in range(1, len(tam)):
-        ys, xs = np.nonzero(rot == n)
-        centros[n] = (xs.mean(), ys.mean(), ys.min(), ys.max())
-    corpos = []
-    for lin in range(2):
-        for col in range(4):
-            x0, x1 = col * w / 4, (col + 1) * w / 4
-            corte = cortes[col] * escala
-            y0, y1 = (0, corte) if lin == 0 else (corte, h)
-            dentro = rot[int(y0):int(y1), int(x0):int(x1)].ravel()
-            contagem = np.bincount(dentro, minlength=len(tam))
-            contagem[0] = 0
-            n = int(np.argmax(contagem)) if contagem.max() > 0 else 0
-            corpo = (rot == n) if n else np.zeros_like(alfa)
-            # pedaço que encosta em outras figuras: fica só perto da própria célula
-            margem = np.zeros_like(alfa)
-            margem[max(0, int(y0) - 12):int(y1) + 12, max(0, int(x0) - 6):int(x1) + 6] = True
-            corpo &= margem
-            # figura grudada na vizinha: corta na coluna mais vazia perto da divisa
-            for divisa, lado in ((x0, -1), (x1, 1)):
-                cols = np.nonzero(corpo.any(axis=0))[0]
-                if not len(cols):
-                    continue
-                passou = (divisa - cols.min()) if lado < 0 else (cols.max() - divisa)
-                if passou > 3:
-                    a, b = max(0, int(divisa - 6)), min(w - 1, int(divisa + 6))
-                    corte_x = a + int(np.argmin(corpo[:, a:b + 1].sum(axis=0)))
-                    if lado < 0:
-                        corpo[:, :corte_x] = False
-                    else:
-                        corpo[:, corte_x + 1:] = False
-            # e o mesmo pra fileira de cima/baixo
-            ys = np.nonzero(corpo.any(axis=1))[0]
-            if len(ys):
-                if lin == 0:
-                    corpo[int(corte) + 1:, :] = False
-                else:
-                    corpo[:max(0, int(corte) - 1), :] = False
-            # depois dos cortes, fica só o maior pedaço (some com lasquinha da vizinha)
-            if corpo.any():
-                r2, t2 = componentes(corpo)
-                corpo = r2 == (int(np.argmax(t2[1:])) + 1)
-            corpos.append((n, corpo))
-    principais = {n for n, _ in corpos if n}
-    menor = min((tam[n] for n in principais), default=1)
-    finais = [c.copy() for _, c in corpos]
-    pontos = [np.argwhere(c) for _, c in corpos]
-    for n, (mx, my, ymin, ymax) in centros.items():
-        if n in principais or not (4 <= tam[n] < menor * 0.05):
+def _pedacos(rgba, m, limiar_tinta=45, cores=12):
+    """Pedaços do desenho: áreas fechadas pelos traços pretos e, dentro delas, separadas por cor
+    (pele, roupa, cabelo). Um braço de pele que encosta numa camiseta preta sem traço no meio
+    vira pedaço próprio. Devolve (rótulos, tamanhos)."""
+    rgb = rgba[:, :, :3]
+    tinta = rgb.max(axis=2) < limiar_tinta
+    dentro = m & ~tinta
+    amostra = rgb[dentro][::7][None, :, :].astype(np.uint8)
+    pal = Image.fromarray(amostra).quantize(colors=cores, method=Image.Quantize.MEDIANCUT, kmeans=2)
+    classe = np.array(Image.fromarray(rgb.astype(np.uint8)).quantize(palette=pal, dither=Image.Dither.NONE))
+    rot = np.zeros(m.shape, np.int32)
+    tam = [0]
+    for k in range(cores):
+        r, t = recorte.rotular(dentro & (classe == k))
+        sel = r > 0
+        rot[sel] = r[sel] + len(tam) - 1
+        tam.extend(t[1:])
+    return rot, tam
+
+
+def _arestas(regioes, raio=3):
+    """Pares de pedaços que se encostam (até `raio` px, pra atravessar o traço preto entre eles)
+    e quanto se encostam."""
+    h, w = regioes.shape
+    pares = []
+    for d in range(1, raio + 1):
+        for dy, dx in ((0, d), (d, 0)):
+            a = regioes[:h - dy, :w - dx]
+            b = regioes[dy:, dx:]
+            sel = (a > 0) & (b > 0) & (a != b)
+            pa, pb = a[sel].astype(np.int64), b[sel].astype(np.int64)
+            pares.append(np.minimum(pa, pb) * (1 << 31) + np.maximum(pa, pb))
+    if not pares:
+        return np.zeros(0, np.int64), np.zeros(0, np.int64), np.zeros(0, np.int64)
+    chaves, cont = np.unique(np.concatenate(pares), return_counts=True)
+    return chaves >> 31, chaves & ((1 << 31) - 1), cont
+
+
+def _partir_emendados(regioes, tam, casa, perto, minimo=1500, quadro=12):
+    """Pedaço grande espalhado por duas casas (mechas de figuras vizinhas emendadas sem traço):
+    a parte de cada casa vira um pedaço, e a faixa da divisa vira quadradinhos, que cada figura
+    disputa pela ligação. Devolve (rótulos, tamanhos)."""
+    n = len(tam)
+    sel = regioes > 0
+    cont = np.zeros((n, 9), np.int64)
+    np.add.at(cont, (regioes[sel], casa[sel]), 1)
+    tam_a = np.array(tam)
+    emendado = (cont.max(axis=1) < 0.85 * np.maximum(1, tam_a)) & (tam_a >= minimo)
+    emendado[0] = False
+    if not emendado.any():
+        return regioes, tam
+    rot = regioes.astype(np.int64).copy()
+    alvo = emendado[regioes] & sel
+    ys, xs = np.nonzero(alvo)
+    chave = np.where(perto[ys, xs],
+                     1_000_000 + (ys // quadro) * 1000 + xs // quadro,   # quadradinho da faixa
+                     casa[ys, xs].astype(np.int64))                     # parte de cada casa
+    combo = regioes[ys, xs].astype(np.int64) * 10_000_000 + chave
+    _, novos = np.unique(combo, return_inverse=True)
+    rot[ys, xs] = n + novos
+    _, rot_compacto = np.unique(rot, return_inverse=True)
+    rot = rot_compacto.reshape(regioes.shape).astype(np.int32)
+    return rot, np.bincount(rot.ravel()).tolist()
+
+
+def _crescer(rgba, regioes, tam, casa, nucleo, sigma=40.0):
+    """Dono de cada pedaço (0 = sem ligação com figura nenhuma). Cada figura começa pelos pedaços
+    do meio da própria casa e vai crescendo sempre pela ligação mais forte da folha inteira:
+    pedaços que se encostam muito e têm cor parecida (pele com pele, mecha com mecha). A divisa
+    entre duas figuras cai onde a ligação é fraca (pele encostando em cabelo, traço preto)."""
+    import heapq
+    n = len(tam)
+    rgb = rgba[:, :, :3].astype(np.float64)
+    ys, xs = np.nonzero(regioes)
+    lab = regioes[ys, xs]
+    media = np.zeros((n, 3))
+    for c in range(3):
+        np.add.at(media[:, c], lab, rgb[ys, xs, c])
+    media /= np.maximum(1, np.array(tam))[:, None]
+    # semente: pedaço com a maior parte no meio da casa
+    cont = np.zeros((n, 9), np.int64)
+    np.add.at(cont, (lab, np.where(nucleo[ys, xs], casa[ys, xs], 0)), 1)
+    dono = np.zeros(n, np.int16)
+    for r in range(1, n):
+        k = int(np.argmax(cont[r, 1:])) + 1
+        if cont[r, k] >= 0.6 * tam[r]:
+            dono[r] = k
+    a, b, c_ = _arestas(regioes)
+    viz = [[] for _ in range(n)]
+    for x, y, q in zip(a.tolist(), b.tolist(), c_.tolist()):
+        d2 = float(((media[x] - media[y]) ** 2).sum())
+        forca = q * np.exp(-d2 / (2 * sigma * sigma))
+        viz[x].append((forca, y))
+        viz[y].append((forca, x))
+    fila = []
+    for r in range(1, n):
+        if dono[r]:
+            for f, v in viz[r]:
+                if not dono[v]:
+                    heapq.heappush(fila, (-f, v, int(dono[r])))
+    while fila:
+        f, v, k = heapq.heappop(fila)
+        if dono[v]:
             continue
-        pts = np.argwhere(rot == n)
-        melhor, melhor_d = -1, 1e9
-        for i, pc in enumerate(pontos):
-            if not len(pc):
+        dono[v] = k
+        for f2, u in viz[v]:
+            if not dono[u]:
+                heapq.heappush(fila, (-f2, u, k))
+    # revisão sem depender da ordem: cada pedaço que não é semente fica com a figura a que ele
+    # está mais ligado somando todos os vizinhos (o cotovelo grudado no antebraço volta pra dona)
+    semente = np.zeros(n, bool)
+    for r in range(1, n):
+        k = int(np.argmax(cont[r, 1:])) + 1
+        semente[r] = cont[r, k] >= 0.6 * tam[r]
+    for _ in range(4):
+        mudou = False
+        for r in range(1, n):
+            if semente[r] or not viz[r]:
                 continue
-            amostra = pc[:: max(1, len(pc) // 1500)]
-            d = np.sqrt(((pts[:, None, :] - amostra[None, :, :]) ** 2).sum(axis=2)).min()
-            if d < melhor_d:
-                melhor, melhor_d = i, d
-        if melhor < 0 or melhor_d > 14:
+            votos = np.zeros(9)
+            for f2, u in viz[r]:
+                if dono[u]:
+                    votos[dono[u]] += f2
+            k = int(np.argmax(votos))
+            if votos[k] > 0 and k != dono[r]:
+                dono[r] = k
+                mudou = True
+        if not mudou:
+            break
+    return dono
+
+
+def mascaras_das_figuras(rgba, limiar_tinta=45):
+    """As 8 figuras da folha, cada uma inteira e separada da vizinha pelo contorno desenhado.
+
+    O desenho é dividido em pedaços (_pedacos: cada área fechada pelos traços pretos e da mesma
+    cor: um braço, uma mecha, a blusa). Cada pedaço vai inteiro pra figura em cuja casa ele está quase todo, então
+    a divisa entre duas figuras que se encostam (ombro com ombro, cabelo com cabelo, cotovelo na
+    frente do cabelo da vizinha) cai sempre em cima de um traço, nunca no meio de um braço. Os
+    traços vão pra figura do pedaço mais perto. Pedaço que ficou solto do resto da própria figura
+    (mecha que passou pra casa vizinha) volta pra figura em que ele encosta."""
+    m = recorte.sem_ilhas(recorte.mascara(rgba, "preto"), 30)
+    casa, perto = _casas(m)
+    h, w = m.shape
+    nucleo = np.ones(m.shape, bool)  # o meio de cada casa, longe das divisas
+    for k in (1, 2, 3):
+        nucleo[:, k * w // 4 - 70:k * w // 4 + 70] = False
+    nucleo &= ~perto
+    regioes, tam = _pedacos(rgba, m, limiar_tinta)
+    regioes, tam = _partir_emendados(regioes, tam, casa, perto)
+    tam[0] = 0
+    dono_r = _crescer(rgba, regioes, tam, casa, nucleo)
+    # pedaço sem ligação nenhuma (enfeite solto, 💢, !!): fica com a casa onde está quase todo
+    sem = np.nonzero(dono_r == 0)[0]
+    if len(sem) > 1:
+        cont = np.zeros((len(tam), 9), np.int64)
+        sel = regioes > 0
+        np.add.at(cont, (regioes[sel], casa[sel]), 1)
+        dono_r[sem] = cont[sem].argmax(axis=1)
+    dono_r[0] = 0
+    dono = dono_r[regioes]
+    # traços pretos e pedaços emendados vão pra figura mais perto (onda que anda só por dentro do desenho)
+    dono = recorte.separar(m, [dono == i for i in range(1, 9)])
+    # pedaço solto da própria figura: volta pra figura em que ele mais encosta
+    for i in range(1, 9):
+        pecas, t2 = recorte.rotular(dono == i)
+        if len(t2) <= 2:
             continue
-        ys = pontos[melhor][:, 0]
-        if my < ys.min() + (ys.max() - ys.min()) * 0.45:  # enfeite fica perto da cabeça
-            finais[melhor] |= rot == n
-    return finais
+        principal = int(np.argmax(t2[1:])) + 1
+        for n in range(1, len(t2)):
+            if n == principal:
+                continue
+            peca = pecas == n
+            borda = recorte._vizinho(peca) & ~peca & m
+            vizinhos = dono[borda]
+            vizinhos = vizinhos[(vizinhos > 0) & (vizinhos != i)]
+            if len(vizinhos):
+                dono[peca] = np.bincount(vizinhos).argmax()
+    return [dono == i for i in range(1, 9)]
 
 
 def esticar_base(tela, y_corte_min=200):
@@ -282,16 +370,14 @@ def contorno(rgba):
 def poses(nome, alvo_topo, alvo_cx):
     """{emoção: Image 240x360} com as 8 poses da folha, a cabeça em (alvo_cx, alvo_topo)."""
     cfg = CONFIG[nome]
-    rgb = np.array(Image.open(os.path.join(FOLHAS, nome + ".webp")).convert("RGB")).astype(np.float32)
-    m = mascara(rgb.astype(int), cfg["buracos"])
-    folha = reduzir(rgb, m, cfg["escala"])
-    mascaras = separar_figuras(folha, cortes_das_fileiras(m), cfg["escala"])
+    rgba = np.array(Image.open(os.path.join(FOLHAS, nome + ".webp")).convert("RGBA"))
+    rgb = rgba[:, :, :3].astype(np.float32)
     reduzidas = []
-    for mk in mascaras:
+    for mk in mascaras_das_figuras(rgba):
         ys, xs = np.nonzero(mk)
         y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
-        r = folha[y0:y1, x0:x1].copy()
-        r[~mk[y0:y1, x0:x1], 3] = 0
+        r = reduzir(rgb[y0:y1, x0:x1], mk[y0:y1, x0:x1], cfg["escala"])
+        r[~recorte.sem_ilhas(r[:, :, 3] > 0, 6), 3] = 0
         reduzidas.append(r)
     # paleta única pras 8 poses (a pele não muda de tom quando troca a pose)
     junta = np.concatenate([r[r[:, :, 3] > 0][:, :3] for r in reduzidas], axis=0)[None, :, :]
@@ -302,7 +388,7 @@ def poses(nome, alvo_topo, alvo_cx):
         q = np.array(Image.fromarray(r[:, :, :3]).quantize(palette=pal, dither=Image.Dither.NONE).convert("RGB"))
         r = np.dstack([q, r[:, :, 3]])
         topo, cx, rot, principal = ancora(r, cfg["cabelo"])
-        r = contorno(r)
+        r = recorte.fechar_furos(contorno(r), cfg["furos"])
         tela = np.zeros((TELA_H, TELA_W, 4), np.uint8)
         dx, dy = int(round(alvo_cx - cx)), int(round(alvo_topo - topo))
         img = Image.fromarray(tela, "RGBA")

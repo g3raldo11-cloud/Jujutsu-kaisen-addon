@@ -84,6 +84,9 @@ python3 ferramentas/arte/converter_personagens.py
 ```
 
 As poses de meio corpo vêm das folhas de 8 poses em `arte_fonte/poses/` (o mesmo comando converte).
+O recorte segue o contorno do desenho (`ferramentas/arte/recorte.py`): só o fundo de fora sai, nada
+vira buraco dentro do personagem, e nas folhas cada pose é separada da vizinha pelo traço desenhado
+entre elas (ombro com ombro, cabelo com cabelo).
 Os personagens secundários (`arte_fonte/npcs/`) têm um conversor próprio, que também separa a dupla
 dos Irmãos Turbo, troca estampas de personagens de outros jogos por estampas inventadas e monta a
 janelinha de videochamada da Jéssica:

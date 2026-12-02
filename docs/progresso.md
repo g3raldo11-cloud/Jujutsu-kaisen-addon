@@ -90,6 +90,7 @@ O Arraiá (`roteiro/arraia.dlg`: reação ao bilhete #3, barracas, quadrilha que
 
 | Data | Fase / lote | O que foi feito | Validador |
 |---|---|---|---|
+| 02/12/2026 | Fase 3 (recorte) | Recorte de todos os 67 sprites refeito pelo contorno: sem buraco no cabelo, sem corte reto entre as poses da folha, sem pedaço da vizinha; bíblia v1.7 | 0 erros; nenhum furo na cabeça de sprite nenhum |
 | 02/12/2026 | Fase 3 (secundários) | Sprites dos personagens secundários (8 desenhos, 15 expressões); Juvenal, Tadeu e Tião entram em cena no Ato 1; bíblia v1.6 | 0 erros |
 | 02/12/2026 | Fase 3, lote 4 | Dias 5 e 6 (bilhete #3), reações do dia 5, Arraiá provisório; +160 falas nos dias 2–6 (callbacks, Juvenal, Seu Tadeu, Seu Tião, a mãe); afeto rebalanceado; fundos do caixa, cozinha, Bar do Tião e Arraiá; bíblia v1.5 | 0 erros; Ato 1 1145/1200 ok; apaixonado 80–88, galinha ≤ 38, aleatório 23–29; fumaça ok; bot de interface ok |
 | 30/11/2026 | Fase 1 | `docs/biblia.md` v1.0 e este arquivo | — (ainda sem código) |
