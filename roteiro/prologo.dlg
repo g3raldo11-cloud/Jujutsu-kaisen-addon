@@ -121,11 +121,12 @@ edilaine [orgulhosa]: Daqui a pouco eu passo lá pra deixar as flores das mesas.
 @bg padaria_manha
 @sfx sino_porta
 > Panificadora Doce Destino. Desde 1986, diz a placa. Cheiro de pão, de café e de lugar que conhece todo mundo.
-[se saiu_com_fome_d0] > Cheguei tão cedo que a fila ainda era pequena: eu, um senhor de boina e o sol nascendo.
+[se saiu_com_fome_d0] > Cheguei tão cedo que a fila ainda era pequena: eu, um senhor de bengala e o sol nascendo.
 [se not saiu_com_fome_d0] > A fila já virava a porta. Sábado de manhã: o bairro inteiro querendo pão quentinho.
-juvenal (Senhor de boina) [neutro]: Moço novo, hein? Do 42?
+@mostrar juvenal neutro direita
+juvenal (Senhor de bengala) [neutro]: Moço novo, hein? Do 42?
 b3nny: ...Como é que todo mundo sabe que eu moro no 42?
-juvenal (Senhor de boina) [fofocando]: Juvenal, muito prazer. Setenta e quatro anos de bairro. Aqui nada passa batido.
+juvenal (Senhor de bengala) [fofocando]: Juvenal, muito prazer. Setenta e quatro anos de bairro. Aqui nada passa batido.
 juvenal [fofocando]: A Cida já sabe que você chegou às 23h14 com onze caixas. Mas não fui eu que contei, hein!
 > Seu Juvenal: modelo vintage, edição de colecionador. Movido a fofoca e pão com manteiga.
 juvenal [fofocando]: E se a Cida perguntar alguma coisa, fala a verdade. Ela descobre tudo mesmo.
@@ -152,6 +153,7 @@ juvenal [rindo]: Eu sei, minha filha. Por isso que eu falei alto.
     b3nny: Pode ir, Seu Juvenal. O senhor chegou primeiro no bairro.
     juvenal [rindo]: Ô, rapaz educado! Isso tá em falta! Vou contar pra todo mundo!
     mel [feliz]: Que gentileza! Viu, Seu Juvenal? Ainda existe gente boa.
+@esconder juvenal
 mel [feliz]: Bom dia! O que vai ser hoje?
 > Mel: modelo doce, recheio cremoso, acabamento em presilha rosa. Atenção: derrete com elogio.
 > Ela tinha um crachá escrito "MEL", com um morango desenhado do lado.
@@ -407,7 +409,7 @@ geraldo (Voz da cozinha): E eu canto! Ninguém pediu, mas eu canto!
 [se aceitou_flor_d0] > A margarida da Edi estava num copo d'água, em cima da caixa "LIVROS". A primeira coisa viva da casa.
 > Hoje eu conheci uma moça que faz sonhos, um padeiro que canta e uma programadora que odeia cupcake rosa.
 > E uma florista que dá bom-dia pra rua inteira. E a dona de uma padaria que me vigia do caixa.
-> E um senhor de boina que contou pro bairro inteiro que eu sou educado. Ou que furei a fila. Depende do dia.
+> E um senhor de bengala que contou pro bairro inteiro que eu sou educado. Ou que furei a fila. Depende do dia.
 @sfx mensagem
 > O celular apitou. Mensagem da minha mãe: "Comeu de verdade hoje? Responde com foto."
 > Mandei a foto do pão francês. Ela respondeu: "Que pão bonito. Quem fez?"

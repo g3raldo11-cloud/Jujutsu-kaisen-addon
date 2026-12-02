@@ -12,16 +12,18 @@
 [se visitou_stef_d03 and visitas_stef >= 3 and not fofoca_3] @chamar extra_fofoca_3
 [se ciume >= 75 and not viu_alerta_ciume_75] @chamar extra_alerta_ciume_75
 [se ciume >= 50 and not viu_alerta_ciume_50] @chamar extra_alerta_ciume_50
-> A fila estava normal. Gente de crachá, o Seu Juvenal de boina. Aí a maquininha de cartão fez "pi-pi-pi" e apagou.
+> A fila estava normal. Gente de crachá, o Seu Juvenal de bengala. Aí a maquininha de cartão fez "pi-pi-pi" e apagou.
 @mostrar cida brava centro
 cida [brava]: Não! Não, não, não! A maquininha morreu! Logo na quarta do pão de leite!
 cida [bronca]: No meu tempo era dinheiro vivo! Dinheiro VIVO! Ninguém dependia dessa tal de tecnologia!
+@mostrar juvenal fofocando direita
 juvenal [fofocando]: Eu pago em dinheiro, Cida. Moeda por moeda. Não fui eu que quebrei.
 > A fila dobrou. Depois triplicou. Gente olhando o relógio. Gente sem dinheiro vivo olhando pro teto.
 @mostrar mel triste esquerda
 mel [triste]: Dona Cida, o pessoal tá indo embora... a fornada vai sobrar... ai, ai, ai...
 > A Mel correu pro estoque. Dava pra ouvir um choro baixinho entre os sacos de farinha.
 @sfx sino_porta
+@esconder juvenal
 @mostrar stef seria direita desliza
 stef [seria]: O que tá acontecendo? A fila tá chegando na praça. Eu achei que era show.
 stef [pensativa]: Ah. Maquininha. Me dá isso aqui. Alguém tem um clipe de papel?
@@ -244,8 +246,10 @@ stef [convencida]: Não é ninguém que você conhece. Coincidência total.
     stef [corada]: Não conta pra ninguém. Ainda não. Mas... obrigada. De verdade.
 stef [neutra]: O Seu Tadeu acha que eu fico aqui por causa da internet. E é. Mas também é porque aqui ninguém me acha estranha.
 stef [convencida]: Aqui todo mundo é estranho. Eu sou só a mais competente dos estranhos.
+@mostrar tadeu neutro direita desliza
 tadeu (Seu Tadeu): Stef, tá mostrando o jogo da bolacha pra ele? Pra mim você nunca mostrou! Eu sou o dono da lan house!
 stef [irritada]: O senhor ia contar pro bairro inteiro, Seu Tadeu. O senhor é o Juvenal da lan house.
+@esconder tadeu
 > Ela salvou o jogo três vezes seguidas, por garantia. Depois mais uma.
 @esconder stef
 -> dia04_noite

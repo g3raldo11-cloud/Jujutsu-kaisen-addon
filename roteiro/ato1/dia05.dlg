@@ -171,6 +171,7 @@ cida [neutra]: Pronto. Agora vai, que eu tenho que contar a farinha. E não cont
 > O Bar do Tião: luzinhas de Natal o ano inteiro, um palquinho do tamanho de uma mesa e um microfone com fita isolante.
 [se convite_karaoke_d2] geraldo [apaixonado]: Você veio! Você prometeu na segunda e veio! Ai, eu vou cantar melhor hoje!
 > Na parede, fotos de todas as quintas. Em quase todas, o Geraldo no palquinho, de olho fechado, cantando pro bar meio vazio.
+@mostrar tiao neutro direita desliza
 tiao (Seu Tião): Geraldo! O de sempre? A do bolero?
 geraldo [orgulhoso]: A do bolero, Tião! Hoje eu canto a minha! "Bolero da Massa Mole"! Composição própria!
 > Ele subiu no palquinho. As luzinhas de Natal piscaram. O bar inteiro fez silêncio.
@@ -199,7 +200,7 @@ geraldo [neutro]: Agora você. Sobe. O karaokê do Tião é democrático. Todo m
     > Na porta, olhei pra trás. Ele cantava de olho fechado pro bar quase vazio. Do mesmo jeito. Com a mesma vontade.
 geraldo [pensativo]: Sabe, aqui é o único palco que eu tenho. Mas é bom. As luzinhas são de Natal, mas o coração é de São João.
 geraldo [apaixonado]: Um dia eu canto "Fermento no Coração" aqui. Ainda não tá pronta. Música boa é igual massa: tem que descansar.
-@esconder geraldo
+@esconder todos
 -> dia05_noite
 
 == dia05_tarde_lanhouse
@@ -233,9 +234,11 @@ stef [seria]: Tá, foi igual. Mas eu senti o carinho na vírgula. Na vírgula da
     stef [insegura]: ...A não ser que alguém chame. Mas ninguém chama. Tanto faz.
 * "Você vai arrasar no som do Arraiá." {stef += 2}
     stef [corada]: Vou mesmo. Fiz um remix de quadrilha com música de chefão de videogame. Ninguém tá preparado.
+@mostrar tadeu neutro direita desliza
 tadeu (Seu Tadeu): Stef, a caixa de som do Arraiá tá pronta? A Cida ligou três vezes. Três! A Cida nunca liga!
 stef [convencida]: Tá pronta, Seu Tadeu. Grave turbinado. Esse Arraiá vai tremer até a Teimosa.
 [se classe_rpg == "clerigo"] stef [neutra]: E a campanha de Farinhópolis continua semana que vem. O grupo precisa do clérigo. Não some.
+@esconder tadeu
 stef [neutra]: Valeu por escutar. Você é um bom pato. Já falei isso? Você é um bom pato.
 @esconder stef
 -> dia05_noite

@@ -200,8 +200,9 @@ geraldo [apaixonado]: Pronto, passou mesmo. Vem, me ajuda a modelar o pão de le
 @musica lanhouse
 @efeito {stef += 2}
 @mostrar stef empolgada centro
-[se visitas_stef == 1] > A Pixel Point à tarde: no fundo da lan house, uma mesa com dados, mapas e um senhor de colete.
+[se visitas_stef == 1] > A Pixel Point à tarde: no fundo da lan house, uma mesa com dados, mapas e um senhor de camisa listrada.
 stef [empolgada]: Você chegou no dia certo. Terça é RPG. O Seu Tadeu é o mestre. Senta.
+@mostrar tadeu empolgado direita desliza
 tadeu (Seu Tadeu): Bem-vindo a "Lendas de Farinhópolis", jovem viajante! O reino onde o trigo é ouro e o fermento, magia!
 stef [convencida]: Eu sou a Paladina Stefânia. Anã. Escudo de frigideira. Não ri.
 > Ninguém riu. Ela é a pessoa mais séria que eu já vi segurando um dado de vinte lados.
@@ -232,7 +233,7 @@ stef [irritada]: Você caiu na BOCA do dragão. Com um dado de um. Isso é talen
 > Jogamos três horas. Eu morri duas vezes. A Stef me ressuscitou nas duas, reclamando muito.
 [se classe_rpg == "clerigo"] > E eu curei ela três vezes. Ela agradeceu as três, baixinho, como quem confessa um crime.
 stef [neutra]: Mesma hora, terça que vem. Não falta. A mesa precisa de... alguém pra morrer.
-@esconder stef
+@esconder todos
 -> dia03_noite
 
 == dia03_tarde_floricultura

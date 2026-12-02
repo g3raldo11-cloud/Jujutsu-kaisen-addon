@@ -7,12 +7,14 @@
 @musica manha_padaria
 @sfx sino_porta
 > Segunda-feira. O bairro acordou com cara de segunda-feira. Até o pão parecia cansado.
-> Na fila, todo mundo de crachá, de mochila ou de cara amassada. O Seu Juvenal, de boina, como sempre.
+> Na fila, todo mundo de crachá, de mochila ou de cara amassada. O Seu Juvenal, de bengala, como sempre.
+@mostrar juvenal fofocando direita
 juvenal [fofocando]: Bom dia, moço do 42. Hoje sai o primeiro bilhete, né? A Cida contou pra rua inteira. Não fui eu.
 @chamar extra_farofa
 [se visitou_stef_d01 and not fofoca_1] @chamar extra_fofoca_1
 [se ciume >= 75 and not viu_alerta_ciume_75] @chamar extra_alerta_ciume_75
 [se ciume >= 50 and not viu_alerta_ciume_50] @chamar extra_alerta_ciume_50
+@esconder juvenal
 @mostrar mel feliz centro
 mel [feliz]: Bom diiia! Cupcake novo na vitrine! Rosa com granulado de coração!
 @mostrar stef irritada direita desliza
@@ -219,8 +221,10 @@ stef [seria]: Isso se chama "patinho de borracha". O programador explica o probl
 b3nny: E eu sou o pato.
 stef [convencida]: Você é o pato. Parabéns pela promoção.
 > Ela explicou. Eu não entendi nada. Mas fiz cara de pato atento.
+@mostrar tadeu neutro direita desliza
 tadeu (Seu Tadeu): Stef, o PC 03 travou de novo! O menino tá chorando porque perdeu a partida!
 stef [irritada]: Agora não, Seu Tadeu! Eu tô com um pato aqui! Um problema por vez!
+@esconder tadeu
 [se mentiu_cafe_d0] stef [convencida]: Pelo menos você é um pato que toma café sem açúcar. Igual eu. Paladar de programador.
 ? (Ser um bom patinho de borracha...)
 * Repito a explicação dela com as minhas palavras. {stef += 3; patinho_de_borracha_d2 = true}

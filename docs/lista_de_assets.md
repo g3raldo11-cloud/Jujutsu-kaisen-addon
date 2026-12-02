@@ -53,15 +53,20 @@ Mesmo formato dos pretendentes (240×360, pés fora da tela).
 
 | id | Quem é | Expressões |
 |---|---|---|
-| `juvenal` | Seu Juvenal, 74, aposentado fofoqueiro, boina e suspensório | neutro, fofocando, rindo |
+| `juvenal` ✅ | Seu Juvenal, 74, aposentado fofoqueiro: careca de lado grisalho, bigodão, casaco de lã e bengala | neutro, fofocando, rindo |
+| `mae` ✅ | Dona Rosângela, mãe do B3nny: coque, avental florido, chinelo, mãos na cintura | sorriso, brava |
+| `tadeu` ✅ | Seu Tadeu, 61, dono da lan house: bigode, camisa polo listrada, braços cruzados | neutro, empolgado |
+| `renan` ✅ | Renan, 33, ex do Geraldo: barba, camiseta preta de banda, bermuda | neutro, envergonhado |
+| `tiao` ✅ | Seu Tião, dono do bar do karaokê: cabelo grisalho preso, camisa de notas musicais, avental "Karaokê", microfone | neutro |
+| `denis` ✅ | Dênis, 28, um dos Irmãos Turbo: óculos, fone no pescoço, camiseta com o raio da dupla | neutro, convencido |
+| `doris` ✅ | Dóris, 28, a outra metade dos Irmãos Turbo: óculos, cabelo comprido, raio rosa na camiseta | neutra, convencida |
+| `jessica` ✅ | Jéssica, 25, filha da Edilaine, numa janelinha de videochamada (do ombro pra cima) | video |
 | `farofa` | gato laranja da padaria, gordinho | neutro, dormindo |
-| `tadeu` | Seu Tadeu, 61, dono da lan house, camiseta de RPG e colete | neutro, empolgado |
-| `renan` | Renan, 33, ex do Geraldo, camisa social amassada | neutro, envergonhado |
-| `valdir` | Valdir, 52, ex-marido da Edilaine | neutro |
-| `tiao` | Seu Tião, dono do bar do karaokê, avental de bar | neutro |
-| `turbo` | Irmãos Turbo (Dênis e Dóris, 28), gêmeos de jaqueta igual | neutro, convencido |
 | `zepalha` | o espantalho do Arraiá, chapéu de palha e camisa xadrez | neutro |
-| `jessica` | Jéssica, 25, filha da Edilaine, numa moldura de videochamada | video |
+
+Os ✅ vêm da arte do dono do projeto (`arte_fonte/npcs/`), convertida por `ferramentas/arte/converter_npcs.py`.
+O Valdir, a Dona Nice e o Marcinho só aparecem por áudio (sem sprite). As estampas originais com personagens
+de outros jogos (no Dênis e na Dóris) e o pôster do quarto da Jéssica não entram no jogo.
 
 ## Fundos (17 ✅, o resto ⏳)
 

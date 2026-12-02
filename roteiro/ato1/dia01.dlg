@@ -21,11 +21,13 @@
 > Fila de domingo na Doce Destino: metade do bairro de pijama, a outra metade de roupa de missa.
 [se pontual >= 1] > Cheguei às sete em ponto. Do caixa, a Dona Cida conferiu o relógio e fez um "hum" de aprovação.
 [se pontual == 0] > Cheguei às sete e vinte. Do caixa, a Dona Cida olhou o relógio, depois pra mim. Devagar.
+@mostrar juvenal fofocando direita
 juvenal [fofocando]: Bom dia, moço do 42! Não fui eu que te contei, mas a Cida já sabe até o teu signo.
 b3nny: Eu nem sei o meu signo, Seu Juvenal.
 juvenal [rindo]: Ela sabe. Escorpião com ascendente em pão de queijo.
 @mostrar mel feliz centro
 mel [feliz]: Bom diiia! Domingo tem bolo de fubá e biscoito amanteigado fresquinho!
+@esconder juvenal
 @mostrar stef seria direita desliza
 stef [seria]: Bolacha amanteigada. O nome é bolacha.
 mel [surpresa]: É biscoito, Stef.

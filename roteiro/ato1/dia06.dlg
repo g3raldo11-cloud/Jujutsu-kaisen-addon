@@ -235,8 +235,10 @@ stef [corada]: Então... você quer ser o meu par? No jogo. Só pela skin. É um
 * "Desculpa, Stef. Hoje não dá." {stef -= 1}
     stef [seria]: Tá. Tudo bem. Eu sabia. Eu jogo sozinha mesmo. Eu sempre jogo sozinha.
     > Ela colocou o fone e se virou pra tela. O evento de casal ficou piscando no canto, sem ninguém.
+@mostrar tadeu empolgado direita desliza
 tadeu (Seu Tadeu): Stef, fecha a lan house quando acabar o evento? Vou jantar com a patroa. Trinta e cinco anos de casado!
 stef [seria]: Vai, Seu Tadeu. E leva flor. A Edi tá vendendo buquê até pra quem não tem namorada.
+@esconder tadeu
 [se resposta_rant == "questionou"] stef [pensativa]: E a sua pergunta de ontem, de por que eu me comparo com a Mel... Pensei nela a noite toda. Odeio você.
 [se resposta_rant == "concordou"] stef [insegura]: E ontem você concordou comigo sobre a Mel. Na hora foi bom. Depois ficou esquisito. Esquece.
 stef [neutra]: ...Valeu por ter vindo. Hoje a lan house tava silenciosa demais.

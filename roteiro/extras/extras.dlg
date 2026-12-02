@@ -3,6 +3,8 @@
 
 == extra_fofoca_1
 @efeito {ciume += 3; fofoca_1 = true}
+@mostrar juvenal fofocando esquerda
+@mostrar cida ciumenta direita
 juvenal [fofocando]: Cida! Ontem eu vi o moço do 42 lá na lan house. Com a menina do café amargo. Não fui eu que te contei!
 cida [ciumenta]: Na lan house. Do outro lado da praça. Hum.
 ? (A Dona Cida me olha por cima dos óculos.)
@@ -12,10 +14,14 @@ cida [ciumenta]: Na lan house. Do outro lado da praça. Hum.
     cida [neutra]: Pelo menos é honesto. E perdeu. Bem feito.
 * Suborno o Seu Juvenal com uma coxinha. {ciume -= 2}
     juvenal [rindo]: Pensando bem... era outro moço. Bem mais feio. Obrigado pela coxinha!
+@esconder juvenal
+@esconder cida
 @voltar
 
 == extra_fofoca_2
 @efeito {ciume += 3; fofoca_2 = true}
+@mostrar juvenal fofocando esquerda
+@mostrar cida ciumenta direita
 juvenal [fofocando]: Cida, Cida! O moço do 42 voltou na lan house! Passou a tarde inteira lá! Não fui eu, hein!
 cida [ciumenta]: De novo. Lá do outro lado da praça, onde eu não enxergo. Que conveniente.
 ? (De novo pego pela rádio-fofoca do bairro...)
@@ -25,10 +31,14 @@ cida [ciumenta]: De novo. Lá do outro lado da praça, onde eu não enxergo. Que
     cida [encabulada]: S-saudade? Ô, criatura convencida! Vai pegar teu pão, vai!
 * Dou outra coxinha pro Seu Juvenal. {ciume -= 1}
     juvenal [rindo]: Esse moço entende de diplomacia! Cida, era um gato. Eu confundi com um gato.
+@esconder juvenal
+@esconder cida
 @voltar
 
 == extra_fofoca_3
 @efeito {ciume += 3; fofoca_3 = true}
+@mostrar juvenal fofocando esquerda
+@mostrar cida bronca direita
 juvenal [fofocando]: Cida, você não sabe da maior! O 42 foi pra lan house de novo! Já é a terceira vez!
 cida [bronca]: TERCEIRA. Eu tô contando, Juvenal. Tá tudo aqui no caderninho.
 ? (Ela tá contando. Num caderninho.)
@@ -40,6 +50,8 @@ cida [bronca]: TERCEIRA. Eu tô contando, Juvenal. Tá tudo aqui no caderninho.
     cida [neutra]: Todo dia. Isso é verdade. Tá anotado também.
 * Fico calado e como o meu pão. {ciume += 1}
     > Comi o pão em silêncio. O caderninho fez barulho de página virando.
+@esconder juvenal
+@esconder cida
 @voltar
 
 == extra_alerta_ciume_50

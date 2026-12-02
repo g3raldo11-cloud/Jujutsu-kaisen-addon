@@ -74,6 +74,7 @@
 - [x] Afeto rebalanceado pro orçamento da bíblia (5.2): apaixonado 80–88 no fim do dia 6, galinha abaixo de 40
 - [x] Fundos novos: caixa (manhã e tarde), cozinha (tarde), Bar do Tião (noite), quintal do Arraiá (noite); 17 no total
 - [x] Bot de interface jogou do "Novo jogo" até "Continua no Arraiá..." sem erro
+- [x] Sprites dos personagens secundários (Juvenal, mãe do B3nny, Tadeu, Renan, Tião, Dênis, Dóris e a Jéssica em videochamada)
 
 ## Próximo passo: Fase 4
 
@@ -89,6 +90,7 @@ O Arraiá (`roteiro/arraia.dlg`: reação ao bilhete #3, barracas, quadrilha que
 
 | Data | Fase / lote | O que foi feito | Validador |
 |---|---|---|---|
+| 02/12/2026 | Fase 3 (secundários) | Sprites dos personagens secundários (8 desenhos, 15 expressões); Juvenal, Tadeu e Tião entram em cena no Ato 1; bíblia v1.6 | 0 erros |
 | 02/12/2026 | Fase 3, lote 4 | Dias 5 e 6 (bilhete #3), reações do dia 5, Arraiá provisório; +160 falas nos dias 2–6 (callbacks, Juvenal, Seu Tadeu, Seu Tião, a mãe); afeto rebalanceado; fundos do caixa, cozinha, Bar do Tião e Arraiá; bíblia v1.5 | 0 erros; Ato 1 1145/1200 ok; apaixonado 80–88, galinha ≤ 38, aleatório 23–29; fumaça ok; bot de interface ok |
 | 30/11/2026 | Fase 1 | `docs/biblia.md` v1.0 e este arquivo | — (ainda sem código) |
 | 30/11/2026 | Fase 2 (arte) | Fonte Pixel Operator; sprites estilo VN anime dos 5 pretendentes (Geraldo a partir de foto de referência); bíblia v1.1 | — (Godot bloqueado) |

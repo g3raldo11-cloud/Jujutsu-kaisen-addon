@@ -84,6 +84,13 @@ python3 ferramentas/arte/converter_personagens.py
 ```
 
 As poses de meio corpo vêm das folhas de 8 poses em `arte_fonte/poses/` (o mesmo comando converte).
+Os personagens secundários (`arte_fonte/npcs/`) têm um conversor próprio, que também separa a dupla
+dos Irmãos Turbo, troca estampas de personagens de outros jogos por estampas inventadas e monta a
+janelinha de videochamada da Jéssica:
+
+```bash
+python3 ferramentas/arte/converter_npcs.py
+```
 
 ### Cenários
 

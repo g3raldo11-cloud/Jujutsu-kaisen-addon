@@ -3,7 +3,7 @@
 > **Fonte da verdade do projeto.** Personagens, variáveis, flags, nós, cronologia e plano de falas.
 > Se o roteiro (`.dlg`) contradizer esta bíblia, um dos dois está errado: corrija e registre no histórico (seção 19).
 >
-> Versão **1.5** · Fase 3 (prólogo e Ato 1) · Retomada de sessão: ler `docs/progresso.md` e este arquivo.
+> Versão **1.6** · Fase 3 (prólogo e Ato 1) · Retomada de sessão: ler `docs/progresso.md` e este arquivo.
 
 Legenda de status: ✅ escrito · 📝 planejado · ⚠️ decisão pendente de aprovação.
 
@@ -285,21 +285,22 @@ edilaine [saudosa]: Eu rego tudo que é planta, sabe? Mas ninguém rega a floris
 
 ### 4.7 Personagens secundários
 
-Todos adultos. Sprites de NPC são opcionais (sem arte, o placeholder resolve).
+Todos adultos. Os que têm sprite vieram da arte do dono do projeto (`arte_fonte/npcs/`, convertida por `ferramentas/arte/converter_npcs.py`); sem arte, o placeholder resolve.
 
 | id | Nome | Quem é | Onde aparece | Expressões | Cor |
 |---|---|---|---|---|---|
-| `juvenal` | Seu Juvenal (74) | cliente mais antigo, aposentado, a "rádio-fofoca" da vila, apresentador do Arraiá. "Não fui eu que te contei, hein!" | o jogo todo | `neutro`, `fofocando`, `rindo` | `#A68A64` |
+| `juvenal` | Seu Juvenal (74) | cliente mais antigo, aposentado, a "rádio-fofoca" da vila, apresentador do Arraiá. "Não fui eu que te contei, hein!" Bigodão, casaco de lã e bengala | o jogo todo | `neutro`, `fofocando`, `rindo` | `#A68A64` |
 | `farofa` | Farofa | gato laranja da padaria, dorme no saco de farinha. A Cida diz que odeia, mas dá sardinha escondido | manhãs, extras | `neutro`, `dormindo` | `#E0A040` |
-| `mae` | Dona Rosângela (voz) | mãe do B3nny, só por telefone | noites | — | `#C07090` |
-| `tadeu` | Seu Tadeu (61) | dono da Pixel Point, mestre de RPG | tardes da Stef, rota Stef | `neutro`, `empolgado` | `#7A8FA6` |
-| `renan` | Renan (33) | ex do Geraldo; não é vilão, é covarde | rota Geraldo | `neutro`, `envergonhado` | `#8A8A8A` |
+| `mae` | Dona Rosângela | mãe do B3nny. Por telefone nas noites; com sprite (avental florido, mãos na cintura) pra quando aparecer em pessoa | noites; visita nas Fases 4–5 | `sorriso`, `brava` | `#C07090` |
+| `tadeu` | Seu Tadeu (61) | dono da Pixel Point, mestre de RPG. Bigode, camisa polo listrada, braços cruzados | tardes da Stef, rota Stef | `neutro`, `empolgado` | `#7A8FA6` |
+| `renan` | Renan (33) | ex do Geraldo; não é vilão, é covarde. Barba, camiseta preta de banda | rota Geraldo | `neutro`, `envergonhado` | `#8A8A8A` |
 | `nice` | Dona Nice (voz) | mãe do Geraldo | rota Geraldo | — | `#D9A066` |
 | `marcinho` | Marcinho (voz, 42) | filho da Cida | rota Cida | — | `#8A8A8A` |
-| `jessica` | Jéssica (25, videochamada) | filha da Edi, em Lisboa | rota Edilaine | `video` | `#8FBF7F` |
-| `valdir` | Valdir (52) | ex-marido da Edi | rota Edilaine | `neutro` | `#8A8A8A` |
-| `tiao` | Seu Tião | dono do bar do karaokê | rotas Geraldo e Mel | `neutro` | `#8A8A8A` |
-| `turbo` | Irmãos Turbo (Dênis e Dóris, 28) | dupla rival do torneio (use nome exibido) | rota Stef | `neutro`, `convencido` | `#C04040` |
+| `jessica` | Jéssica (25, videochamada) | filha da Edi, em Lisboa. Aparece numa janelinha de vídeo, do ombro pra cima | rota Edilaine | `video` | `#8FBF7F` |
+| `valdir` | Valdir (voz, 52) | ex-marido da Edi; só por áudio | rota Edilaine | — | `#8A8A8A` |
+| `tiao` | Seu Tião | dono do bar do karaokê; canta junto. Cabelo grisalho preso, avental "Karaokê" | dia 5, rotas Geraldo e Mel | `neutro` | `#C46A3A` |
+| `denis`, `doris` | Dênis e Dóris (28), os Irmãos Turbo | dupla rival do torneio; o raio da dupla na camiseta | rota Stef | Dênis: `neutro`, `convencido` · Dóris: `neutra`, `convencida` | `#C04040`, `#E0609A` |
+| `turbo` | Irmãos Turbo (os dois juntos) | fala em coro, sem sprite | rota Stef | — | `#C04040` |
 | `zepalha` | o espantalho (nome = `$nome_espantalho`) | construído pelo B3nny | dia 5, Arraiá, Final 6 | `neutro` | `#C8A040` |
 
 Só mencionados: Seu Arlindo (marido falecido da Cida), Vó Zezé (avó falecida da Mel), Tia Nena (tia do Geraldo, faz queijo no interior), Tia Lurdinha e Tio Zico (causos da Edi).
@@ -1748,10 +1749,10 @@ A descrição visual de cada item (pra artista ou gerador de imagens) fica em `d
 | `edilaine` | neutra, seria, sorriso, pensativa, brava, encabulada, saudosa, orgulhosa, surpresa, gargalhada, emocionada |
 
 As poses de meio corpo vêm das **folhas de 8 poses** do dono do projeto (`arte_fonte/poses/<id>.webp`: braços cruzados, apontando, mão no queixo, bravo com 💢, mão na nuca, mão no rosto, olhos fechados de braços cruzados, susto com "!!"), convertidas por `ferramentas/arte/converter_poses.py` na mesma escala e com a cabeça no mesmo lugar do sprite de corpo inteiro. O Geraldo usa só a folha (camiseta preta); o neutro, a gargalhada, o apaixonado e o choro dele são pintados por cima das poses da folha.
-| NPCs | `juvenal` (neutro, fofocando, rindo), `farofa` (neutro, dormindo), `tadeu` (neutro, empolgado), `renan` (neutro, envergonhado), `valdir` (neutro), `turbo` (neutro, convencido), `zepalha` (neutro), `jessica` (video) |
+| NPCs | `juvenal` (neutro, fofocando, rindo), `mae` (sorriso, brava), `tadeu` (neutro, empolgado), `renan` (neutro, envergonhado), `tiao` (neutro), `denis` (neutro, convencido), `doris` (neutra, convencida), `jessica` (video) ✅ · ainda sem arte: `farofa` (neutro, dormindo), `zepalha` (neutro) |
 | Chibis do bilhete | `<id>_chibi.png` pros 5 pretendentes: medalhinha redonda 32×32 com o rosto e a cor do personagem |
 
-Total: 30 sprites de pretendentes + 14 de NPCs + 5 chibis.
+Total: 53 expressões dos pretendentes + 15 de NPCs prontas (faltam 3: Farofa e espantalho) + 5 chibis.
 
 **Fundos** · `assets/fundos/<local>_<hora>.png` · a lista completa está na seção 3.1 (33 fundos, contando `preto` e `branco`, que o motor pode gerar sozinho). Já existem 17, desenhados em pixel art por `ferramentas/arte/gerar_cenarios.py`: padaria, rua, Pixel Point, Flores da Edi, kitnet, caixa (manhã e tarde), cozinha (tarde), Bar do Tião (noite) e o quintal do Arraiá (noite, com a fogueira cenográfica), além do mapa do bairro.
 
@@ -1800,6 +1801,7 @@ Tudo abaixo já está aplicado nesta bíblia; se você vetar algum item, eu ajus
 |---|---|---|---|
 | 1.0 | 30/11/2026 | Fase 1 | Bíblia inicial: mundo, elenco, sistemas, flags, formato `.dlg`, cronograma dos 21 dias, rotas, escolhas ★, finais, plano de falas, testes e assets |
 | 1.1 | 30/11/2026 | Fase 2 (arte) | Visual final dos 5 pretendentes (roupas e poses; olhos e poses no estilo das referências de VN anime enviadas pelo usuário, sem copiar personagens de outro jogo), Geraldo baseado na foto de referência, sprites 200×320, fonte Pixel Operator instalada (sem ♥ ♪ ★ ª º: o motor troca ♥ ♪ ★ por ícones) |
+| 1.6 | 02/12/2026 | Fase 3 (personagens secundários) | Sprites dos secundários a partir da arte do dono do projeto (Juvenal, a mãe do B3nny, Tadeu, Renan, Tião, Dênis e Dóris, Jéssica em videochamada); Valdir só por áudio; `turbo` vira `denis` e `doris` (+ `turbo` em coro); o Juvenal troca a boina pela bengala e o Tadeu, o colete pela camisa listrada; estampas de outros jogos trocadas pelo raio da dupla (4.7, 17) |
 | 1.5 | 02/12/2026 | Fase 3, lote 4 | Dias 5 e 6, reações do dia 5 e o Arraiá provisório; Ato 1 com 1145 falas; rebalanceamento do afeto (5.2) e novas flags `contou_pra_mae`, `segredo_quadrilha`, `devolveu_rosa_d6` (6.2); 5º nome do espantalho, "Seu Girassol"; `extra_solzinho` (13.2); nome exibido aceita `$variavel` (7.2); fundos do caixa, da cozinha, do Bar do Tião e do quintal do Arraiá (17) |
 | 1.4 | 30/11/2026 | Fase 2 (cenários) | Primeiros fundos em pixel art (padaria, rua, Pixel Point, Flores da Edi, kitnet; manhã/tarde/noite) e o mapa do bairro visto de cima |
 | 1.3 | 30/11/2026 | Fase 2 (poses) | Folhas de 8 poses dos 5 pretendentes viraram sprites (53 expressões no total); Geraldo passa a usar a camiseta preta da folha |
