@@ -108,10 +108,9 @@ func apply() -> void:
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if gb("graphics", "vsync") else DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = int(g("graphics", "fps_limit"))
 	Engine.time_scale = 0.75 if gb("accessibility", "slow_mode") else 1.0
-	for bus in ["master", "music", "sfx", "voice", "ui", "ambience"]:
-		var idx := AudioServer.get_bus_index(bus.capitalize() if bus != "sfx" else "SFX")
-		if bus == "master":
-			idx = 0
+	var bus_names := {"master": "Master", "music": "Music", "sfx": "SFX", "voice": "Voice", "ui": "UI", "ambience": "Ambience"}
+	for bus in bus_names.keys():
+		var idx := AudioServer.get_bus_index(bus_names[bus])
 		if idx >= 0:
 			var v: float = gf("audio", bus)
 			AudioServer.set_bus_volume_db(idx, linear_to_db(max(v, 0.0001)))

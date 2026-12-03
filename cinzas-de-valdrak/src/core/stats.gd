@@ -263,7 +263,7 @@ static func compute(state: Dictionary, mods: Dictionary) -> Dictionary:
 		var it = eq[slot]
 		if typeof(it) != TYPE_DICTIONARY or it.is_empty():
 			continue
-		var inactive := ((slot == "main2" or slot == "off2") and ws == 0) or ((slot == "main1" or slot == "off1") and ws == 1)
+		var inactive: bool = ((slot == "main2" or slot == "off2") and ws == 0) or ((slot == "main1" or slot == "off1") and ws == 1)
 		w_equip += ItemGen.weight(it) * (1.0 + mget(mods, "item_weight_mult"))
 		if inactive:
 			continue
@@ -293,7 +293,7 @@ static func compute(state: Dictionary, mods: Dictionary) -> Dictionary:
 			w_pack += ItemGen.weight(it) * float(it.get("qty", 1))
 	d["weight_equipped"] = w_equip
 	d["weight_pack"] = w_pack
-	var ratio := w_equip / max(float(d["carry"]), 1.0)
+	var ratio: float = w_equip / max(float(d["carry"]), 1.0)
 	var load := "light"
 	if ratio > DB.cfgf("carry.heavy", 1.0) or w_pack > DB.cfgf("carry.backpack_limit_kg", 60):
 		load = "overloaded"
