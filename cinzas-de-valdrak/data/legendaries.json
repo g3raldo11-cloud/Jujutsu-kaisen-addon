@@ -1,0 +1,201 @@
+{
+ "_doc": "Seção 10.9. Lendários: 3 afixos fixos + 1 efeito único. Aparecem em locais fixos e com 0,8% em quedas de faixa compatível.",
+ "items": [
+  {
+   "id": "leg_ember_tongue",
+   "name": "Língua de Brasa",
+   "base_type": "sword",
+   "min_tier": 2,
+   "affixes": [
+    "sharp",
+    "flaming",
+    "vitality"
+   ],
+   "unique": "ember_wave",
+   "unique_text": "Golpes leves têm 15% de chance de lançar uma onda de fogo de 4 m (80% PF de fogo).",
+   "desc": "Forjada no coração de uma fogueira que se recusou a apagar."
+  },
+  {
+   "id": "leg_executioner_hand",
+   "name": "Mão do Carrasco",
+   "base_type": "waraxe",
+   "min_tier": 3,
+   "affixes": [
+    "sharp",
+    "bloodthirsty",
+    "leech"
+   ],
+   "unique": "finisher_heal",
+   "unique_text": "Finalizações curam 30% da vida máxima.",
+   "desc": "O carrasco da capital nunca errou um golpe. Nem quando a cabeça era a dele."
+  },
+  {
+   "id": "leg_penance_bell",
+   "name": "Sino da Penitência",
+   "base_type": "mace",
+   "min_tier": 2,
+   "affixes": [
+    "crushing",
+    "blessed",
+    "fortress"
+   ],
+   "unique": "bell_stun",
+   "unique_text": "Golpes pesados soltam um som que atordoa goblins próximos por 1 s.",
+   "desc": "Fundido com o bronze do sino menor de Santa Aurélia."
+  },
+  {
+   "id": "leg_gorthak_tooth",
+   "name": "Dente de Gor'Thak",
+   "base_type": "warhammer",
+   "min_tier": 4,
+   "affixes": [
+    "crushing",
+    "sharp",
+    "bull"
+   ],
+   "unique": "mini_seismic",
+   "unique_text": "Golpes pesados totalmente carregados criam um mini Golpe Sísmico de 3 m.",
+   "desc": "Arrancado da boca de um ogro ancestral. Ainda morde."
+  },
+  {
+   "id": "leg_witch_hair_string",
+   "name": "Corda de Cabelo de Bruxa",
+   "base_type": "shortbow",
+   "min_tier": 2,
+   "affixes": [
+    "venomous",
+    "bloodthirsty",
+    "precise"
+   ],
+   "unique": "full_draw_buildup",
+   "unique_text": "Flechas com tensão total aplicam +20 de todos os acúmulos de status.",
+   "desc": "A bruxa do Charco trançou o próprio cabelo. Depois, sumiu."
+  },
+  {
+   "id": "leg_final_silence",
+   "name": "Silêncio Final",
+   "base_type": "longbow",
+   "min_tier": 3,
+   "affixes": [
+    "precise",
+    "cruel",
+    "silence"
+   ],
+   "unique": "silent_headshot",
+   "unique_text": "Tiros na cabeça em inimigos não alertados não fazem barulho e não alertam ninguém.",
+   "desc": "Ninguém ouviu o último disparo. Ninguém ouve nunca."
+  },
+  {
+   "id": "leg_queen_sting",
+   "name": "Ferrão da Rainha",
+   "base_type": "dagger",
+   "min_tier": 3,
+   "affixes": [
+    "venomous",
+    "cruel",
+    "cat"
+   ],
+   "unique": "assassinate_invis",
+   "unique_text": "Assassinatos deixam o jogador invisível por 2 s.",
+   "desc": "A rainha das tecelãs perdeu o ferrão. Não perdeu a pressa."
+  },
+  {
+   "id": "leg_first_apprentice",
+   "name": "Bastão do Primeiro Aprendiz",
+   "base_type": "staff",
+   "min_tier": 2,
+   "affixes": [
+    "arcane",
+    "mind",
+    "sage"
+   ],
+   "unique": "blinding_steam",
+   "unique_text": "Bola de Fogo e Nova Glacial disparadas juntas em 1 s criam Vapor Cegante (cega por 3 s em 5 m).",
+   "desc": "O primeiro aprendiz da Torre o deixou encostado na porta. Nunca voltou para buscar."
+  },
+  {
+   "id": "leg_thousand_voices",
+   "name": "Varinha das Mil Vozes",
+   "base_type": "wand",
+   "min_tier": 3,
+   "affixes": [
+    "arcane",
+    "thundering",
+    "owl"
+   ],
+   "unique": "chain_metal",
+   "unique_text": "Corrente Relâmpago também salta para objetos metálicos do cenário, causando explosões.",
+   "desc": "Mil vozes falam dentro dela. Uma delas é a sua."
+  },
+  {
+   "id": "leg_silent_wall",
+   "name": "Muralha Silenciosa",
+   "base_type": "shield_tower",
+   "min_tier": 3,
+   "affixes": [
+    "fortress",
+    "vitality",
+    "breath"
+   ],
+   "unique": "reflect_projectiles",
+   "unique_text": "Bloquear projéteis devolve os projéteis ao atirador.",
+   "desc": "Nunca fez barulho. Nem quando os ogros bateram nela por uma noite inteira."
+  }
+ ],
+ "uniques": [
+  {
+   "id": "unique_gorthak_fury",
+   "name": "Fúria de Gor'Thak",
+   "base_type": "waraxe",
+   "tier": 5,
+   "rarity": "epic",
+   "affixes": [
+    [
+     "cruel",
+     4
+    ],
+    [
+     "bloodthirsty",
+     4
+    ],
+    [
+     "bull",
+     4
+    ]
+   ],
+   "desc": "O machado do carrasco de Grok. Ainda cheira a banquete."
+  },
+  {
+   "id": "unique_white_order_shield",
+   "name": "Escudo da Ordem Branca",
+   "base_type": "shield_medium",
+   "tier": 4,
+   "rarity": "epic",
+   "affixes": [
+    [
+     "fortress",
+     3
+    ],
+    [
+     "white_flame",
+     3
+    ],
+    [
+     "vitality",
+     3
+    ]
+   ],
+   "desc": "O escudo do capitão Varlan, antes da Mácula."
+  },
+  {
+   "id": "unique_master_pickaxe",
+   "name": "Picareta do Mestre",
+   "kind": "tool",
+   "tool": "pickaxe",
+   "gather_speed": 2.0,
+   "extra_material": 0.25,
+   "value": 800,
+   "desc": "Coleta minério 2× mais rápido e com +25% de chance de material extra."
+  }
+ ]
+}

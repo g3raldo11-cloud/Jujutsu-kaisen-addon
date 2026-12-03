@@ -1,0 +1,1110 @@
+{
+ "_doc": "Seção 12: cinto, cura, munição, bombas, ferramentas, especiais, comida, tinturas e itens de missão.",
+ "belt_slots": 4,
+ "move_mult_while_using": 0.5,
+ "items": [
+  {
+   "id": "vigil_flask",
+   "name": "Frasco Vigilante",
+   "category": "flask",
+   "value": 0,
+   "effect": {
+    "heal_pct": 0.35,
+    "over_s": 1.5
+   },
+   "use_time": 1.0,
+   "stack": 1,
+   "desc": "Recarregável em toda Lanterna. A luz dentro dele lembra a de casa.",
+   "charges": 3,
+   "max_charges": 8,
+   "potency_step": 0.05,
+   "max_upgrades": 5,
+   "unsellable": true
+  },
+  {
+   "id": "potion_health_minor",
+   "name": "Poção de Vida Menor",
+   "category": "healing",
+   "value": 30,
+   "effect": {
+    "heal": 120,
+    "over_s": 1.0
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Amarga como as notícias de Brumavale. Funciona mesmo assim."
+  },
+  {
+   "id": "potion_health",
+   "name": "Poção de Vida",
+   "category": "healing",
+   "value": 90,
+   "effect": {
+    "heal": 300,
+    "over_s": 1.0
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Vela jura que a receita é da avó dela. Ninguém conheceu a avó."
+  },
+  {
+   "id": "potion_health_major",
+   "name": "Poção de Vida Maior",
+   "category": "healing",
+   "value": 220,
+   "effect": {
+    "heal": 650,
+    "over_s": 1.0
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Vermelha como brasa. Esquenta o peito por dentro."
+  },
+  {
+   "id": "potion_mana_minor",
+   "name": "Poção de Mana Menor",
+   "category": "mana",
+   "value": 30,
+   "effect": {
+    "mana": 60
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Tem gosto de chuva e de cobre."
+  },
+  {
+   "id": "potion_mana",
+   "name": "Poção de Mana",
+   "category": "mana",
+   "value": 90,
+   "effect": {
+    "mana": 150
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Brilha um pouco no escuro. Não brilha quando ninguém olha."
+  },
+  {
+   "id": "potion_mana_major",
+   "name": "Poção de Mana Maior",
+   "category": "mana",
+   "value": 220,
+   "effect": {
+    "mana": 320
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Os magos da Torre bebiam isto como água. Veja onde foram parar."
+  },
+  {
+   "id": "tonic_breath",
+   "name": "Tônico de Fôlego",
+   "category": "tonic",
+   "value": 70,
+   "effect": {
+    "buff": "stamina_regen_pct",
+    "value": 0.3,
+    "duration": 60
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Faz o coração bater como o de um cavalo assustado.",
+   "group": "tonic"
+  },
+  {
+   "id": "tonic_iron",
+   "name": "Tônico de Ferro",
+   "category": "tonic",
+   "value": 110,
+   "effect": {
+    "buff": "defense_pct",
+    "value": 0.15,
+    "duration": 90
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Deixa a pele dura e os dentes rangendo.",
+   "group": "tonic"
+  },
+  {
+   "id": "tonic_fury",
+   "name": "Tônico de Fúria",
+   "category": "tonic",
+   "value": 140,
+   "effect": {
+    "buff": "phys_dmg_pct",
+    "value": 0.15,
+    "duration": 60
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Bram bebe um destes antes de cobrar dívidas.",
+   "group": "tonic"
+  },
+  {
+   "id": "elixir_mind",
+   "name": "Elixir da Mente",
+   "category": "elixir",
+   "value": 140,
+   "effect": {
+    "buff": "magic_dmg_pct",
+    "value": 0.15,
+    "duration": 60
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Clareia os pensamentos. Alguns deles você preferia não ter.",
+   "group": "elixir"
+  },
+  {
+   "id": "elixir_cat_eye",
+   "name": "Elixir do Olho de Gato",
+   "category": "elixir",
+   "value": 80,
+   "effect": {
+    "buff": "night_vision",
+    "value": 1,
+    "duration": 120
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "O mundo fica azul e claro, como num sonho frio.",
+   "group": "elixir"
+  },
+  {
+   "id": "antidote",
+   "name": "Antídoto",
+   "category": "cure",
+   "value": 40,
+   "effect": {
+    "cure": "poison",
+    "immune": "poison",
+    "immune_s": 30
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Cheira a lodo e funciona por causa disso."
+  },
+  {
+   "id": "bandage",
+   "name": "Bandagem",
+   "category": "cure",
+   "value": 25,
+   "effect": {
+    "cure": "bleed",
+    "heal": 50,
+    "over_s": 5
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Trapo limpo. O mais raro tesouro de Valdrak."
+  },
+  {
+   "id": "ember_ointment",
+   "name": "Unguento de Brasa",
+   "category": "cure",
+   "value": 60,
+   "effect": {
+    "immune": "freeze",
+    "immune_s": 60
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Arde na pele. O frio desiste."
+  },
+  {
+   "id": "salt_oil",
+   "name": "Óleo de Sal",
+   "category": "cure",
+   "value": 60,
+   "effect": {
+    "immune": "burn",
+    "immune_s": 60
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Os ferreiros passam nas mãos antes de mexer na forja."
+  },
+  {
+   "id": "holy_water",
+   "name": "Água Benta",
+   "category": "purify",
+   "value": 150,
+   "effect": {
+    "macula": -50
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Abençoada pelo Irmão Osvin. Ele diz que funciona. A Mácula concorda."
+  },
+  {
+   "id": "white_incense",
+   "name": "Incenso Branco",
+   "category": "purify",
+   "value": 120,
+   "effect": {
+    "macula": -25,
+    "macula_immune_s": 30
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "A fumaça branca afasta os sussurros por um tempo."
+  },
+  {
+   "id": "arrow_common",
+   "name": "Flecha Comum",
+   "category": "ammo",
+   "value": 1,
+   "effect": {
+    "ammo": "arrow",
+    "damage_type": "pierce"
+   },
+   "use_time": 1.0,
+   "stack": 60,
+   "desc": "Pena, madeira e ferro. E pressa.",
+   "recover": 0.6
+  },
+  {
+   "id": "arrow_barbed",
+   "name": "Flecha Farpada",
+   "category": "ammo",
+   "value": 4,
+   "effect": {
+    "ammo": "arrow",
+    "damage_type": "pierce",
+    "bleed": 25
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Entra fácil. Sai rasgando.",
+   "recover": 0.6
+  },
+  {
+   "id": "arrow_fire",
+   "name": "Flecha de Fogo",
+   "category": "ammo",
+   "value": 8,
+   "effect": {
+    "ammo": "arrow",
+    "damage_type": "fire",
+    "burn": 30,
+    "ignite": true
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Ponta embebida em óleo e enxofre."
+  },
+  {
+   "id": "arrow_poison",
+   "name": "Flecha de Veneno",
+   "category": "ammo",
+   "value": 8,
+   "effect": {
+    "ammo": "arrow",
+    "damage_type": "pierce",
+    "poison": 35
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Mergulhada em glândula de sanguessuga."
+  },
+  {
+   "id": "arrow_ice",
+   "name": "Flecha de Gelo",
+   "category": "ammo",
+   "value": 10,
+   "effect": {
+    "ammo": "arrow",
+    "damage_type": "ice",
+    "freeze": 30
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Fria demais para segurar sem luvas."
+  },
+  {
+   "id": "arrow_explosive",
+   "name": "Flecha Explosiva",
+   "category": "ammo",
+   "value": 18,
+   "effect": {
+    "ammo": "arrow",
+    "damage_type": "fire",
+    "explode_radius": 2.5,
+    "explode_pct": 120,
+    "noise": 20
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Faz barulho suficiente para acordar os mortos. Literalmente."
+  },
+  {
+   "id": "arrow_silver",
+   "name": "Flecha de Prata",
+   "category": "ammo",
+   "value": 15,
+   "effect": {
+    "ammo": "arrow",
+    "damage_type": "light",
+    "undead_bonus": 0.5
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Prata benta das Ruínas. Os mortos detestam."
+  },
+  {
+   "id": "arrow_stun",
+   "name": "Flecha Atordoante",
+   "category": "ammo",
+   "value": 6,
+   "effect": {
+    "ammo": "arrow",
+    "damage_type": "impact",
+    "dmg_mult": 0.4,
+    "posture": 40,
+    "interrupt": true
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Ponta rombuda. Feita para derrubar, não para matar."
+  },
+  {
+   "id": "bolt_common",
+   "name": "Virote Comum",
+   "category": "ammo",
+   "value": 2,
+   "effect": {
+    "ammo": "bolt",
+    "damage_type": "pierce"
+   },
+   "use_time": 1.0,
+   "stack": 40,
+   "desc": "Curto, grosso e honesto.",
+   "recover": 0.5
+  },
+  {
+   "id": "bolt_heavy",
+   "name": "Virote Pesado",
+   "category": "ammo",
+   "value": 8,
+   "effect": {
+    "ammo": "bolt",
+    "damage_type": "pierce",
+    "dmg_mult": 1.3,
+    "pierce": 2
+   },
+   "use_time": 1.0,
+   "stack": 40,
+   "desc": "Atravessa um goblin e acerta o de trás."
+  },
+  {
+   "id": "bomb_fire",
+   "name": "Bomba de Fogo",
+   "category": "bomb",
+   "value": 45,
+   "effect": {
+    "radius": 3,
+    "damage": 80,
+    "damage_type": "fire",
+    "burn": 40
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Um pote de barro, óleo e má intenção."
+  },
+  {
+   "id": "bomb_smoke",
+   "name": "Bomba de Fumaça",
+   "category": "bomb",
+   "value": 35,
+   "effect": {
+    "radius": 5,
+    "smoke_s": 8
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Para quando a melhor luta é a que não acontece."
+  },
+  {
+   "id": "bomb_shrapnel",
+   "name": "Bomba de Estilhaços",
+   "category": "bomb",
+   "value": 55,
+   "effect": {
+    "radius": 3,
+    "damage": 100,
+    "damage_type": "slash",
+    "bleed": 40
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Pregos, vidro e pólvora. Os goblins ensinaram."
+  },
+  {
+   "id": "bomb_ice",
+   "name": "Bomba de Gelo",
+   "category": "bomb",
+   "value": 60,
+   "effect": {
+    "radius": 3,
+    "damage": 20,
+    "damage_type": "ice",
+    "freeze": 70
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Estala ao quebrar, como um lago no inverno."
+  },
+  {
+   "id": "oil_flask",
+   "name": "Frasco de Óleo",
+   "category": "bomb",
+   "value": 20,
+   "effect": {
+    "radius": 3,
+    "oil_pool_s": 8
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Uma poça e uma faísca. É tudo que você precisa."
+  },
+  {
+   "id": "lure_bell",
+   "name": "Sino de Isca",
+   "category": "tool",
+   "value": 25,
+   "effect": {
+    "lure_s": 10,
+    "radius": 25
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Um sininho que os inimigos não resistem a investigar."
+  },
+  {
+   "id": "torch",
+   "name": "Tocha",
+   "category": "tool",
+   "value": 10,
+   "effect": {
+    "light_m": 8,
+    "burn_s": 300
+   },
+   "use_time": 1.0,
+   "stack": 10,
+   "desc": "Fogo é a única coisa honesta que restou.",
+   "equip_offhand": true
+  },
+  {
+   "id": "repair_kit",
+   "name": "Kit de Reparo",
+   "category": "tool",
+   "value": 80,
+   "effect": {
+    "repair": 30
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Rebites, couro e cola de osso."
+  },
+  {
+   "id": "fletcher_kit",
+   "name": "Kit de Flecheiro",
+   "category": "tool",
+   "value": 60,
+   "effect": {
+    "station": "fletcher_kit"
+   },
+   "use_time": 1.0,
+   "stack": 1,
+   "desc": "Permite criar flechas em qualquer Lanterna.",
+   "permanent": true
+  },
+  {
+   "id": "pickaxe",
+   "name": "Picareta",
+   "category": "tool",
+   "value": 120,
+   "effect": {
+    "mining": true
+   },
+   "use_time": 1.0,
+   "stack": 1,
+   "desc": "Cava minério sem estragar sua arma.",
+   "permanent": true
+  },
+  {
+   "id": "lockpick",
+   "name": "Gazua",
+   "category": "tool",
+   "value": 15,
+   "effect": {
+    "lockpick": true
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Fina como uma promessa. Quebra como uma."
+  },
+  {
+   "id": "whetstone",
+   "name": "Pedra de Afiar",
+   "category": "oil",
+   "value": 30,
+   "effect": {
+    "buff": "phys_dmg_pct",
+    "value": 0.1,
+    "duration": 120
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "O som da pedra na lâmina acalma os nervos.",
+   "group": "weapon_oil"
+  },
+  {
+   "id": "oil_flaming",
+   "name": "Óleo Flamejante",
+   "category": "oil",
+   "value": 70,
+   "effect": {
+    "weapon_add": "add_fire",
+    "value": 15,
+    "duration": 120
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "A lâmina pega fogo e não queima a mão. Quase nunca.",
+   "group": "weapon_oil"
+  },
+  {
+   "id": "oil_freezing",
+   "name": "Óleo Gélido",
+   "category": "oil",
+   "value": 70,
+   "effect": {
+    "weapon_add": "add_ice",
+    "value": 15,
+    "duration": 120
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Gela o fio até ele chiar no ar.",
+   "group": "weapon_oil"
+  },
+  {
+   "id": "oil_holy",
+   "name": "Óleo Sagrado",
+   "category": "oil",
+   "value": 90,
+   "effect": {
+    "weapon_add": "add_light",
+    "value": 15,
+    "duration": 120
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Bento três vezes. Os mortos sentem o cheiro.",
+   "group": "weapon_oil"
+  },
+  {
+   "id": "oil_venom",
+   "name": "Óleo Venenoso",
+   "category": "oil",
+   "value": 70,
+   "effect": {
+    "weapon_add": "poison_buildup",
+    "value": 20,
+    "duration": 120
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Não lamba a lâmina.",
+   "group": "weapon_oil"
+  },
+  {
+   "id": "throwing_knife",
+   "name": "Faca de Arremesso",
+   "category": "ammo",
+   "value": 6,
+   "effect": {
+    "ammo": "knife",
+    "damage_type": "pierce"
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Equilibrada para voar. Desequilibrada para quem recebe.",
+   "recover": 0.5
+  },
+  {
+   "id": "hard_bread",
+   "name": "Pão Duro",
+   "category": "food",
+   "value": 5,
+   "effect": {
+    "heal": 40,
+    "over_s": 10
+   },
+   "use_time": 0.6,
+   "stack": 20,
+   "desc": "Dá para quebrar um dente. Ou uma janela."
+  },
+  {
+   "id": "withered_apple",
+   "name": "Maçã Murcha",
+   "category": "food",
+   "value": 3,
+   "effect": {
+    "heal": 25,
+    "stamina": 10
+   },
+   "use_time": 0.6,
+   "stack": 20,
+   "desc": "Ainda doce no meio, como as lembranças."
+  },
+  {
+   "id": "jerky",
+   "name": "Carne Seca",
+   "category": "food",
+   "value": 12,
+   "effect": {
+    "heal": 80,
+    "over_s": 15
+   },
+   "use_time": 0.6,
+   "stack": 20,
+   "desc": "Não pergunte de que bicho."
+  },
+  {
+   "id": "goat_cheese",
+   "name": "Queijo de Cabra",
+   "category": "food",
+   "value": 15,
+   "effect": {
+    "heal": 60,
+    "buff": "stamina_regen_pct",
+    "value": 0.05,
+    "duration": 60
+   },
+   "use_time": 0.6,
+   "stack": 20,
+   "desc": "As cabras de Brumavale são as últimas otimistas do reino."
+  },
+  {
+   "id": "rat_stew",
+   "name": "Ensopado de Rato",
+   "category": "food",
+   "value": 18,
+   "effect": {
+    "heal": 120,
+    "over_s": 20
+   },
+   "use_time": 0.6,
+   "stack": 20,
+   "desc": "Quente. Isso é o que importa."
+  },
+  {
+   "id": "wolf_stew",
+   "name": "Ensopado de Lobo",
+   "category": "food",
+   "value": 45,
+   "effect": {
+    "heal": 200,
+    "over_s": 20,
+    "buff": "str_pct",
+    "value": 0.05,
+    "duration": 120
+   },
+   "use_time": 0.6,
+   "stack": 20,
+   "desc": "Receita do Bram. Ele diz que o lobo merecia."
+  },
+  {
+   "id": "mushroom_pie",
+   "name": "Torta de Cogumelos",
+   "category": "food",
+   "value": 40,
+   "effect": {
+    "heal": 150,
+    "mana": 50,
+    "over_s": 20
+   },
+   "use_time": 0.6,
+   "stack": 20,
+   "desc": "Cogumelo-Pálido não faz mal. Na maioria das vezes."
+  },
+  {
+   "id": "dark_mead",
+   "name": "Hidromel Escuro",
+   "category": "food",
+   "value": 35,
+   "effect": {
+    "buff": "dmg_pct",
+    "value": 0.1,
+    "buff2": "defense_pct",
+    "value2": -0.1,
+    "duration": 120
+   },
+   "use_time": 0.6,
+   "stack": 20,
+   "desc": "Coragem engarrafada. Juízo vendido à parte."
+  },
+  {
+   "id": "abbey_wine",
+   "name": "Vinho da Abadia",
+   "category": "food",
+   "value": 60,
+   "effect": {
+    "heal": 100,
+    "macula": -10
+   },
+   "use_time": 0.6,
+   "stack": 20,
+   "desc": "Os monges guardavam o melhor para o fim do mundo."
+  },
+  {
+   "id": "ogre_feast",
+   "name": "Banquete de Ogro",
+   "category": "food",
+   "value": 300,
+   "effect": {
+    "heal_pct": 1.0,
+    "over_s": 30
+   },
+   "use_time": 0.6,
+   "stack": 20,
+   "desc": "Só um estômago muito especial aguenta isto.",
+   "requires_artifact": "art_grok_stomach"
+  },
+  {
+   "id": "tear_of_oblivion",
+   "name": "Lágrima do Esquecimento",
+   "category": "special",
+   "value": 2500,
+   "effect": {
+    "respec": true
+   },
+   "use_time": 1.0,
+   "stack": 5,
+   "desc": "Uma gota que faz esquecer o que você aprendeu. O corpo lembra de outro jeito."
+  },
+  {
+   "id": "tome_of_knowledge",
+   "name": "Tomo de Conhecimento",
+   "category": "special",
+   "value": 0,
+   "effect": {
+    "skill_point": 1
+   },
+   "use_time": 1.0,
+   "stack": 5,
+   "desc": "Escrito por quem sobreviveu tempo suficiente para aprender.",
+   "unsellable": true
+  },
+  {
+   "id": "lantern_shard",
+   "name": "Lasca de Lanterna",
+   "category": "special",
+   "value": 0,
+   "effect": {
+    "flask_charge": 1
+   },
+   "use_time": 1.0,
+   "stack": 10,
+   "desc": "Um caco de vidro sagrado que ainda guarda luz.",
+   "unsellable": true
+  },
+  {
+   "id": "sacred_ashes",
+   "name": "Cinzas Sagradas",
+   "category": "special",
+   "value": 0,
+   "effect": {
+    "flask_potency": 0.05
+   },
+   "use_time": 1.0,
+   "stack": 10,
+   "desc": "As cinzas das primeiras lanternas.",
+   "unsellable": true
+  },
+  {
+   "id": "protection_oil",
+   "name": "Óleo de Proteção",
+   "category": "special",
+   "value": 400,
+   "effect": {
+    "protect_upgrade": true
+   },
+   "use_time": 1.0,
+   "stack": 20,
+   "desc": "Impede a perda de nível numa falha de melhoria."
+  },
+  {
+   "id": "brumavale_master_key",
+   "name": "Chave Mestra de Brumavale",
+   "category": "special",
+   "value": 0,
+   "effect": {
+    "key": "brumavale"
+   },
+   "use_time": 1.0,
+   "stack": 1,
+   "desc": "Abre as portas trancadas do vilarejo.",
+   "unsellable": true
+  },
+  {
+   "id": "dye_01",
+   "name": "Tintura: Carvão",
+   "category": "dye",
+   "value": 100,
+   "effect": {
+    "dye": "#2B2A2E"
+   },
+   "use_time": 1.0,
+   "stack": 1,
+   "desc": "Uma vez aprendida, a cor é sua para sempre.",
+   "color": "#2B2A2E"
+  },
+  {
+   "id": "dye_02",
+   "name": "Tintura: Cinza-Névoa",
+   "category": "dye",
+   "value": 100,
+   "effect": {
+    "dye": "#7B7A82"
+   },
+   "use_time": 1.0,
+   "stack": 1,
+   "desc": "Uma vez aprendida, a cor é sua para sempre.",
+   "color": "#7B7A82"
+  },
+  {
+   "id": "dye_03",
+   "name": "Tintura: Musgo",
+   "category": "dye",
+   "value": 100,
+   "effect": {
+    "dye": "#3E4A36"
+   },
+   "use_time": 1.0,
+   "stack": 1,
+   "desc": "Uma vez aprendida, a cor é sua para sempre.",
+   "color": "#3E4A36"
+  },
+  {
+   "id": "dye_04",
+   "name": "Tintura: Lama",
+   "category": "dye",
+   "value": 100,
+   "effect": {
+    "dye": "#4B3A2C"
+   },
+   "use_time": 1.0,
+   "stack": 1,
+   "desc": "Uma vez aprendida, a cor é sua para sempre.",
+   "color": "#4B3A2C"
+  },
+  {
+   "id": "dye_05",
+   "name": "Tintura: Sangue",
+   "category": "dye",
+   "value": 100,
+   "effect": {
+    "dye": "#8E1B1B"
+   },
+   "use_time": 1.0,
+   "stack": 1,
+   "desc": "Uma vez aprendida, a cor é sua para sempre.",
+   "color": "#8E1B1B"
+  },
+  {
+   "id": "dye_06",
+   "name": "Tintura: Vinho",
+   "category": "dye",
+   "value": 100,
+   "effect": {
+    "dye": "#5A1F2E"
+   },
+   "use_time": 1.0,
+   "stack": 1,
+   "desc": "Uma vez aprendida, a cor é sua para sempre.",
+   "color": "#5A1F2E"
+  },
+  {
+   "id": "dye_07",
+   "name": "Tintura: Ferrugem",
+   "category": "dye",
+   "value": 100,
+   "effect": {
+    "dye": "#8A4A2A"
+   },
+   "use_time": 1.0,
+   "stack": 1,
+   "desc": "Uma vez aprendida, a cor é sua para sempre.",
+   "color": "#8A4A2A"
+  },
+  {
+   "id": "dye_08",
+   "name": "Tintura: Mostarda Escura",
+   "category": "dye",
+   "value": 100,
+   "effect": {
+    "dye": "#8A7A2A"
+   },
+   "use_time": 1.0,
+   "stack": 1,
+   "desc": "Uma vez aprendida, a cor é sua para sempre.",
+   "color": "#8A7A2A"
+  },
+  {
+   "id": "dye_09",
+   "name": "Tintura: Azul-Noite",
+   "category": "dye",
+   "value": 100,
+   "effect": {
+    "dye": "#1E2433"
+   },
+   "use_time": 1.0,
+   "stack": 1,
+   "desc": "Uma vez aprendida, a cor é sua para sempre.",
+   "color": "#1E2433"
+  },
+  {
+   "id": "dye_10",
+   "name": "Tintura: Azul-Espectral",
+   "category": "dye",
+   "value": 100,
+   "effect": {
+    "dye": "#6FA8C9"
+   },
+   "use_time": 1.0,
+   "stack": 1,
+   "desc": "Uma vez aprendida, a cor é sua para sempre.",
+   "color": "#6FA8C9"
+  },
+  {
+   "id": "dye_11",
+   "name": "Tintura: Roxo-Mácula",
+   "category": "dye",
+   "value": 100,
+   "effect": {
+    "dye": "#3A1F4A"
+   },
+   "use_time": 1.0,
+   "stack": 1,
+   "desc": "Uma vez aprendida, a cor é sua para sempre.",
+   "color": "#3A1F4A"
+  },
+  {
+   "id": "dye_12",
+   "name": "Tintura: Osso",
+   "category": "dye",
+   "value": 100,
+   "effect": {
+    "dye": "#DCD0B8"
+   },
+   "use_time": 1.0,
+   "stack": 1,
+   "desc": "Uma vez aprendida, a cor é sua para sempre.",
+   "color": "#DCD0B8"
+  }
+ ],
+ "quest_items": [
+  {
+   "id": "qi_captain_letter",
+   "name": "Carta Manchada da Capitã",
+   "desc": "Inicia a missão principal do Ato I. A tinta escorreu com a chuva, mas a assinatura de Maren está firme."
+  },
+  {
+   "id": "qi_woodcutter_medallion",
+   "name": "Medalhão do Lenhador",
+   "desc": "Um medalhão de latão com o retrato de uma criança."
+  },
+  {
+   "id": "qi_sealed_chamber_key",
+   "name": "Chave da Câmara Selada",
+   "desc": "Abre a Câmara Selada das Minas. Fria ao toque, como se nunca tivesse visto o sol."
+  },
+  {
+   "id": "qi_rag_doll",
+   "name": "Boneco de Pano",
+   "desc": "Um boneco de pano com um botão no lugar de um olho."
+  },
+  {
+   "id": "qi_soldier_letter",
+   "name": "Carta de Soldado",
+   "desc": "Cartas que nunca chegaram em casa."
+  },
+  {
+   "id": "qi_goblin_ear",
+   "name": "Orelha de Goblin (prova)",
+   "desc": "Prova de caça para o Quadro de Recompensas."
+  },
+  {
+   "id": "qi_ruby_vial",
+   "name": "Frasco de Rubi",
+   "desc": "Um ingrediente raro que Vela procura."
+  },
+  {
+   "id": "qi_holy_relic",
+   "name": "Relíquia da Chama",
+   "desc": "Um relicário de prata com uma brasa apagada."
+  },
+  {
+   "id": "qi_crank",
+   "name": "Manivela do Elevador",
+   "desc": "Uma manivela de ferro pesada, para o Elevador Principal das Minas."
+  },
+  {
+   "id": "qi_lantern_oil",
+   "name": "Óleo de Lanterna Sagrada",
+   "desc": "Óleo para reacender a Última Vigília."
+  },
+  {
+   "id": "qi_aldren_page_1",
+   "name": "Página do Diário de Aldren IV (1 de 6)",
+   "desc": "Uma página do diário do rei. Coletável do final verdadeiro.",
+   "note": "note_aldren_1"
+  },
+  {
+   "id": "qi_aldren_page_2",
+   "name": "Página do Diário de Aldren IV (2 de 6)",
+   "desc": "Uma página do diário do rei. Coletável do final verdadeiro.",
+   "note": "note_aldren_2"
+  },
+  {
+   "id": "qi_aldren_page_3",
+   "name": "Página do Diário de Aldren IV (3 de 6)",
+   "desc": "Uma página do diário do rei. Coletável do final verdadeiro.",
+   "note": "note_aldren_3"
+  },
+  {
+   "id": "qi_aldren_page_4",
+   "name": "Página do Diário de Aldren IV (4 de 6)",
+   "desc": "Uma página do diário do rei. Coletável do final verdadeiro.",
+   "note": "note_aldren_4"
+  },
+  {
+   "id": "qi_aldren_page_5",
+   "name": "Página do Diário de Aldren IV (5 de 6)",
+   "desc": "Uma página do diário do rei. Coletável do final verdadeiro.",
+   "note": "note_aldren_5"
+  },
+  {
+   "id": "qi_aldren_page_6",
+   "name": "Página do Diário de Aldren IV (6 de 6)",
+   "desc": "Uma página do diário do rei. Coletável do final verdadeiro.",
+   "note": "note_aldren_6"
+  },
+  {
+   "id": "qi_alchemist_page",
+   "name": "Página do Alquimista",
+   "desc": "Uma receita rabiscada com pressa.",
+   "stack": 5
+  },
+  {
+   "id": "qi_varlan_sword",
+   "name": "Espada de Varlan",
+   "desc": "A espada longa do capitão Varlan, ainda com o brasão da Ordem Branca.",
+   "stack": 1
+  }
+ ]
+}

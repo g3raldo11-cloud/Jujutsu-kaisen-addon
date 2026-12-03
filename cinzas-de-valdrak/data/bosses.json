@@ -1,0 +1,1125 @@
+{
+ "_doc": "Secao 14.6. Regras: arena fechada pela nevoa, barra no topo, 3 fases com transicao invulneravel, Lanterna a 30 s.",
+ "rules": {
+  "transition_s": [
+   1.5,
+   3.0
+  ],
+  "guaranteed": [
+   "boss_essence",
+   "lantern_shard"
+  ],
+  "epic_item": true,
+  "gold_per_level": 40
+ },
+ "bosses": [
+  {
+   "id": "grizzik",
+   "name": "Grizzik",
+   "title": "o Rei dos Trapos",
+   "family": "goblin",
+   "level": 10,
+   "region": "hanged_woods",
+   "arena": "rag_camp",
+   "hp": 2400,
+   "posture": 200,
+   "defense": 40,
+   "resist": {
+    "fire": -0.25
+   },
+   "xp": 2500,
+   "weakpoints": {
+    "head": 1.5,
+    "crown": {
+     "stun": 2.0,
+     "once_per_phase": true,
+     "phases": [
+      2
+     ]
+    }
+   },
+   "intro": "Grande e alto Grizzik! Rei de tudo! Você pisou no MEU lixo!",
+   "phases": [
+    {
+     "n": 1,
+     "name": "O Trono Ambulante",
+     "until_hp": 1.0,
+     "mount": {
+      "id": "bolota",
+      "name": "Bolota",
+      "hp": 1200,
+      "chains": 3,
+      "chain_hp": 150,
+      "betray_s": 10
+     },
+     "attacks": [
+      {
+       "id": "bolota_club",
+       "name": "Porretada",
+       "damage": 70,
+       "type": "impact",
+       "warning": 0.9,
+       "range": 3.5,
+       "kind": "melee",
+       "user": "mount"
+      },
+      {
+       "id": "bolota_stomp",
+       "name": "Pisão",
+       "damage": 50,
+       "type": "impact",
+       "warning": 0.7,
+       "range": 4.0,
+       "kind": "aoe",
+       "user": "mount"
+      },
+      {
+       "id": "throne_bomb",
+       "name": "Bomba do Trono",
+       "damage": 35,
+       "type": "fire",
+       "warning": 1.0,
+       "range": 18.0,
+       "kind": "lob",
+       "radius": 3.0
+      }
+     ],
+     "waves": {
+      "enemy": "goblin_raider",
+      "count": 3,
+      "every": 25
+     }
+    },
+    {
+     "n": 2,
+     "name": "O Rei Desce",
+     "until_hp": 0.3,
+     "attacks": [
+      {
+       "id": "poison_knives",
+       "name": "Facas Envenenadas",
+       "damage": 25,
+       "type": "slash",
+       "warning": 0.4,
+       "range": 2.0,
+       "kind": "combo",
+       "hits": 4,
+       "interval": 0.25,
+       "buildup": {
+        "poison": 15
+       }
+      },
+      {
+       "id": "smoke_bomb",
+       "name": "Bomba de Fumaça",
+       "damage": 0,
+       "type": "none",
+       "warning": 0.5,
+       "range": 0.0,
+       "kind": "smoke_teleport",
+       "cooldown": 10
+      },
+      {
+       "id": "coward_roll",
+       "name": "Rolamento Covarde",
+       "damage": 30,
+       "type": "slash",
+       "warning": 0.2,
+       "range": 3.0,
+       "kind": "dodge_counter",
+       "cooldown": 6
+      }
+     ],
+     "waves": {
+      "enemy": "goblin_archer",
+      "count": 2,
+      "every": 30
+     }
+    },
+    {
+     "n": 3,
+     "name": "Queimem Tudo!",
+     "until_hp": 0.0,
+     "speed_mult": 1.25,
+     "arena_fire": {
+      "shrink_per_s": 0.08,
+      "min_radius": 8,
+      "dps": 30
+     },
+     "attacks": [
+      {
+       "id": "poison_knives",
+       "name": "Facas Envenenadas",
+       "damage": 25,
+       "type": "slash",
+       "warning": 0.3,
+       "range": 2.0,
+       "kind": "combo",
+       "hits": 4,
+       "interval": 0.2,
+       "buildup": {
+        "poison": 15
+       }
+      },
+      {
+       "id": "barrel",
+       "name": "Barril Explosivo",
+       "damage": 60,
+       "type": "fire",
+       "warning": 1.0,
+       "range": 16.0,
+       "kind": "lob",
+       "radius": 4.0
+      }
+     ],
+     "flee_below": 0.1
+    }
+   ],
+   "loot": {
+    "artifact": "art_grizzik_tooth",
+    "items": [
+     [
+      "scroll_r_leg_ember_tongue",
+      1
+     ],
+     [
+      "tome_of_knowledge",
+      1
+     ]
+    ]
+   },
+   "model": {
+    "body": "goblin",
+    "height": 1.25,
+    "skin": "#6E8A40",
+    "cloth": "#7A3A2A",
+    "metal": "#B8A050",
+    "eyes": "#F2B544",
+    "helmet": "tin_crown",
+    "weapon": "knife"
+   }
+  },
+  {
+   "id": "drowned_mother",
+   "name": "A Afogada-Mãe",
+   "title": "Senhora da Lagoa Negra",
+   "family": "corrupted",
+   "level": 18,
+   "region": "greenmire_marsh",
+   "arena": "black_lagoon",
+   "hp": 5200,
+   "posture": 300,
+   "defense": 60,
+   "resist": {
+    "lightning": -0.4,
+    "light": -0.5,
+    "fire": 0.6
+   },
+   "xp": 6000,
+   "weakpoints": {
+    "heart": {
+     "mult": 1.5,
+     "phases": [
+      3
+     ],
+     "after_combo": true
+    }
+   },
+   "intro": "Meus filhos... o rio levou meus filhos...",
+   "weather": "rain",
+   "phases": [
+    {
+     "n": 1,
+     "name": "O Lamento",
+     "until_hp": 0.7,
+     "attacks": [
+      {
+       "id": "tide_slap",
+       "name": "Tapa da Maré",
+       "damage": 90,
+       "type": "impact",
+       "warning": 1.0,
+       "range": 8.0,
+       "kind": "wave",
+       "width": 4,
+       "applies": "wet"
+      },
+      {
+       "id": "deep_hands",
+       "name": "Mãos do Fundo",
+       "damage": 80,
+       "type": "impact",
+       "warning": 1.2,
+       "range": 20.0,
+       "kind": "ground_grab",
+       "points": 3,
+       "unblockable": true
+      },
+      {
+       "id": "lament",
+       "name": "Lamento",
+       "damage": 0,
+       "type": "none",
+       "warning": 1.0,
+       "range": 14.0,
+       "kind": "cone",
+       "angle": 60,
+       "slow": 0.4,
+       "duration": 3
+      }
+     ],
+     "waves": {
+      "enemy": "drowned",
+      "count": 2,
+      "every": 25
+     }
+    },
+    {
+     "n": 2,
+     "name": "A Cheia",
+     "until_hp": 0.35,
+     "flood": true,
+     "attacks": [
+      {
+       "id": "tide_slap",
+       "name": "Tapa da Maré",
+       "damage": 90,
+       "type": "impact",
+       "warning": 0.9,
+       "range": 8.0,
+       "kind": "wave",
+       "width": 4,
+       "applies": "wet"
+      },
+      {
+       "id": "mud_rain",
+       "name": "Chuva de Lodo",
+       "damage": 60,
+       "type": "poison",
+       "warning": 1.2,
+       "range": 25.0,
+       "kind": "ground_aoe",
+       "count": 5,
+       "radius": 2.5,
+       "buildup": {
+        "poison": 30
+       }
+      },
+      {
+       "id": "dive",
+       "name": "Mergulho",
+       "damage": 70,
+       "type": "impact",
+       "warning": 1.5,
+       "range": 30.0,
+       "kind": "dive_emerge"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "name": "O Redemoinho",
+     "until_hp": 0.0,
+     "vortex": {
+      "pull": 1.6
+     },
+     "attacks": [
+      {
+       "id": "arm_combo",
+       "name": "Braços da Cheia",
+       "damage": 100,
+       "type": "impact",
+       "warning": 0.8,
+       "range": 6.0,
+       "kind": "combo",
+       "hits": 3,
+       "interval": 0.7,
+       "exposes_heart": 4.0
+      },
+      {
+       "id": "mud_rain",
+       "name": "Chuva de Lodo",
+       "damage": 60,
+       "type": "poison",
+       "warning": 1.0,
+       "range": 25.0,
+       "kind": "ground_aoe",
+       "count": 6,
+       "radius": 2.5,
+       "buildup": {
+        "poison": 30
+       }
+      }
+     ]
+    }
+   ],
+   "loot": {
+    "artifact": null,
+    "items": [
+     [
+      "scroll_r_potion_health_major",
+      1
+     ],
+     [
+      "dye_04",
+      1
+     ],
+     [
+      "scroll_r_leg_witch_hair_string",
+      1
+     ]
+    ]
+   },
+   "model": {
+    "body": "giantess",
+    "height": 6.0,
+    "skin": "#4F6A4E",
+    "cloth": "#2E3A2C",
+    "eyes": "#DCEBF2",
+    "seaweed": true
+   }
+  },
+  {
+   "id": "weaver_mother",
+   "name": "Mãe-Tecelã",
+   "title": "Rainha do Fosso",
+   "family": "beast",
+   "level": 25,
+   "region": "black_iron_mines",
+   "arena": "weaver_pit",
+   "hp": 8000,
+   "posture": 350,
+   "defense": 80,
+   "resist": {
+    "fire": -0.5,
+    "poison": 1.0
+   },
+   "immune": [
+    "poison"
+   ],
+   "xp": 9500,
+   "weakpoints": {
+    "eyes": 1.5,
+    "abdomen": 1.3
+   },
+   "intro": "",
+   "braziers": 4,
+   "brazier_ground_s": 15,
+   "phases": [
+    {
+     "n": 1,
+     "name": "A Teia",
+     "until_hp": 0.65,
+     "attacks": [
+      {
+       "id": "piercing_legs",
+       "name": "Patas Perfurantes",
+       "damage": 90,
+       "type": "pierce",
+       "warning": 0.7,
+       "range": 3.5,
+       "kind": "combo",
+       "hits": 2,
+       "interval": 0.4
+      },
+      {
+       "id": "web_jet",
+       "name": "Jato de Teia",
+       "damage": 0,
+       "type": "none",
+       "warning": 0.8,
+       "range": 18.0,
+       "kind": "projectile",
+       "proj_speed": 20,
+       "applies": "rooted",
+       "duration": 2.5
+      },
+      {
+       "id": "venom_sting",
+       "name": "Picada Venenosa",
+       "damage": 140,
+       "type": "pierce",
+       "warning": 0.9,
+       "range": 3.0,
+       "kind": "melee",
+       "buildup": {
+        "poison": 60
+       }
+      },
+      {
+       "id": "drop",
+       "name": "Queda",
+       "damage": 150,
+       "type": "impact",
+       "warning": 1.2,
+       "range": 20.0,
+       "kind": "drop",
+       "radius": 4.0
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "name": "As Crias",
+     "until_hp": 0.3,
+     "spawn": {
+      "enemy": "spiderling",
+      "count": 6,
+      "every": 20,
+      "hp": 40,
+      "damage": 20
+     },
+     "web_platforms": true,
+     "attacks": [
+      {
+       "id": "piercing_legs",
+       "name": "Patas Perfurantes",
+       "damage": 90,
+       "type": "pierce",
+       "warning": 0.6,
+       "range": 3.5,
+       "kind": "combo",
+       "hits": 2,
+       "interval": 0.4
+      },
+      {
+       "id": "web_jet",
+       "name": "Jato de Teia",
+       "damage": 0,
+       "type": "none",
+       "warning": 0.7,
+       "range": 18.0,
+       "kind": "projectile",
+       "proj_speed": 22,
+       "applies": "rooted",
+       "duration": 2.5
+      },
+      {
+       "id": "drop",
+       "name": "Queda",
+       "damage": 150,
+       "type": "impact",
+       "warning": 1.1,
+       "range": 20.0,
+       "kind": "drop",
+       "radius": 4.0
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "name": "Escuridão",
+     "until_hp": 0.0,
+     "darkness": true,
+     "speed_mult": 1.2,
+     "attacks": [
+      {
+       "id": "piercing_legs",
+       "name": "Patas Perfurantes",
+       "damage": 90,
+       "type": "pierce",
+       "warning": 0.5,
+       "range": 3.5,
+       "kind": "combo",
+       "hits": 2,
+       "interval": 0.35
+      },
+      {
+       "id": "venom_sting",
+       "name": "Picada Venenosa",
+       "damage": 140,
+       "type": "pierce",
+       "warning": 0.8,
+       "range": 3.0,
+       "kind": "melee",
+       "buildup": {
+        "poison": 60
+       }
+      },
+      {
+       "id": "drop",
+       "name": "Queda",
+       "damage": 150,
+       "type": "impact",
+       "warning": 1.0,
+       "range": 20.0,
+       "kind": "drop",
+       "radius": 4.0
+      }
+     ]
+    }
+   ],
+   "loot": {
+    "artifact": "art_weaver_silk",
+    "items": [
+     [
+      "scroll_r_leg_final_silence",
+      1
+     ],
+     [
+      "spider_silk",
+      20
+     ]
+    ]
+   },
+   "model": {
+    "body": "spider",
+    "height": 3.0,
+    "shell": "#141218",
+    "marks": "#DCEBF2",
+    "eyes": "#6FA8C9"
+   }
+  },
+  {
+   "id": "faceless_bishop",
+   "name": "O Bispo Sem Rosto",
+   "title": "Voz da Fenda",
+   "family": "corrupted",
+   "level": 32,
+   "region": "saint_aurelia_ruins",
+   "arena": "cathedral_nave",
+   "hp": 11000,
+   "posture": 400,
+   "defense": 90,
+   "resist": {
+    "light": -0.5,
+    "shadow": 0.8
+   },
+   "xp": 14000,
+   "weakpoints": {
+    "mask": {
+     "impact_mult": 1.2,
+     "phases": [
+      1,
+      2
+     ]
+    }
+   },
+   "intro": "Ajoelhe-se. Ela vê tudo.",
+   "lines": [
+    "Eu rezei por tanto tempo... e ela respondeu."
+   ],
+   "bells": 4,
+   "bell_hp": 300,
+   "phases": [
+    {
+     "n": 1,
+     "name": "A Missa",
+     "until_hp": 0.65,
+     "attacks": [
+      {
+       "id": "corrupt_orbs",
+       "name": "Orbes de Luz Corrompida",
+       "damage": 80,
+       "type": "light",
+       "warning": 1.0,
+       "range": 25.0,
+       "kind": "homing",
+       "count": 3,
+       "proj_speed": 7
+      },
+      {
+       "id": "inverted_blessing",
+       "name": "Bênção Invertida",
+       "damage": 120,
+       "type": "shadow",
+       "warning": 1.2,
+       "range": 25.0,
+       "kind": "ground_aoe",
+       "count": 1,
+       "radius": 6.0,
+       "macula": 20
+      },
+      {
+       "id": "crozier",
+       "name": "Báculo",
+       "damage": 110,
+       "type": "impact",
+       "warning": 0.7,
+       "range": 3.0,
+       "kind": "melee"
+      }
+     ],
+     "waves": {
+      "enemy": "hollow_knight",
+      "count": 2,
+      "every": 40
+     }
+    },
+    {
+     "n": 2,
+     "name": "Os Sinos",
+     "until_hp": 0.3,
+     "bells_ring": {
+      "radius": 6,
+      "stun": 1.5,
+      "every": 6
+     },
+     "teleport_bells": true,
+     "attacks": [
+      {
+       "id": "corrupt_orbs",
+       "name": "Orbes de Luz Corrompida",
+       "damage": 80,
+       "type": "light",
+       "warning": 0.9,
+       "range": 25.0,
+       "kind": "homing",
+       "count": 3,
+       "proj_speed": 8
+      },
+      {
+       "id": "inverted_blessing",
+       "name": "Bênção Invertida",
+       "damage": 120,
+       "type": "shadow",
+       "warning": 1.2,
+       "range": 25.0,
+       "kind": "ground_aoe",
+       "count": 2,
+       "radius": 6.0,
+       "macula": 20
+      },
+      {
+       "id": "crozier",
+       "name": "Báculo",
+       "damage": 110,
+       "type": "impact",
+       "warning": 0.6,
+       "range": 3.0,
+       "kind": "melee"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "name": "O Rosto da Fenda",
+     "until_hp": 0.0,
+     "grow": 5.0,
+     "macula_per_s": 5,
+     "attacks": [
+      {
+       "id": "void_arms",
+       "name": "Braços do Vazio",
+       "damage": 150,
+       "type": "shadow",
+       "warning": 1.0,
+       "range": 7.0,
+       "kind": "sweep360"
+      },
+      {
+       "id": "gaze",
+       "name": "Olhar",
+       "damage": 60,
+       "type": "shadow",
+       "warning": 1.0,
+       "range": 30.0,
+       "kind": "beam",
+       "duration": 3.0,
+       "per_second": true
+      },
+      {
+       "id": "inverted_blessing",
+       "name": "Bênção Invertida",
+       "damage": 120,
+       "type": "shadow",
+       "warning": 1.0,
+       "range": 25.0,
+       "kind": "ground_aoe",
+       "count": 3,
+       "radius": 6.0,
+       "macula": 20
+      }
+     ]
+    }
+   ],
+   "loot": {
+    "artifact": "art_bishop_mask",
+    "items": [
+     [
+      "scroll_r_leg_first_apprentice",
+      1
+     ],
+     [
+      "tome_of_knowledge",
+      1
+     ],
+     [
+      "scroll_r_leg_penance_bell",
+      1
+     ]
+    ]
+   },
+   "model": {
+    "body": "bishop",
+    "height": 2.6,
+    "cloth": "#2B2A2E",
+    "trim": "#D4A23A",
+    "mask": "#E8DFCF",
+    "glow": "#8A4AB8"
+   }
+  },
+  {
+   "id": "grok",
+   "name": "Grok",
+   "title": "o Devorador",
+   "family": "ogre",
+   "level": 40,
+   "region": "gorthak_fortress",
+   "arena": "throne_hall",
+   "hp": 18000,
+   "posture": 600,
+   "defense": 120,
+   "resist": {
+    "ice": -0.3,
+    "fire": -0.15
+   },
+   "xp": 22000,
+   "weakpoints": {
+    "head": 1.5,
+    "knees": {
+     "posture": 2.0,
+     "kneel": 4.0
+    },
+    "belly": {
+     "mult": 1.5,
+     "phases": [
+      3
+     ]
+    }
+   },
+   "intro": "CARNE PEQUENA!",
+   "lines": [
+    "Grok comeu rei. Grok come você.",
+    "Mais... MAIS!"
+   ],
+   "cages": 6,
+   "phases": [
+    {
+     "n": 1,
+     "name": "O Banquete",
+     "until_hp": 0.65,
+     "eat_goblin": {
+      "every": 45,
+      "heal_pct": 0.05
+     },
+     "attacks": [
+      {
+       "id": "gate_cleaver",
+       "name": "Cutelo do Portão",
+       "damage": 300,
+       "type": "slash",
+       "warning": 1.2,
+       "range": 5.0,
+       "kind": "melee"
+      },
+      {
+       "id": "sweep",
+       "name": "Varredura",
+       "damage": 250,
+       "type": "slash",
+       "warning": 1.0,
+       "range": 5.5,
+       "kind": "sweep",
+       "angle": 180
+      },
+      {
+       "id": "grab_bite",
+       "name": "Agarrão e Mordida",
+       "damage": 350,
+       "type": "impact",
+       "warning": 1.0,
+       "range": 4.0,
+       "kind": "grab",
+       "unblockable": true
+      },
+      {
+       "id": "stomp",
+       "name": "Pisão",
+       "damage": 200,
+       "type": "impact",
+       "warning": 0.8,
+       "range": 6.0,
+       "kind": "aoe",
+       "knockdown": true
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "name": "As Correntes",
+     "until_hp": 0.25,
+     "breakable_columns": true,
+     "attacks": [
+      {
+       "id": "chain_whip",
+       "name": "Chicote de Corrente",
+       "damage": 200,
+       "type": "impact",
+       "warning": 1.0,
+       "range": 12.0,
+       "kind": "sweep",
+       "angle": 120
+      },
+      {
+       "id": "lasso",
+       "name": "Laço",
+       "damage": 60,
+       "type": "impact",
+       "warning": 1.0,
+       "range": 14.0,
+       "kind": "pull",
+       "unblockable": true
+      },
+      {
+       "id": "table_throw",
+       "name": "Arremesso de Mesa",
+       "damage": 280,
+       "type": "impact",
+       "warning": 1.4,
+       "range": 25.0,
+       "kind": "line",
+       "width": 3
+      },
+      {
+       "id": "gate_cleaver",
+       "name": "Cutelo do Portão",
+       "damage": 300,
+       "type": "slash",
+       "warning": 1.1,
+       "range": 5.0,
+       "kind": "melee"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "name": "A Fome",
+     "until_hp": 0.0,
+     "speed_mult": 1.2,
+     "attacks": [
+      {
+       "id": "bile",
+       "name": "Bile Corrosiva",
+       "damage": 40,
+       "type": "poison",
+       "warning": 1.0,
+       "range": 16.0,
+       "kind": "pools",
+       "count": 4,
+       "dps": 40,
+       "macula_per_s": 5,
+       "duration": 8
+      },
+      {
+       "id": "hungry_roar",
+       "name": "Rugido Faminto",
+       "damage": 0,
+       "type": "none",
+       "warning": 1.5,
+       "range": 15.0,
+       "kind": "gaze_stun",
+       "stun": 1.5
+      },
+      {
+       "id": "gate_cleaver",
+       "name": "Cutelo do Portão",
+       "damage": 300,
+       "type": "slash",
+       "warning": 1.0,
+       "range": 5.0,
+       "kind": "melee"
+      },
+      {
+       "id": "sweep",
+       "name": "Varredura",
+       "damage": 250,
+       "type": "slash",
+       "warning": 0.9,
+       "range": 5.5,
+       "kind": "sweep",
+       "angle": 180
+      }
+     ]
+    }
+   ],
+   "loot": {
+    "artifact": "art_grok_stomach",
+    "items": [
+     [
+      "unique_gorthak_fury",
+      1
+     ],
+     [
+      "tome_of_knowledge",
+      1
+     ],
+     [
+      "scroll_r_leg_executioner_hand",
+      1
+     ],
+     [
+      "scroll_r_leg_gorthak_tooth",
+      1
+     ],
+     [
+      "scroll_r_leg_silent_wall",
+      1
+     ]
+    ]
+   },
+   "model": {
+    "body": "ogre",
+    "height": 5.0,
+    "skin": "#8A7464",
+    "cloth": "#4B3A2C",
+    "metal": "#5C5A57",
+    "eyes": "#E07A2E",
+    "weapon": "gate_cleaver",
+    "chains": true,
+    "crown": true
+   }
+  },
+  {
+   "id": "rift_herald",
+   "name": "O Arauto da Fenda",
+   "title": "Aquele que Vem Depois",
+   "family": "rift",
+   "level": 48,
+   "region": "the_rift",
+   "arena": "rift_heart",
+   "hp": 30000,
+   "bars": 3,
+   "posture": 800,
+   "defense": 150,
+   "resist": {
+    "shadow": 0.5
+   },
+   "xp": 40000,
+   "weakpoints": {},
+   "intro": "Você carrega um pedaço de mim no peito.",
+   "lines": [
+    "Eu não sou o fim. Eu sou o que vem depois.",
+    "Apague-se, pequena brasa."
+   ],
+   "crystals": {
+    "count": 4,
+    "interact_s": 2.0,
+    "damage": 2000,
+    "all_lit_vulnerable_s": 15,
+    "vulnerable_mult": 2.0
+   },
+   "phases": [
+    {
+     "n": 1,
+     "name": "O Rei",
+     "until_hp": 0.6667,
+     "form": "king",
+     "attacks": [
+      {
+       "id": "royal_combo",
+       "name": "Combo Real",
+       "damage": 150,
+       "type": "slash",
+       "warning": 0.6,
+       "range": 3.2,
+       "kind": "combo",
+       "hits": 5,
+       "damages": [
+        150,
+        170,
+        190,
+        220,
+        250
+       ],
+       "interval": 0.45
+      },
+      {
+       "id": "royal_charge",
+       "name": "Investida Real",
+       "damage": 200,
+       "type": "slash",
+       "warning": 1.2,
+       "range": 30.0,
+       "kind": "charge"
+      },
+      {
+       "id": "decree",
+       "name": "Decreto",
+       "damage": 180,
+       "type": "shadow",
+       "warning": 1.5,
+       "range": 40.0,
+       "kind": "arena_aoe",
+       "safe_spots": 3,
+       "radius": 4.0
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "name": "O Espelho",
+     "until_hp": 0.3333,
+     "form": "mirror",
+     "mirror_class": true,
+     "unused_ability_bonus": 0.3,
+     "attacks": []
+    },
+    {
+     "n": 3,
+     "name": "A Fenda",
+     "until_hp": 0.0,
+     "form": "eye",
+     "macula_per_s": 3,
+     "crumbling": true,
+     "attacks": [
+      {
+       "id": "eye_beam",
+       "name": "Feixe do Olho",
+       "damage": 90,
+       "type": "shadow",
+       "warning": 1.5,
+       "range": 40.0,
+       "kind": "beam_sweep",
+       "duration": 3.0
+      },
+      {
+       "id": "tentacles",
+       "name": "Tentáculos",
+       "damage": 160,
+       "type": "impact",
+       "warning": 1.0,
+       "range": 40.0,
+       "kind": "edge_slam",
+       "count": 3
+      },
+      {
+       "id": "inverted_gravity",
+       "name": "Gravidade Invertida",
+       "damage": 0,
+       "type": "none",
+       "warning": 1.5,
+       "range": 40.0,
+       "kind": "levitate",
+       "duration": 3.0,
+       "cooldown": 25
+      }
+     ]
+    }
+   ],
+   "loot": {
+    "artifact": null,
+    "items": []
+   },
+   "model": {
+    "body": "knight",
+    "height": 2.6,
+    "metal": "#8A7030",
+    "trim": "#4A3A20",
+    "glow": "#C2307A",
+    "weapon": "greatsword",
+    "crown": true
+   }
+  }
+ ]
+}

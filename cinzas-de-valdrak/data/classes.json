@@ -1,0 +1,1477 @@
+{
+ "_doc": "Seções 6, 7, 8, 8A, 8B e 8C: identidade, recursos, passivas, equipamento, ataques básicos e falas.",
+ "classes": [
+  {
+   "id": "warrior",
+   "name": "Guerreiro",
+   "color": "#8E1B1B",
+   "power": "pf",
+   "difficulty": "Baixa (recomendada para o primeiro jogo)",
+   "role": "Combate corpo a corpo, resistência, controle de multidão de perto.",
+   "fantasy": "A muralha de aço que avança contra o ogro e o derruba.",
+   "origin": "Ex-soldado da guarda real, sobrevivente da Queda.",
+   "main_attributes": "FOR e VIT. Secundário: RES.",
+   "strengths": "Muita vida, muita defesa, golpes que quebram a Postura de ogros, recupera vida com a Fúria.",
+   "weaknesses": "Pouco alcance, sofre contra arqueiros goblins à distância, lento com armadura pesada.",
+   "icon": "Escudo rachado com uma espada atravessada.",
+   "start_attributes": {
+    "str": 14,
+    "dex": 8,
+    "int": 5,
+    "vit": 12,
+    "end": 12,
+    "lck": 6
+   },
+   "resource": {
+    "id": "fury",
+    "name": "Fúria",
+    "max": 100,
+    "color": "#B8242A",
+    "gains": {
+     "hit": 5,
+     "heavy_hit": 8,
+     "damaged": 8,
+     "damaged_min_pct": 0.05,
+     "block_heavy": 12,
+     "war_cry": 30,
+     "kill": 15,
+     "finisher": 25
+    },
+    "decay": {
+     "delay_s": 5,
+     "per_s": 3
+    },
+    "threshold": {
+     "min": 50,
+     "light_dmg_pct": 0.1
+    }
+   },
+   "passives": [
+    {
+     "id": "tanned_hide",
+     "name": "Couro Curtido",
+     "text": "−10% de dano físico recebido ao usar 3 ou mais peças de armadura de malha ou placas."
+    },
+    {
+     "id": "last_breath",
+     "name": "Último Fôlego",
+     "text": "Uma vez a cada 120 s, um dano que mataria o Guerreiro o deixa com 1 de vida, com 1,5 s de invulnerabilidade e 50 de Fúria.",
+     "cooldown": 120,
+     "invuln_s": 1.5,
+     "fury": 50
+    },
+    {
+     "id": "military_training",
+     "name": "Treinamento Militar",
+     "text": "Ataques pesados causam +20% de dano à Postura dos inimigos.",
+     "heavy_posture_pct": 0.2
+    }
+   ],
+   "equipment": {
+    "main": [
+     "sword",
+     "axe",
+     "mace",
+     "greatsword",
+     "waraxe",
+     "warhammer"
+    ],
+    "offhand": [
+     "shield_small",
+     "shield_medium",
+     "shield_tower",
+     "torch"
+    ],
+    "armor": [
+     "cloth",
+     "leather",
+     "chain",
+     "plate"
+    ],
+    "dual_wield": false
+   },
+   "starting_gear": {
+    "main": {
+     "type": "sword",
+     "tier": 1
+    },
+    "offhand": {
+     "type": "shield_medium",
+     "tier": 1
+    },
+    "armor": [
+     {
+      "slot": "chest",
+      "type": "leather",
+      "name": "Gibão de Couro Gasto"
+     },
+     {
+      "slot": "legs",
+      "type": "cloth",
+      "name": "Calças de Lã Grossa"
+     },
+     {
+      "slot": "feet",
+      "type": "leather",
+      "name": "Botas Remendadas"
+     }
+    ],
+    "items": [
+     [
+      "potion_health_minor",
+      3
+     ],
+     [
+      "hard_bread",
+      2
+     ],
+     [
+      "torch",
+      1
+     ]
+    ],
+    "gold": 50
+   },
+   "basic_attacks": {
+    "sword": {
+     "light": [
+      1.0,
+      1.0,
+      1.2
+     ],
+     "heavy": [
+      1.5,
+      2.2
+     ],
+     "light_anims": [
+      "diag",
+      "diag_rev",
+      "thrust"
+     ],
+     "heavy_anim": "vertical"
+    },
+    "axe": {
+     "light": [
+      1.1,
+      1.2
+     ],
+     "heavy": [
+      1.5,
+      2.2
+     ],
+     "heavy_bleed": 20,
+     "light_anims": [
+      "horiz",
+      "horiz_rev"
+     ],
+     "heavy_anim": "overhead"
+    },
+    "mace": {
+     "light": [
+      1.0,
+      1.3
+     ],
+     "heavy": [
+      1.5,
+      2.2
+     ],
+     "heavy_push": 2.0,
+     "light_anims": [
+      "diag",
+      "horiz"
+     ],
+     "heavy_anim": "spin"
+    },
+    "two_handed": {
+     "light": [
+      1.0,
+      1.4
+     ],
+     "heavy": [
+      2.0,
+      3.0
+     ],
+     "heavy_knockdown_goblin": true,
+     "light_anims": [
+      "horiz",
+      "horiz_rev"
+     ],
+     "heavy_anim": "overhead"
+    },
+    "shield_bash": {
+     "dmg": 0.5,
+     "type": "impact",
+     "push": 2.0,
+     "stamina": 15
+    },
+    "kick": {
+     "push": 2.0,
+     "stamina": 15,
+     "dmg": 0.3
+    }
+   },
+   "abilities": [
+    "warrior_brutal_charge",
+    "warrior_war_cry",
+    "warrior_seismic_slam",
+    "warrior_steel_whirlwind",
+    "warrior_blood_fury"
+   ],
+   "synergies": [
+    "Investida Brutal contra uma parede + Golpe Sísmico: atordoamento dobrado e dano bônus no chão.",
+    "Grito de Guerra antes da Fúria de Sangue: chega aos 100 de Fúria mais rápido e soma os bônus de dano.",
+    "Redemoinho de Aço em grupos de goblins acumula Sangramento em todos ao mesmo tempo.",
+    "Golpe Sísmico em ogro + ataques pesados: a Postura do ogro quebra e libera a finalização.",
+    "Escudo + aparar + Investida: abre a guarda e atordoa de imediato."
+   ],
+   "builds": [
+    {
+     "name": "Bastião Inquebrável",
+     "text": "Espada e escudo torre, placas, foco em VIT e RES, ramo Bastião. Joga aparando e contra-atacando."
+    },
+    {
+     "name": "Carniceiro Sangrento",
+     "text": "Machado de guerra, malha, foco em FOR, ramo Carniceiro. Joga com Redemoinho e Fúria de Sangue."
+    },
+    {
+     "name": "Aríete de Gor'Thak",
+     "text": "Martelo de guerra, placas, foco em FOR e RES, ramo Senhor da Guerra. Especialista em derrubar ogros."
+    }
+   ],
+   "lines": {
+    "ability_2": [
+     "Venham!",
+     "Aqui, vermes!",
+     "Eu ainda estou de pé!"
+    ],
+    "ability_5": [
+     "Sangue por sangue."
+    ],
+    "low_hp": [
+     "Ainda não..."
+    ],
+    "boss_kill": [
+     "Mais um pra conta."
+    ],
+    "level_up": [
+     "Mais forte."
+    ]
+   },
+   "finishers": {
+    "goblin": "Pisão",
+    "ogre": "Golpe na nuca",
+    "human": "Estocada"
+   }
+  },
+  {
+   "id": "mage",
+   "name": "Mago",
+   "color": "#6FA8C9",
+   "accent": "#C2307A",
+   "power": "pm",
+   "difficulty": "Alta",
+   "role": "Dano em área à distância, controle de inimigos com elementos.",
+   "fantasy": "Dominar fogo, gelo, raio e sombra, pagando o preço do poder com a própria vida.",
+   "origin": "Ex-aprendiz da Torre Cinzenta, que fugiu na Noite da Fenda.",
+   "main_attributes": "INT. Secundários: VIT e SOR.",
+   "strengths": "Maior dano em área do jogo, explora fraquezas elementais, controla grupos com congelamento e atordoamento.",
+   "weaknesses": "Frágil de perto, mana limitada, armaduras leves.",
+   "icon": "Um olho aberto dentro de uma chama.",
+   "start_attributes": {
+    "str": 5,
+    "dex": 8,
+    "int": 16,
+    "vit": 9,
+    "end": 9,
+    "lck": 10
+   },
+   "resource": {
+    "id": "mana_only",
+    "name": "Mana",
+    "max": 0
+   },
+   "passives": [
+    {
+     "id": "arcane_overload",
+     "name": "Sobrecarga Arcana",
+     "text": "Sem mana suficiente, conjura usando vida: 2 de vida para cada 1 de mana que faltar. Se a vida cair abaixo de 10%, o feitiço falha.",
+     "hp_per_mana": 2.0,
+     "min_hp_pct": 0.1
+    },
+    {
+     "id": "concentration",
+     "name": "Concentração",
+     "text": "Após 4 s sem receber dano, +10% de dano mágico. O bônus some ao ser atingido.",
+     "delay_s": 4,
+     "magic_dmg_pct": 0.1
+    },
+    {
+     "id": "mana_shield",
+     "name": "Escudo de Mana",
+     "text": "10% do dano recebido é absorvido pela mana enquanto houver mana acima de 20%.",
+     "absorb_pct": 0.1,
+     "min_mana_pct": 0.2
+    }
+   ],
+   "equipment": {
+    "main": [
+     "staff",
+     "wand",
+     "dagger"
+    ],
+    "offhand": [
+     "grimoire",
+     "orb",
+     "torch"
+    ],
+    "armor": [
+     "cloth",
+     "leather"
+    ],
+    "armor_penalties": {
+     "leather": {
+      "mana_regen_pct": -0.15
+     }
+    },
+    "no_abilities_with": [
+     "dagger"
+    ],
+    "dual_wield": false
+   },
+   "starting_gear": {
+    "main": {
+     "type": "staff",
+     "tier": 1
+    },
+    "armor": [
+     {
+      "slot": "chest",
+      "type": "cloth",
+      "name": "Manto de Aprendiz Rasgado"
+     },
+     {
+      "slot": "legs",
+      "type": "cloth",
+      "name": "Calças de Linho"
+     },
+     {
+      "slot": "feet",
+      "type": "cloth",
+      "name": "Sandálias de Couro"
+     }
+    ],
+    "items": [
+     [
+      "potion_health_minor",
+      2
+     ],
+     [
+      "potion_mana_minor",
+      3
+     ],
+     [
+      "hard_bread",
+      1
+     ],
+     [
+      "torch",
+      1
+     ]
+    ],
+    "gold": 50
+   },
+   "basic_attacks": {
+    "arcane_missile": {
+     "speed": 40,
+     "range": 30,
+     "dmg_pct": 40,
+     "type": "shadow",
+     "rate_staff": 2.0,
+     "rate_wand": 2.5,
+     "mana": 0
+    },
+    "charged_blast": {
+     "max_charge": 1.2,
+     "dmg_min_pct": 80,
+     "dmg_max_pct": 180,
+     "type": "shadow",
+     "pierce_full": 1,
+     "mana": 10
+    },
+    "staff_strike": {
+     "range": 1.5,
+     "dmg_pct": 60,
+     "power": "pf",
+     "type": "impact",
+     "push": 2,
+     "stamina": 12
+    },
+    "grimoire_shield": {
+     "absorb_pm_pct": 30,
+     "mana_per_s": 15
+    },
+    "orb_spark": {
+     "dmg_pct": 25,
+     "type": "lightning",
+     "mana": 5
+    }
+   },
+   "abilities": [
+    "mage_fireball",
+    "mage_frost_nova",
+    "mage_chain_lightning",
+    "mage_shadow_step",
+    "mage_void_rift"
+   ],
+   "synergies": [
+    "Nova Glacial + Golpe de Cajado ou Rajada Carregada: quebra o gelo com +50% de dano.",
+    "Chuva ou pântano + Corrente Relâmpago: alvos Molhados recebem mais dano e o raio salta mais.",
+    "Bola de Fogo em goblins agrupados: Queimadura faz todos correrem em pânico.",
+    "Fenda do Vazio + Bola de Fogo carregada no centro.",
+    "Passo Sombrio para trás + Nova Glacial.",
+    "Gelo apaga fogo: o jogo avisa que os elementos se anularam."
+   ],
+   "builds": [
+    {
+     "name": "Piromante Incendiário",
+     "text": "Cajado de fogo, tecido, foco em INT e SOR, ramo Piromante. Queima grupos inteiros."
+    },
+    {
+     "name": "Senhor da Tempestade",
+     "text": "Varinha e orbe, foco em INT e DES, ramo Tempestário. Joga no pântano e na chuva com raio."
+    },
+    {
+     "name": "Ocultista de Sangue",
+     "text": "Cajado de sombra, couro, foco em INT e VIT, ramo Ocultista. Usa a vida como recurso."
+    }
+   ],
+   "lines": {
+    "ability_1": [
+     "Queime.",
+     "Cinzas às cinzas."
+    ],
+    "ability_5": [
+     "Olhem para o abismo."
+    ],
+    "overload": [
+     "O preço... é sempre sangue."
+    ],
+    "no_mana": [
+     "Vazio... preciso de um momento."
+    ],
+    "boss_kill": [
+     "O conhecimento sobrevive."
+    ],
+    "level_up": [
+     "Mais claro agora."
+    ],
+    "low_hp": [
+     "Não... ainda não."
+    ]
+   },
+   "finishers": {
+    "goblin": "Raio à queima-roupa",
+    "ogre": "Bola de Fogo dentro da boca",
+    "human": "Sombra pelos olhos"
+   }
+  },
+  {
+   "id": "archer",
+   "name": "Arqueiro",
+   "color": "#7A8C5A",
+   "power": "pd",
+   "difficulty": "Média",
+   "role": "Dano à distância em alvo único, furtividade, armadilhas, mobilidade.",
+   "fantasy": "Caçar das sombras, acertar o ponto fraco certo e sumir antes do contra-ataque.",
+   "origin": "Caçador das fronteiras, que perdeu a família para os goblins.",
+   "main_attributes": "DES. Secundários: RES e SOR.",
+   "strengths": "Maior dano crítico do jogo, pontos fracos, ataques furtivos ×3, controle com armadilhas.",
+   "weaknesses": "Munição limitada, vida média, sofre se cercado.",
+   "icon": "Uma pena atravessada por uma flecha.",
+   "start_attributes": {
+    "str": 7,
+    "dex": 15,
+    "int": 6,
+    "vit": 9,
+    "end": 11,
+    "lck": 9
+   },
+   "resource": {
+    "id": "focus",
+    "name": "Foco",
+    "max": 100,
+    "color": "#D4A23A",
+    "gains": {
+     "arrow_hit": 4,
+     "crit_or_weak": 10,
+     "headshot_kill": 15,
+     "trapped": 20,
+     "finisher": 25
+    },
+    "losses": {
+     "melee_damaged": 5
+    },
+    "decay": {
+     "delay_s": 6,
+     "per_s": 4
+    },
+    "threshold": {
+     "min": 50,
+     "sway_mult": 0.5,
+     "draw_speed_pct": 0.1
+    }
+   },
+   "held_breath": {
+    "stamina_per_s": 12,
+    "max_s": 4,
+    "fov": -15
+   },
+   "passives": [
+    {
+     "id": "hunter_gaze",
+     "name": "Olhar de Caçador",
+     "text": "Pontos fracos ficam visíveis a até 25 m ao mirar. Dano em ponto fraco ×2,0 (×1,5 em chefes).",
+     "range": 25,
+     "weak_mult": 2.0
+    },
+    {
+     "id": "silent_predator",
+     "name": "Predador Silencioso",
+     "text": "Ataques furtivos causam ×3,0 de dano. −20% de ruído ao andar agachado.",
+     "stealth_mult": 3.0,
+     "crouch_noise_pct": -0.2
+    },
+    {
+     "id": "recover_arrows",
+     "name": "Recuperar Flechas",
+     "text": "Flechas comuns e farpadas têm 60% de chance de poderem ser recolhidas.",
+     "chance": 0.6,
+     "types": [
+      "arrow_common",
+      "arrow_barbed"
+     ]
+    }
+   ],
+   "equipment": {
+    "main": [
+     "shortbow",
+     "longbow",
+     "crossbow"
+    ],
+    "melee": [
+     "dagger",
+     "shortsword"
+    ],
+    "offhand": [
+     "torch"
+    ],
+    "armor": [
+     "cloth",
+     "leather",
+     "chain"
+    ],
+    "armor_penalties": {
+     "chain": {
+      "draw_speed_pct": -0.1,
+      "noise_pct": 0.3
+     }
+    },
+    "swap_time": 0.3,
+    "dual_wield": false
+   },
+   "quiver": {
+    "arrows_common": 60,
+    "arrows_special": 20,
+    "bolts": 40
+   },
+   "starting_gear": {
+    "main": {
+     "type": "shortbow",
+     "tier": 1
+    },
+    "melee": {
+     "type": "dagger",
+     "tier": 1
+    },
+    "armor": [
+     {
+      "slot": "head",
+      "type": "leather",
+      "name": "Capuz de Couro Gasto"
+     },
+     {
+      "slot": "chest",
+      "type": "leather",
+      "name": "Gibão de Caçador"
+     },
+     {
+      "slot": "legs",
+      "type": "leather",
+      "name": "Calças de Couro"
+     },
+     {
+      "slot": "feet",
+      "type": "leather",
+      "name": "Botas Macias"
+     }
+    ],
+    "items": [
+     [
+      "arrow_common",
+      40
+     ],
+     [
+      "arrow_barbed",
+      5
+     ],
+     [
+      "potion_health_minor",
+      2
+     ],
+     [
+      "hard_bread",
+      1
+     ],
+     [
+      "fletcher_kit",
+      1
+     ]
+    ],
+    "gold": 50
+   },
+   "basic_attacks": {
+    "bow": {
+     "min_draw": 0.2,
+     "min_dmg": 0.4,
+     "full_speed": 70,
+     "min_speed": 40,
+     "full_crit_bonus": 0.1,
+     "hold_stamina_after": 2.0,
+     "headshot": 2.0,
+     "headshot_boss": 1.5,
+     "gravity": 9.8
+    },
+    "crossbow": {
+     "reload": 1.6,
+     "speed": 80
+    },
+    "dagger": {
+     "light": [
+      0.8,
+      0.8,
+      1.1
+     ],
+     "heavy": [
+      1.4,
+      2.0
+     ],
+     "heavy_vs_stunned": 0.5,
+     "stamina": 8,
+     "light_anims": [
+      "diag",
+      "diag_rev",
+      "thrust"
+     ],
+     "heavy_anim": "thrust"
+    },
+    "arrow_wheel_slowmo": 0.3
+   },
+   "abilities": [
+    "archer_piercing_shot",
+    "archer_arrow_rain",
+    "archer_jaw_trap",
+    "archer_back_leap",
+    "archer_falcon_eye"
+   ],
+   "synergies": [
+    "Armadilha de Mandíbula + Tiro Perfurante: alvo imobilizado é fácil de acertar no ponto fraco.",
+    "Chuva de Flechas com Flechas de Fogo sobre goblins: queimadura em área e pânico.",
+    "Salto Recuado com bomba de fumaça + ataque furtivo.",
+    "Olho do Falcão contra ogros: tiros na cabeça e críticos em sequência.",
+    "Flecha de Gelo + golpe de adaga: congelado e quebrado com +50% de dano."
+   ],
+   "builds": [
+    {
+     "name": "Atirador de Elite",
+     "text": "Arco longo, couro, foco em DES e SOR, ramo Atirador. Tiros na cabeça de longe."
+    },
+    {
+     "name": "Mestre Caçador",
+     "text": "Arco curto, flechas de veneno e armadilhas, foco em DES e VIT, ramo Caçador."
+    },
+    {
+     "name": "Sombra da Mata",
+     "text": "Arco curto e adaga, tecido, foco em DES e RES, ramo Patrulheiro. Furtividade e assassinatos."
+    }
+   ],
+   "lines": {
+    "headshot": [
+     "Na mosca.",
+     "Silêncio."
+    ],
+    "ability_5": [
+     "Eu vejo vocês."
+    ],
+    "low_ammo": [
+     "Preciso de flechas."
+    ],
+    "ability_3": [
+     "Venha, venha..."
+    ],
+    "boss_kill": [
+     "A caçada terminou."
+    ],
+    "level_up": [
+     "Mais rápido."
+    ],
+    "low_hp": [
+     "Preciso de distância..."
+    ]
+   },
+   "finishers": {
+    "goblin": "Corte na garganta",
+    "ogre": "Salto nas costas e adaga na nuca",
+    "human": "Mão na boca e estocada"
+   }
+  },
+  {
+   "id": "rogue",
+   "name": "Ladino",
+   "color": "#4A2F5E",
+   "power": "pf",
+   "difficulty": "Média-alta",
+   "role": "Dano corpo a corpo rápido, furtividade, execução de alvos isolados e mobilidade.",
+   "fantasy": "Sumir na escuridão, aparecer nas costas do alvo e terminar a luta antes que ele grite.",
+   "origin": "Ex-ladrão das ruas de Santa Aurélia, que roubou uma relíquia da Igreja na noite da Fenda.",
+   "main_attributes": "DES e SOR. Secundário: RES.",
+   "strengths": "Maior velocidade de ataque, dano furtivo, críticos, escapa de qualquer encontro.",
+   "weaknesses": "Pouca vida, sofre contra grupos e contra ogros de frente.",
+   "icon": "Uma adaga sobre uma lua nova.",
+   "start_attributes": {
+    "str": 7,
+    "dex": 16,
+    "int": 6,
+    "vit": 9,
+    "end": 11,
+    "lck": 8
+   },
+   "resource": {
+    "id": "combo",
+    "name": "Pontos de Combo",
+    "max": 5,
+    "color": "#8A4AB8",
+    "pips": true,
+    "gains": {
+     "light_hit_same_target": 1,
+     "stealth_hit": 2,
+     "perfect_dodge": 1,
+     "parry": 2
+    },
+    "losses": {
+     "switch_target": 2,
+     "heavy_damage": 1
+    },
+    "decay": {
+     "delay_s": 6,
+     "all": true
+    }
+   },
+   "passives": [
+    {
+     "id": "cat_eyes",
+     "name": "Olhos de Gato",
+     "text": "Visão no escuro de 12 m sem tocha. Em furtividade, o cone de detecção dos inimigos é 15% menor.",
+     "dark_vision_m": 12,
+     "cone_pct": -0.15
+    },
+    {
+     "id": "light_hands",
+     "name": "Mãos Leves",
+     "text": "+25% de velocidade de coleta e arrombamento (zona da fechadura 40% maior). Saque de corpos mais rápido.",
+     "gather_speed": 0.25,
+     "lock_zone": 0.4
+    },
+    {
+     "id": "seize_opening",
+     "name": "Aproveitar a Abertura",
+     "text": "Ataques contra alvos atordoados, presos, congelados ou cegos causam +25% de dano.",
+     "dmg_pct": 0.25
+    },
+    {
+     "id": "velvet_feet",
+     "name": "Pés de Veludo",
+     "text": "Ruído de movimento −20%. Armadura de couro ou tecido sem penalidade de ruído.",
+     "noise_pct": -0.2
+    }
+   ],
+   "equipment": {
+    "main": [
+     "dagger",
+     "shortsword"
+    ],
+    "offhand": [
+     "dagger",
+     "shortsword",
+     "torch"
+    ],
+    "armor": [
+     "cloth",
+     "leather",
+     "chain"
+    ],
+    "armor_penalties": {
+     "chain": {
+      "attack_speed_pct": -0.15,
+      "noise_pct": 0.3
+     }
+    },
+    "dual_wield": true,
+    "offhand_dmg_mult": 0.7
+   },
+   "starting_gear": {
+    "main": {
+     "type": "dagger",
+     "tier": 1
+    },
+    "offhand": {
+     "type": "dagger",
+     "tier": 1
+    },
+    "armor": [
+     {
+      "slot": "head",
+      "type": "leather",
+      "name": "Capuz de Couro Gasto"
+     },
+     {
+      "slot": "chest",
+      "type": "leather",
+      "name": "Gibão de Caçador"
+     },
+     {
+      "slot": "legs",
+      "type": "leather",
+      "name": "Calças de Couro"
+     },
+     {
+      "slot": "feet",
+      "type": "leather",
+      "name": "Botas Macias"
+     }
+    ],
+    "items": [
+     [
+      "throwing_knife",
+      5
+     ],
+     [
+      "lockpick",
+      2
+     ],
+     [
+      "potion_health_minor",
+      2
+     ],
+     [
+      "torch",
+      1
+     ]
+    ],
+    "gold": 50
+   },
+   "basic_attacks": {
+    "dual": {
+     "light": [
+      0.8,
+      0.8,
+      0.9,
+      1.3
+     ],
+     "light_stamina": [
+      7,
+      8,
+      8,
+      9
+     ],
+     "heavy": [
+      1.5,
+      2.1
+     ],
+     "heavy_stamina": 20,
+     "heavy_bleed": 20,
+     "light_anims": [
+      "right",
+      "left",
+      "right",
+      "cross"
+     ],
+     "heavy_anim": "double_thrust"
+    },
+    "frontal_stealth_mult": 2.5,
+    "throwing_knives": {
+     "count": 5,
+     "dmg_pct": 25,
+     "range": 25,
+     "recover": 0.5,
+     "speed": 45
+    },
+    "cross_guard": {
+     "block": 0.5,
+     "parry_window": 0.2,
+     "parry_combo": 2
+    }
+   },
+   "abilities": [
+    "rogue_twin_blade",
+    "rogue_smoke_screen",
+    "rogue_fatal_cut",
+    "rogue_shadow_stride",
+    "rogue_blade_dance"
+   ],
+   "synergies": [
+    "Passo de Sombra → Corte Fatal: dá os 2 pontos e o bônus para uma finalização imediata.",
+    "Cortina de Fumaça + golpe furtivo: bônus de dano ×3 no Grau 5.",
+    "Lâmina Dupla em alvo sangrando → terceiro golpe.",
+    "Facas de Arremesso em Sapadores explodem a bolsa de bombas.",
+    "Dança das Lâminas contra grupos de goblins com Sangramento."
+   ],
+   "builds": [
+    {
+     "name": "Executor das Sombras",
+     "text": "Adagas, couro, DES e SOR, ramo Assassino. Passo de Sombra e Corte Fatal."
+    },
+    {
+     "name": "Fantasma das Minas",
+     "text": "Espada curta e adaga, tecido, DES e RES, ramo Sombra. Furtividade e assassinatos em cadeia."
+    },
+    {
+     "name": "Mestre do Veneno",
+     "text": "Adagas envenenadas, couro, ramo Trapaceiro. Dano contínuo e roubo."
+    }
+   ],
+   "lines": {
+    "stealth_kill": [
+     "Sem barulho.",
+     "Eu nunca estive aqui.",
+     "Você devia ter olhado para trás."
+    ],
+    "boss_kill": [
+     "Roubei a vida dele."
+    ],
+    "level_up": [
+     "Mais leve."
+    ],
+    "low_hp": [
+     "Hora de sumir..."
+    ]
+   },
+   "finishers": {
+    "goblin": "Corte na garganta",
+    "ogre": "Salto e cravada na nuca",
+    "human": "Adaga nas costas"
+   }
+  },
+  {
+   "id": "cleric",
+   "name": "Clérigo",
+   "color": "#F2B544",
+   "power": "pm",
+   "difficulty": "Baixa-média",
+   "role": "Combatente sagrado de linha de frente, com cura própria, proteção e dano de luz contra mortos-vivos e corrompidos.",
+   "fantasy": "Carregar o último resto da Chama Branca e usá-lo para abençoar a si mesmo e punir a Mácula.",
+   "origin": "Sacerdote-guerreiro da Chama Branca, sobrevivente do massacre de Santa Aurélia.",
+   "main_attributes": "INT (Fé) e VIT. Secundário: FOR.",
+   "strengths": "Autocura, resistência à Mácula, dano de luz enorme contra mortos-vivos, Afogados e Maculados.",
+   "weaknesses": "Dano baixo contra goblins e ogros vivos, lento, pouca mobilidade.",
+   "icon": "Uma lanterna sobre uma maça.",
+   "start_attributes": {
+    "str": 9,
+    "dex": 5,
+    "int": 12,
+    "vit": 12,
+    "end": 9,
+    "lck": 10
+   },
+   "resource": {
+    "id": "faith",
+    "name": "Fé",
+    "max": 100,
+    "color": "#F2D27A",
+    "gains": {
+     "melee_hit": 4,
+     "parry": 6,
+     "kill_undead": 10,
+     "lantern_per_s": 3,
+     "finisher": 20,
+     "mace_hit": 5
+    },
+    "decay": {
+     "delay_s": 8,
+     "per_s": 2
+    },
+    "macula_gain_mult": 0.5,
+    "threshold": {
+     "min": 50,
+     "heal_pct": 0.1,
+     "light_dmg_pct": 0.1
+    }
+   },
+   "passives": [
+    {
+     "id": "lit_ember",
+     "name": "Brasa Acesa",
+     "text": "+25% de resistência à Mácula e a Mácula cai 50% mais rápido.",
+     "macula_res": 0.25,
+     "macula_decay_mult": 1.5
+    },
+    {
+     "id": "inner_light",
+     "name": "Luz Interior",
+     "text": "Cura 1% da vida máxima por segundo em combate com Fé acima de 50.",
+     "heal_pct_s": 0.01
+    },
+    {
+     "id": "holy_damage",
+     "name": "Dano Sagrado",
+     "text": "Ataques corpo a corpo causam +20% de dano de luz extra contra mortos-vivos, corrompidos e Maculados.",
+     "extra_light": 0.2
+    },
+    {
+     "id": "prayer",
+     "name": "Oração",
+     "text": "Ficar parado 3 s fora de combate recupera 5 de Fé por segundo.",
+     "delay_s": 3,
+     "faith_s": 5
+    }
+   ],
+   "equipment": {
+    "main": [
+     "mace",
+     "warhammer",
+     "staff"
+    ],
+    "offhand": [
+     "shield_small",
+     "shield_medium",
+     "grimoire",
+     "torch"
+    ],
+    "armor": [
+     "cloth",
+     "leather",
+     "chain",
+     "plate"
+    ],
+    "armor_penalties": {
+     "plate": {
+      "move_speed_pct": -0.1
+     }
+    },
+    "dual_wield": false,
+    "scaling_override": {
+     "mace": {
+      "str": "A",
+      "int": "C"
+     },
+     "warhammer": {
+      "str": "S",
+      "int": "D"
+     },
+     "staff": {
+      "int": "A",
+      "str": "C"
+     }
+    },
+    "staff_name": "Cajado de fé",
+    "staff_light": true
+   },
+   "starting_gear": {
+    "main": {
+     "type": "mace",
+     "tier": 1
+    },
+    "offhand": {
+     "type": "shield_medium",
+     "tier": 1
+    },
+    "armor": [
+     {
+      "slot": "chest",
+      "type": "leather",
+      "name": "Gibão de Couro Gasto"
+     },
+     {
+      "slot": "legs",
+      "type": "cloth",
+      "name": "Calças de Lã Grossa"
+     },
+     {
+      "slot": "feet",
+      "type": "leather",
+      "name": "Botas Remendadas"
+     }
+    ],
+    "items": [
+     [
+      "potion_health_minor",
+      3
+     ],
+     [
+      "hard_bread",
+      1
+     ],
+     [
+      "torch",
+      1
+     ],
+     [
+      "holy_water",
+      1
+     ]
+    ],
+    "gold": 50
+   },
+   "basic_attacks": {
+    "mace": {
+     "light": [
+      1.0,
+      1.3
+     ],
+     "stamina": 15,
+     "posture_mult": 1.5,
+     "faith_per_hit": 5,
+     "heavy": [
+      1.5,
+      2.3
+     ],
+     "heavy_stamina": 30,
+     "heavy_wave_m": 2,
+     "heavy_wave_light": 0.4,
+     "light_anims": [
+      "diag",
+      "horiz"
+     ],
+     "heavy_anim": "vertical"
+    },
+    "faith_staff": {
+     "ray_dmg_pct": 35,
+     "ray_range": 20,
+     "rate": 1.5,
+     "orb_min_pct": 80,
+     "orb_max_pct": 160,
+     "orb_mana": 10
+    },
+    "shield": {
+     "parry_faith": 6,
+     "parry_heal_pct": 0.03
+    }
+   },
+   "abilities": [
+    "cleric_sacred_hammer",
+    "cleric_ember_blessing",
+    "cleric_pillar_of_light",
+    "cleric_faith_shield",
+    "cleric_white_flame_judgment"
+   ],
+   "synergies": [
+    "Martelo Sagrado + Coluna de Luz em mortos-vivos: Medo e dano dobrados.",
+    "Bênção da Brasa antes de entrar em áreas corrompidas.",
+    "Escudo da Fé + escudo físico: reflete golpes de Ogro Brutamontes.",
+    "Juízo da Chama Branca para limpar Mácula 100.",
+    "Aparar → Fé → Juízo mais cedo."
+   ],
+   "builds": [
+    {
+     "name": "Bastião da Chama",
+     "text": "Maça e escudo, malha, VIT e FOR, ramo Protetor."
+    },
+    {
+     "name": "Inquisidor",
+     "text": "Martelo de guerra, placas, FOR e INT, ramo Inquisidor."
+    },
+    {
+     "name": "Guardião da Brasa",
+     "text": "Cajado de fé e escudo, INT e VIT, ramo Guardião da Brasa. Ideal para a Fenda."
+    }
+   ],
+   "lines": {
+    "combat": [
+     "A luz não some.",
+     "Que a Chama me guie.",
+     "Queime, abominação."
+    ],
+    "boss_kill": [
+     "Descanse em paz... ou não."
+    ],
+    "level_up": [
+     "A Chama cresce."
+    ],
+    "low_hp": [
+     "Chama... não me deixe."
+    ]
+   },
+   "finishers": {
+    "goblin": "Maça no crânio",
+    "ogre": "Golpe sagrado na nuca",
+    "human": "Oração e golpe"
+   }
+  },
+  {
+   "id": "necromancer",
+   "name": "Necromante",
+   "color": "#5E7A4A",
+   "power": "pm",
+   "difficulty": "Alta",
+   "role": "Invocador de servos mortos, dano contínuo de sombra e veneno, controle do campo com ajuda dos servos.",
+   "fantasy": "Fazer dos mortos de Valdrak um exército e pagar o preço de brincar com a Mácula.",
+   "origin": "Ex-coveiro de Santa Aurélia que aprendeu a levantar os mortos na noite da Fenda.",
+   "main_attributes": "INT e SOR. Secundário: VIT.",
+   "strengths": "Não luta sozinho, dano constante, drena vida, funciona bem em grupos grandes.",
+   "weaknesses": "Servos morrem, vida baixa, depende de cadáveres e Almas, a Mácula sobe com o uso.",
+   "icon": "Um crânio com uma chama verde.",
+   "start_attributes": {
+    "str": 5,
+    "dex": 6,
+    "int": 15,
+    "vit": 10,
+    "end": 8,
+    "lck": 13
+   },
+   "resource": {
+    "id": "souls",
+    "name": "Almas",
+    "max": 10,
+    "color": "#7FBF5A",
+    "pips": true,
+    "gains": {
+     "kill_near": 1,
+     "kill_elite": 2,
+     "kill_boss": 5,
+     "minion_death": 1,
+     "near_m": 10,
+     "shard_chance": 0.1
+    },
+    "decay": {
+     "per_10s": 1
+    }
+   },
+   "minion_limit": 3,
+   "passives": [
+    {
+     "id": "macabre_pact_passive",
+     "name": "Pacto Macabro",
+     "text": "20% de resistência a Veneno e sombra, mas +10% de dano de luz recebido.",
+     "res_poison": 0.2,
+     "res_shadow": 0.2,
+     "res_light": -0.1
+    },
+    {
+     "id": "shadow_of_dead",
+     "name": "Sombra dos Mortos",
+     "text": "Servos próximos recebem 20% do dano que o Necromante receberia (limite de 150 por golpe).",
+     "share": 0.2,
+     "cap": 150
+    },
+    {
+     "id": "harvest",
+     "name": "Colheita",
+     "text": "Inimigos mortos próximos deixam um cadáver por 15 s, usado para Explodir Cadáver ou levantar servo grátis.",
+     "corpse_s": 15
+    },
+    {
+     "id": "tamed_macula",
+     "name": "Mácula Domesticada",
+     "text": "+1 de Mácula a cada 10 s com servos ativos (até 30).",
+     "per_10s": 1,
+     "cap": 30
+    }
+   ],
+   "equipment": {
+    "main": [
+     "staff",
+     "wand"
+    ],
+    "offhand": [
+     "grimoire",
+     "dagger",
+     "torch"
+    ],
+    "armor": [
+     "cloth",
+     "leather"
+    ],
+    "armor_penalties": {
+     "leather": {
+      "mana_regen_pct": -0.15
+     }
+    },
+    "dual_wield": false,
+    "scaling_override": {
+     "dagger": {
+      "int": "C"
+     }
+    }
+   },
+   "starting_gear": {
+    "main": {
+     "type": "staff",
+     "tier": 1
+    },
+    "armor": [
+     {
+      "slot": "chest",
+      "type": "cloth",
+      "name": "Manto de Aprendiz Rasgado"
+     },
+     {
+      "slot": "legs",
+      "type": "cloth",
+      "name": "Calças de Linho"
+     },
+     {
+      "slot": "feet",
+      "type": "cloth",
+      "name": "Sandálias de Couro"
+     }
+    ],
+    "items": [
+     [
+      "potion_health_minor",
+      2
+     ],
+     [
+      "potion_mana_minor",
+      3
+     ],
+     [
+      "hard_bread",
+      1
+     ],
+     [
+      "torch",
+      1
+     ]
+    ],
+    "gold": 50
+   },
+   "basic_attacks": {
+    "bone_shard": {
+     "speed": 35,
+     "dmg_pct": 35,
+     "type": "pierce_shadow",
+     "rate": 2.0,
+     "mana": 0,
+     "soul_chance": 0.1,
+     "range": 30
+    },
+    "shadow_breath": {
+     "cone_m": 6,
+     "min_pct": 80,
+     "max_pct": 160,
+     "type": "shadow",
+     "ruin_s": 4,
+     "mana": 10
+    },
+    "staff_strike": {
+     "dmg_pct": 60,
+     "power": "pf",
+     "push": 2,
+     "stamina": 12,
+     "range": 1.5
+    }
+   },
+   "minions": {
+    "skeleton_warrior": {
+     "name": "Esqueleto Guerreiro",
+     "hp": 200,
+     "hp_per_int": 15,
+     "damage": 60,
+     "type": "slash",
+     "speed": 4.0,
+     "range": 1.8,
+     "cooldown": 1.4
+    },
+    "skeleton_archer": {
+     "name": "Esqueleto Arqueiro",
+     "hp": 150,
+     "hp_per_int": 10,
+     "damage": 45,
+     "type": "pierce",
+     "speed": 3.5,
+     "range": 20,
+     "cooldown": 1.8
+    },
+    "army_skeleton": {
+     "name": "Esqueleto",
+     "hp": 150,
+     "damage": 55,
+     "type": "slash",
+     "speed": 4.2,
+     "range": 1.8,
+     "cooldown": 1.2
+    },
+    "dead_knight": {
+     "name": "Cavaleiro Morto",
+     "hp": 600,
+     "damage": 120,
+     "posture": 80,
+     "type": "slash",
+     "speed": 3.6,
+     "range": 2.4,
+     "cooldown": 1.8
+    }
+   },
+   "abilities": [
+    "necro_bone_spear",
+    "necro_raise_servant",
+    "necro_plague_cloud",
+    "necro_macabre_pact",
+    "necro_army_of_dead"
+   ],
+   "synergies": [
+    "Nuvem de Praga + servos em corpo a corpo: inimigos que não curam e são cercados.",
+    "Pacto Macabro (Explosão) em inimigos na Nuvem de Praga.",
+    "Lança de Osso para gerar Almas e alimentar o Exército dos Mortos.",
+    "Sacrificar servos feridos antes que morram.",
+    "Cadáver + Explodir Cadáver em grupos de goblins."
+   ],
+   "builds": [
+    {
+     "name": "Senhor dos Esqueletos",
+     "text": "Cajado e grimório, ramo Mestre dos Servos, INT e VIT."
+    },
+    {
+     "name": "Peste Viva",
+     "text": "Varinha, ramo Pestilento, INT e SOR. Dano em área constante."
+    },
+    {
+     "name": "Ocultista do Vazio",
+     "text": "Cajado, ramo Ocultista Sombrio, INT e VIT. Alto risco, alto retorno com a Mácula."
+    }
+   ],
+   "lines": {
+    "ability_2": [
+     "Levantem.",
+     "Os mortos servem."
+    ],
+    "kill": [
+     "Mais um para a coleção."
+    ],
+    "boss_kill": [
+     "Agora você também me serve."
+    ],
+    "level_up": [
+     "A morte me ensina."
+    ],
+    "low_hp": [
+     "Ainda não é minha vez..."
+    ]
+   },
+   "finishers": {
+    "goblin": "Osso na garganta",
+    "ogre": "Servo ataca, finalização no joelho",
+    "human": "Sombra pelos olhos"
+   }
+  }
+ ]
+}

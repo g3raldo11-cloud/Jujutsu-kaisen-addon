@@ -1,0 +1,2287 @@
+{
+ "_doc": "Secao 14 e Apendice A9. Valores no nivel nativo; escala por A6 (DB.cfg enemies).",
+ "ai": {
+  "suspicion_to_alert": [
+   0.5,
+   1.5
+  ],
+  "alert_radius": 15,
+  "peripheral": {
+   "from_deg": 110,
+   "to_deg": 160,
+   "range": 8
+  },
+  "hearing": {
+   "walk": 6,
+   "sprint": 12,
+   "combat": 20,
+   "explosion": 35,
+   "bell": 30
+  },
+  "search_s": 15,
+  "return_regen_pct_s": 0.02,
+  "leash_m": 40,
+  "leader_death_fear_chance": 0.4,
+  "leader_death_fear_s": 3,
+  "encounter_spacing_m": [
+   40,
+   70
+  ],
+  "depth_level_bonus": [
+   0,
+   2
+  ]
+ },
+ "maculate": {
+  "hp_mult": 1.3,
+  "damage_mult": 1.2,
+  "macula_per_hit": 10,
+  "resist": {
+   "shadow": 0.4,
+   "light": -0.4
+  },
+  "rift_fragment_chance": 0.05,
+  "rift_fragment_chance_elite": 0.25,
+  "outline": "#C2307A",
+  "crystal": "#8A4AB8",
+  "extra_attack": {
+   "goblin": "shadow_pool_on_death",
+   "ogre": "shadow_wave_on_stomp",
+   "beast": "shadow_bite",
+   "corrupted": "shadow_bolt",
+   "undead": "shadow_thrust_plus",
+   "human": "shadow_bolt"
+  }
+ },
+ "elites": {
+  "modifiers": {
+   "furious": {
+    "name": "Furioso",
+    "attack_speed": 0.25
+   },
+   "armored": {
+    "name": "Blindado",
+    "defense_pct": 0.5
+   },
+   "vampiric": {
+    "name": "Vampírico",
+    "lifesteal": 0.1
+   },
+   "explosive": {
+    "name": "Explosivo",
+    "death_explosion": {
+     "radius": 4,
+     "damage_mult": 1.5
+    }
+   },
+   "thorny": {
+    "name": "Espinhoso",
+    "reflect_melee": 0.15
+   },
+   "summoner": {
+    "name": "Invocador",
+    "summon_every": 20,
+    "summon_count": 2
+   },
+   "fast": {
+    "name": "Rápido",
+    "move_speed": 0.4
+   },
+   "maculate": {
+    "name": "Maculado",
+    "macula_per_hit": 15
+   }
+  },
+  "stats": {
+   "hp_mult": 2.5,
+   "damage_mult": 1.3,
+   "posture_mult": 1.5,
+   "xp_mult": 4,
+   "rarity_bonus": 1
+  },
+  "fixed": [
+   {
+    "id": "elite_chained_ogre",
+    "name": "Ogro Acorrentado do Clã dos Trapos",
+    "base": "ogre_brute",
+    "region": "hanged_woods",
+    "level": 9,
+    "hp": 620,
+    "attack_damage": {
+     "club": 70
+    },
+    "modifiers": [],
+    "chained": true
+   },
+   {
+    "id": "elite_grey_alpha",
+    "name": "Lobo Alfa Cinzento",
+    "base": "maculate_wolf",
+    "region": "hanged_woods",
+    "level": 8,
+    "modifiers": [
+     "fast"
+    ],
+    "night_only": true,
+    "no_fire_fear": true
+   },
+   {
+    "id": "elite_spark",
+    "name": "Sapadora Fagulha",
+    "base": "goblin_sapper",
+    "region": "black_iron_mines",
+    "level": 20,
+    "modifiers": [
+     "explosive"
+    ],
+    "bombs_per_throw": 3
+   },
+   {
+    "id": "elite_varlan",
+    "name": "Capitão Oco Varlan",
+    "base": "hollow_knight",
+    "region": "saint_aurelia_ruins",
+    "level": 30,
+    "modifiers": [
+     "armored"
+    ],
+    "tower_shield": true
+   },
+   {
+    "id": "elite_brug",
+    "name": "Mestre Açougueiro Brug",
+    "base": "ogre_butcher",
+    "region": "gorthak_fortress",
+    "level": 38,
+    "modifiers": [
+     "vampiric"
+    ]
+   },
+   {
+    "id": "elite_heart_guardian",
+    "name": "Guardião do Coração",
+    "base": "ogre_armored",
+    "region": "black_iron_mines",
+    "level": 24,
+    "modifiers": [
+     "armored"
+    ],
+    "guards": "art_ancestral_ogre_heart"
+   }
+  ],
+  "random_chance": 0.06,
+  "rift_modifier_count": 2
+ },
+ "encounters": {
+  "hanged_woods": [
+   [
+    [
+     "goblin_raider",
+     3
+    ],
+    [
+     "goblin_archer",
+     1
+    ]
+   ],
+   [
+    [
+     "goblin_spearman",
+     2
+    ],
+    [
+     "goblin_raider",
+     2
+    ]
+   ],
+   [
+    [
+     "maculate_wolf",
+     4
+    ]
+   ]
+  ],
+  "greenmire_marsh": [
+   [
+    [
+     "goblin_raider",
+     2
+    ],
+    [
+     "goblin_shaman",
+     1
+    ]
+   ],
+   [
+    [
+     "drowned",
+     3
+    ]
+   ],
+   [
+    [
+     "goblin_shaman",
+     1
+    ],
+    [
+     "goblin_spearman",
+     2
+    ],
+    [
+     "goblin_archer",
+     1
+    ]
+   ]
+  ],
+  "black_iron_mines": [
+   [
+    [
+     "goblin_sapper",
+     2
+    ],
+    [
+     "goblin_spearman",
+     2
+    ]
+   ],
+   [
+    [
+     "ogre_armored",
+     1
+    ],
+    [
+     "goblin_raider",
+     2
+    ]
+   ],
+   [
+    [
+     "weaver_spider",
+     3
+    ]
+   ]
+  ],
+  "saint_aurelia_ruins": [
+   [
+    [
+     "hollow_knight",
+     2
+    ]
+   ],
+   [
+    [
+     "rift_cultist",
+     3
+    ]
+   ],
+   [
+    [
+     "drowned",
+     4
+    ]
+   ]
+  ],
+  "gorthak_fortress": [
+   [
+    [
+     "ogre_brute",
+     1
+    ],
+    [
+     "ogre_thrower",
+     1
+    ]
+   ],
+   [
+    [
+     "ogre_totemic",
+     1
+    ],
+    [
+     "ogre_brute",
+     2
+    ]
+   ],
+   [
+    [
+     "ogre_butcher",
+     1
+    ],
+    [
+     "goblin_raider",
+     4
+    ]
+   ]
+  ],
+  "the_rift": [
+   [
+    [
+     "goblin_raider",
+     3
+    ],
+    [
+     "goblin_shaman",
+     1
+    ]
+   ],
+   [
+    [
+     "hollow_knight",
+     2
+    ],
+    [
+     "rift_cultist",
+     1
+    ]
+   ],
+   [
+    [
+     "ogre_brute",
+     1
+    ],
+    [
+     "weaver_spider",
+     2
+    ]
+   ],
+   [
+    [
+     "ogre_totemic",
+     1
+    ],
+    [
+     "drowned",
+     2
+    ]
+   ]
+  ]
+ },
+ "night_encounters": {
+  "hanged_woods": [
+   [
+    [
+     "goblin_wolf_rider",
+     1
+    ],
+    [
+     "maculate_wolf",
+     2
+    ]
+   ],
+   [
+    [
+     "maculate_wolf",
+     6
+    ]
+   ]
+  ],
+  "greenmire_marsh": [
+   [
+    [
+     "goblin_wolf_rider",
+     2
+    ]
+   ]
+  ]
+ },
+ "enemies": [
+  {
+   "id": "goblin_raider",
+   "name": "Goblin Saqueador",
+   "family": "goblin",
+   "level": 2,
+   "regions": [
+    "hanged_woods",
+    "greenmire_marsh",
+    "black_iron_mines"
+   ],
+   "hp": 60,
+   "posture": 30,
+   "defense": 10,
+   "resist": {
+    "fire": -0.25,
+    "shadow": -0.1
+   },
+   "speed": {
+    "walk": 3.0,
+    "run": 6.5
+   },
+   "attacks": [
+    {
+     "id": "knife",
+     "name": "Golpe de Faca",
+     "damage": 18,
+     "type": "slash",
+     "warning": 0.35,
+     "range": 1.6,
+     "kind": "melee"
+    },
+    {
+     "id": "wild_leap",
+     "name": "Pulo Selvagem",
+     "damage": 22,
+     "type": "slash",
+     "warning": 0.5,
+     "range": 4.0,
+     "kind": "leap",
+     "min_range": 2.5,
+     "cooldown": 5
+    },
+    {
+     "id": "junk_throw",
+     "name": "Arremesso de Lixo",
+     "damage": 8,
+     "type": "impact",
+     "warning": 0.4,
+     "range": 12.0,
+     "kind": "projectile",
+     "only_unreachable": true,
+     "proj_speed": 14
+    }
+   ],
+   "behavior": {
+    "group": true,
+    "hit_and_retreat": true,
+    "circle": true,
+    "flee_hp": 0.2,
+    "flee_chance": 0.3,
+    "steal_chance": 0.05,
+    "steal_gold": [
+     10,
+     30
+    ]
+   },
+   "weakpoints": {
+    "head": 2.0
+   },
+   "night": {
+    "damage_mult": 1.15,
+    "flee_chance": 0.1
+   },
+   "xp": 25,
+   "loot": [
+    {
+     "item": "worn_leather",
+     "chance": 0.4
+    },
+    {
+     "item": "old_rag",
+     "chance": 0.5
+    },
+    {
+     "item": "goblin_fang",
+     "chance": 0.3
+    },
+    {
+     "item": "goblin_ear",
+     "chance": 0.6
+    }
+   ],
+   "gold": [
+    5,
+    15
+   ],
+   "gear": {
+    "tiers": [
+     1
+    ],
+    "chance": 0.08
+   },
+   "model": {
+    "body": "goblin",
+    "height": 1.1,
+    "skin": "#5E7A3A",
+    "cloth": "#4B3A2C",
+    "metal": "#7B7A82",
+    "eyes": "#F2B544",
+    "helmet": "pot",
+    "weapon": "knife"
+   },
+   "sfx": "goblin"
+  },
+  {
+   "id": "goblin_archer",
+   "name": "Goblin Arqueiro",
+   "family": "goblin",
+   "level": 3,
+   "regions": [
+    "hanged_woods",
+    "greenmire_marsh",
+    "gorthak_fortress"
+   ],
+   "hp": 45,
+   "posture": 20,
+   "defense": 5,
+   "resist": {
+    "fire": -0.25
+   },
+   "speed": {
+    "walk": 3.0,
+    "run": 6.0
+   },
+   "attacks": [
+    {
+     "id": "arrow",
+     "name": "Flecha",
+     "damage": 16,
+     "type": "pierce",
+     "warning": 0.8,
+     "range": 30.0,
+     "kind": "projectile",
+     "proj_speed": 28,
+     "gravity": true,
+     "glint": true
+    },
+    {
+     "id": "fire_arrow",
+     "name": "Flecha Incendiária",
+     "damage": 12,
+     "type": "fire",
+     "warning": 0.8,
+     "range": 30.0,
+     "kind": "projectile",
+     "proj_speed": 26,
+     "buildup": {
+      "burn": 20
+     },
+     "near_fire_only": true
+    },
+    {
+     "id": "panic_stab",
+     "name": "Facada de Pânico",
+     "damage": 12,
+     "type": "slash",
+     "warning": 0.25,
+     "range": 2.0,
+     "kind": "melee",
+     "then_flee": true
+    }
+   ],
+   "behavior": {
+    "ranged": true,
+    "keep_distance": [
+     12,
+     25
+    ],
+    "reposition_after": 3,
+    "prefers_high": true
+   },
+   "weakpoints": {
+    "head": 2.0
+   },
+   "night": {
+    "engage_range": 15
+   },
+   "xp": 28,
+   "loot": [
+    {
+     "item": "arrow_common",
+     "chance": 0.7,
+     "qty": [
+      5,
+      10
+     ]
+    },
+    {
+     "item": "grey_feather",
+     "chance": 0.4
+    },
+    {
+     "item": "dead_wood",
+     "chance": 0.3
+    }
+   ],
+   "gold": [
+    5,
+    12
+   ],
+   "gear": {
+    "tiers": [
+     1
+    ],
+    "chance": 0.05,
+    "category": "bow"
+   },
+   "model": {
+    "body": "goblin",
+    "height": 1.05,
+    "skin": "#6B8040",
+    "cloth": "#5A4632",
+    "eyes": "#F2B544",
+    "helmet": "hood",
+    "face_paint": "#DCD6C8",
+    "weapon": "bow"
+   },
+   "sfx": "goblin"
+  },
+  {
+   "id": "goblin_spearman",
+   "name": "Goblin Lanceiro",
+   "family": "goblin",
+   "level": 4,
+   "regions": [
+    "hanged_woods",
+    "black_iron_mines"
+   ],
+   "hp": 75,
+   "posture": 45,
+   "defense": 20,
+   "resist": {
+    "pierce": 0.2
+   },
+   "speed": {
+    "walk": 2.8,
+    "run": 5.5
+   },
+   "attacks": [
+    {
+     "id": "thrust",
+     "name": "Estocada",
+     "damage": 24,
+     "type": "pierce",
+     "warning": 0.4,
+     "range": 2.5,
+     "kind": "melee"
+    },
+    {
+     "id": "double_thrust",
+     "name": "Estocada Dupla",
+     "damage": 18,
+     "type": "pierce",
+     "warning": 0.6,
+     "range": 2.5,
+     "kind": "combo",
+     "hits": 2,
+     "interval": 0.35
+    },
+    {
+     "id": "shield_wall",
+     "name": "Muralha",
+     "damage": 0,
+     "type": "impact",
+     "warning": 0.6,
+     "range": 3.0,
+     "kind": "formation",
+     "duration": 6
+    }
+   ],
+   "behavior": {
+    "keep_distance": [
+     1.8,
+     2.5
+    ],
+    "front_shield": {
+     "block": 0.7,
+     "hp": 60
+    },
+    "formation": true
+   },
+   "weakpoints": {
+    "head": 2.0,
+    "legs": 1.3
+   },
+   "night": {},
+   "xp": 35,
+   "loot": [
+    {
+     "item": "dead_wood",
+     "chance": 0.5
+    },
+    {
+     "item": "iron_ore",
+     "chance": 0.3
+    },
+    {
+     "item": "worn_leather",
+     "chance": 0.3
+    }
+   ],
+   "gold": [
+    8,
+    18
+   ],
+   "gear": {
+    "tiers": [
+     1
+    ],
+    "chance": 0.1
+   },
+   "model": {
+    "body": "goblin",
+    "height": 1.15,
+    "skin": "#587236",
+    "cloth": "#4B3A2C",
+    "metal": "#6E6A6E",
+    "eyes": "#F2B544",
+    "helmet": "pot",
+    "weapon": "spear",
+    "shield": "round_skull"
+   },
+   "sfx": "goblin"
+  },
+  {
+   "id": "goblin_shaman",
+   "name": "Goblin Xamã",
+   "family": "goblin",
+   "level": 6,
+   "regions": [
+    "greenmire_marsh",
+    "hanged_woods",
+    "saint_aurelia_ruins"
+   ],
+   "hp": 55,
+   "posture": 20,
+   "defense": 5,
+   "resist": {
+    "shadow": 0.3,
+    "lightning": -0.4
+   },
+   "speed": {
+    "walk": 2.5,
+    "run": 4.5
+   },
+   "attacks": [
+    {
+     "id": "mud_ball",
+     "name": "Bola de Lodo",
+     "damage": 20,
+     "type": "poison",
+     "warning": 1.0,
+     "range": 20.0,
+     "kind": "projectile",
+     "proj_speed": 14,
+     "buildup": {
+      "poison": 25
+     }
+    },
+    {
+     "id": "tribal_heal",
+     "name": "Cura Tribal",
+     "damage": 0,
+     "type": "none",
+     "warning": 2.0,
+     "range": 8.0,
+     "kind": "heal_allies",
+     "heal": 40,
+     "interruptible": true,
+     "cooldown": 12
+    },
+    {
+     "id": "mud_curse",
+     "name": "Maldição da Lama",
+     "damage": 0,
+     "type": "none",
+     "warning": 1.5,
+     "range": 18.0,
+     "kind": "debuff_player",
+     "slow": 0.3,
+     "duration": 4,
+     "interruptible": true,
+     "cooldown": 10
+    },
+    {
+     "id": "clan_fury",
+     "name": "Fúria do Clã",
+     "damage": 0,
+     "type": "none",
+     "warning": 2.0,
+     "range": 10.0,
+     "kind": "buff_allies",
+     "damage_pct": 0.2,
+     "count": 3,
+     "duration": 10,
+     "interruptible": true,
+     "cooldown": 20
+    },
+    {
+     "id": "blink",
+     "name": "Teleporte",
+     "damage": 0,
+     "type": "none",
+     "warning": 0.2,
+     "range": 6.0,
+     "kind": "teleport",
+     "cooldown": 8
+    }
+   ],
+   "behavior": {
+    "ranged": true,
+    "keep_distance": [
+     10,
+     18
+    ],
+    "support": true,
+    "flee_player": true
+   },
+   "weakpoints": {
+    "head": 2.0,
+    "staff": {
+     "hp": 40,
+     "silence": 10
+    }
+   },
+   "night": {
+    "heal": 60
+   },
+   "xp": 60,
+   "loot": [
+    {
+     "item": "mud_herb",
+     "chance": 0.5
+    },
+    {
+     "item": "pale_mushroom",
+     "chance": 0.4
+    },
+    {
+     "item": "poison_gland",
+     "chance": 0.25
+    },
+    {
+     "item": "ash_dust",
+     "chance": 0.3
+    },
+    {
+     "item": "recipe_scroll",
+     "chance": 0.05
+    }
+   ],
+   "gold": [
+    10,
+    25
+   ],
+   "model": {
+    "body": "goblin",
+    "height": 1.0,
+    "skin": "#4E6E3A",
+    "cloth": "#3E4A36",
+    "eyes": "#7CFF6A",
+    "helmet": "bird_skull",
+    "weapon": "totem_staff"
+   },
+   "sfx": "goblin_chant"
+  },
+  {
+   "id": "goblin_sapper",
+   "name": "Goblin Sapador",
+   "family": "goblin",
+   "level": 10,
+   "regions": [
+    "black_iron_mines",
+    "greenmire_marsh",
+    "gorthak_fortress"
+   ],
+   "hp": 70,
+   "posture": 30,
+   "defense": 15,
+   "resist": {
+    "fire": 0.3,
+    "lightning": -0.2
+   },
+   "speed": {
+    "walk": 3.0,
+    "run": 6.5
+   },
+   "attacks": [
+    {
+     "id": "bomb",
+     "name": "Bomba Arremessada",
+     "damage": 45,
+     "type": "fire",
+     "warning": 1.2,
+     "range": 16.0,
+     "kind": "lob",
+     "radius": 3.0,
+     "fuse": 0.8,
+     "buildup": {
+      "burn": 30
+     }
+    },
+    {
+     "id": "mine",
+     "name": "Mina Terrestre",
+     "damage": 60,
+     "type": "fire",
+     "warning": 1.0,
+     "range": 2.0,
+     "kind": "mine",
+     "cooldown": 20
+    },
+    {
+     "id": "suicide",
+     "name": "Ataque Suicida",
+     "damage": 80,
+     "type": "fire",
+     "warning": 1.5,
+     "range": 4.0,
+     "kind": "suicide",
+     "hp_below": 0.2,
+     "chance": 0.3
+    }
+   ],
+   "behavior": {
+    "ranged": true,
+    "keep_distance": [
+     8,
+     14
+    ],
+    "disarm_traps": true,
+    "bomb_bag": {
+     "mult": 1.0,
+     "damage": 90,
+     "radius": 4
+    }
+   },
+   "weakpoints": {
+    "head": 2.0,
+    "back": "bomb_bag"
+   },
+   "night": {},
+   "xp": 55,
+   "loot": [
+    {
+     "item": "sulfur",
+     "chance": 0.6
+    },
+    {
+     "item": "coal",
+     "chance": 0.5
+    },
+    {
+     "item": "bomb_fire",
+     "chance": 0.2
+    },
+    {
+     "item": "iron_ore",
+     "chance": 0.4
+    },
+    {
+     "item": "scroll_r_arrow_explosive",
+     "chance": 0.03
+    }
+   ],
+   "gold": [
+    10,
+    25
+   ],
+   "model": {
+    "body": "goblin",
+    "height": 1.1,
+    "skin": "#61763C",
+    "cloth": "#3A2E24",
+    "eyes": "#F2B544",
+    "helmet": "miner_candle",
+    "goggles": true,
+    "backpack": "bombs",
+    "weapon": "bomb"
+   },
+   "sfx": "goblin"
+  },
+  {
+   "id": "goblin_wolf_rider",
+   "name": "Goblin Montador de Lobo",
+   "family": "goblin",
+   "level": 8,
+   "regions": [
+    "hanged_woods",
+    "greenmire_marsh"
+   ],
+   "night_only": true,
+   "hp": 170,
+   "posture": 60,
+   "defense": 10,
+   "resist": {
+    "fire": -0.2
+   },
+   "speed": {
+    "walk": 7.0,
+    "run": 9.0
+   },
+   "attacks": [
+    {
+     "id": "lance_pass",
+     "name": "Investida com Lança",
+     "damage": 35,
+     "type": "pierce",
+     "warning": 0.8,
+     "range": 14.0,
+     "kind": "charge",
+     "pass_through": true
+    },
+    {
+     "id": "wolf_bite",
+     "name": "Mordida do Lobo",
+     "damage": 25,
+     "type": "slash",
+     "warning": 0.3,
+     "range": 2.0,
+     "kind": "melee",
+     "buildup": {
+      "bleed": 15
+     }
+    },
+    {
+     "id": "javelin",
+     "name": "Lança Arremessada",
+     "damage": 28,
+     "type": "pierce",
+     "warning": 0.7,
+     "range": 20.0,
+     "kind": "projectile",
+     "proj_speed": 24,
+     "cooldown": 10
+    }
+   ],
+   "behavior": {
+    "mounted": {
+     "rider_hp": 50,
+     "mount_hp": 120,
+     "rider_becomes": "goblin_raider",
+     "mount_becomes": "maculate_wolf"
+    },
+    "circle": true,
+    "fears_fire": true
+   },
+   "weakpoints": {
+    "head": 2.0,
+    "mount_head": 1.5
+   },
+   "night": {},
+   "xp": 90,
+   "loot": [
+    {
+     "item": "tanned_leather",
+     "chance": 0.4
+    },
+    {
+     "item": "wolf_meat",
+     "chance": 0.6
+    },
+    {
+     "item": "goblin_fang",
+     "chance": 0.4
+    }
+   ],
+   "gold": [
+    15,
+    30
+   ],
+   "gear": {
+    "tiers": [
+     1,
+     2
+    ],
+    "chance": 0.12
+   },
+   "model": {
+    "body": "wolf_rider",
+    "height": 1.9,
+    "skin": "#5E7A3A",
+    "fur": "#5C5A57",
+    "cloth": "#6B5038",
+    "eyes": "#7CFF6A",
+    "weapon": "spear"
+   },
+   "sfx": "wolf"
+  },
+  {
+   "id": "ogre_brute",
+   "name": "Ogro Brutamontes",
+   "family": "ogre",
+   "level": 30,
+   "regions": [
+    "gorthak_fortress",
+    "black_iron_mines",
+    "the_rift"
+   ],
+   "hp": 2100,
+   "posture": 220,
+   "defense": 90,
+   "resist": {
+    "impact": 0.2,
+    "ice": -0.3,
+    "lightning": -0.1
+   },
+   "speed": {
+    "walk": 2.2,
+    "run": 5.0
+   },
+   "attacks": [
+    {
+     "id": "club",
+     "name": "Porretada",
+     "damage": 180,
+     "type": "impact",
+     "warning": 0.9,
+     "range": 3.5,
+     "kind": "melee"
+    },
+    {
+     "id": "double_club",
+     "name": "Golpe Duplo",
+     "damage": 150,
+     "type": "impact",
+     "warning": 1.1,
+     "range": 3.5,
+     "kind": "combo",
+     "hits": 2,
+     "damages": [
+      150,
+      200
+     ],
+     "interval": 0.6
+    },
+    {
+     "id": "stomp",
+     "name": "Pisão",
+     "damage": 120,
+     "type": "impact",
+     "warning": 0.7,
+     "range": 4.0,
+     "kind": "aoe",
+     "knockdown": true
+    },
+    {
+     "id": "grab",
+     "name": "Agarrão",
+     "damage": 220,
+     "type": "impact",
+     "warning": 1.0,
+     "range": 3.0,
+     "kind": "grab",
+     "unblockable": true
+    },
+    {
+     "id": "goblin_toss",
+     "name": "Arremesso de Goblin",
+     "damage": 60,
+     "type": "impact",
+     "warning": 1.2,
+     "range": 18.0,
+     "kind": "projectile",
+     "proj_speed": 16,
+     "needs_goblin": true
+    },
+    {
+     "id": "charge",
+     "name": "Investida",
+     "damage": 200,
+     "type": "impact",
+     "warning": 1.5,
+     "range": 15.0,
+     "kind": "charge",
+     "knockdown": true,
+     "cooldown": 12
+    }
+   ],
+   "behavior": {
+    "slow_turn": 70,
+    "exhaust_after": 3,
+    "exhaust_s": 2.0,
+    "friendly_fire": true,
+    "breaks_barricades": true,
+    "kneel_on_break": 3.0
+   },
+   "weakpoints": {
+    "head": 1.75,
+    "back": 1.5,
+    "knees": {
+     "mult": 1.3,
+     "posture": 2.0
+    }
+   },
+   "night": {
+    "sleeps": true
+   },
+   "xp": 900,
+   "loot": [
+    {
+     "item": "ogre_hide",
+     "chance": 0.7
+    },
+    {
+     "item": "ogre_bone",
+     "chance": 0.6
+    },
+    {
+     "item": "ogre_fat",
+     "chance": 0.6
+    },
+    {
+     "item": "thick_leather",
+     "chance": 0.4
+    }
+   ],
+   "gold": [
+    80,
+    150
+   ],
+   "gear": {
+    "tiers": [
+     3,
+     4
+    ],
+    "chance": 0.25
+   },
+   "model": {
+    "body": "ogre",
+    "height": 3.5,
+    "skin": "#8A7A62",
+    "cloth": "#4B3A2C",
+    "metal": "#5C5A57",
+    "eyes": "#E07A2E",
+    "weapon": "log_club",
+    "chains": true
+   },
+   "sfx": "ogre"
+  },
+  {
+   "id": "ogre_thrower",
+   "name": "Ogro Arremessador",
+   "family": "ogre",
+   "level": 18,
+   "regions": [
+    "black_iron_mines",
+    "gorthak_fortress"
+   ],
+   "hp": 1000,
+   "posture": 150,
+   "defense": 60,
+   "resist": {
+    "impact": 0.2,
+    "ice": -0.3
+   },
+   "speed": {
+    "walk": 2.0,
+    "run": 3.5
+   },
+   "attacks": [
+    {
+     "id": "boulder",
+     "name": "Pedra Arremessada",
+     "damage": 110,
+     "type": "impact",
+     "warning": 1.4,
+     "range": 40.0,
+     "kind": "lob",
+     "radius": 2.5,
+     "shadow_marker": true
+    },
+    {
+     "id": "stone_rain",
+     "name": "Chuva de Pedras",
+     "damage": 40,
+     "type": "impact",
+     "warning": 1.2,
+     "range": 25.0,
+     "kind": "spread",
+     "count": 5,
+     "spread_deg": 40,
+     "proj_speed": 20
+    },
+    {
+     "id": "slap",
+     "name": "Tapa",
+     "damage": 90,
+     "type": "impact",
+     "warning": 0.6,
+     "range": 2.8,
+     "kind": "melee",
+     "push": 4.0
+    }
+   ],
+   "behavior": {
+    "ranged": true,
+    "keep_distance": [
+     14,
+     35
+    ],
+    "prefers_high": true,
+    "rock_pile": {
+     "disable_s": 15
+    },
+    "held_rock_weakpoint": {
+     "damage": 150,
+     "stun": 2.0
+    }
+   },
+   "weakpoints": {
+    "head": 1.75,
+    "rock_hand": "drop_rock"
+   },
+   "night": {
+    "sleeps": true
+   },
+   "xp": 520,
+   "loot": [
+    {
+     "item": "ogre_bone",
+     "chance": 0.5
+    },
+    {
+     "item": "ogre_hide",
+     "chance": 0.4
+    },
+    {
+     "item": "iron_ore",
+     "chance": 0.4
+    }
+   ],
+   "gold": [
+    50,
+    100
+   ],
+   "gear": {
+    "tiers": [
+     2,
+     3
+    ],
+    "chance": 0.2
+   },
+   "model": {
+    "body": "ogre",
+    "height": 3.2,
+    "skin": "#7E7262",
+    "metal": "#7B7A82",
+    "eyes": "#E07A2E",
+    "big_arms": true,
+    "pauldrons": "stone"
+   },
+   "sfx": "ogre"
+  },
+  {
+   "id": "ogre_butcher",
+   "name": "Ogro Açougueiro",
+   "family": "ogre",
+   "level": 34,
+   "regions": [
+    "gorthak_fortress"
+   ],
+   "hp": 2400,
+   "posture": 200,
+   "defense": 80,
+   "resist": {
+    "slash": 0.2,
+    "fire": -0.2,
+    "ice": -0.3
+   },
+   "speed": {
+    "walk": 2.4,
+    "run": 4.5
+   },
+   "attacks": [
+    {
+     "id": "cleave",
+     "name": "Cutelada",
+     "damage": 200,
+     "type": "slash",
+     "warning": 0.8,
+     "range": 3.5,
+     "kind": "melee",
+     "buildup": {
+      "bleed": 40
+     }
+    },
+    {
+     "id": "cleaver_spin",
+     "name": "Giro do Cutelo",
+     "damage": 120,
+     "type": "slash",
+     "warning": 1.2,
+     "range": 4.0,
+     "kind": "spin",
+     "hits": 3,
+     "interval": 0.5,
+     "buildup": {
+      "bleed": 20
+     }
+    },
+    {
+     "id": "meat_hook",
+     "name": "Gancho de Carne",
+     "damage": 40,
+     "type": "pierce",
+     "warning": 1.0,
+     "range": 15.0,
+     "kind": "pull",
+     "unblockable": true,
+     "cooldown": 10
+    },
+    {
+     "id": "taste",
+     "name": "Provar o Tempero",
+     "damage": 0,
+     "type": "none",
+     "warning": 0.5,
+     "range": 0.0,
+     "kind": "self_heal",
+     "heal_pct": 0.08,
+     "duration": 3.0,
+     "interrupt_damage": 150,
+     "hp_below": 0.6,
+     "cooldown": 25
+    }
+   ],
+   "behavior": {
+    "relentless": true,
+    "apron_fire_mult": 1.5
+   },
+   "weakpoints": {
+    "head": 1.75,
+    "belly": 1.3
+   },
+   "night": {
+    "sleeps": true
+   },
+   "xp": 1050,
+   "loot": [
+    {
+     "item": "ogre_fat",
+     "chance": 0.8
+    },
+    {
+     "item": "thick_leather",
+     "chance": 0.5
+    },
+    {
+     "item": "ancient_steel",
+     "chance": 0.3
+    },
+    {
+     "item": "scroll_r_ogre_feast",
+     "chance": 0.1
+    }
+   ],
+   "gold": [
+    90,
+    160
+   ],
+   "gear": {
+    "tiers": [
+     4
+    ],
+    "chance": 0.25
+   },
+   "model": {
+    "body": "ogre",
+    "height": 3.4,
+    "skin": "#8E7A68",
+    "cloth": "#6B4A3A",
+    "metal": "#9A9A9A",
+    "eyes": "#E07A2E",
+    "weapon": "cleaver",
+    "apron": true,
+    "chef_hat": true
+   },
+   "sfx": "ogre_hum"
+  },
+  {
+   "id": "ogre_totemic",
+   "name": "Ogro Totêmico",
+   "family": "ogre",
+   "level": 36,
+   "regions": [
+    "gorthak_fortress",
+    "the_rift"
+   ],
+   "hp": 2000,
+   "posture": 180,
+   "defense": 70,
+   "resist": {
+    "shadow": 0.4,
+    "light": -0.3,
+    "ice": -0.2
+   },
+   "speed": {
+    "walk": 2.0,
+    "run": 3.5
+   },
+   "attacks": [
+    {
+     "id": "war_totem",
+     "name": "Totem de Guerra",
+     "damage": 0,
+     "type": "none",
+     "warning": 1.2,
+     "range": 10.0,
+     "kind": "totem",
+     "totem": "war",
+     "totem_hp": 300,
+     "damage_pct": 0.25,
+     "cooldown": 25
+    },
+    {
+     "id": "flesh_totem",
+     "name": "Totem de Carne",
+     "damage": 0,
+     "type": "none",
+     "warning": 1.2,
+     "range": 8.0,
+     "kind": "totem",
+     "totem": "flesh",
+     "totem_hp": 300,
+     "heal_pct_s": 0.03,
+     "cooldown": 30
+    },
+    {
+     "id": "ancestral_roar",
+     "name": "Rugido Ancestral",
+     "damage": 0,
+     "type": "none",
+     "warning": 1.5,
+     "range": 10.0,
+     "kind": "gaze_stun",
+     "stun": 1.2,
+     "cooldown": 18
+    },
+    {
+     "id": "bone_staff",
+     "name": "Golpe de Cajado de Osso",
+     "damage": 160,
+     "type": "impact",
+     "warning": 0.8,
+     "range": 3.2,
+     "kind": "melee"
+    }
+   ],
+   "behavior": {
+    "support": true,
+    "keep_distance": [
+     6,
+     12
+    ],
+    "staff": {
+     "hp": 400
+    }
+   },
+   "weakpoints": {
+    "head": 1.75,
+    "staff": "no_totems"
+   },
+   "night": {
+    "sleeps": true
+   },
+   "xp": 1100,
+   "loot": [
+    {
+     "item": "ogre_bone",
+     "chance": 0.7
+    },
+    {
+     "item": "ash_dust",
+     "chance": 0.5
+    },
+    {
+     "item": "shadow_essence",
+     "chance": 0.15
+    },
+    {
+     "item": "rune_random",
+     "chance": 0.1
+    }
+   ],
+   "gold": [
+    100,
+    180
+   ],
+   "gear": {
+    "tiers": [
+     4
+    ],
+    "chance": 0.3
+   },
+   "model": {
+    "body": "ogre",
+    "height": 3.3,
+    "skin": "#7A6E66",
+    "cloth": "#1E1A22",
+    "paint": "#DCEBF2",
+    "eyes": "#6FA8C9",
+    "weapon": "femur_staff",
+    "feather_cloak": true
+   },
+   "sfx": "ogre_drum"
+  },
+  {
+   "id": "ogre_armored",
+   "name": "Ogro Couraçado",
+   "family": "ogre",
+   "level": 20,
+   "regions": [
+    "black_iron_mines",
+    "gorthak_fortress"
+   ],
+   "hp": 1300,
+   "posture": 260,
+   "defense": 140,
+   "resist": {
+    "slash": 0.4,
+    "pierce": 0.3,
+    "impact": -0.2,
+    "lightning": -0.4
+   },
+   "speed": {
+    "walk": 1.8,
+    "run": 3.0
+   },
+   "attacks": [
+    {
+     "id": "mine_hammer",
+     "name": "Golpe de Martelo de Mina",
+     "damage": 160,
+     "type": "impact",
+     "warning": 1.0,
+     "range": 3.6,
+     "kind": "melee"
+    },
+    {
+     "id": "armored_advance",
+     "name": "Avanço Blindado",
+     "damage": 30,
+     "type": "impact",
+     "warning": 0.8,
+     "range": 3.0,
+     "kind": "advance",
+     "duration": 3.0,
+     "front_immune": true,
+     "cooldown": 14
+    },
+    {
+     "id": "cave_in",
+     "name": "Desabamento",
+     "damage": 100,
+     "type": "impact",
+     "warning": 1.0,
+     "range": 6.0,
+     "kind": "rockfall",
+     "radius": 6.0,
+     "rocks": 6,
+     "cooldown": 16
+    }
+   ],
+   "behavior": {
+    "tank": true,
+    "plates": {
+     "hp": 250,
+     "parts": [
+      "helmet",
+      "chest",
+      "arms"
+     ]
+    }
+   },
+   "weakpoints": {
+    "head": {
+     "mult": 1.75,
+     "plate": "helmet"
+    },
+    "back": 1.5
+   },
+   "night": {
+    "sleeps": true
+   },
+   "xp": 700,
+   "loot": [
+    {
+     "item": "iron_ore",
+     "chance": 0.8
+    },
+    {
+     "item": "black_iron",
+     "chance": 0.4
+    },
+    {
+     "item": "iron_ingot",
+     "chance": 0.3
+    },
+    {
+     "item": "ogre_hide",
+     "chance": 0.3
+    }
+   ],
+   "gold": [
+    60,
+    120
+   ],
+   "gear": {
+    "tiers": [
+     2,
+     3
+    ],
+    "chance": 0.25,
+    "high_defense": true
+   },
+   "model": {
+    "body": "ogre",
+    "height": 3.3,
+    "skin": "#7E7466",
+    "metal": "#4A4850",
+    "eyes": "#E07A2E",
+    "weapon": "mine_hammer",
+    "plates": true,
+    "bucket_helm": true
+   },
+   "sfx": "ogre_metal"
+  },
+  {
+   "id": "maculate_wolf",
+   "name": "Lobo Maculado",
+   "family": "beast",
+   "level": 4,
+   "regions": [
+    "hanged_woods",
+    "greenmire_marsh",
+    "black_iron_mines"
+   ],
+   "hp": 70,
+   "posture": 25,
+   "defense": 5,
+   "resist": {
+    "fire": -0.3,
+    "shadow": 0.2
+   },
+   "speed": {
+    "walk": 4.0,
+    "run": 8.0
+   },
+   "attacks": [
+    {
+     "id": "bite",
+     "name": "Mordida",
+     "damage": 20,
+     "type": "slash",
+     "warning": 0.3,
+     "range": 1.8,
+     "kind": "melee",
+     "buildup": {
+      "bleed": 10
+     }
+    },
+    {
+     "id": "pounce",
+     "name": "Bote",
+     "damage": 26,
+     "type": "slash",
+     "warning": 0.6,
+     "range": 5.0,
+     "kind": "leap",
+     "min_range": 2.5,
+     "knockdown_if_low_posture": true,
+     "cooldown": 4
+    },
+    {
+     "id": "howl",
+     "name": "Uivo",
+     "damage": 0,
+     "type": "none",
+     "warning": 1.0,
+     "range": 40.0,
+     "kind": "call_pack",
+     "once": true
+    }
+   ],
+   "behavior": {
+    "pack": [
+     3,
+     5
+    ],
+    "circle": true,
+    "one_attacks": true,
+    "fears_fire": true
+   },
+   "weakpoints": {
+    "head": 1.5
+   },
+   "night": {
+    "pack": [
+     5,
+     7
+    ],
+    "alpha": true
+   },
+   "xp": 22,
+   "loot": [
+    {
+     "item": "wolf_meat",
+     "chance": 0.7
+    },
+    {
+     "item": "worn_leather",
+     "chance": 0.5
+    },
+    {
+     "item": "goblin_fang",
+     "chance": 0.3
+    }
+   ],
+   "gold": [
+    0,
+    0
+   ],
+   "level_loot": {
+    "20": [
+     [
+      "maculate_wolf_leather",
+      0.2
+     ]
+    ]
+   },
+   "model": {
+    "body": "wolf",
+    "height": 0.9,
+    "fur": "#5C5A57",
+    "crystal": "#8A4AB8",
+    "eyes": "#7CFF6A"
+   },
+   "sfx": "wolf"
+  },
+  {
+   "id": "drowned",
+   "name": "Afogado",
+   "family": "corrupted",
+   "level": 12,
+   "regions": [
+    "greenmire_marsh",
+    "saint_aurelia_ruins"
+   ],
+   "hp": 260,
+   "posture": 60,
+   "defense": 25,
+   "resist": {
+    "fire": 0.6,
+    "ice": 0.2,
+    "lightning": -0.4,
+    "light": -0.5
+   },
+   "speed": {
+    "walk": 2.0,
+    "run": 3.2
+   },
+   "attacks": [
+    {
+     "id": "soaked_claws",
+     "name": "Garras Encharcadas",
+     "damage": 45,
+     "type": "slash",
+     "warning": 0.5,
+     "range": 2.0,
+     "kind": "melee",
+     "applies": "wet"
+    },
+    {
+     "id": "deep_grab",
+     "name": "Agarrão do Fundo",
+     "damage": 70,
+     "type": "impact",
+     "warning": 1.0,
+     "range": 10.0,
+     "kind": "ground_grab",
+     "unblockable": true,
+     "needs_water": true,
+     "cooldown": 10
+    },
+    {
+     "id": "mud_vomit",
+     "name": "Vômito de Lodo",
+     "damage": 30,
+     "type": "poison",
+     "warning": 0.7,
+     "range": 4.0,
+     "kind": "cone",
+     "angle": 50,
+     "buildup": {
+      "poison": 30
+     },
+     "cooldown": 8
+    }
+   ],
+   "behavior": {
+    "submerged": true,
+    "avoids_torch": 3.0,
+    "chest_gas": true
+   },
+   "weakpoints": {
+    "head": 2.0,
+    "chest": 1.3
+   },
+   "night": {},
+   "xp": 140,
+   "loot": [
+    {
+     "item": "mud_herb",
+     "chance": 0.4
+    },
+    {
+     "item": "poison_gland",
+     "chance": 0.2
+    },
+    {
+     "item": "old_rag",
+     "chance": 0.6
+    },
+    {
+     "item": "drowned_jewel",
+     "chance": 0.15
+    }
+   ],
+   "gold": [
+    15,
+    40
+   ],
+   "model": {
+    "body": "humanoid",
+    "height": 1.8,
+    "skin": "#5F7A5A",
+    "cloth": "#3E4A36",
+    "eyes": "#DCEBF2",
+    "bloated": true,
+    "seaweed": true
+   },
+   "sfx": "drowned"
+  },
+  {
+   "id": "weaver_spider",
+   "name": "Aranha Tecelã",
+   "family": "beast",
+   "level": 18,
+   "regions": [
+    "black_iron_mines"
+   ],
+   "hp": 300,
+   "posture": 40,
+   "defense": 30,
+   "resist": {
+    "fire": -0.5,
+    "poison": 1.0,
+    "ice": -0.2
+   },
+   "immune": [
+    "poison"
+   ],
+   "speed": {
+    "walk": 3.0,
+    "run": 5.0
+   },
+   "attacks": [
+    {
+     "id": "sting",
+     "name": "Picada",
+     "damage": 50,
+     "type": "pierce",
+     "warning": 0.4,
+     "range": 2.0,
+     "kind": "melee",
+     "buildup": {
+      "poison": 40
+     }
+    },
+    {
+     "id": "web_shot",
+     "name": "Jato de Teia",
+     "damage": 0,
+     "type": "none",
+     "warning": 0.6,
+     "range": 15.0,
+     "kind": "projectile",
+     "proj_speed": 18,
+     "applies": "rooted",
+     "duration": 2.0,
+     "cooldown": 8
+    },
+    {
+     "id": "ceiling_drop",
+     "name": "Queda do Teto",
+     "damage": 60,
+     "type": "impact",
+     "warning": 1.0,
+     "range": 6.0,
+     "kind": "drop",
+     "cooldown": 12
+    }
+   ],
+   "behavior": {
+    "pairs": true,
+    "walls": true,
+    "flee_up_hp": 0.25
+   },
+   "weakpoints": {
+    "abdomen": 1.5,
+    "eyes": 2.0
+   },
+   "night": {},
+   "xp": 200,
+   "loot": [
+    {
+     "item": "spider_silk",
+     "chance": 0.8
+    },
+    {
+     "item": "poison_gland",
+     "chance": 0.4
+    }
+   ],
+   "gold": [
+    10,
+    30
+   ],
+   "model": {
+    "body": "spider",
+    "height": 0.9,
+    "shell": "#1C1A20",
+    "marks": "#DCEBF2",
+    "eyes": "#6FA8C9"
+   },
+   "sfx": "spider"
+  },
+  {
+   "id": "hollow_knight",
+   "name": "Cavaleiro Oco",
+   "family": "undead",
+   "level": 24,
+   "regions": [
+    "saint_aurelia_ruins",
+    "gorthak_fortress"
+   ],
+   "hp": 900,
+   "posture": 180,
+   "defense": 150,
+   "resist": {
+    "slash": 0.3,
+    "pierce": 0.2,
+    "shadow": 0.5,
+    "impact": -0.3,
+    "light": -0.5
+   },
+   "immune": [
+    "bleed",
+    "poison"
+   ],
+   "speed": {
+    "walk": 2.6,
+    "run": 4.2
+   },
+   "attacks": [
+    {
+     "id": "longsword",
+     "name": "Golpe de Espada Longa",
+     "damage": 90,
+     "type": "slash",
+     "warning": 0.6,
+     "range": 2.6,
+     "kind": "combo",
+     "hits": 3,
+     "interval": 0.55
+    },
+    {
+     "id": "shield_block",
+     "name": "Bloqueio com Escudo",
+     "damage": 0,
+     "type": "none",
+     "warning": 0.1,
+     "range": 0.0,
+     "kind": "block",
+     "duration": 1.5
+    },
+    {
+     "id": "shadow_thrust",
+     "name": "Estocada de Sombra",
+     "damage": 120,
+     "type": "shadow",
+     "warning": 1.0,
+     "range": 8.0,
+     "kind": "charge",
+     "macula": 15,
+     "cooldown": 9
+    }
+   ],
+   "behavior": {
+    "duelist": true,
+    "parry_chance": 0.2,
+    "shield": true,
+    "chest_plate": {
+     "hp": 300,
+     "core_mult": 2.0
+    }
+   },
+   "weakpoints": {
+    "head": 1.5,
+    "core": 2.0
+   },
+   "night": {},
+   "xp": 420,
+   "loot": [
+    {
+     "item": "ancient_steel",
+     "chance": 0.3
+    },
+    {
+     "item": "ancient_bone",
+     "chance": 0.4
+    },
+    {
+     "item": "ash_dust",
+     "chance": 0.6
+    }
+   ],
+   "gold": [
+    40,
+    90
+   ],
+   "gear": {
+    "tiers": [
+     3
+    ],
+    "chance": 0.08,
+    "set": "chain_4"
+   },
+   "model": {
+    "body": "knight",
+    "height": 2.0,
+    "metal": "#6A6670",
+    "trim": "#A08A5A",
+    "glow": "#8A4AB8",
+    "weapon": "longsword",
+    "shield": "kite",
+    "hollow": true
+   },
+   "sfx": "knight"
+  },
+  {
+   "id": "rift_cultist",
+   "name": "Cultista da Fenda",
+   "family": "human",
+   "level": 26,
+   "regions": [
+    "saint_aurelia_ruins",
+    "gorthak_fortress",
+    "the_rift"
+   ],
+   "hp": 380,
+   "posture": 50,
+   "defense": 30,
+   "resist": {
+    "shadow": -0.25,
+    "light": 0.2
+   },
+   "speed": {
+    "walk": 3.2,
+    "run": 5.0
+   },
+   "attacks": [
+    {
+     "id": "shadow_bolt",
+     "name": "Raio de Sombra",
+     "damage": 70,
+     "type": "shadow",
+     "warning": 0.8,
+     "range": 25.0,
+     "kind": "projectile",
+     "proj_speed": 22,
+     "macula": 10
+    },
+    {
+     "id": "summon",
+     "name": "Invocar Corrompido",
+     "damage": 0,
+     "type": "none",
+     "warning": 3.0,
+     "range": 0.0,
+     "kind": "summon",
+     "summon": [
+      [
+       "drowned",
+       2
+      ],
+      [
+       "hollow_knight",
+       1,
+       0.5
+      ]
+     ],
+     "interruptible": true,
+     "cooldown": 30,
+     "needs_altar": true
+    },
+    {
+     "id": "sacrifice",
+     "name": "Sacrifício",
+     "damage": 0,
+     "type": "none",
+     "warning": 2.0,
+     "range": 10.0,
+     "kind": "sacrifice",
+     "hp_below": 0.25,
+     "buff": {
+      "hp_pct": 0.3,
+      "damage_pct": 0.3,
+      "duration": 20
+     },
+     "interruptible": true
+    },
+    {
+     "id": "ritual_dagger",
+     "name": "Adaga Ritual",
+     "damage": 50,
+     "type": "pierce",
+     "warning": 0.4,
+     "range": 1.6,
+     "kind": "melee"
+    }
+   ],
+   "behavior": {
+    "group": [
+     2,
+     4
+    ],
+    "near_altar": true,
+    "keep_distance": [
+     8,
+     18
+    ],
+    "altar_hp": 500
+   },
+   "weakpoints": {
+    "head": 2.0
+   },
+   "night": {},
+   "xp": 330,
+   "loot": [
+    {
+     "item": "ancient_parchment",
+     "chance": 0.4
+    },
+    {
+     "item": "shadow_essence",
+     "chance": 0.15
+    },
+    {
+     "item": "fine_cloth",
+     "chance": 0.5
+    },
+    {
+     "item": "sacred_wax",
+     "chance": 0.2
+    },
+    {
+     "item": "rune_random",
+     "chance": 0.08
+    }
+   ],
+   "gold": [
+    40,
+    100
+   ],
+   "model": {
+    "body": "humanoid",
+    "height": 1.75,
+    "skin": "#B89A86",
+    "cloth": "#5C5A57",
+    "trim": "#8A4AB8",
+    "eyes": "#C2307A",
+    "hood": true,
+    "wraps": true
+   },
+   "sfx": "cultist"
+  }
+ ]
+}

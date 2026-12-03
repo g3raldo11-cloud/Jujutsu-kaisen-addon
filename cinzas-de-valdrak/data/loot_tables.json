@@ -1,0 +1,127 @@
+{
+ "gear_drop": {
+  "type_weights": {
+   "weapon": 0.4,
+   "armor": 0.45,
+   "accessory": 0.15
+  },
+  "own_class": 0.7,
+  "ilvl_spread": 1,
+  "bad_luck_rare_after": 40
+ },
+ "chests": {
+  "wood": {
+   "name": "Baú de Madeira",
+   "items": [
+    1,
+    2
+   ],
+   "gear_chance": 0.35,
+   "materials": [
+    1,
+    3
+   ],
+   "gold": [
+    10,
+    40
+   ],
+   "min_rarity": "common"
+  },
+  "iron": {
+   "name": "Baú de Ferro",
+   "items": [
+    2,
+    3
+   ],
+   "gear_chance": 0.6,
+   "materials": [
+    1,
+    3
+   ],
+   "gold": [
+    30,
+    90
+   ],
+   "rare_chance": 0.3,
+   "lock_chance": 0.5
+  },
+  "ornate": {
+   "name": "Baú Ornamentado",
+   "items": [
+    3,
+    3
+   ],
+   "gear_chance": 1.0,
+   "gold": [
+    80,
+    200
+   ],
+   "min_rarity": "rare",
+   "locked": true
+  },
+  "maculate": {
+   "name": "Baú Maculado",
+   "items": [
+    2,
+    2
+   ],
+   "gear_chance": 1.0,
+   "gold": [
+    100,
+    300
+   ],
+   "epic_chance": 0.45,
+   "cursed_chance": 0.2,
+   "extra": [
+    [
+     "rift_fragment",
+     1
+    ]
+   ],
+   "elite_chance": 0.5
+  }
+ },
+ "locks": {
+  "simple": {
+   "zone_deg": 30,
+   "pick_break": 0.5
+  },
+  "medium": {
+   "zone_deg": 18,
+   "pick_break": 0.5
+  },
+  "hard": {
+   "zone_deg": 9,
+   "pick_break": 0.5
+  },
+  "warrior_force_hits": 3
+ },
+ "elite_gold_mult": 3,
+ "boss_gold_per_tier": 500,
+ "resource_nodes": {
+  "herb": {
+   "gather_s": 1.0
+  },
+  "ore": {
+   "gather_s": 2.0,
+   "needs": "pickaxe",
+   "hits": 3
+  },
+  "wood": {
+   "gather_s": 1.5
+  },
+  "crystal": {
+   "gather_s": 2.5,
+   "needs": "pickaxe"
+  }
+ },
+ "region_tier": {
+  "brumavale": 1,
+  "hanged_woods": 1,
+  "greenmire_marsh": 2,
+  "black_iron_mines": 2,
+  "saint_aurelia_ruins": 3,
+  "gorthak_fortress": 4,
+  "the_rift": 5
+ }
+}

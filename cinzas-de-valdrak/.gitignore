@@ -1,0 +1,8 @@
+# Godot
+.godot/
+*.import.tmp
+export/
+builds/
+*.translation
+# capturas temporárias de testes
+tests/out/

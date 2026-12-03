@@ -1,0 +1,1914 @@
+{
+ "_doc": "30 habilidades (5 por classe) com 5 graus cada e modificadores nos graus 3 e 5. Resumo no Apêndice A7.",
+ "abilities": [
+  {
+   "id": "warrior_brutal_charge",
+   "class": "warrior",
+   "slot": 1,
+   "name": "Investida Brutal",
+   "key": "Q",
+   "unlock_level": 1,
+   "tags": [
+    "movimento",
+    "ataque",
+    "impacto"
+   ],
+   "cost": {
+    "stamina": 25
+   },
+   "cooldown": 8,
+   "power": "pf",
+   "damage_type": "impact",
+   "params": {
+    "distance": 8,
+    "duration": 0.5,
+    "knockback": 3,
+    "ogre_stun_mult": 0.5,
+    "wall_stun_mult": 2.0,
+    "fov_boost": 10,
+    "posture_mult_during": 2.0
+   },
+   "ranks": [
+    {
+     "dmg_pct": 140,
+     "stun_s": 1.0,
+     "cooldown": 8.0
+    },
+    {
+     "dmg_pct": 160,
+     "stun_s": 1.1,
+     "cooldown": 7.5
+    },
+    {
+     "dmg_pct": 180,
+     "stun_s": 1.2,
+     "cooldown": 7.0,
+     "mod": "pierce_goblins",
+     "pierce": 3
+    },
+    {
+     "dmg_pct": 200,
+     "stun_s": 1.35,
+     "cooldown": 6.5
+    },
+    {
+     "dmg_pct": 230,
+     "stun_s": 1.5,
+     "cooldown": 6.0,
+     "mod": "stamina_refund_ogre_push",
+     "stamina_refund": 20,
+     "ogre_push": 1.0
+    }
+   ],
+   "desc": "O Guerreiro abaixa o ombro e dispara para frente por até 8 m em 0,5 s, golpeando o primeiro inimigo que encontrar. Empurra o alvo 3 m e o atordoa. Ogros não são empurrados e ficam atordoados pela metade do tempo. Contra uma parede, o atordoamento dobra.",
+   "mods_text": {
+    "3": "Atravessa até 3 goblins no caminho.",
+    "5": "Ao acertar, recupera 20 de stamina, e ogros passam a ser empurrados 1 m."
+   },
+   "rules": [
+    "Pode ser usada no ar (avança na horizontal).",
+    "Para ao bater em parede sem inimigo, sem dano ao jogador.",
+    "Durante a investida o Guerreiro tem Postura dobrada."
+   ],
+   "vfx": "dust_trail_shockwave",
+   "sfx": "charge_impact"
+  },
+  {
+   "id": "warrior_war_cry",
+   "class": "warrior",
+   "slot": 2,
+   "name": "Grito de Guerra",
+   "key": "F",
+   "unlock_level": 3,
+   "tags": [
+    "fortalecimento",
+    "controle"
+   ],
+   "cost": {
+    "stamina": 20
+   },
+   "cooldown": 20,
+   "power": "pf",
+   "params": {
+    "fury": 30,
+    "posture_pct": 0.2,
+    "radius": 8,
+    "fear_s": 3,
+    "fear_hp_pct": 0.5,
+    "taunt_s": 4
+   },
+   "ranks": [
+    {
+     "dmg_buff": 0.15,
+     "duration": 8
+    },
+    {
+     "dmg_buff": 0.18,
+     "duration": 9
+    },
+    {
+     "dmg_buff": 0.21,
+     "duration": 10,
+     "mod": "damage_reduction",
+     "dr": 0.1
+    },
+    {
+     "dmg_buff": 0.24,
+     "duration": 11
+    },
+    {
+     "dmg_buff": 0.3,
+     "duration": 12,
+     "mod": "heal_wider_fear",
+     "heal_pct": 0.1,
+     "fear_hp_pct": 0.7
+    }
+   ],
+   "desc": "O Guerreiro bate a arma no escudo e solta um grito que ecoa. Gera 30 de Fúria, +dano físico e +20% de Postura. Em 8 m, goblins com menos de 50% de vida entram em Medo por 3 s; outros inimigos são provocados por 4 s.",
+   "mods_text": {
+    "3": "Também reduz o dano recebido em 10%.",
+    "5": "Cura 10% da vida máxima ao usar, e o Medo afeta goblins com até 70% de vida."
+   },
+   "rules": [
+    "Não interrompe a movimentação.",
+    "Não afeta chefes com Medo, só com provocação."
+   ],
+   "vfx": "red_wave",
+   "sfx": "war_cry"
+  },
+  {
+   "id": "warrior_seismic_slam",
+   "class": "warrior",
+   "slot": 3,
+   "name": "Golpe Sísmico",
+   "key": "Z",
+   "unlock_level": 7,
+   "tags": [
+    "área",
+    "impacto",
+    "controle"
+   ],
+   "cost": {
+    "stamina": 35
+   },
+   "cooldown": 12,
+   "power": "pf",
+   "damage_type": "impact",
+   "params": {
+    "knockdown_s": 1.5,
+    "posture_damage": 40,
+    "vulnerable_pct": 0.25,
+    "invuln_s": 0.2,
+    "total_s": 0.9,
+    "jump_height": 1.5
+   },
+   "ranks": [
+    {
+     "dmg_pct": 180,
+     "radius": 5.0
+    },
+    {
+     "dmg_pct": 205,
+     "radius": 5.5
+    },
+    {
+     "dmg_pct": 230,
+     "radius": 6.0,
+     "mod": "cracks_slow",
+     "slow": 0.3,
+     "slow_s": 3
+    },
+    {
+     "dmg_pct": 255,
+     "radius": 6.5
+    },
+    {
+     "dmg_pct": 290,
+     "radius": 7.0,
+     "mod": "fall_double",
+     "fall_m": 3
+    }
+   ],
+   "desc": "O Guerreiro salta e golpeia o chão, criando uma onda de choque circular. Derruba goblins, lobos e humanos por 1,5 s; ogros e chefes perdem 40 de Postura. Derrubados recebem +25% de dano.",
+   "mods_text": {
+    "3": "Deixa rachaduras no chão por 3 s que causam lentidão de 30%.",
+    "5": "Se usado após cair de 3 m ou mais, o dano dobra e não há dano de queda."
+   },
+   "rules": [
+    "Tempo total de 0,9 s, com invulnerabilidade de 0,2 s no salto.",
+    "Não funciona sobre água profunda."
+   ],
+   "vfx": "seismic_crack",
+   "sfx": "seismic_impact"
+  },
+  {
+   "id": "warrior_steel_whirlwind",
+   "class": "warrior",
+   "slot": 4,
+   "name": "Redemoinho de Aço",
+   "key": "X",
+   "unlock_level": 12,
+   "tags": [
+    "área canalizada",
+    "corte",
+    "sangramento"
+   ],
+   "cost": {
+    "stamina_per_s": 15
+   },
+   "cooldown": 10,
+   "power": "pf",
+   "damage_type": "slash",
+   "channel": true,
+   "params": {
+    "max_s": 3,
+    "radius": 3,
+    "hits_per_s": 4,
+    "bleed": 8,
+    "move_mult": 0.6,
+    "two_handed_radius": 1,
+    "two_handed_hits": -1
+   },
+   "ranks": [
+    {
+     "dmg_pct": 45
+    },
+    {
+     "dmg_pct": 50
+    },
+    {
+     "dmg_pct": 55,
+     "mod": "pull"
+    },
+    {
+     "dmg_pct": 62
+    },
+    {
+     "dmg_pct": 70,
+     "mod": "stamina_per_hit",
+     "stamina_per_hit": 2,
+     "max_s": 5
+    }
+   ],
+   "desc": "O Guerreiro gira com a arma estendida, golpeando tudo num raio de 3 m, 4 vezes por segundo, aplicando Sangramento. Move-se a 60% da velocidade. Solte a tecla para parar.",
+   "mods_text": {
+    "3": "Puxa levemente os inimigos para o centro do giro.",
+    "5": "Cada inimigo atingido devolve 2 de stamina (giro de até 5 s)."
+   },
+   "rules": [
+    "A câmera não gira junto.",
+    "Armas de duas mãos: raio +1 m e −1 golpe por segundo.",
+    "Se a stamina acabar, o Guerreiro fica Exausto."
+   ],
+   "vfx": "steel_ring",
+   "sfx": "whirl_loop"
+  },
+  {
+   "id": "warrior_blood_fury",
+   "class": "warrior",
+   "slot": 5,
+   "name": "Fúria de Sangue",
+   "key": "V",
+   "unlock_level": 20,
+   "tags": [
+    "transformação"
+   ],
+   "cost": {
+    "resource": 100,
+    "requires_full": true
+   },
+   "cooldown": 0,
+   "power": "pf",
+   "ultimate": true,
+   "params": {
+    "attack_speed": 0.25,
+    "attack_stamina_mult": 0.5,
+    "cc_immune": true,
+    "after_slow": 0.2,
+    "after_slow_s": 2
+   },
+   "ranks": [
+    {
+     "lifesteal": 0.15,
+     "duration": 12
+    },
+    {
+     "lifesteal": 0.18,
+     "duration": 13
+    },
+    {
+     "lifesteal": 0.21,
+     "duration": 14,
+     "mod": "kill_extends",
+     "per_kill_s": 1,
+     "max_extend_s": 6
+    },
+    {
+     "lifesteal": 0.24,
+     "duration": 15
+    },
+    {
+     "lifesteal": 0.28,
+     "duration": 17,
+     "mod": "blood_burst",
+     "burst_pct": 250,
+     "burst_radius": 5
+    }
+   ],
+   "desc": "O Guerreiro deixa a dor tomar conta. +25% de velocidade de ataque, roubo de vida, imune a atordoamento, derrubada, empurrão e Medo, e ataques custam metade da stamina. A Fúria não acumula durante o efeito.",
+   "mods_text": {
+    "3": "Cada abate aumenta a duração em 1 s (máximo de +6 s).",
+    "5": "Ao terminar, explode numa onda de sangue de 5 m com 250% PF de corte."
+   },
+   "rules": [
+    "Ao terminar, fica 2 s com −20% de velocidade (exceto no Grau 5).",
+    "Não pode ser usada dentro do vilarejo."
+   ],
+   "vfx": "blood_veins",
+   "sfx": "heartbeat"
+  },
+  {
+   "id": "mage_fireball",
+   "class": "mage",
+   "slot": 1,
+   "name": "Bola de Fogo",
+   "key": "Q",
+   "unlock_level": 1,
+   "tags": [
+    "projétil",
+    "área",
+    "fogo"
+   ],
+   "cost": {
+    "mana": 20,
+    "mana_charged": 30
+   },
+   "cooldown": 3,
+   "power": "pm",
+   "damage_type": "fire",
+   "params": {
+    "speed": 35,
+    "range": 40,
+    "drop_after": 25,
+    "radius": 3,
+    "burn": 35,
+    "charge_s": 1.0,
+    "charge_dmg": 0.6,
+    "charge_radius": 1.0,
+    "panic_s": 1.5
+   },
+   "ranks": [
+    {
+     "dmg_pct": 130
+    },
+    {
+     "dmg_pct": 150
+    },
+    {
+     "dmg_pct": 170,
+     "mod": "burning_ground",
+     "ground_s": 3,
+     "ground_pct": 20
+    },
+    {
+     "dmg_pct": 190
+    },
+    {
+     "dmg_pct": 220,
+     "mod": "split_three",
+     "split_mult": 0.5
+    }
+   ],
+   "desc": "Lança uma esfera de fogo (35 m/s, 40 m) que explode num raio de 3 m e aplica +35 de Queimadura. Segure 1 s para carregar: +60% de dano e +1 m de raio. Acende tochas e queima teias.",
+   "mods_text": {
+    "3": "A explosão deixa o chão em chamas por 3 s (20% PM de fogo por segundo).",
+    "5": "A versão carregada se divide em 3 bolas menores após explodir (50% do dano cada)."
+   },
+   "rules": [
+    "Inimigos Molhados recebem metade do acúmulo de Queimadura.",
+    "Goblins em Queimadura correm em pânico por 1,5 s."
+   ],
+   "vfx": "fireball",
+   "sfx": "fireball"
+  },
+  {
+   "id": "mage_frost_nova",
+   "class": "mage",
+   "slot": 2,
+   "name": "Nova Glacial",
+   "key": "F",
+   "unlock_level": 3,
+   "tags": [
+    "área",
+    "gelo",
+    "controle"
+   ],
+   "cost": {
+    "mana": 35
+   },
+   "cooldown": 14,
+   "power": "pm",
+   "damage_type": "ice",
+   "params": {
+    "radius": 6
+   },
+   "ranks": [
+    {
+     "dmg_pct": 90,
+     "freeze": 60
+    },
+    {
+     "dmg_pct": 105,
+     "freeze": 70
+    },
+    {
+     "dmg_pct": 120,
+     "freeze": 80,
+     "mod": "slippery_field",
+     "field_s": 4
+    },
+    {
+     "dmg_pct": 135,
+     "freeze": 90
+    },
+    {
+     "dmg_pct": 160,
+     "freeze": 100,
+     "mod": "shatter",
+     "shatter_pct": 60,
+     "shatter_radius": 3
+    }
+   ],
+   "desc": "Crava o cajado no chão: explosão de gelo de 6 m ao redor com acúmulo de Congelamento. Congelados não se movem por 2,5 s; golpes de impacto neles causam +50% e quebram o gelo. Apaga fogo.",
+   "mods_text": {
+    "3": "Deixa um campo de gelo escorregadio por 4 s, onde inimigos escorregam e podem cair.",
+    "5": "Congela goblins na hora. Congelados que morrem explodem em estilhaços (60% PM de gelo em 3 m)."
+   },
+   "rules": [
+    "Inimigos Molhados recebem +50% de acúmulo de Congelamento."
+   ],
+   "vfx": "frost_ring",
+   "sfx": "ice_crack"
+  },
+  {
+   "id": "mage_chain_lightning",
+   "class": "mage",
+   "slot": 3,
+   "name": "Corrente Relâmpago",
+   "key": "Z",
+   "unlock_level": 7,
+   "tags": [
+    "instantâneo",
+    "múltiplos alvos",
+    "raio"
+   ],
+   "cost": {
+    "mana": 30
+   },
+   "cooldown": 6,
+   "power": "pm",
+   "damage_type": "lightning",
+   "params": {
+    "range": 25,
+    "jump_range": 8,
+    "falloff": 0.15,
+    "wet_bonus": 0.3,
+    "wet_extra_jumps": 1,
+    "miss_range": 15
+   },
+   "ranks": [
+    {
+     "dmg_pct": 110,
+     "jumps": 3
+    },
+    {
+     "dmg_pct": 125,
+     "jumps": 3
+    },
+    {
+     "dmg_pct": 140,
+     "jumps": 4,
+     "mod": "stun_first",
+     "stun_s": 0.5
+    },
+    {
+     "dmg_pct": 155,
+     "jumps": 4
+    },
+    {
+     "dmg_pct": 175,
+     "jumps": 5,
+     "mod": "mana_per_jump",
+     "mana_per_jump": 3
+    }
+   ],
+   "desc": "Um raio sai dos dedos e atinge na hora o inimigo na mira (até 25 m), saltando para outros inimigos a até 8 m (−15% por salto). Aplica Choque. Alvos Molhados: +30% de dano e +1 salto.",
+   "mods_text": {
+    "3": "Atordoa o primeiro alvo por 0,5 s.",
+    "5": "Cada salto restaura 3 de mana."
+   },
+   "rules": [
+    "Sem alvo na mira, o raio atinge o chão a 15 m e não salta."
+   ],
+   "vfx": "lightning",
+   "sfx": "zap"
+  },
+  {
+   "id": "mage_shadow_step",
+   "class": "mage",
+   "slot": 4,
+   "name": "Passo Sombrio",
+   "key": "X",
+   "unlock_level": 12,
+   "tags": [
+    "movimento",
+    "teleporte",
+    "sombra"
+   ],
+   "cost": {
+    "mana": 25
+   },
+   "cooldown": 9,
+   "power": "pm",
+   "damage_type": "shadow",
+   "params": {
+    "invuln_s": 0.25,
+    "echo_delay": 1.0,
+    "echo_radius": 3,
+    "blind_s": 2
+   },
+   "ranks": [
+    {
+     "distance": 10,
+     "dmg_pct": 80
+    },
+    {
+     "distance": 11,
+     "dmg_pct": 95
+    },
+    {
+     "distance": 12,
+     "dmg_pct": 110,
+     "mod": "two_charges",
+     "charges": 2
+    },
+    {
+     "distance": 13,
+     "dmg_pct": 125,
+     "charges": 2
+    },
+    {
+     "distance": 15,
+     "dmg_pct": 150,
+     "charges": 2,
+     "mod": "free_next_spell",
+     "free_window_s": 3
+    }
+   ],
+   "desc": "Dissolve-se em sombra e reaparece até 10 m adiante (direção do movimento, ou do olhar se parado). Atravessa inimigos, não paredes. Invulnerável por 0,25 s. Deixa um Eco Sombrio que explode após 1 s em 3 m e cega por 2 s.",
+   "mods_text": {
+    "3": "2 cargas (cada carga tem sua recarga).",
+    "5": "O próximo feitiço em até 3 s após o teleporte custa 0 de mana."
+   },
+   "rules": [
+    "Pode ser usado no ar."
+   ],
+   "vfx": "shadow_puff",
+   "sfx": "whisper_puff"
+  },
+  {
+   "id": "mage_void_rift",
+   "class": "mage",
+   "slot": 5,
+   "name": "Fenda do Vazio",
+   "key": "V",
+   "unlock_level": 20,
+   "tags": [
+    "área persistente",
+    "sombra",
+    "controle"
+   ],
+   "cost": {
+    "mana": 80,
+    "hp_current_pct": 0.1
+   },
+   "cooldown": 90,
+   "power": "pm",
+   "damage_type": "shadow",
+   "ultimate": true,
+   "params": {
+    "range": 30,
+    "radius": 8,
+    "heavy_pull_mult": 0.5,
+    "ruin_s": 6,
+    "macula": 15,
+    "min_hp_pct": 0.15,
+    "duration": 4
+   },
+   "ranks": [
+    {
+     "dps_pct": 60,
+     "burst_pct": 300,
+     "cooldown": 90
+    },
+    {
+     "dps_pct": 70,
+     "burst_pct": 340,
+     "cooldown": 85
+    },
+    {
+     "dps_pct": 80,
+     "burst_pct": 380,
+     "cooldown": 80,
+     "mod": "longer",
+     "duration": 5
+    },
+    {
+     "dps_pct": 90,
+     "burst_pct": 420,
+     "cooldown": 75,
+     "duration": 5
+    },
+    {
+     "dps_pct": 105,
+     "burst_pct": 480,
+     "cooldown": 65,
+     "duration": 5,
+     "mod": "kill_refund",
+     "kill_mana": 10,
+     "kill_macula": -5
+    }
+   ],
+   "desc": "Rasga o ar e abre uma pequena fenda no ponto mirado (até 30 m) que puxa inimigos num raio de 8 m, causa dano de sombra por segundo e explode ao fechar, aplicando Ruína por 6 s. Aumenta a Mácula em +15.",
+   "mods_text": {
+    "3": "Duração de 5 s.",
+    "5": "Cada inimigo morto pela fenda devolve 10 de mana e reduz a Mácula em 5."
+   },
+   "rules": [
+    "Não pode ser usada com a vida abaixo de 15%.",
+    "Ogros e chefes são puxados com 50% da força."
+   ],
+   "vfx": "void_sphere",
+   "sfx": "void_rift"
+  },
+  {
+   "id": "archer_piercing_shot",
+   "class": "archer",
+   "slot": 1,
+   "name": "Tiro Perfurante",
+   "key": "Q",
+   "unlock_level": 1,
+   "tags": [
+    "projétil carregado",
+    "perfuração"
+   ],
+   "cost": {
+    "stamina": 20,
+    "arrows": 1
+   },
+   "cooldown": 6,
+   "power": "pd",
+   "damage_type": "pierce",
+   "needs": "bow",
+   "params": {
+    "charge_s": 0.6,
+    "posture": 30,
+    "speed": 90,
+    "no_drop_m": 60,
+    "pierces_wood_shields": true
+   },
+   "ranks": [
+    {
+     "dmg_pct": 170,
+     "targets": 3
+    },
+    {
+     "dmg_pct": 195,
+     "targets": 3
+    },
+    {
+     "dmg_pct": 220,
+     "targets": 4,
+     "mod": "armor_crack",
+     "def_pct": -0.2,
+     "crack_s": 6
+    },
+    {
+     "dmg_pct": 245,
+     "targets": 4
+    },
+    {
+     "dmg_pct": 280,
+     "targets": 6,
+     "mod": "weakpoint_reset"
+    }
+   ],
+   "desc": "Puxa a corda até o limite (0,6 s) e solta uma flecha a 90 m/s que atravessa até 3 inimigos e escudos de madeira, com 30 de dano à Postura.",
+   "mods_text": {
+    "3": "O primeiro alvo perde 20% de defesa por 6 s.",
+    "5": "Se acertar um ponto fraco, a recarga reinicia na hora."
+   },
+   "rules": [],
+   "vfx": "white_trail",
+   "sfx": "bow_creak"
+  },
+  {
+   "id": "archer_arrow_rain",
+   "class": "archer",
+   "slot": 2,
+   "name": "Chuva de Flechas",
+   "key": "F",
+   "unlock_level": 3,
+   "tags": [
+    "área marcada",
+    "perfuração"
+   ],
+   "cost": {
+    "stamina": 30,
+    "arrows": 5
+   },
+   "cooldown": 15,
+   "power": "pd",
+   "damage_type": "pierce",
+   "needs": "bow",
+   "targeted": true,
+   "params": {
+    "range": 35,
+    "delay": 0.8,
+    "spread_s": 2.0,
+    "per_arrow_pct": 35,
+    "slow": 0.25,
+    "min_ceiling": 6
+   },
+   "ranks": [
+    {
+     "arrows": 12,
+     "radius": 5.0
+    },
+    {
+     "arrows": 14,
+     "radius": 5.0
+    },
+    {
+     "arrows": 16,
+     "radius": 5.5,
+     "mod": "special_arrows"
+    },
+    {
+     "arrows": 18,
+     "radius": 6.0
+    },
+    {
+     "arrows": 22,
+     "radius": 6.0,
+     "mod": "giant_arrow",
+     "giant_pct": 200
+    }
+   ],
+   "desc": "Segure para marcar um círculo até 35 m e solte: após 0,8 s caem flechas ao longo de 2 s num raio de 5 m (35% PD cada) e os inimigos ficam 25% mais lentos. Não atinge o jogador.",
+   "mods_text": {
+    "3": "Usa o tipo de flecha especial equipado (fogo, veneno, gelo), aplicando o efeito.",
+    "5": "A última flecha é gigante, causa 200% PD e derruba goblins."
+   },
+   "rules": [
+    "Não funciona com teto baixo (menos de 6 m). O círculo fica vermelho."
+   ],
+   "vfx": "gold_circle",
+   "sfx": "volley"
+  },
+  {
+   "id": "archer_jaw_trap",
+   "class": "archer",
+   "slot": 3,
+   "name": "Armadilha de Mandíbula",
+   "key": "Z",
+   "unlock_level": 7,
+   "tags": [
+    "armadilha",
+    "corte",
+    "controle"
+   ],
+   "cost": {
+    "stamina": 15
+   },
+   "cooldown": 12,
+   "power": "pd",
+   "damage_type": "slash",
+   "params": {
+    "throw_range": 12,
+    "arm_s": 1.0,
+    "heavy_root_s": 1.5,
+    "bleed": 40,
+    "focus": 20,
+    "lifetime": 60
+   },
+   "ranks": [
+    {
+     "dmg_pct": 120,
+     "root_s": 3.0,
+     "max_traps": 2
+    },
+    {
+     "dmg_pct": 140,
+     "root_s": 3.3,
+     "max_traps": 2
+    },
+    {
+     "dmg_pct": 160,
+     "root_s": 3.6,
+     "max_traps": 3,
+     "mod": "invisible"
+    },
+    {
+     "dmg_pct": 180,
+     "root_s": 4.0,
+     "max_traps": 3
+    },
+    {
+     "dmg_pct": 210,
+     "root_s": 4.5,
+     "max_traps": 4,
+     "mod": "poison_cloud",
+     "cloud_radius": 3,
+     "cloud_s": 4
+    }
+   ],
+   "desc": "Arremessa (até 12 m) uma armadilha de ferro que arma em 1 s e se fecha no primeiro inimigo que pisar: dano de corte, imobiliza por 3 s (ogros e chefes 1,5 s), +40 de Sangramento e +20 de Foco. Dura 60 s.",
+   "mods_text": {
+    "3": "A armadilha fica invisível para os inimigos.",
+    "5": "Ao disparar, libera uma nuvem de veneno de 3 m por 4 s."
+   },
+   "rules": [
+    "Goblins Sapadores podem desarmar armadilhas que virem."
+   ],
+   "vfx": "trap",
+   "sfx": "trap_clack"
+  },
+  {
+   "id": "archer_back_leap",
+   "class": "archer",
+   "slot": 4,
+   "name": "Salto Recuado",
+   "key": "X",
+   "unlock_level": 12,
+   "tags": [
+    "movimento",
+    "evasão",
+    "disparo automático"
+   ],
+   "cost": {
+    "stamina": 20,
+    "arrows": 1
+   },
+   "cooldown": 7,
+   "power": "pd",
+   "damage_type": "pierce",
+   "needs": "bow",
+   "params": {
+    "distance": 6,
+    "invuln_s": 0.35,
+    "slowmo": 0.5,
+    "slowmo_s": 0.5
+   },
+   "ranks": [
+    {
+     "dmg_pct": 100
+    },
+    {
+     "dmg_pct": 115
+    },
+    {
+     "dmg_pct": 130,
+     "mod": "smoke_bomb",
+     "stealth_s": 2
+    },
+    {
+     "dmg_pct": 145
+    },
+    {
+     "dmg_pct": 170,
+     "mod": "two_charges",
+     "charges": 2
+    }
+   ],
+   "desc": "Salta 6 m para trás (ou na direção pressionada), invulnerável por 0,35 s, com o tempo a 50% por 0,5 s, e dispara uma flecha de tensão total ao final do salto.",
+   "mods_text": {
+    "3": "Deixa uma bomba de fumaça no ponto de partida: inimigos perdem a visão e o Arqueiro fica furtivo por 2 s.",
+    "5": "2 cargas."
+   },
+   "rules": [
+    "Não salta através de paredes. Se houver parede atrás, o salto encurta."
+   ],
+   "vfx": "dust_puff",
+   "sfx": "leap"
+  },
+  {
+   "id": "archer_falcon_eye",
+   "class": "archer",
+   "slot": 5,
+   "name": "Olho do Falcão",
+   "key": "V",
+   "unlock_level": 20,
+   "tags": [
+    "estado temporário",
+    "câmera lenta",
+    "precisão"
+   ],
+   "cost": {
+    "resource": 100,
+    "requires_full": true
+   },
+   "cooldown": 0,
+   "power": "pd",
+   "ultimate": true,
+   "needs": "bow",
+   "params": {
+    "world_speed": 0.3,
+    "player_speed": 0.7,
+    "free_arrows": true,
+    "instant_draw": true
+   },
+   "ranks": [
+    {
+     "duration": 8,
+     "crit_dmg": 0.0
+    },
+    {
+     "duration": 9,
+     "crit_dmg": 0.1
+    },
+    {
+     "duration": 10,
+     "crit_dmg": 0.2,
+     "mod": "headshot_extends",
+     "per_kill_s": 1
+    },
+    {
+     "duration": 11,
+     "crit_dmg": 0.3
+    },
+    {
+     "duration": 12,
+     "crit_dmg": 0.5,
+     "mod": "arrows_explode",
+     "explode_pct": 60
+    }
+   ],
+   "desc": "Foco absoluto: o mundo desacelera para 30% (o jogador age a 70%), pontos fracos brilham através da neblina, todo tiro de tensão total é crítico, a tensão é instantânea e as flechas não são gastas.",
+   "mods_text": {
+    "3": "Cada abate com tiro na cabeça aumenta a duração em 1 s.",
+    "5": "Ao terminar, todas as flechas cravadas nos inimigos explodem (60% PD cada)."
+   },
+   "rules": [
+    "Afeta também projéteis inimigos (ficam lentos).",
+    "Opção de acessibilidade para reduzir a dessaturação."
+   ],
+   "vfx": "falcon_eye",
+   "sfx": "slow_heart"
+  },
+  {
+   "id": "rogue_twin_blade",
+   "class": "rogue",
+   "slot": 1,
+   "name": "Lâmina Dupla",
+   "key": "Q",
+   "unlock_level": 1,
+   "tags": [
+    "corpo a corpo em linha",
+    "corte"
+   ],
+   "cost": {
+    "stamina": 15
+   },
+   "cooldown": 4,
+   "power": "pf",
+   "damage_type": "slash",
+   "params": {
+    "dash": 3,
+    "bleed": 25,
+    "combo": 2,
+    "line_targets": 2
+   },
+   "ranks": [
+    {
+     "dmg_pct": 80
+    },
+    {
+     "dmg_pct": 90
+    },
+    {
+     "dmg_pct": 100,
+     "mod": "long_dash",
+     "dash": 5
+    },
+    {
+     "dmg_pct": 112,
+     "dash": 5
+    },
+    {
+     "dmg_pct": 125,
+     "dash": 5,
+     "mod": "third_strike",
+     "third_pct": 150
+    }
+   ],
+   "desc": "Avança 3 m e executa dois cortes cruzados de 80% PF: o primeiro aplica +25 de Sangramento, o segundo gera 2 Pontos de Combo. Atinge 2 alvos em linha.",
+   "mods_text": {
+    "3": "O avanço tem 5 m e atravessa goblins.",
+    "5": "Um terceiro golpe de 150% PF se o alvo já estiver sangrando."
+   },
+   "rules": [
+    "Pode ser usada em corrida e no ar; cancela a esquiva."
+   ],
+   "vfx": "x_slash",
+   "sfx": "twin_slash"
+  },
+  {
+   "id": "rogue_smoke_screen",
+   "class": "rogue",
+   "slot": 2,
+   "name": "Cortina de Fumaça",
+   "key": "F",
+   "unlock_level": 3,
+   "tags": [
+    "utilidade",
+    "furtividade"
+   ],
+   "cost": {
+    "stamina": 20
+   },
+   "cooldown": 18,
+   "power": "pf",
+   "params": {
+    "stealth_s": 3,
+    "lose_target_beyond": 3,
+    "immune_families": [
+     "hollow_knight",
+     "cultist"
+    ],
+    "boss_lose_s": 1.5
+   },
+   "ranks": [
+    {
+     "radius": 4.0,
+     "duration": 5.0,
+     "first_hit_mult": 2.0
+    },
+    {
+     "radius": 4.5,
+     "duration": 5.5,
+     "first_hit_mult": 2.2
+    },
+    {
+     "radius": 5.0,
+     "duration": 6.0,
+     "first_hit_mult": 2.4,
+     "mod": "cough",
+     "miss_chance": 0.2
+    },
+    {
+     "radius": 5.5,
+     "duration": 6.5,
+     "first_hit_mult": 2.6
+    },
+    {
+     "radius": 6.0,
+     "duration": 7.0,
+     "first_hit_mult": 3.0,
+     "mod": "kill_cd",
+     "kill_cooldown": 10
+    }
+   ],
+   "desc": "Esmaga uma esfera no chão: nuvem de fumaça de 4 m por 5 s. Inimigos dentro perdem a visão do jogador; o Ladino fica furtivo por 3 s mesmo em combate. O primeiro ataque saindo da fumaça causa ×2,0.",
+   "mods_text": {
+    "3": "A fumaça causa Tosse (inimigos têm 20% de chance de errar ataques).",
+    "5": "Recarga cai para 10 s se um inimigo morrer dentro da fumaça."
+   },
+   "rules": [
+    "Não funciona contra Cavaleiros Ocos e Cultistas.",
+    "Chefes ignoram a Cegueira, mas perdem o alvo por 1,5 s."
+   ],
+   "vfx": "smoke",
+   "sfx": "smoke_pop"
+  },
+  {
+   "id": "rogue_fatal_cut",
+   "class": "rogue",
+   "slot": 3,
+   "name": "Corte Fatal",
+   "key": "Z",
+   "unlock_level": 7,
+   "tags": [
+    "finalizador",
+    "alvo único"
+   ],
+   "cost": {
+    "stamina": 25,
+    "combo_all": true,
+    "combo_min": 2
+   },
+   "cooldown": 6,
+   "power": "pf",
+   "damage_type": "pierce",
+   "params": {
+    "range": 2.5,
+    "ignore_def": 0.3,
+    "bleeding_bonus": 0.3,
+    "crit_at": 5
+   },
+   "ranks": [
+    {
+     "base_pct": 120,
+     "per_point_pct": 60
+    },
+    {
+     "base_pct": 135,
+     "per_point_pct": 66
+    },
+    {
+     "base_pct": 150,
+     "per_point_pct": 72,
+     "mod": "pierce_shields"
+    },
+    {
+     "base_pct": 165,
+     "per_point_pct": 80
+    },
+    {
+     "base_pct": 190,
+     "per_point_pct": 90,
+     "mod": "refund_on_kill"
+    }
+   ],
+   "desc": "Atravessa a guarda com um golpe preciso: (120% + 60% × Pontos de Combo) PF de perfuração. Crítico garantido com 5 pontos. Ignora 30% da defesa. +30% em alvos Sangrando.",
+   "mods_text": {
+    "3": "Atravessa escudos frontais de goblins.",
+    "5": "Se matar o alvo, devolve todos os Pontos de Combo gastos."
+   },
+   "rules": [
+    "Alcance de 2,5 m com um pequeno salto; funciona de frente e de costas."
+   ],
+   "vfx": "stab",
+   "sfx": "stab"
+  },
+  {
+   "id": "rogue_shadow_stride",
+   "class": "rogue",
+   "slot": 4,
+   "name": "Passo de Sombra",
+   "key": "X",
+   "unlock_level": 12,
+   "tags": [
+    "movimento",
+    "teleporte ao alvo"
+   ],
+   "cost": {
+    "stamina": 30
+   },
+   "cooldown": 10,
+   "power": "pf",
+   "params": {
+    "no_target_m": 6,
+    "invuln_s": 0.3,
+    "combo": 2,
+    "window_s": 2
+   },
+   "ranks": [
+    {
+     "range": 12,
+     "next_hit_pct": 0.4
+    },
+    {
+     "range": 13,
+     "next_hit_pct": 0.5
+    },
+    {
+     "range": 14,
+     "next_hit_pct": 0.6,
+     "mod": "decoy",
+     "decoy_s": 2
+    },
+    {
+     "range": 15,
+     "next_hit_pct": 0.7
+    },
+    {
+     "range": 16,
+     "next_hit_pct": 0.9,
+     "mod": "two_charges",
+     "charges": 2
+    }
+   ],
+   "desc": "Mergulha na sombra e reaparece atrás do inimigo mirado (até 12 m; 6 m na direção do olhar sem alvo). Invulnerável por 0,3 s, gera 2 Pontos de Combo, e o próximo ataque em 2 s causa +40% e conta como furtivo.",
+   "mods_text": {
+    "3": "Deixa uma imagem sombria que atrai os inimigos por 2 s.",
+    "5": "2 cargas."
+   },
+   "rules": [
+    "Não atravessa paredes.",
+    "Ogros e chefes grandes: o teleporte vai ao lado.",
+    "Não pode ser usada sob Imobilização."
+   ],
+   "vfx": "shadow_dither",
+   "sfx": "whisper_puff"
+  },
+  {
+   "id": "rogue_blade_dance",
+   "class": "rogue",
+   "slot": 5,
+   "name": "Dança das Lâminas",
+   "key": "V",
+   "unlock_level": 20,
+   "tags": [
+    "sequência de ataques em área"
+   ],
+   "cost": {
+    "stamina": 40,
+    "combo": 5
+   },
+   "cooldown": 60,
+   "power": "pf",
+   "damage_type": "slash",
+   "ultimate": true,
+   "params": {
+    "radius": 8,
+    "hits_per_jump": 2,
+    "bleed": 15,
+    "final_pct": 250,
+    "big_mult": 0.5
+   },
+   "ranks": [
+    {
+     "dmg_pct": 90,
+     "targets": 6,
+     "duration": 3.0
+    },
+    {
+     "dmg_pct": 100,
+     "targets": 6,
+     "duration": 3.0
+    },
+    {
+     "dmg_pct": 115,
+     "targets": 8,
+     "duration": 3.5,
+     "mod": "more_targets"
+    },
+    {
+     "dmg_pct": 130,
+     "targets": 8,
+     "duration": 3.5
+    },
+    {
+     "dmg_pct": 150,
+     "targets": 8,
+     "duration": 3.5,
+     "mod": "crit_final_reset",
+     "reset_kills": 3
+    }
+   ],
+   "desc": "Vira um redemoinho de lâminas: por 3 s, invulnerável, salta entre até 6 inimigos num raio de 8 m, golpeando cada um 2 vezes por salto e aplicando Sangramento. O último golpe é um corte de 250% PF em quem estiver com menos vida.",
+   "mods_text": {
+    "3": "8 alvos e duração de 3,5 s.",
+    "5": "O corte final é crítico garantido e a recarga reinicia ao matar 3 inimigos durante a dança."
+   },
+   "rules": [
+    "Ogros e chefes só recebem 50% do dano dos golpes intermediários."
+   ],
+   "vfx": "blade_storm",
+   "sfx": "dance"
+  },
+  {
+   "id": "cleric_sacred_hammer",
+   "class": "cleric",
+   "slot": 1,
+   "name": "Martelo Sagrado",
+   "key": "Q",
+   "unlock_level": 1,
+   "tags": [
+    "projétil giratório",
+    "luz"
+   ],
+   "cost": {
+    "mana": 20
+   },
+   "cooldown": 5,
+   "power": "pf_pm",
+   "damage_type": "light",
+   "params": {
+    "range": 15,
+    "stun_s": 0.5,
+    "undead_bonus": 0.5,
+    "faith_per_hit": 6,
+    "speed": 22
+   },
+   "ranks": [
+    {
+     "out_pct": 120,
+     "back_pct": 80
+    },
+    {
+     "out_pct": 135,
+     "back_pct": 90
+    },
+    {
+     "out_pct": 150,
+     "back_pct": 100,
+     "mod": "pierce",
+     "pierce": 3
+    },
+    {
+     "out_pct": 168,
+     "back_pct": 112,
+     "pierce": 3
+    },
+    {
+     "out_pct": 190,
+     "back_pct": 130,
+     "pierce": 3,
+     "mod": "return_burst",
+     "burst_radius": 3,
+     "blind_s": 1.5
+    }
+   ],
+   "desc": "Arremessa um martelo de luz que gira em linha reta (15 m) e volta à mão: dano de luz na ida e na volta (PF/PM, o maior), atordoa por 0,5 s, +50% contra mortos-vivos e corrompidos e +6 de Fé por acerto.",
+   "mods_text": {
+    "3": "Atravessa até 3 inimigos.",
+    "5": "O martelo explode em 3 m no retorno, cegando por 1,5 s."
+   },
+   "rules": [],
+   "vfx": "holy_hammer",
+   "sfx": "hammer_spin"
+  },
+  {
+   "id": "cleric_ember_blessing",
+   "class": "cleric",
+   "slot": 2,
+   "name": "Bênção da Brasa",
+   "key": "F",
+   "unlock_level": 3,
+   "tags": [
+    "cura",
+    "fortalecimento"
+   ],
+   "cost": {
+    "mana": 30,
+    "resource": 20
+   },
+   "cooldown": 18,
+   "power": "pm",
+   "params": {
+    "heal_over_s": 4,
+    "macula_res": 0.15,
+    "cleanse": [
+     "poison",
+     "bleed"
+    ],
+    "consumed_macula_reduce": 10
+   },
+   "ranks": [
+    {
+     "heal_pct": 0.25,
+     "def_pct": 0.15,
+     "duration": 10
+    },
+    {
+     "heal_pct": 0.28,
+     "def_pct": 0.18,
+     "duration": 10
+    },
+    {
+     "heal_pct": 0.32,
+     "def_pct": 0.21,
+     "duration": 14,
+     "mod": "longer"
+    },
+    {
+     "heal_pct": 0.36,
+     "def_pct": 0.24,
+     "duration": 14
+    },
+    {
+     "heal_pct": 0.42,
+     "def_pct": 0.3,
+     "duration": 14,
+     "mod": "emergency",
+     "low_hp": 0.3,
+     "instant_bonus": 0.5
+    }
+   ],
+   "desc": "Reza e a brasa do peito acende uma aura dourada: cura 25% da vida máxima em 4 s e, por 10 s, +15% de defesa e +15% de resistência à Mácula. Remove Veneno e Sangramento. Pode ser conjurada em movimento.",
+   "mods_text": {
+    "3": "Duração dos bônus de 14 s.",
+    "5": "Com a vida abaixo de 30%, a cura é instantânea e recebe +50%."
+   },
+   "rules": [
+    "Não funciona sob o efeito Consumido (Mácula 100); nesse caso reduz a Mácula em 10."
+   ],
+   "vfx": "gold_column",
+   "sfx": "blessing"
+  },
+  {
+   "id": "cleric_pillar_of_light",
+   "class": "cleric",
+   "slot": 3,
+   "name": "Coluna de Luz",
+   "key": "Z",
+   "unlock_level": 7,
+   "tags": [
+    "área marcada",
+    "luz"
+   ],
+   "cost": {
+    "mana": 40
+   },
+   "cooldown": 14,
+   "power": "pm",
+   "damage_type": "light",
+   "targeted": true,
+   "params": {
+    "range": 25,
+    "delay": 0.8,
+    "duration": 4,
+    "tick_pct": 40,
+    "undead_bonus": 0.5,
+    "fear_s": 2,
+    "faith_per_s": 10
+   },
+   "ranks": [
+    {
+     "dmg_pct": 150,
+     "radius": 4
+    },
+    {
+     "dmg_pct": 170,
+     "radius": 4
+    },
+    {
+     "dmg_pct": 195,
+     "radius": 5,
+     "mod": "wider"
+    },
+    {
+     "dmg_pct": 220,
+     "radius": 5
+    },
+    {
+     "dmg_pct": 250,
+     "radius": 5,
+     "mod": "purify",
+     "macula_per_s": -3
+    }
+   ],
+   "desc": "Marca um círculo de 4 m até 25 m: após 0,8 s uma coluna de luz causa dano e persiste por 4 s (40% PM por segundo). Mortos-vivos e corrompidos: +50% e Medo por 2 s. Dentro dela, o Clérigo ganha +10 de Fé por segundo.",
+   "mods_text": {
+    "3": "Raio de 5 m.",
+    "5": "Reduz a Mácula do Clérigo em 3 por segundo enquanto ele estiver dentro."
+   },
+   "rules": [],
+   "vfx": "light_pillar",
+   "sfx": "choir"
+  },
+  {
+   "id": "cleric_faith_shield",
+   "class": "cleric",
+   "slot": 4,
+   "name": "Escudo da Fé",
+   "key": "X",
+   "unlock_level": 12,
+   "tags": [
+    "barreira defensiva"
+   ],
+   "cost": {
+    "resource": 40
+   },
+   "cooldown": 20,
+   "power": "pm",
+   "params": {
+    "duration": 6,
+    "per_int_above_10": 10,
+    "unblockable_absorb": 0.5
+   },
+   "ranks": [
+    {
+     "absorb": 300,
+     "reflect": 0.25
+    },
+    {
+     "absorb": 360,
+     "reflect": 0.3
+    },
+    {
+     "absorb": 430,
+     "reflect": 0.35,
+     "mod": "big_bubble",
+     "radius": 4
+    },
+    {
+     "absorb": 510,
+     "reflect": 0.4
+    },
+    {
+     "absorb": 600,
+     "reflect": 0.5,
+     "mod": "break_burst",
+     "burst_pct": 150,
+     "burst_radius": 5,
+     "heal_pct": 0.1
+    }
+   ],
+   "desc": "Uma bolha de luz absorve até 300 de dano (+10 por INT acima de 10) por 6 s e reflete 25% do dano corpo a corpo absorvido em luz. Pode andar e atacar normalmente.",
+   "mods_text": {
+    "3": "A bolha cresce até 4 m e protege aliados invocados.",
+    "5": "Ao se quebrar, causa 150% PM de luz em 5 m e cura 10% da vida máxima."
+   },
+   "rules": [
+    "Contra ataques imbloqueáveis, a bolha absorve 50% do dano."
+   ],
+   "vfx": "gold_bubble",
+   "sfx": "shield_hum"
+  },
+  {
+   "id": "cleric_white_flame_judgment",
+   "class": "cleric",
+   "slot": 5,
+   "name": "Juízo da Chama Branca",
+   "key": "V",
+   "unlock_level": 20,
+   "tags": [
+    "explosão em área",
+    "luz"
+   ],
+   "cost": {
+    "resource": 100,
+    "requires_full": true
+   },
+   "cooldown": 0,
+   "power": "pm",
+   "damage_type": "light",
+   "ultimate": true,
+   "params": {
+    "channel_s": 3,
+    "heal_pct": 0.3,
+    "undead_mult": 1.5,
+    "fear_s": 4,
+    "boss_mult": 0.6,
+    "boss_posture": 40
+   },
+   "ranks": [
+    {
+     "dmg_pct": 400,
+     "radius": 10
+    },
+    {
+     "dmg_pct": 450,
+     "radius": 11
+    },
+    {
+     "dmg_pct": 510,
+     "radius": 12,
+     "mod": "fast_channel",
+     "channel_s": 2
+    },
+    {
+     "dmg_pct": 580,
+     "radius": 13,
+     "channel_s": 2
+    },
+    {
+     "dmg_pct": 680,
+     "radius": 15,
+     "channel_s": 2,
+     "mod": "temp_lantern",
+     "lantern_s": 30,
+     "lantern_heal_s": 0.03
+    }
+   ],
+   "desc": "Ergue a arma aos céus e invoca a Chama Branca: 3 s de canalização (invulnerável), depois uma explosão de 10 m com 400% PM de luz, cura 30% da vida e zera a Mácula. Mortos-vivos e corrompidos: ×1,5 e Medo por 4 s. Chefes: 60% do dano e −40 de Postura.",
+   "mods_text": {
+    "3": "Canalização de 2 s.",
+    "5": "Deixa uma Lanterna Temporária por 30 s no centro (cura 3% da vida por segundo)."
+   },
+   "rules": [
+    "Não pode ser usada em áreas seguras; consome a Fé inteira."
+   ],
+   "vfx": "white_beam",
+   "sfx": "judgment"
+  },
+  {
+   "id": "necro_bone_spear",
+   "class": "necromancer",
+   "slot": 1,
+   "name": "Lança de Osso",
+   "key": "Q",
+   "unlock_level": 1,
+   "tags": [
+    "projétil perfurante",
+    "sombra"
+   ],
+   "cost": {
+    "mana": 20
+   },
+   "cooldown": 3,
+   "power": "pm",
+   "damage_type": "shadow",
+   "params": {
+    "range": 35,
+    "speed": 40,
+    "pierce": 3,
+    "poison": 20,
+    "soul_chance_poisoned": 0.25
+   },
+   "ranks": [
+    {
+     "dmg_pct": 130
+    },
+    {
+     "dmg_pct": 150
+    },
+    {
+     "dmg_pct": 170,
+     "mod": "third_burst",
+     "burst_radius": 3
+    },
+    {
+     "dmg_pct": 192
+    },
+    {
+     "dmg_pct": 220,
+     "mod": "impale_pull",
+     "pull_m": 3,
+     "impale_s": 3
+    }
+   ],
+   "desc": "Arremessa uma lança de osso que atravessa até 3 inimigos em linha (35 m), causando dano perfurante e de sombra e +20 de Veneno. Contra alvos envenenados, 25% de chance de gerar uma Alma extra.",
+   "mods_text": {
+    "3": "Ao atravessar o terceiro inimigo, explode em 3 m.",
+    "5": "A lança fica cravada por 3 s e puxa o alvo 3 m para perto."
+   },
+   "rules": [],
+   "vfx": "bone_spear",
+   "sfx": "bone_creak"
+  },
+  {
+   "id": "necro_raise_servant",
+   "class": "necromancer",
+   "slot": 2,
+   "name": "Levantar Servo",
+   "key": "F",
+   "unlock_level": 3,
+   "tags": [
+    "invocação"
+   ],
+   "cost": {
+    "mana": 25,
+    "resource": 1
+   },
+   "cooldown": 6,
+   "power": "pm",
+   "params": {
+    "minion": "skeleton_warrior",
+    "follow_m": 8,
+    "corpse_explode_pct": 80,
+    "corpse_radius": 3
+   },
+   "ranks": [
+    {
+     "limit": 3,
+     "mult": 1.0
+    },
+    {
+     "limit": 3,
+     "mult": 1.2
+    },
+    {
+     "limit": 4,
+     "mult": 1.2,
+     "mod": "corpse_explosion"
+    },
+    {
+     "limit": 4,
+     "mult": 1.4,
+     "dmg_taken": -0.1
+    },
+    {
+     "limit": 5,
+     "mult": 1.4,
+     "dmg_taken": -0.1,
+     "mod": "free_corpse_archer",
+     "archer": true
+    }
+   ],
+   "desc": "Um Esqueleto Guerreiro se levanta (vida 200 + 15 por INT acima de 10, dano 60). Ele ataca o alvo do jogador e obedece ao botão direito (Comando dos Servos).",
+   "mods_text": {
+    "3": "Até 4 servos. Explodir Cadáver: usar a tecla sobre um cadáver causa 80% PM de sombra em 3 m.",
+    "5": "Até 5 servos, levantar de cadáveres é grátis e surge o Esqueleto Arqueiro (dispara a 20 m)."
+   },
+   "rules": [
+    "Servos somem ao entrar em área segura."
+   ],
+   "vfx": "bones_rise",
+   "sfx": "bones"
+  },
+  {
+   "id": "necro_plague_cloud",
+   "class": "necromancer",
+   "slot": 3,
+   "name": "Nuvem de Praga",
+   "key": "Z",
+   "unlock_level": 7,
+   "tags": [
+    "área persistente",
+    "veneno"
+   ],
+   "cost": {
+    "mana": 35
+   },
+   "cooldown": 12,
+   "power": "pm",
+   "damage_type": "poison",
+   "targeted": true,
+   "params": {
+    "radius": 5,
+    "range": 25,
+    "poison_per_s": 30,
+    "attack_speed": -0.2,
+    "no_heal": true
+   },
+   "ranks": [
+    {
+     "dps_pct": 40,
+     "duration": 6
+    },
+    {
+     "dps_pct": 48,
+     "duration": 6
+    },
+    {
+     "dps_pct": 56,
+     "duration": 6,
+     "mod": "death_burst",
+     "burst_pct": 60,
+     "burst_radius": 2
+    },
+    {
+     "dps_pct": 66,
+     "duration": 6
+    },
+    {
+     "dps_pct": 78,
+     "duration": 8,
+     "mod": "follows"
+    }
+   ],
+   "desc": "Uma nuvem verde-doente de 5 m (até 25 m, 6 s): 40% PM de veneno por segundo e +30 de Veneno por segundo. Inimigos dentro ficam com −20% de velocidade de ataque e não curam. Servos ficam imunes.",
+   "mods_text": {
+    "3": "Inimigos que morrem na nuvem explodem em 2 m com 60% PM de veneno.",
+    "5": "Dura 8 s e segue lentamente o alvo mais próximo."
+   },
+   "rules": [],
+   "vfx": "green_cloud",
+   "sfx": "gas"
+  },
+  {
+   "id": "necro_macabre_pact",
+   "class": "necromancer",
+   "slot": 4,
+   "name": "Pacto Macabro",
+   "key": "X",
+   "unlock_level": 12,
+   "tags": [
+    "sacrifício",
+    "utilidade"
+   ],
+   "cost": {
+    "minions": 1
+   },
+   "cooldown": 10,
+   "power": "pm",
+   "damage_type": "shadow",
+   "modes": [
+    "heal",
+    "explode",
+    "barrier"
+   ],
+   "params": {
+    "mana": 50,
+    "explode_radius": 4,
+    "ruin_s": 4,
+    "barrier_s": 6
+   },
+   "ranks": [
+    {
+     "heal_pct": 0.3,
+     "explode_pct": 200,
+     "barrier": 250
+    },
+    {
+     "heal_pct": 0.35,
+     "explode_pct": 230,
+     "barrier": 300
+    },
+    {
+     "heal_pct": 0.4,
+     "explode_pct": 260,
+     "barrier": 360,
+     "mod": "soul_refund"
+    },
+    {
+     "heal_pct": 0.45,
+     "explode_pct": 300,
+     "barrier": 430
+    },
+    {
+     "heal_pct": 0.55,
+     "explode_pct": 350,
+     "barrier": 520,
+     "mod": "recreate",
+     "recreate_s": 4
+    }
+   ],
+   "desc": "Sacrifica um servo para um efeito imediato à escolha (alternar com R): Cura (30% da vida e 50 de mana), Explosão (200% PM de sombra em 4 m e Ruína por 4 s) ou Barreira (250 de absorção por 6 s).",
+   "mods_text": {
+    "3": "O servo sacrificado deixa 1 Alma.",
+    "5": "Sacrificar também recria o servo após 4 s."
+   },
+   "rules": [
+    "Só funciona com pelo menos 1 servo ativo."
+   ],
+   "vfx": "green_pixels",
+   "sfx": "pact"
+  },
+  {
+   "id": "necro_army_of_dead",
+   "class": "necromancer",
+   "slot": 5,
+   "name": "Exército dos Mortos",
+   "key": "V",
+   "unlock_level": 20,
+   "tags": [
+    "invocação em massa"
+   ],
+   "cost": {
+    "resource": 8,
+    "mana": 60
+   },
+   "cooldown": 90,
+   "power": "pm",
+   "ultimate": true,
+   "params": {
+    "attack_speed": 0.3,
+    "expire_pct": 60,
+    "expire_radius": 3,
+    "ring_m": 8
+   },
+   "ranks": [
+    {
+     "skeletons": 8,
+     "knights": 2,
+     "duration": 20,
+     "mult": 1.0
+    },
+    {
+     "skeletons": 8,
+     "knights": 2,
+     "duration": 20,
+     "mult": 1.15
+    },
+    {
+     "skeletons": 10,
+     "knights": 3,
+     "duration": 25,
+     "mult": 1.15,
+     "mod": "bigger"
+    },
+    {
+     "skeletons": 10,
+     "knights": 3,
+     "duration": 25,
+     "mult": 1.3
+    },
+    {
+     "skeletons": 12,
+     "knights": 4,
+     "duration": 25,
+     "mult": 1.3,
+     "mod": "kills_extend",
+     "per_kill_s": 1,
+     "max_extend_s": 10
+    }
+   ],
+   "desc": "O chão se abre e uma legião sobe ao redor: 8 Esqueletos (vida 150, dano 55) e 2 Cavaleiros Mortos (vida 600, dano 120) por 20 s, com +30% de velocidade de ataque. Ao expirar, explodem em sombra (60% PM, 3 m).",
+   "mods_text": {
+    "3": "10 esqueletos, 3 cavaleiros, dura 25 s.",
+    "5": "12 esqueletos, 4 cavaleiros; cada abate dá 1 Alma e estende a duração em 1 s (máximo +10 s)."
+   },
+   "rules": [
+    "A legião não conta no limite de servos.",
+    "Não pode ser usada em áreas seguras."
+   ],
+   "vfx": "ring_bones",
+   "sfx": "army"
+  }
+ ]
+}

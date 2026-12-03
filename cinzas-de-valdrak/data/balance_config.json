@@ -1,0 +1,1303 @@
+{
+ "_doc": "Arquivo único de balanceamento (regra 0.4 e Apêndice A8). Toda fórmula do jogo lê daqui. Chaves em inglês; estrutura igual ao exemplo A8.",
+ "attributes": {
+  "list": [
+   "str",
+   "dex",
+   "int",
+   "vit",
+   "end",
+   "lck"
+  ],
+  "names": {
+   "str": "FOR",
+   "dex": "DES",
+   "int": "INT",
+   "vit": "VIT",
+   "end": "RES",
+   "lck": "SOR"
+  },
+  "soft_cap_1": 40,
+  "soft_cap_1_yield": 0.5,
+  "soft_cap_2": 60,
+  "soft_cap_2_yield": 0.25,
+  "min": 1,
+  "max": 99,
+  "dex_attack_speed_per_point": 0.005,
+  "dex_attack_speed_cap_points": 40,
+  "dex_draw_speed_per_point": 0.008,
+  "int_cdr_per_point": 0.003,
+  "int_cdr_cap_points": 40,
+  "str_posture_damage_per_point": 0.01
+ },
+ "derived": {
+  "hp": {
+   "base": 100,
+   "per_vit": 12,
+   "per_level": 5
+  },
+  "mana": {
+   "base": 40,
+   "per_int": 8,
+   "per_level": 2
+  },
+  "stamina": {
+   "base": 80,
+   "per_end": 4
+  },
+  "stamina_regen": {
+   "base": 30,
+   "per_end": 0.5,
+   "delay_s": 0.8
+  },
+  "mana_regen": {
+   "base": 1.5,
+   "per_int": 0.12,
+   "out_of_combat_mult": 2
+  },
+  "hp_regen_out_of_combat": {
+   "per_second_pct": 1,
+   "cap_pct": 30,
+   "delay_s": 6
+  },
+  "carry": {
+   "base": 40,
+   "per_str": 1.5,
+   "per_end": 1.0
+  },
+  "posture": {
+   "base": 20,
+   "per_end": 1.0
+  },
+  "crit": {
+   "base_pct": 5,
+   "per_dex_pct": 0.2,
+   "per_lck_pct": 0.3,
+   "max_pct": 60
+  },
+  "crit_damage": {
+   "base_pct": 150,
+   "per_lck_pct": 0.5
+  },
+  "item_find_per_lck_pct": 1,
+  "status_res": {
+   "per_vit_pct": 0.8,
+   "max_pct": 50
+  },
+  "macula_res": {
+   "per_vit_pct": 0.5,
+   "max_pct": 75
+  },
+  "extra_material_per_lck_pct": 0.5
+ },
+ "damage": {
+  "defense_constant": 50,
+  "defense_per_attacker_level": 10,
+  "max_reduction": 0.75,
+  "pierce_ignores_def": 0.2,
+  "variance": [
+   0.95,
+   1.05
+  ],
+  "min_damage": 1,
+  "resist_min": -0.5,
+  "resist_max": 0.8,
+  "light_vs_undead_corrupted": 0.5,
+  "shadow_absorbed_by_corrupted": 0.25,
+  "wet_lightning_bonus": 0.3,
+  "knocked_down_bonus": 0.25,
+  "ruin_bonus": 0.2,
+  "open_after_parry_bonus": 0.5,
+  "frozen_impact_bonus": 0.5,
+  "boss_weakpoint_cap": 1.5,
+  "stealth_mult": {
+   "warrior": 2.0,
+   "mage": 2.0,
+   "archer": 3.0,
+   "rogue": 3.0,
+   "cleric": 2.0,
+   "necromancer": 2.0
+  },
+  "finisher_power_pct": 400,
+  "assassinate_ogre_pct_hp": 0.3
+ },
+ "weapon_scaling": {
+  "S": 1.0,
+  "A": 0.8,
+  "B": 0.6,
+  "C": 0.4,
+  "D": 0.2,
+  "E": 0.1,
+  "attribute_threshold": 10,
+  "bonus_per_point": 0.025
+ },
+ "requirements_penalty": {
+  "weapon_damage": -0.4,
+  "weapon_speed": -0.2,
+  "ability_cost": 0.5,
+  "armor_defense": -0.3,
+  "armor_dodge_stamina": 0.25
+ },
+ "xp": {
+  "base": 100,
+  "exponent": 1.5,
+  "linear": 60,
+  "max_level": 50,
+  "max_level_ng_plus": 70,
+  "attribute_points_per_level": 3,
+  "skill_points_per_level": 1,
+  "level_diff_mods": [
+   {
+    "min_diff": 5,
+    "mult": 1.5
+   },
+   {
+    "min_diff": 3,
+    "mult": 1.25
+   },
+   {
+    "min_diff": -2,
+    "mult": 1.0
+   },
+   {
+    "min_diff": -4,
+    "mult": 0.6
+   },
+   {
+    "min_diff": -7,
+    "mult": 0.3
+   },
+   {
+    "min_diff": -999,
+    "mult": 0.05
+   }
+  ],
+  "discover_location": 50,
+  "light_lantern": 100,
+  "craft_first_time": 30,
+  "read_note": 15,
+  "tome_skill_points": 5
+ },
+ "death": {
+  "xp_loss_current_level": 0.25,
+  "durability_loss": 10
+ },
+ "enemies": {
+  "hp": [
+   1,
+   0.1,
+   0.0018
+  ],
+  "damage": [
+   1,
+   0.07,
+   0.0005
+  ],
+  "xp_exponent": 1.1,
+  "night_damage_mult": 1.15,
+  "night_hp_mult": 1.1,
+  "vision_day_m": 25,
+  "vision_night_m": 15,
+  "cone_deg": 110,
+  "max_full_ai": 20,
+  "simple_ai_distance": 60,
+  "maculated_hp_mult": 1.3,
+  "elite_hp_mult": 2.5,
+  "elite_damage_mult": 1.3,
+  "elite_xp_mult": 3.0,
+  "elite_affix_count": 2
+ },
+ "player": {
+  "eye_height": 1.7,
+  "eye_height_crouch": 1.05,
+  "radius": 0.35,
+  "walk_speed": 3.5,
+  "sprint_speed": 6.0,
+  "crouch_speed": 1.8,
+  "back_mult": 0.7,
+  "strafe_mult": 0.85,
+  "accel_time": 0.15,
+  "decel_time": 0.1,
+  "air_control": 0.3,
+  "block_move_mult": 0.5,
+  "aim_bow_move_mult": 0.6,
+  "charge_spell_move_mult": 0.7,
+  "jump_height": 1.1,
+  "coyote_time": 0.12,
+  "ledge_grab_height": 1.8,
+  "ledge_climb_time": 0.6,
+  "fall_safe_m": 4,
+  "fall_death_m": 12,
+  "fall_pct_per_m": 0.08,
+  "landing_roll_mult": 0.5,
+  "ladder_speed": 2.0,
+  "dodge": {
+   "duration": 0.5,
+   "attack_after": 0.35,
+   "buffer": 0.2,
+   "light": [
+    4.0,
+    0.35
+   ],
+   "medium": [
+    3.5,
+    0.3
+   ],
+   "heavy": [
+    2.5,
+    0.25
+   ],
+   "camera_drop": 0.2,
+   "tilt_deg": 6
+  },
+  "interact_distance": 2.5,
+  "fov_default": 90,
+  "fov_min": 70,
+  "fov_max": 110,
+  "viewmodel_fov": 60,
+  "pitch_limit_deg": 85,
+  "head_bob": {
+   "walk": [
+    0.03,
+    1.8
+   ],
+   "sprint": [
+    0.06,
+    2.6
+   ],
+   "crouch": [
+    0.015,
+    1.4
+   ]
+  },
+  "sway": {
+   "lag_s": 0.08,
+   "max_deg": 3
+  },
+  "strafe_tilt_deg": 2,
+  "shake": {
+   "light_hit": [
+    0.05,
+    0.1
+   ],
+   "heavy_hit": [
+    0.15,
+    0.2
+   ],
+   "hurt_light": [
+    0.1,
+    0.15
+   ],
+   "hurt_heavy": [
+    0.35,
+    0.35
+   ],
+   "ogre_step": [
+    0.04,
+    0.12
+   ],
+   "seismic": [
+    0.4,
+    0.4
+   ]
+  },
+  "aim_zoom": {
+   "bow_full": -8,
+   "bow_held_breath": -15,
+   "spell_charge": -4,
+   "steps": 3
+  },
+  "hitstop": {
+   "light": 0.04,
+   "heavy": 0.08,
+   "crit_weak": 0.1,
+   "parry": 0.12
+  },
+  "heavy_attack": {
+   "charge_min": 0.4,
+   "charge_max": 1.0,
+   "strike": 0.15,
+   "recovery": 0.45
+  },
+  "combo_max": 3
+ },
+ "stamina": {
+  "sprint_per_s": 8,
+  "jump": 10,
+  "dodge": 20,
+  "bow_hold_after_s": 2.0,
+  "bow_hold_per_s": 8,
+  "held_breath_per_s": 12,
+  "exhausted_s": 1.5,
+  "exhausted_attack_slow": 0.3,
+  "weapon_block_reduction": 0.4,
+  "weapon_block_stability": 20
+ },
+ "stealth": {
+  "standing": 0.5,
+  "sprinting": 1.5,
+  "lit": 1.0,
+  "heavy_armor": 0.3,
+  "crouched": -0.5,
+  "night": -0.3,
+  "dense_fog": -0.2,
+  "rain_sound": -0.2,
+  "tall_grass": -0.6,
+  "suspicion_rate": 1.0,
+  "detect_threshold": 1.0,
+  "suspicious_threshold": 0.35,
+  "decay_per_s": 0.25,
+  "hearing_sprint_m": 14,
+  "hearing_walk_m": 6,
+  "hearing_crouch_m": 1.5,
+  "hearing_combat_m": 20,
+  "stone_noise_m": 10
+ },
+ "posture": {
+  "light": 10,
+  "heavy": 25,
+  "impact_mult": 1.5,
+  "two_handed_mult": 1.3,
+  "regen_per_s": 10,
+  "regen_delay_s": 3,
+  "stun_common_s": 1.2,
+  "kneel_s": 3.0,
+  "player_stagger_s": 0.8,
+  "player_knockdown_s": 1.5
+ },
+ "block": {
+  "arc_deg": 120,
+  "stamina_mult": 1.5,
+  "guard_break_s": 1.2,
+  "parry_window_s": 0.15,
+  "parry_posture": 50,
+  "parry_open_s": 1.0,
+  "parry_fail_lockout_s": 0.3
+ },
+ "status": {
+  "decay_per_s": 10,
+  "decay_delay_s": 2,
+  "threshold": 100,
+  "bleed": {
+   "burst_pct": 0.15,
+   "boss_cap": 400,
+   "dot_pct": 0.05,
+   "dot_s": 5
+  },
+  "burn": {
+   "pct_per_s": 0.04,
+   "duration": 4,
+   "panic_s": 1.5
+  },
+  "poison": {
+   "pct_per_s": 0.02,
+   "duration": 10,
+   "healing_mult": 0.5
+  },
+  "freeze": {
+   "duration": 2.5,
+   "ogre": 1.5,
+   "boss": 1.0
+  },
+  "wet": {
+   "duration_after": 10,
+   "freeze_buildup_mult": 1.5,
+   "burn_buildup_mult": 0.5
+  },
+  "fear_return_chance": 0.5,
+  "ruin_s": 6,
+  "blind_s": 3
+ },
+ "macula": {
+  "max": 100,
+  "ember_burn_per_s": 1.0,
+  "stage_whispers": 50,
+  "stage_delirium": 80,
+  "stage_consumed": 100,
+  "whispers": {
+   "shadow_dmg": 0.1,
+   "stamina_regen": -0.1
+  },
+  "delirium": {
+   "shadow_dmg": 0.2,
+   "defense": -0.25
+  },
+  "consumed": {
+   "max_hp": -0.3
+  },
+  "holy_water": 50,
+  "white_incense": 25,
+  "incense_immunity_s": 30,
+  "void_rift_cost": 15
+ },
+ "carry": {
+  "light": 0.3,
+  "medium": 0.7,
+  "heavy": 1.0,
+  "medium_stamina_regen": -0.1,
+  "heavy_stamina_regen": -0.25,
+  "heavy_speed": -0.1,
+  "overloaded_speed": -0.4,
+  "backpack_limit_kg": 60,
+  "backpack_slots": 64,
+  "stack_consumable": 20,
+  "stack_arrows": 60
+ },
+ "durability": {
+  "max": 100,
+  "weapon_hit": 0.2,
+  "weapon_block": 1.0,
+  "shield_block": 0.5,
+  "armor_hit": 0.3,
+  "death": 10,
+  "low": 25,
+  "broken_stat_mult": 0.5,
+  "repair_cost_pct_per_point": 0.02,
+  "repair_kit": 30
+ },
+ "rarities": {
+  "order": [
+   "common",
+   "uncommon",
+   "rare",
+   "epic",
+   "legendary",
+   "cursed"
+  ],
+  "common": {
+   "name": "Comum",
+   "color": "#9A9A9A",
+   "affixes": 0,
+   "chance": 0.6,
+   "value_mult": 1,
+   "shape": "circle"
+  },
+  "uncommon": {
+   "name": "Incomum",
+   "color": "#5E9A4A",
+   "affixes": 1,
+   "chance": 0.25,
+   "value_mult": 2,
+   "shape": "diamond"
+  },
+  "rare": {
+   "name": "Raro",
+   "color": "#4A7AB8",
+   "affixes": 2,
+   "chance": 0.1,
+   "value_mult": 4,
+   "shape": "square"
+  },
+  "epic": {
+   "name": "Épico",
+   "color": "#8A4AB8",
+   "affixes": 3,
+   "chance": 0.04,
+   "value_mult": 8,
+   "shape": "triangle"
+  },
+  "legendary": {
+   "name": "Lendário",
+   "color": "#D4A23A",
+   "affixes": 3,
+   "chance": 0.008,
+   "value_mult": 20,
+   "shape": "star"
+  },
+  "cursed": {
+   "name": "Amaldiçoado",
+   "color": "#B83A3A",
+   "affixes": 2,
+   "chance": 0.002,
+   "value_mult": 10,
+   "shape": "cross",
+   "rift_chance_mult": 5.0
+  },
+  "night_upgrade_bonus": 0.1
+ },
+ "tiers": {
+  "ilvl_ranges": [
+   [
+    1,
+    10
+   ],
+   [
+    11,
+    20
+   ],
+   [
+    21,
+    30
+   ],
+   [
+    31,
+    40
+   ],
+   [
+    41,
+    50
+   ],
+   [
+    51,
+    70
+   ]
+  ],
+  "top_of_tier_bonus": 0.15,
+  "names": [
+   "I",
+   "II",
+   "III",
+   "IV",
+   "V",
+   "VI"
+  ]
+ },
+ "day_night": {
+  "day_minutes": 48,
+  "phases": [
+   [
+    "dawn",
+    4
+   ],
+   [
+    "day",
+    18
+   ],
+   [
+    "dusk",
+    4
+   ],
+   [
+    "night",
+    22
+   ]
+  ],
+  "palette_steps": 8,
+  "wait_block_hours": 1
+ },
+ "weather": {
+  "transition_s": 60
+ },
+ "difficulty": {
+  "pilgrim": {
+   "name": "Peregrino",
+   "enemy_damage": 0.7,
+   "enemy_hp": 0.8,
+   "xp_loss": 0.0,
+   "max_attackers": 1,
+   "window_mult": 1.3,
+   "reaction_mult": 1.0,
+   "flask_charges": 0
+  },
+  "bearer": {
+   "name": "Portador",
+   "enemy_damage": 1.0,
+   "enemy_hp": 1.0,
+   "xp_loss": 0.25,
+   "max_attackers": 2,
+   "window_mult": 1.0,
+   "reaction_mult": 1.0,
+   "flask_charges": 0
+  },
+  "martyr": {
+   "name": "Mártir",
+   "enemy_damage": 1.3,
+   "enemy_hp": 1.25,
+   "xp_loss": 0.5,
+   "max_attackers": 3,
+   "window_mult": 1.0,
+   "reaction_mult": 0.8,
+   "flask_charges": -1
+  },
+  "ng_plus_enemy_mult": 1.6,
+  "ng_plus_min_level": 40,
+  "ng_plus_rift_level": 60
+ },
+ "combat": {
+  "max_ranged_attackers": 2,
+  "behind_attack_freq_mult": 0.8,
+  "out_of_combat_delay_s": 6
+ },
+ "save": {
+  "autosave_minutes": 5,
+  "slots": 3,
+  "manual_per_slot": 3,
+  "version": 1
+ },
+ "world": {
+  "region_size_m": 256,
+  "fast_travel_alert_radius": 30,
+  "corpse_time_s": 30,
+  "arrow_stick_s": 30
+ },
+ "economy": {
+  "sell_pct": 0.25,
+  "tier_base_value": [
+   40,
+   120,
+   300,
+   650,
+   1200,
+   1800
+  ],
+  "legendary_sell_double_confirm": true
+ },
+ "crafting": {
+  "craft_anim_s": [
+   1.5,
+   3.0
+  ],
+  "professions": {
+   "smithing": "Ferraria",
+   "tailoring": "Costura e Curtume",
+   "alchemy": "Alquimia",
+   "enchanting": "Encantamento"
+  },
+  "profession_xp_per_tier": 10,
+  "first_craft_mult": 3,
+  "masterwork_mult": 2,
+  "profession_levels_xp": [
+   100,
+   200,
+   350,
+   550,
+   800,
+   1100,
+   1450,
+   1850,
+   2300
+  ],
+  "tier_unlock_levels": [
+   1,
+   3,
+   5,
+   7,
+   9
+  ],
+  "material_discount_levels": [
+   4,
+   6,
+   8,
+   10
+  ],
+  "material_discount_step": 0.1,
+  "double_consumable_level": 10,
+  "double_consumable_chance": 0.05,
+  "quality": {
+   "order": [
+    "crude",
+    "normal",
+    "fine",
+    "masterwork"
+   ],
+   "names": {
+    "crude": "Tosco",
+    "normal": "Comum",
+    "fine": "Bem-feito",
+    "masterwork": "Obra-prima"
+   },
+   "mult": {
+    "crude": -0.1,
+    "normal": 0.0,
+    "fine": 0.08,
+    "masterwork": 0.15
+   },
+   "chances_by_level": [
+    [
+     1,
+     2,
+     [
+      0.3,
+      0.6,
+      0.1,
+      0.0
+     ]
+    ],
+    [
+     3,
+     4,
+     [
+      0.15,
+      0.65,
+      0.18,
+      0.02
+     ]
+    ],
+    [
+     5,
+     6,
+     [
+      0.05,
+      0.6,
+      0.3,
+      0.05
+     ]
+    ],
+    [
+     7,
+     8,
+     [
+      0.0,
+      0.5,
+      0.4,
+      0.1
+     ]
+    ],
+    [
+     9,
+     10,
+     [
+      0.0,
+      0.35,
+      0.5,
+      0.15
+     ]
+    ]
+   ],
+   "lck_masterwork_per_point": 0.002
+  },
+  "crafted_rarity": "uncommon",
+  "affix_choices": 3,
+  "catalysts": {
+   "rare": {
+    "shadow_essence": 1,
+    "runic_dust": 1
+   },
+   "epic": {
+    "rift_fragment": 2,
+    "runic_dust": 2
+   }
+  },
+  "gear_patterns": [
+   {
+    "tier": 1,
+    "metal": [
+     [
+      "iron_ingot",
+      2
+     ],
+     [
+      "dead_wood",
+      1
+     ]
+    ],
+    "leather": [
+     [
+      "treated_leather",
+      2
+     ]
+    ],
+    "cloth": [
+     [
+      "cloth_roll",
+      2
+     ]
+    ],
+    "gold": 50
+   },
+   {
+    "tier": 2,
+    "metal": [
+     [
+      "iron_ingot",
+      3
+     ],
+     [
+      "tanned_leather",
+      1
+     ]
+    ],
+    "leather": [
+     [
+      "tanned_leather",
+      3
+     ]
+    ],
+    "cloth": [
+     [
+      "linen",
+      3
+     ]
+    ],
+    "gold": 150
+   },
+   {
+    "tier": 3,
+    "metal": [
+     [
+      "black_iron_ingot",
+      3
+     ],
+     [
+      "black_ash_wood",
+      1
+     ]
+    ],
+    "leather": [
+     [
+      "black_iron_ingot",
+      1
+     ],
+     [
+      "maculate_wolf_leather",
+      3
+     ]
+    ],
+    "cloth": [
+     [
+      "black_iron_ingot",
+      1
+     ],
+     [
+      "spider_silk",
+      3
+     ]
+    ],
+    "gold": 400
+   },
+   {
+    "tier": 4,
+    "metal": [
+     [
+      "ancient_steel_ingot",
+      3
+     ],
+     [
+      "ogre_hide",
+      2
+     ],
+     [
+      "ogre_bone",
+      1
+     ]
+    ],
+    "leather": [
+     [
+      "ancient_steel_ingot",
+      1
+     ],
+     [
+      "thick_leather",
+      2
+     ],
+     [
+      "ogre_bone",
+      1
+     ]
+    ],
+    "cloth": [
+     [
+      "ancient_steel_ingot",
+      1
+     ],
+     [
+      "fine_cloth",
+      2
+     ],
+     [
+      "ogre_bone",
+      1
+     ]
+    ],
+    "gold": 900
+   },
+   {
+    "tier": 5,
+    "metal": [
+     [
+      "macula_ingot",
+      3
+     ],
+     [
+      "purple_crystal",
+      2
+     ],
+     [
+      "rift_fragment",
+      2
+     ]
+    ],
+    "leather": [
+     [
+      "macula_ingot",
+      1
+     ],
+     [
+      "shadow_silk",
+      2
+     ],
+     [
+      "rift_fragment",
+      2
+     ]
+    ],
+    "cloth": [
+     [
+      "macula_ingot",
+      1
+     ],
+     [
+      "shadow_silk",
+      2
+     ],
+     [
+      "rift_fragment",
+      2
+     ]
+    ],
+    "gold": 2000
+   }
+  ],
+  "tier_woods": [
+   "dead_wood",
+   "firm_reed",
+   "black_ash_wood",
+   "ancient_yew",
+   "mother_tree_branch"
+  ],
+  "staff_focus": [
+   null,
+   null,
+   "blue_crystal",
+   "shadow_essence",
+   "purple_crystal"
+  ],
+  "small_piece_share": 0.6,
+  "plate_extra_ingot": 1,
+  "upgrade": {
+   "max": 10,
+   "weapon_per_level": 0.08,
+   "armor_per_level": 0.07,
+   "chance": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.75,
+    0.6,
+    0.45,
+    0.3
+   ],
+   "fail_drops_level_from": 8,
+   "pity_after_fails": 3,
+   "pity_bonus": 0.15,
+   "main_material_qty": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "extra": [
+    [],
+    [],
+    [],
+    [
+     [
+      "ash_dust",
+      1
+     ]
+    ],
+    [
+     [
+      "ash_dust",
+      2
+     ]
+    ],
+    [
+     [
+      "ash_dust",
+      3
+     ]
+    ],
+    [
+     [
+      "runic_dust",
+      1
+     ]
+    ],
+    [
+     [
+      "runic_dust",
+      2
+     ]
+    ],
+    [
+     [
+      "runic_dust",
+      3
+     ]
+    ],
+    [
+     [
+      "runic_dust",
+      3
+     ],
+     [
+      "rift_fragment",
+      1
+     ]
+    ]
+   ],
+   "main_material_by_tier": {
+    "metal": [
+     "iron_ingot",
+     "iron_ingot",
+     "black_iron_ingot",
+     "ancient_steel_ingot",
+     "macula_ingot"
+    ],
+    "leather": [
+     "treated_leather",
+     "treated_leather",
+     "maculate_wolf_leather",
+     "thick_leather",
+     "shadow_silk"
+    ],
+    "cloth": [
+     "cloth_roll",
+     "cloth_roll",
+     "spider_silk",
+     "fine_cloth",
+     "shadow_silk"
+    ]
+   },
+   "gold_base_by_tier": [
+    40,
+    120,
+    300,
+    650,
+    1200
+   ],
+   "gold_mult": 0.5,
+   "field_bench_max": 5,
+   "glow_at": 5
+  },
+  "runes": {
+   "slots": {
+    "default": 1,
+    "epic": 2,
+    "legendary": 2
+   },
+   "grade_levels": [
+    1,
+    5,
+    9
+   ],
+   "apply_cost": [
+    100,
+    400,
+    1200
+   ],
+   "list": [
+    {
+     "id": "rune_ember",
+     "name": "Runa da Brasa",
+     "target": "weapon",
+     "stat": "add_fire",
+     "values": [
+      6,
+      12,
+      20
+     ],
+     "mat": "sulfur"
+    },
+    {
+     "id": "rune_frost",
+     "name": "Runa do Gelo",
+     "target": "weapon",
+     "stat": "add_ice",
+     "values": [
+      6,
+      12,
+      20
+     ],
+     "mat": "blue_crystal"
+    },
+    {
+     "id": "rune_thunder",
+     "name": "Runa do Trovão",
+     "target": "weapon",
+     "stat": "add_lightning",
+     "values": [
+      6,
+      12,
+      20
+     ],
+     "mat": "iron_ingot"
+    },
+    {
+     "id": "rune_shadow",
+     "name": "Runa da Sombra",
+     "target": "weapon",
+     "stat": "add_shadow",
+     "values": [
+      6,
+      12,
+      20
+     ],
+     "mat": "shadow_essence"
+    },
+    {
+     "id": "rune_dawn",
+     "name": "Runa da Aurora",
+     "target": "weapon",
+     "stat": "add_light",
+     "values": [
+      6,
+      12,
+      20
+     ],
+     "mat": "blessed_silver"
+    },
+    {
+     "id": "rune_bleed",
+     "name": "Runa da Sangria",
+     "target": "weapon",
+     "stat": "bleed_buildup",
+     "values": [
+      10,
+      18,
+      28
+     ],
+     "mat": "goblin_fang"
+    },
+    {
+     "id": "rune_reaper",
+     "name": "Runa do Ceifador",
+     "target": "weapon",
+     "stat": "heal_on_kill_pct",
+     "values": [
+      0.01,
+      0.02,
+      0.03
+     ],
+     "mat": "ancient_bone"
+    },
+    {
+     "id": "rune_carapace",
+     "name": "Runa da Carapaça",
+     "target": "armor",
+     "stat": "defense_pct",
+     "values": [
+      0.04,
+      0.07,
+      0.1
+     ],
+     "mat": "iron_ingot"
+    },
+    {
+     "id": "rune_wall",
+     "name": "Runa do Muro",
+     "target": "armor",
+     "stat": "posture_flat",
+     "values": [
+      5,
+      10,
+      15
+     ],
+     "mat": "ogre_bone"
+    },
+    {
+     "id": "rune_vigil",
+     "name": "Runa da Vigília",
+     "target": "armor",
+     "stat": "res_macula",
+     "values": [
+      0.05,
+      0.1,
+      0.15
+     ],
+     "mat": "sacred_wax"
+    },
+    {
+     "id": "rune_wind",
+     "name": "Runa do Vento",
+     "target": "armor",
+     "stat": "move_speed_pct",
+     "values": [
+      0.03,
+      0.05,
+      0.07
+     ],
+     "mat": "grey_feather"
+    },
+    {
+     "id": "rune_echo",
+     "name": "Runa do Eco",
+     "target": "armor",
+     "stat": "cdr",
+     "values": [
+      0.03,
+      0.05,
+      0.08
+     ],
+     "mat": "ancient_parchment"
+    }
+   ],
+   "craft": {
+    "runic_dust": [
+     1,
+     2,
+     4
+    ],
+    "mat_qty": [
+     1,
+     3,
+     6
+    ]
+   }
+  },
+  "purify": {
+   "holy_water": 3,
+   "sacred_wax": 2,
+   "rift_fragment": 1,
+   "gold": 1000,
+   "bonus_affix_chance": 0.1
+  },
+  "disassemble": {
+   "min": 0.3,
+   "max": 0.5,
+   "lck_per_point": 0.005,
+   "epic_extra": [
+    [
+     "runic_dust",
+     1
+    ]
+   ],
+   "legendary_extra": [
+    [
+     "shadow_essence",
+     1
+    ]
+   ],
+   "upgrade_refund": 0.5,
+   "learn_chance": 0.15,
+   "learn_lck_per_point": 0.005
+  },
+  "reforge": {
+   "min_enchanting": 3,
+   "runic_dust": 1,
+   "gold_per_tier": 200,
+   "cost_doubles": true,
+   "max": 5,
+   "options": 3
+  },
+  "flask": {
+   "start_charges": 3,
+   "max_charges": 8,
+   "heal_pct": 0.35,
+   "over_s": 1.5,
+   "potency_step": 0.05,
+   "max_potency_upgrades": 5
+  },
+  "fletcher_kit_price": 300
+ }
+}

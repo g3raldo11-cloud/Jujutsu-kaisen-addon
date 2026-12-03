@@ -1,0 +1,342 @@
+{
+ "rules": {
+  "buy_mult": 1.0,
+  "sell_pct": 0.25,
+  "buyback": 10,
+  "restock": "rest"
+ },
+ "merchants": [
+  {
+   "id": "tobias",
+   "name": "Tobias",
+   "buys_all": true,
+   "stock": [
+    [
+     "hard_bread",
+     10
+    ],
+    [
+     "withered_apple",
+     10
+    ],
+    [
+     "dark_mead",
+     5
+    ],
+    [
+     "goat_cheese",
+     6
+    ],
+    [
+     "torch",
+     10
+    ],
+    [
+     "lockpick",
+     8
+    ],
+    [
+     "potion_health_minor",
+     6
+    ],
+    [
+     "potion_mana_minor",
+     6
+    ],
+    [
+     "whetstone",
+     5
+    ],
+    [
+     "repair_kit",
+     3
+    ],
+    [
+     "salt",
+     20
+    ],
+    [
+     "flour",
+     20
+    ],
+    [
+     "arrow_common",
+     60
+    ],
+    [
+     "bolt_common",
+     40
+    ]
+   ],
+   "recipes": [
+    "r_mushroom_pie"
+   ]
+  },
+  {
+   "id": "bram",
+   "name": "Bram",
+   "stock": [
+    [
+     "iron_ingot",
+     10
+    ],
+    [
+     "coal",
+     20
+    ],
+    [
+     "pickaxe",
+     1
+    ],
+    [
+     "repair_kit",
+     4
+    ],
+    [
+     "whetstone",
+     5
+    ]
+   ],
+   "act_stock": {
+    "2": [
+     [
+      "protection_oil",
+      2
+     ],
+     [
+      "black_iron_ingot",
+      5
+     ]
+    ],
+    "3": [
+     [
+      "ancient_steel_ingot",
+      3
+     ]
+    ]
+   },
+   "gear": {
+    "categories": [
+     "weapon_metal",
+     "armor_metal",
+     "shield"
+    ],
+    "count": 6,
+    "rarities": [
+     "common",
+     "uncommon"
+    ]
+   },
+   "recipes": [
+    "r_wolf_stew",
+    "r_repair_kit"
+   ]
+  },
+  {
+   "id": "vela",
+   "name": "Vela",
+   "stock": [
+    [
+     "potion_health_minor",
+     8
+    ],
+    [
+     "potion_mana_minor",
+     8
+    ],
+    [
+     "potion_health",
+     3
+    ],
+    [
+     "antidote",
+     5
+    ],
+    [
+     "bandage",
+     8
+    ],
+    [
+     "bomb_fire",
+     3
+    ],
+    [
+     "bomb_smoke",
+     3
+    ],
+    [
+     "ash_herb",
+     10
+    ],
+    [
+     "pale_mushroom",
+     10
+    ],
+    [
+     "animal_fat",
+     10
+    ],
+    [
+     "fletcher_kit",
+     1
+    ],
+    [
+     "oil_flask",
+     4
+    ],
+    [
+     "tonic_breath",
+     2
+    ]
+   ],
+   "recipes": [
+    "r_potion_health",
+    "r_antidote",
+    "r_bomb_fire",
+    "r_bomb_smoke",
+    "r_tonic_breath",
+    "r_oil_flaming"
+   ]
+  },
+  {
+   "id": "ilsa",
+   "name": "Dona Ilsa",
+   "stock": [
+    [
+     "linen",
+     10
+    ],
+    [
+     "cloth_roll",
+     6
+    ],
+    [
+     "treated_leather",
+     6
+    ],
+    [
+     "bowstring",
+     4
+    ],
+    [
+     "dye_01",
+     1
+    ],
+    [
+     "dye_02",
+     1
+    ],
+    [
+     "dye_03",
+     1
+    ]
+   ],
+   "gear": {
+    "categories": [
+     "armor_cloth",
+     "armor_leather",
+     "cape"
+    ],
+    "count": 6,
+    "rarities": [
+     "common",
+     "uncommon"
+    ]
+   },
+   "recipes": [
+    "r_bowstring",
+    "r_treated_leather"
+   ]
+  },
+  {
+   "id": "osvin",
+   "name": "Irmão Osvin",
+   "stock": [
+    [
+     "holy_water",
+     3
+    ],
+    [
+     "white_incense",
+     2
+    ],
+    [
+     "sacred_wax",
+     6
+    ]
+   ],
+   "act_stock": {
+    "2": [
+     [
+      "tear_of_oblivion",
+      1
+     ]
+    ]
+   },
+   "runes_grade": 1,
+   "prices": {
+    "tear_of_oblivion": 2500
+   }
+  },
+  {
+   "id": "corvo",
+   "name": "Corvo",
+   "random": {
+    "count": 6,
+    "min_rare": 1,
+    "recipe": 1,
+    "dye": 1
+   },
+   "buys": [
+    "goblin_ear",
+    "qi_goblin_ear"
+   ]
+  },
+  {
+   "id": "hal",
+   "name": "Mestre Hal",
+   "stock": [
+    [
+     "ancient_steel",
+     6
+    ],
+    [
+     "ancient_steel_ingot",
+     4
+    ],
+    [
+     "ogre_hide",
+     6
+    ],
+    [
+     "thick_leather",
+     6
+    ],
+    [
+     "fine_cloth",
+     6
+    ],
+    [
+     "purple_crystal",
+     3
+    ],
+    [
+     "shadow_silk",
+     3
+    ],
+    [
+     "macula_ingot",
+     2
+    ]
+   ],
+   "daily": [
+    [
+     "rift_fragment",
+     1,
+     2500
+    ]
+   ],
+   "requires_flag": "hal_merchant"
+  }
+ ]
+}

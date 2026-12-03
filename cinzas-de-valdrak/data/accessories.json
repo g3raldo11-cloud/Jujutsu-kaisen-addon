@@ -1,0 +1,31 @@
+{
+  "_doc": "Seções 10.13 (anéis), 10.14 (amuletos) e 10.15 (capas). Recebem afixos conforme a raridade.",
+  "items": [
+    {"id": "ring_iron", "slot": "ring", "name": "Anel de Ferro Simples", "effect": {"hp_flat": 10}, "text": "+10 de vida", "weight": 0.1, "value": 20, "desc": "Um anel de casamento sem casamento."},
+    {"id": "ring_sentinel", "slot": "ring", "name": "Anel do Sentinela", "effect": {"defense_pct": 0.03}, "text": "+3% de defesa", "weight": 0.1, "value": 60, "desc": "Entregue aos sentinelas que sobreviviam um ano. Sobraram muitos anéis."},
+    {"id": "ring_bone", "slot": "ring", "name": "Anel de Osso Gravado", "effect": {"dmg_vs_undead_pct": 0.05}, "text": "+5% de dano contra mortos-vivos", "weight": 0.1, "value": 60, "desc": "O osso é de um santo. Ou de um ladrão de túmulos. Dá na mesma."},
+    {"id": "ring_thief", "slot": "ring", "name": "Anel do Ladrão", "effect": {"item_find": 0.08}, "text": "+8% de descoberta de itens", "weight": 0.1, "value": 80, "desc": "Já mudou de dono doze vezes. Nenhuma por vontade própria."},
+    {"id": "ring_blue_crystal", "slot": "ring", "name": "Anel de Cristal Azul", "effect": {"mana_regen_pct": 0.05}, "text": "+5% de regeneração de mana", "weight": 0.1, "value": 80, "desc": "Zumbe baixinho perto de magia."},
+    {"id": "ring_wolf", "slot": "ring", "name": "Anel do Lobo", "effect": {"backstab_dmg_pct": 0.05}, "text": "+5% de dano ao atacar pelas costas", "weight": 0.1, "value": 80, "desc": "Lobos não atacam de frente. Por que você atacaria?"},
+    {"id": "ring_widow", "slot": "ring", "name": "Anel da Viúva", "effect": {"poison_buildup_pct": 0.10}, "text": "+10% de acúmulo de Veneno", "weight": 0.1, "value": 80, "desc": "Ela enterrou três maridos. Todos de 'febre'."},
+    {"id": "ring_breath", "slot": "ring", "name": "Anel do Fôlego", "effect": {"stamina_regen_pct": 0.10}, "text": "+10% de regeneração de stamina", "weight": 0.1, "value": 80, "desc": "Quem o usa nunca para de correr. Nem quando deveria."},
+    {"id": "ring_oath", "slot": "ring", "name": "Anel do Juramento", "effect": {"dmg_high_hp_pct": 0.10}, "text": "+10% de dano com vida acima de 80%", "weight": 0.1, "value": 100, "desc": "Os cavaleiros juravam lutar até o fim. O anel lembra do começo."},
+    {"id": "ring_last_hour", "slot": "ring", "name": "Anel da Última Hora", "effect": {"dmg_low_hp_pct": 0.15}, "text": "+15% de dano com vida abaixo de 30%", "weight": 0.1, "value": 100, "desc": "Esquenta quando a morte se aproxima."},
+    {"id": "amulet_white_flame", "slot": "amulet", "name": "Amuleto da Chama Branca", "effect": {"res_macula": 0.10}, "text": "+10% de resistência à Mácula", "weight": 0.2, "value": 90, "desc": "Uma faísca da chama de Santa Aurélia presa em vidro."},
+    {"id": "amulet_wolf_tooth", "slot": "amulet", "name": "Dente de Lobo no Cordão", "effect": {"move_speed_pct": 0.05}, "text": "+5% de velocidade de movimento", "weight": 0.1, "value": 90, "desc": "O lobo era rápido. O dente ainda é."},
+    {"id": "amulet_royal_guard", "slot": "amulet", "name": "Medalhão da Guarda Real", "effect": {"posture_pct": 0.08}, "text": "+8% de Postura", "weight": 0.2, "value": 90, "desc": "Prêmio por bravura. Ninguém sobrou para entregar."},
+    {"id": "amulet_seer_eye", "slot": "amulet", "name": "Olho de Vidro do Vidente", "effect": {"reveal_chests_m": 15}, "text": "Revela baús num raio de 15 m", "weight": 0.1, "value": 120, "desc": "O vidente arrancou o próprio olho para ver melhor."},
+    {"id": "amulet_ember", "slot": "amulet", "name": "Pingente de Brasa", "effect": {"consumable_buff_duration_pct": 0.15}, "text": "+15% de duração de buffs de consumíveis", "weight": 0.1, "value": 100, "desc": "Uma brasa que nunca esfria. Parecida com a do seu peito."},
+    {"id": "amulet_mother", "slot": "amulet", "name": "Relicário da Mãe", "effect": {"heal_on_kill_pct": 0.02}, "text": "Cura 2% da vida máxima a cada abate", "weight": 0.1, "value": 120, "desc": "Dentro, o retrato de uma mulher que sorri para ninguém."},
+    {"id": "amulet_silence", "slot": "amulet", "name": "Amuleto do Silêncio", "effect": {"noise_pct": -0.15}, "text": "−15% de ruído", "weight": 0.1, "value": 100, "desc": "Feito por monges que não falavam. Nem gritavam."},
+    {"id": "amulet_goblin_fangs", "slot": "amulet", "name": "Colar de Presas Goblin", "effect": {"goblin_flee_chance": 0.15}, "text": "Goblins têm 15% de chance de fugir ao ver o jogador", "weight": 0.2, "value": 100, "desc": "Goblins reconhecem os dentes dos parentes."},
+    {"id": "cape_traveler", "slot": "cape", "name": "Capa de Viajante", "effect": {}, "text": "Sem efeito", "weight": 1.0, "value": 10, "desc": "Já foi verde. Já foi de alguém."},
+    {"id": "cape_waxed", "slot": "cape", "name": "Capa Encerada", "effect": {"wet_duration_pct": -0.5}, "text": "−50% de duração do estado Molhado", "weight": 1.0, "value": 60, "desc": "A chuva escorre e esquece de você."},
+    {"id": "cape_wolf_pelt", "slot": "cape", "name": "Manto de Pele de Lobo", "effect": {"res_ice": 0.10}, "text": "+10% de resistência a gelo", "weight": 1.5, "value": 60, "desc": "Quente. Ainda cheira a floresta."},
+    {"id": "cape_scout", "slot": "cape", "name": "Capa do Batedor", "effect": {"detection_pct": -0.10}, "text": "−10% de detecção", "weight": 1.0, "value": 80, "desc": "Da cor de folha morta e de sombra."},
+    {"id": "cape_royal_guard", "slot": "cape", "name": "Manto da Guarda Real", "effect": {"defense_pct": 0.05}, "text": "+5% de defesa", "weight": 1.5, "value": 90, "desc": "Rasgado na barra, intacto no orgulho."},
+    {"id": "cape_ashes", "slot": "cape", "name": "Capa de Cinzas", "effect": {"res_fire": 0.10}, "text": "+10% de resistência a fogo", "weight": 1.0, "value": 80, "desc": "Feita do que restou de um incêndio. Não queima duas vezes."},
+    {"id": "cape_pilgrim", "slot": "cape", "name": "Manto do Peregrino", "effect": {"ooc_speed_pct": 0.10}, "text": "+10% de velocidade fora de combate", "weight": 1.0, "value": 80, "desc": "Os peregrinos andavam rápido para não pensar."},
+    {"id": "cape_rift", "slot": "cape", "name": "Manto Rasgado da Fenda", "effect": {"dmg_shadow_pct": 0.10, "macula_per_s": 0.1}, "text": "+10% de dano de sombra e +0,1 de Mácula por segundo", "weight": 1.0, "value": 150, "desc": "Os rasgos brilham em roxo. Às vezes, sussurram."}
+  ]
+}
