@@ -91,6 +91,21 @@ func _mk_loop_player() -> AudioStreamPlayer:
 	return p
 
 
+## Nomes de efeito sem arquivo próprio usam um som parecido.
+const ALIASES := {
+	"blast": "explosion", "block_hit": "hit_shield", "block_raise": "block", "bone_creak": "hit_bone",
+	"boss_death": "death", "chain_break": "hit_metal", "charge": "swing_heavy", "climb": "jump",
+	"finisher": "hit_flesh", "finisher_windup": "unsheath", "fire_ignite": "fire_cast", "guard_break": "stun",
+	"holy_orb": "light_cast", "holy_ray": "light_impact", "knife_throw": "stone_throw", "land_heavy": "ogre_step",
+	"missile": "light_cast", "ogre_eat": "eat", "player_death": "death", "player_hurt": "hurt_light",
+	"posture_break": "stun", "roar": "ogre_roar", "rock_crumble": "rock_fall", "shadow_absorb": "shadow_impact",
+	"shadow_breath": "shadow_cast", "shield_bash": "hit_shield", "smoke_puff": "poison_cloud", "spell_charge": "warn_cast",
+	"splash": "step_water", "stomp": "ogre_step", "stone_land": "hit_stone", "throw": "stone_throw",
+	"trap_snap": "hit_metal", "ui_move": "ui_hover", "whisper": "cultist_whisper", "zap": "lightning",
+	"skeleton_alert": "bone_creak", "skeleton_death": "hit_bone", "knight_alert": "knight_creak", "knight_death": "hit_metal",
+}
+
+
 func stream(name: String, folder: String = "sfx") -> AudioStream:
 	var key := folder + "/" + name
 	if _cache.has(key):
@@ -101,6 +116,8 @@ func stream(name: String, folder: String = "sfx") -> AudioStream:
 		s = load(path)
 	elif FileAccess.file_exists(path):
 		s = AudioStreamWAV.load_from_file(path)
+	if s == null and folder == "sfx" and ALIASES.has(name) and ALIASES[name] != name:
+		s = stream(str(ALIASES[name]), folder)
 	_cache[key] = s
 	return s
 

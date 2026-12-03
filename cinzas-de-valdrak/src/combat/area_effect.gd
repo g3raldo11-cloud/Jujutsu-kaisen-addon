@@ -268,7 +268,7 @@ func _physics_process(delta: float) -> void:
 			h["dot"] = true
 			h["pos"] = a.global_position
 			h["no_flinch"] = true
-			a.take_hit(h)
+			Hits.deliver(a, h)
 		for b in buildup.keys():
 			if a.get("statuses"):
 				a.statuses.add(b, float(buildup[b]) * dt)
@@ -301,11 +301,11 @@ func _trigger(victim: Object) -> void:
 			h["kind"] = "aoe"
 			h["pos"] = global_position
 			h["dir"] = (a.global_position - global_position).normalized()
-			a.take_hit(h)
+			Hits.deliver(a, h)
 	elif kind == "trap" and victim:
 		var h2: Dictionary = hit.duplicate(true)
 		h2["pos"] = global_position
-		victim.take_hit(h2)
+		Hits.deliver(victim, h2)
 		if victim.get("statuses"):
 			var root_s := float(data.get("root_s", 3.0))
 			if victim.has_method("is_heavy") and victim.is_heavy():

@@ -172,9 +172,25 @@ static func gather_mods(state: Dictionary, buffs: Array = []) -> Dictionary:
 		if pw.size() > 0:
 			_add_dict(m, pw[min(lv, pw.size()) - 1])
 		_add_dict(m, a.get("price", {}))
+	# passivas de classe que viram atributos
+	match str(p.get("class_id", "")):
+		"necromancer":
+			for k in ["res_poison", "res_shadow", "res_light"]:
+				add(m, k, float(_class_passive("necromancer", "macabre_pact_passive").get(k, 0.0)))
+		"rogue":
+			add(m, "noise_pct", float(_class_passive("rogue", "velvet_feet").get("noise_pct", 0.0)))
+		"cleric":
+			add(m, "res_macula", float(_class_passive("cleric", "lit_ember").get("macula_res", 0.0)))
 	for b in buffs:
 		_add_dict(m, b.get("stats", {}))
 	return m
+
+
+static func _class_passive(cls: String, pid: String) -> Dictionary:
+	for pp in DB.classes.get(cls, {}).get("passives", []):
+		if str(pp.get("id", "")) == pid:
+			return pp
+	return {}
 
 
 static func add(m: Dictionary, key: String, v: float) -> void:
@@ -348,5 +364,5 @@ static func compute(state: Dictionary, mods: Dictionary) -> Dictionary:
 	if d["pd"] <= 0.0:
 		d["pd"] = 8.0 + e["dex"] * 0.5
 	if not off_item.is_empty() and off_item.get("type", "") == "grimoire":
-		d["pm"] *= 1.0 + ItemGen.offhand_value(off_item, "magic_damage")
+		d["pm"] *= 1.0 + ItemGen.offhand_value(off_item, "values")
 	return d

@@ -219,6 +219,27 @@ static func damage_number(pos: Vector3, amount: float, crit: bool, c: Color = Co
 
 
 ## Ícone de alerta sobre inimigos ("?" suspeita, "!" alerta).
+## Texto flutuante curto ("Errou", "Imune"...).
+static func float_text(pos: Vector3, text: String, c: Color = Color("#A8A8A8")) -> void:
+	var l := Label3D.new()
+	l.text = text
+	l.modulate = c
+	l.outline_modulate = Color("#120E12")
+	l.outline_size = 6
+	l.font_size = 26
+	l.pixel_size = 0.006
+	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	l.no_depth_test = true
+	l.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	root().add_child(l)
+	l.global_position = pos
+	var tw := l.create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(l, "global_position", pos + Vector3(0, 0.8, 0), 0.7)
+	tw.tween_property(l, "modulate:a", 0.0, 0.7)
+	tw.chain().tween_callback(l.queue_free)
+
+
 static func alert_icon(parent: Node3D, text: String, height: float, c: Color) -> Label3D:
 	var l := Label3D.new()
 	l.text = text

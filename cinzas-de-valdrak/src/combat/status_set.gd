@@ -95,9 +95,12 @@ func _duration(s: String) -> float:
 			var fam := str(actor.get("family")) if actor else ""
 			if actor and actor.has_method("is_boss") and actor.is_boss():
 				return DB.cfgf("status.freeze.boss", 1.0)
+			var bonus := 0.0
+			if actor and str(actor.get("faction")) != "player":
+				bonus = Game.m("freeze_duration_s")
 			if fam == "ogre":
-				return DB.cfgf("status.freeze.ogre", 1.5)
-			return DB.cfgf("status.freeze.duration", 2.5)
+				return DB.cfgf("status.freeze.ogre", 1.5) + bonus
+			return DB.cfgf("status.freeze.duration", 2.5) + bonus
 	return 3.0
 
 

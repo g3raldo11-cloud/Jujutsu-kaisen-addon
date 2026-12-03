@@ -377,6 +377,10 @@ func add_recoverable(item: String) -> void:
 
 # =============================================================== laço principal
 func _physics_process(delta: float) -> void:
+	var wt := Hits.world_time if faction == "enemy" else 1.0
+	if rig:
+		rig.time_scale = wt
+	delta *= wt
 	if dead:
 		_corpse(delta)
 		return
@@ -418,8 +422,8 @@ func _physics_process(delta: float) -> void:
 	var mm := statuses.move_mult() * speed_mult
 	if statuses.has("fear") and ai_state != "flee":
 		move_v = _away_from(target) * run_speed
-	velocity.x = move_v.x * mm
-	velocity.z = move_v.z * mm
+	velocity.x = move_v.x * mm * wt
+	velocity.z = move_v.z * mm * wt
 	if not is_on_floor():
 		velocity.y -= 20.0 * delta
 	elif velocity.y < 0.0:
@@ -993,7 +997,7 @@ func _allies_near(r: float, fam: String) -> Array:
 func _begin_attack(a: Dictionary) -> void:
 	cur_attack = a
 	atk_phase = "windup"
-	var warn := float(a.get("warning", 0.5)) * Game.difficulty_v("reaction_mult", 1.0) / atk_speed_mult
+	var warn := float(a.get("warning", 0.5)) * Game.difficulty_v("reaction_mult", 1.0) / _atk_speed()
 	if Game.difficulty_v("window_mult", 1.0) > 1.0:
 		warn *= Game.difficulty_v("window_mult", 1.0)
 	atk_t = warn
@@ -1092,7 +1096,7 @@ func _update_attack(delta: float) -> void:
 				attack_cd[id] = cd
 			if cur_attack.get("once", false):
 				attack_cd[id + "_used"] = 1.0
-			global_cd = randf_range(0.8, 1.8) / atk_speed_mult
+			global_cd = randf_range(0.8, 1.8) / _atk_speed()
 			if is_boss():
 				global_cd *= 0.6
 			if behavior.get("hit_and_retreat", false):
@@ -1115,12 +1119,12 @@ func _after_hit() -> void:
 	var k := str(cur_attack.get("kind", "melee"))
 	if atk_hits_left > 0 and k in ["combo", "spread", "homing", "rockfall"] and not dead:
 		atk_phase = "active"
-		atk_t = float(cur_attack.get("interval", 0.3)) / atk_speed_mult
+		atk_t = float(cur_attack.get("interval", 0.3)) / _atk_speed()
 		if k == "combo":
 			rig.play("windup" if atk_hits_left % 2 == 0 else "strike")
 		return
 	atk_phase = "recovery"
-	atk_t = (0.45 if float(cur_attack.get("damage", 0)) < 60.0 else 0.75) / atk_speed_mult
+	atk_t = (0.45 if float(cur_attack.get("damage", 0)) < 60.0 else 0.75) / _atk_speed()
 	if is_boss():
 		atk_t *= 0.8
 
@@ -1437,8 +1441,25 @@ static func ballistic_dir(from: Vector3, to: Vector3, spd: float, g: float) -> V
 	return Vector3(fd.x * cos(ang), sin(ang), fd.y * cos(ang)).normalized()
 
 
+## Velocidade de ataque atual (Praga reduz em 20%).
+func _atk_speed() -> float:
+	var s := atk_speed_mult
+	if statuses and statuses.has("plague"):
+		s *= 0.8
+	return maxf(s, 0.1)
+
+
 func _deliver(v: Node, h: Dictionary) -> void:
 	if v == null or not is_instance_valid(v) or not v.has_method("take_hit"):
+		return
+	# Cegueira (50%) e tosse da Cortina de Fumaça: chance de errar o golpe
+	var miss := 0.0
+	if statuses.has("blind"):
+		miss = 0.5
+	if statuses.has("cough"):
+		miss = maxf(miss, float(statuses.power.get("cough", 0.2)))
+	if miss > 0.0 and randf() < miss:
+		FX.float_text(v.global_position + Vector3(0, 1.9, 0), T.t("combat.miss"))
 		return
 	var hh := h.duplicate(true)
 	hh["pos"] = v.global_position + Vector3(0, 1.1, 0)
@@ -1504,6 +1525,8 @@ func _summon(sid: String, n: int, lv: int) -> void:
 func heal(v: float) -> void:
 	if dead or v <= 0.0:
 		return
+	if statuses and statuses.has("plague"):
+		return
 	if statuses and statuses.has("poison"):
 		v *= DB.cfgf("status.poison.healing_mult", 0.5)
 	hp = min(hp_max, hp + v)
@@ -1524,6 +1547,9 @@ func take_hit(h: Dictionary) -> float:
 	var crit: bool = h.get("crit", false)
 	if crit:
 		mult *= float(h.get("crit_mult", 1.5))
+	# Necromante: servos causam mais dano em alvos com Ruína (talento)
+	if src and is_instance_valid(src) and src.get("minion_owner") != null and statuses.has("ruin"):
+		mult *= 1.0 + Game.m("minion_vs_ruin_pct")
 	# ataque furtivo
 	var unaware: bool = faction == "enemy" and ai_state in ["idle", "eating", "suspicious", "return"] and src == Game.player
 	if unaware and not h.get("dot", false):
@@ -1566,9 +1592,8 @@ func take_hit(h: Dictionary) -> float:
 	last_attacker = src
 	# postura
 	if not h.get("dot", false):
+		# o multiplicador de impacto (×1,5) já vem no posture_mult da arma de quem golpeia
 		var pd := float(h.get("posture", 10.0))
-		if t0 == "impact":
-			pd *= DB.cfgf("posture.impact_mult", 1.5)
 		if blocked:
 			pd *= 0.5
 		_posture_damage(pd)

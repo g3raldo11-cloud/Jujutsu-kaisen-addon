@@ -32,6 +32,7 @@ var _stuck := false
 var _stuck_t := 0.0
 var trail: CPUParticles3D
 var dead := false
+var mask := 7
 
 
 static func spawn(k: String, from: Vector3, dir: Vector3, speed: float, h: Dictionary, opts: Dictionary = {}) -> Projectile:
@@ -50,6 +51,8 @@ static func spawn(k: String, from: Vector3, dir: Vector3, speed: float, h: Dicti
 	p.recover_item = str(opts.get("recover_item", ""))
 	p.recover_chance = float(opts.get("recover_chance", 0.0))
 	p.drop_after = float(opts.get("drop_after", -1.0))
+	p.mask = int(opts.get("mask", MASK_WORLD | MASK_PLAYER | MASK_ACTORS))
+	p.life = float(opts.get("life", 8.0))
 	if opts.has("on_hit"):
 		p.on_hit = opts["on_hit"]
 	if opts.has("on_end"):
@@ -189,6 +192,8 @@ func _physics_process(delta: float) -> void:
 		if _stuck_t > DB.cfgf("world.arrow_stick_s", 30):
 			queue_free()
 		return
+	if faction != "player":
+		delta *= Hits.world_time
 	life -= delta
 	if life <= 0.0:
 		_finish(global_position, null)
@@ -207,7 +212,7 @@ func _physics_process(delta: float) -> void:
 	var space := get_world_3d().direct_space_state
 	var excl: Array = exclude.duplicate()
 	for i in range(4):
-		var q := PhysicsRayQueryParameters3D.create(from, to, MASK_WORLD | MASK_PLAYER | MASK_ACTORS)
+		var q := PhysicsRayQueryParameters3D.create(from, to, mask)
 		q.exclude = excl
 		q.collide_with_areas = false
 		var res := space.intersect_ray(q)
@@ -258,7 +263,9 @@ func _hit_target(col: Object, pos: Vector3) -> void:
 		var wk: Array = col.weak_mult_at(pos, h)
 		h["weak"] = float(h.get("weak", 1.0)) * float(wk[0])
 		h["zone"] = wk[1]
-	col.take_hit(h)
+	if Game.player and is_instance_valid(Game.player):
+		h["range_m"] = Game.player.global_position.distance_to(pos)
+	Hits.deliver(col, h)
 	if on_hit.is_valid():
 		on_hit.call(col, pos)
 	if kind in ["arrow", "bolt"] and recover_item != "" and randf() < recover_chance and col.has_method("add_recoverable"):
@@ -282,7 +289,7 @@ func _explode(pos: Vector3) -> void:
 		var d: float = a.global_position.distance_to(pos)
 		if d > r * 0.5:
 			h["amount"] = float(h.get("amount", 0.0)) * 0.7
-		a.take_hit(h)
+		Hits.deliver(a, h)
 	Hits.hit_breakables(pos, r, hit)
 	if Game.player and is_instance_valid(Game.player):
 		Game.player.noise_event(pos, Hits.ai_f("hearing.explosion", 35))

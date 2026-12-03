@@ -51,7 +51,7 @@ func new_game(class_id: String, pname: String, difficulty: String, appearance: D
 			"macula": 0.0, "resource": 0.0, "appearance": appearance, "tomes": 0, "souls": 0,
 		},
 		"inventory": {},
-		"flask": {"charges": DB.cfgf("crafting.flask.start_charges", 3), "max": DB.cfgf("crafting.flask.start_charges", 3), "potency": 0},
+		"flask": {"charges": 3, "max": 3, "potency": 0},
 		"artifacts": {"owned": {}, "equipped": [], "slots": int(DB.raw.get("artifacts", {}).get("rules", {}).get("start_slots", 2))},
 		"quests": {}, "flags": {}, "bounties": [], "merchants": {}, "bad_luck": 0,
 		"world": {
@@ -65,6 +65,8 @@ func new_game(class_id: String, pname: String, difficulty: String, appearance: D
 		"tutorial_hints": {},
 	}
 	Settings.set_v("game", "difficulty", difficulty, false)
+	var fl := maxi(1, int(DB.cfgf("crafting.flask.start_charges", 3)) + int(DB.cfg("difficulty.%s.flask_charges" % difficulty, 0)))
+	state["flask"] = {"charges": fl, "max": fl, "potency": 0}
 	for rid in DB.recipes.keys():
 		if DB.recipes[rid].get("learn", {}).get("type", "") == "basic":
 			state["known_recipes"][rid] = true
@@ -90,8 +92,9 @@ func new_game(class_id: String, pname: String, difficulty: String, appearance: D
 	for pair in sg.get("items", []):
 		inv.add(str(pair[0]), int(pair[1]), false)
 	inv.add_gold(int(sg.get("gold", 0)))
-	if class_id == "archer":
-		inv.add("arrow_common", 40, false)
+	var melee_w: Dictionary = sg.get("melee", {})
+	if not melee_w.is_empty():
+		state["inventory"]["equipment"]["main2"] = ItemGen.make_weapon(str(melee_w["type"]), int(melee_w.get("tier", 1)), "common", 1, false)
 	state["inventory"]["belt"] = ["vigil_flask", "potion_health_minor", "", ""]
 	for aid in cls.get("abilities", []):
 		state["player"]["abilities"][aid] = 0
@@ -284,15 +287,39 @@ func add_tome() -> void:
 
 
 # ------------------------------------------------------------------ morte
-func on_player_death() -> void:
+## Morte (5.10): perde parte do XP do nível atual, que fica num Eco de Brasa no local da morte.
+## Morrer de novo antes de recuperar destrói o Eco anterior. Equipamentos perdem durabilidade.
+func on_player_death(pos: Vector3 = Vector3.ZERO) -> void:
 	var p: Dictionary = state["player"]
 	var loss := float(Settings.difficulty().get("xp_loss", DB.cfgf("death.xp_loss_current_level", 0.25)))
 	var lost := int(int(p["xp"]) * loss)
 	p["xp"] = int(p["xp"]) - lost
+	if lost > 0:
+		w()["ember_echo"] = {"region": region_id(), "pos": [pos.x, pos.y, pos.z], "xp": lost}
+	else:
+		w().erase("ember_echo")
 	state["stats"]["deaths"] = int(state["stats"]["deaths"]) + 1
 	inv.damage_durability("all", DB.cfgf("death.durability_loss", 10))
 	p["macula"] = 0.0
+	if int(state.get("one_ember", 0)) > 0:
+		state["dead_forever"] = true
 	Events.player_death.emit()
+
+
+## Tocar o Eco de Brasa devolve o XP perdido.
+func recover_ember_echo() -> void:
+	var e: Dictionary = w().get("ember_echo", {})
+	if e.is_empty():
+		return
+	w().erase("ember_echo")
+	var n := int(e.get("xp", 0))
+	var p: Dictionary = state["player"]
+	p["xp"] = int(p["xp"]) + n
+	Events.xp_gained.emit(n, "echo")
+	Events.notify.emit(T.t("world.echo_recovered", [n]), "good")
+	while level() < max_level() and int(p["xp"]) >= xp_needed():
+		p["xp"] = int(p["xp"]) - xp_needed()
+		_level_up()
 
 
 # ------------------------------------------------------------------ artefatos

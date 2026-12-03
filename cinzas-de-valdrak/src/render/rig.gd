@@ -23,6 +23,7 @@ var offhand_node: Node3D
 var height := 1.75
 var aim_pitch := 0.0
 var dead_fall := 0.0
+var time_scale := 1.0            # câmera lenta do mundo (Olho de Falcão)
 
 
 func setup(d: Dictionary, cast_shadow: bool = true) -> void:
@@ -170,6 +171,7 @@ func play(s: String) -> void:
 
 
 func _process(delta: float) -> void:
+	delta *= time_scale
 	if flash_t > 0.0:
 		flash_t -= delta
 		if flash_t <= 0.0:

@@ -96,6 +96,9 @@ func _physics_process(delta: float) -> void:
 	if dead:
 		_corpse(delta)
 		return
+	var raw_delta := delta
+	# a câmera lenta do mundo também vale para os chefes (Enemy escala o próprio delta)
+	delta *= Hits.world_time
 	if not engaged:
 		_wait_for_player()
 		if not engaged:
@@ -111,7 +114,7 @@ func _physics_process(delta: float) -> void:
 			invuln = false
 		return
 	_phase_mechanics(delta)
-	super._physics_process(delta)
+	super._physics_process(raw_delta)
 	# o chefe nunca sai da arena
 	var off := global_position - arena_c
 	off.y = 0

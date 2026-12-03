@@ -370,6 +370,13 @@ func lantern_pos(lid: String) -> Variant:
 
 
 ## Está dentro da luz de uma Lanterna acesa (raio 15 m)?
+## Área segura (vila de Brumavale): sem combate, servos somem e supremas ficam bloqueadas.
+func in_safe_zone(p: Vector3) -> bool:
+	if not data.has("safe_zone"):
+		return false
+	return Vector2(p.x, p.z).distance_to(v2(data["safe_zone"]["center"])) < float(data["safe_zone"]["r"])
+
+
 func in_lantern_light(p: Vector3, r: float = 15.0) -> bool:
 	for lid in lanterns.keys():
 		if Game.w()["lanterns_lit"].has(lid) and lanterns[lid].global_position.distance_to(p) < r:
@@ -511,7 +518,8 @@ func _build_points() -> void:
 			continue
 		var mdef: Dictionary = DB.materials.get(mid, {})
 		var node_kind := _resource_kind(mid, mdef)
-		var it4 := Interactable.make("resource", mid, T.t("prompt.gather", [DB.item_name(mid)]), {"key": key2, "qty": int(pick[1]), "node": node_kind}, 0.6, 0.8)
+		var gather_s := float(DB.loot_tables.get("resource_nodes", {}).get(node_kind, {}).get("gather_s", 1.0))
+		var it4 := Interactable.make("resource", mid, T.t("prompt.gather", [DB.item_name(mid)]), {"key": key2, "qty": int(pick[1]), "node": node_kind, "hold": gather_s}, 0.6, 0.8)
 		it4.position = ground(p3.x, p3.y)
 		var mesh := "herb"
 		match node_kind:
