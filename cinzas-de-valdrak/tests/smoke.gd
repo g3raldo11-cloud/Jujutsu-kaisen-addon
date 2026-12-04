@@ -197,6 +197,17 @@ func _test_world() -> void:
 	_ok(low == 0, "borda de montanha alta em toda a volta (%d de %d pontos baixos)" % [low, samples])
 	_ok(ter.height_at(0, 186) < ter.height_at(30, 186) - 4.0, "vale na cordilheira atrás da saída (%.1f m contra %.1f m)" % [ter.height_at(0, 186), ter.height_at(30, 186)])
 	_ok(w.climb_blocked(Vector3(0, 0, 200)) and not w.climb_blocked(Vector3(0, 0, 100)), "não dá para se agarrar na cordilheira")
+	# save de versão antiga com outro relevo: o jogador nunca começa enterrado
+	var save_y := ter.height_at(40, 40)
+	_ok(w.above_ground(Vector3(40, save_y - 6.0, 40)).y > save_y and is_equal_approx(w.above_ground(Vector3(40, save_y + 3.0, 40)).y, save_y + 3.0), "posição salva abaixo do chão volta para cima dele")
+	# morte no vazio: o Eco de Brasa fica no último chão firme, onde dá para buscar
+	var keep_safe := w.last_safe
+	w.last_safe = w.ground(20, 20) + Vector3(0, 0.3, 0)
+	pl.teleport(Vector3(20, -30, 20))
+	var spot_void := pl.echo_spot()
+	pl.teleport(w.ground(20, 20) + Vector3(0, 0.3, 0))
+	_ok(spot_void.is_equal_approx(w.last_safe) and pl.echo_spot().is_equal_approx(pl.global_position), "morrer no vazio deixa o Eco de Brasa no último chão firme")
+	w.last_safe = keep_safe
 	# barreira invisível: um raio bem acima das montanhas bate nela antes do fim do mapa
 	var space := pl.get_world_3d().direct_space_state
 	var hits := 0

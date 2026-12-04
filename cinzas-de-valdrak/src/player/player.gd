@@ -983,6 +983,14 @@ func teleport(p: Vector3) -> void:
 	fall_top = p.y
 
 
+## Onde fica o Eco de Brasa: no vazio da Fenda não dá para buscar, então fica no último chão firme.
+func echo_spot() -> Vector3:
+	var safe: Variant = Game.world.get("last_safe") if Game.world else null
+	if global_position.y < -20.0 and safe is Vector3 and safe != Vector3.ZERO:
+		return safe
+	return global_position
+
+
 func push(v: Vector3) -> void:
 	velocity += v
 	if v.y > 0.0:
@@ -1203,7 +1211,7 @@ func _die() -> void:
 	var tw := create_tween()
 	tw.tween_property(head, "position:y", 0.3, 1.2)
 	tw.parallel().tween_property(head, "rotation:z", 0.9, 1.2)
-	Game.on_player_death(global_position)
+	Game.on_player_death(echo_spot())
 	for m in minions:
 		if is_instance_valid(m):
 			m.die(null, true)

@@ -9,7 +9,7 @@ do documento de design (seção 20) e traz os resultados dos testes da seção 1
 |---|---|
 | `check` — todos os scripts compilam | 0 erros |
 | `tools/check_data.py` — referências entre os arquivos de dados | 0 problemas |
-| `smoke` — o jogo rodando sem tela, do menu às 7 regiões, ao mapa grande e às 6 classes | 123 verificações, 0 falhas, 0 erros de script (cerca de 45 s) |
+| `smoke` — o jogo rodando sem tela, do menu às 7 regiões, ao mapa grande e às 6 classes | 125 verificações, 0 falhas, 0 erros de script (cerca de 45 s) |
 | `balance` — fórmulas e balanceamento (19.7) | 262 verificações, 0 falhas |
 
 As capturas de `docs/screenshots/` saíram do mesmo teste de fumaça numa tela virtual, com
@@ -38,7 +38,10 @@ mapa parecia pequeno e vazio, e dava para cair no vazio da borda):
   as missões dele (antes, "Caçada ao Alfa" e "Fagulha" nunca começavam), e as recompensas podem dar
   moedas;
 - o mapa da tela, a navegação dos inimigos e o cenário seguem o tamanho novo; o cenário é dividido em
-  blocos de 64 m que somem além da distância de visão, e os inimigos longe da vista ficam invisíveis.
+  blocos de 64 m que somem além da distância de visão, e os inimigos longe da vista ficam invisíveis;
+- saves da versão anterior continuam abrindo: se o relevo mudou onde o jogador estava, ele volta para
+  cima do chão. Morrer caindo num buraco da Fenda deixa o Eco de Brasa no último chão firme, e
+  inimigos que caem nesses buracos morrem (contam para as missões).
 
 Nada disso foi jogado ainda: densidade de inimigos, distâncias e recompensas são um primeiro ajuste
 (todos os números estão em `world` de `data/balance_config.json`).

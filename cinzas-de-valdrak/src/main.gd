@@ -198,7 +198,7 @@ func load_region(rid: String, spawn: String = "default", autosave: bool = true) 
 	r.add_child(pl)
 	var pos: Variant = w.get("pos")
 	if pos is Array and (pos as Array).size() >= 3:
-		pl.teleport(Vector3(float(pos[0]), float(pos[1]), float(pos[2])))
+		pl.teleport(r.above_ground(Vector3(float(pos[0]), float(pos[1]), float(pos[2]))))
 		pl.rotation.y = float(w.get("yaw", 0.0))
 	else:
 		var sp := r.spawn_point(spawn)

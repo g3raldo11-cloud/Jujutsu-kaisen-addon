@@ -55,6 +55,14 @@ func ground(x: float, z: float) -> Vector3:
 	return Vector3(x, height_at(x, z), z)
 
 
+## Posição guardada por uma versão com outro relevo (save antigo): nunca começa enterrada.
+func above_ground(p: Vector3) -> Vector3:
+	var gy := height_at(p.x, p.z)
+	if p.y < gy - 0.5:
+		p.y = gy + 0.3
+	return p
+
+
 func v2(a: Variant) -> Vector2:
 	return Vector2(float(a[0]), float(a[1]))
 
@@ -1269,7 +1277,7 @@ func _build_ember_echo() -> void:
 		return
 	var it := Interactable.make("ember_echo", "ember_echo", T.t("prompt.ember_echo", [str(ee.get("xp", 0))]), {}, 0.8, 1.0)
 	var p: Array = ee["pos"]
-	it.position = Vector3(float(p[0]), float(p[1]), float(p[2]))
+	it.position = above_ground(Vector3(float(p[0]), float(p[1]), float(p[2])))
 	var fx := CPUParticles3D.new()
 	fx.amount = 24
 	fx.lifetime = 1.2
