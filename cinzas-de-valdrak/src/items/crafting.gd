@@ -179,6 +179,16 @@ static func where(id: String) -> String:
 
 
 # =============================================================== receitas
+## Nome de uma receita: o do item que ela cria ou, num projeto, o nome do próprio projeto.
+static func recipe_name(r: Dictionary) -> String:
+	if r.has("name"):
+		return str(r["name"])
+	var iid := str(r.get("result", {}).get("item", ""))
+	if DB.legendaries.has(iid):
+		return T.field("legendary", DB.legendaries[iid], "name")
+	return DB.item_name(iid)
+
+
 static func known(rid: String) -> bool:
 	return Game.state.get("known_recipes", {}).has(rid)
 
@@ -189,9 +199,10 @@ static func learn(rid: String, notify: bool = true) -> bool:
 	Game.state["known_recipes"][rid] = true
 	if not Game.state.has("new_recipes"):
 		Game.state["new_recipes"] = {}
-	Game.state["new_recipes"][rid] = true
+	if not DB.recipes[rid].has("blueprint"):
+		Game.state["new_recipes"][rid] = true
 	if notify:
-		Events.notify.emit(T.t("craft.learned", [DB.item_name(str(DB.recipes[rid]["result"]["item"]))]), "good")
+		Events.notify.emit(T.t("craft.learned", [recipe_name(DB.recipes[rid])]), "good")
 	return true
 
 
@@ -226,7 +237,7 @@ static func recipes_for(station: String, only_known: bool = true) -> Array:
 	var out: Array = []
 	for rid in DB.recipes.keys():
 		var r: Dictionary = DB.recipes[rid]
-		if not (str(r.get("station", "")) in sts):
+		if not (str(r.get("station", "")) in sts) or r.has("blueprint"):
 			continue
 		if only_known and not known(rid):
 			continue
@@ -465,9 +476,20 @@ static func catalyst_cost(kind: String) -> Array:
 	return out
 
 
+## Faixa máxima de um projeto: a liberada pelo nível da profissão ou a de um projeto aprendido por
+## pergaminho (receita com "blueprint", como o Arco Longo do Caçador do Túmulo do Guarda-Caça).
+static func max_tier_for(bp: Dictionary) -> int:
+	var t := max_tier(gear_prof(bp))
+	for rid in Game.state.get("known_recipes", {}).keys():
+		var b: Dictionary = DB.recipes.get(rid, {}).get("blueprint", {})
+		if str(b.get("kind", "")) == str(bp.get("kind", "")) and str(b.get("type", "")) == str(bp.get("type", "")):
+			t = maxi(t, int(b.get("tier", 1)))
+	return t
+
+
 static func can_craft_gear(bp: Dictionary, tier: int, catalyst: String = "") -> String:
 	var p := gear_prof(bp)
-	if tier > max_tier(p):
+	if tier > max_tier_for(bp):
 		return T.t("craft.need_level", [prof_name(p), int(DB.cfg("crafting.tier_unlock_levels", [1, 3, 5, 7, 9])[clampi(tier, 1, 5) - 1])])
 	var c := gear_cost(bp, tier)
 	var pairs: Array = (c["materials"] as Array).duplicate()

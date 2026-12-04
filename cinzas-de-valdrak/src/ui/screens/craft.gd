@@ -306,11 +306,7 @@ func _item_list(list: VBoxContainer, items: Array, extra: Callable = Callable())
 
 # =============================================================== receitas
 static func result_name(r: Dictionary) -> String:
-	var res: Dictionary = r.get("result", {})
-	var iid := str(res.get("item", ""))
-	if DB.legendaries.has(iid):
-		return T.field("legendary", DB.legendaries[iid], "name")
-	return DB.item_name(iid)
+	return Crafting.recipe_name(r)
 
 
 func _craft() -> void:
@@ -497,7 +493,7 @@ func _gear() -> void:
 		return
 	var bpd: Dictionary = bps[sel_bp]
 	var p := Crafting.gear_prof(bpd)
-	var mt := Crafting.max_tier(p)
+	var mt := Crafting.max_tier_for(bpd)
 	var rar := "uncommon" if catalyst == "" else catalyst
 	var sample := _sample(bpd, sel_tier, rar)
 	_item_head(right, sample)

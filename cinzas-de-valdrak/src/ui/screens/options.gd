@@ -81,8 +81,8 @@ func refresh() -> void:
 		UI.hsep(body)
 		UI.label(body, T.t("options.bindings"), UI.BODY, UI.EMBER)
 		var g2 := UI.grid(body, 4, 3)
-		for action in InputSetup.REBINDABLE.keys():
-			var an: String = T.t("action." + str(action)) if T.table.has("action." + str(action)) else str(InputSetup.REBINDABLE[action])
+		for action in InputSetup.REBINDABLE:
+			var an: String = T.t("action." + str(action))
 			UI.grow(UI.label(g2, an, UI.SMALL, UI.TEXT))
 			var b := UI.button(g2, InputSetup.binding_text(action), Callable(), UI.SMALL)
 			b.custom_minimum_size.x = 56

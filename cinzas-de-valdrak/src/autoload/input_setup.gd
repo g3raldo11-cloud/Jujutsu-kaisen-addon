@@ -57,16 +57,13 @@ const DEFAULT := {
 	"ui_tab_prev": [[K, KEY_Q], [J, JOY_BUTTON_LEFT_SHOULDER]],
 }
 
-## Ações que podem ser remapeadas pela tela de opções (nome exibido).
-const REBINDABLE := {
-	"move_forward": "Frente", "move_back": "Trás", "move_left": "Esquerda", "move_right": "Direita",
-	"attack": "Atacar", "block": "Bloquear / Mirar", "sprint": "Correr", "dodge": "Esquivar", "jump": "Pular",
-	"crouch": "Agachar (alternar)", "crouch_hold": "Agachar (segurar)", "interact": "Interagir", "reload": "Recarregar / Tipo de flecha",
-	"ability_1": "Habilidade 1", "ability_2": "Habilidade 2", "ability_3": "Habilidade 3", "ability_4": "Habilidade 4", "ability_5": "Habilidade 5",
-	"belt_1": "Cinto 1", "belt_2": "Cinto 2", "belt_3": "Cinto 3", "belt_4": "Cinto 4", "lock_on": "Travar alvo",
-	"throw_stone": "Arremessar pedra", "torch": "Tocha", "swap_weapons": "Trocar armas", "inventory": "Inventário",
-	"skills": "Habilidades", "character": "Personagem", "map": "Mapa", "journal": "Diário",
-}
+## Ações que podem ser remapeadas pela tela de opções (o nome de cada uma é o texto "action.<id>").
+const REBINDABLE := [
+	"move_forward", "move_back", "move_left", "move_right", "attack", "block", "sprint", "dodge",
+	"jump", "crouch", "crouch_hold", "interact", "reload", "ability_1", "ability_2", "ability_3",
+	"ability_4", "ability_5", "belt_1", "belt_2", "belt_3", "belt_4", "lock_on", "throw_stone",
+	"torch", "swap_weapons", "inventory", "skills", "character", "map", "journal",
+]
 
 
 func _ready() -> void:

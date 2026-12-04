@@ -126,15 +126,20 @@ func _run() -> void:
 	_ok(Game.level() == lv, "nível preservado no salvamento")
 	# ------------------------------------------------------------ conquistas e Novo Jogo+
 	await _test_achievements_and_ng()
+	_test_craft_set()
 	# ------------------------------------------------------------ regiões
 	var n := 6
 	for rid in REGIONS:
+		var t0 := Time.get_ticks_msec()
 		Game.travel(rid, "default")
 		await _frames(2)
 		var ok: bool = await _until(_loaded.bind(rid), 9000)
 		_ok(ok, "região " + rid)
 		if not ok:
 			continue
+		# viagem rápida em até 15 s (19.6); com capturas o render é por software e não conta
+		var secs := (Time.get_ticks_msec() - t0) / 1000.0
+		_ok(secs <= 15.0 or shots, "carregamento de %s em %.1f s" % [rid, secs])
 		Game.player.god = true
 		Game.w()["time"] = 11.0
 		await _frames(120)
@@ -145,7 +150,14 @@ func _run() -> void:
 			await _shot("%02d_%s_noite" % [n, rid])
 		n += 1
 		var enemies := get_tree().get_nodes_in_group("enemy").size()
-		print("  inimigos em %s: %d" % [rid, enemies])
+		Game.world._ai_budget(Game.player.global_position)
+		var full: int = Game.world.full_ai_count()
+		_ok(full <= int(DB.cfgf("enemies.max_full_ai", 20)), "orçamento de IA em %s" % rid)
+		print("  inimigos em %s: %d (com IA completa: %d)" % [rid, enemies, full])
+	# orçamento de partículas (19.6): uma explosão pedida com 2.000 não passa de 300
+	var lp := FX.live_particles
+	FX.burst(Game.player.global_position + Vector3(0, 1, 0), "spark", 2000)
+	_ok(FX.live_particles - lp <= 300 and FX.live_particles <= 5000, "teto de partículas (%d vivas)" % FX.live_particles)
 	# ------------------------------------------------------------ as seis classes e suas habilidades
 	Events.ability_used.connect(_on_ability_used)
 	Events.damage_dealt.connect(_on_damage_dealt)
@@ -273,6 +285,13 @@ func _test_achievements_and_ng() -> void:
 	if leg_ids.size() > 0:
 		Game.inv.add(ItemGen.make_legendary(str(leg_ids[0]), 2, 15))
 		_ok(Achievements.is_unlocked("ach_legendary"), "\"Lenda nas Mãos\" ao pegar um lendário")
+	# pergaminho do Túmulo do Guarda-Caça: libera o arco longo de Faixa II antes do nível 3 de costura
+	var lb := {"kind": "weapon", "type": "longbow", "slot": ""}
+	var sb := {"kind": "weapon", "type": "shortbow", "slot": ""}
+	Game.inv.add("scroll_r_longbow_gamekeeper", 1)
+	_ok(DB.item_name("scroll_r_longbow_gamekeeper") == "Pergaminho: Arco Longo do Caçador", "nome do pergaminho do Arco Longo do Caçador")
+	_ok(Crafting.read_scroll("scroll_r_longbow_gamekeeper") and Crafting.max_tier_for(lb) >= 2 and Crafting.max_tier_for(sb) == Crafting.max_tier("tailoring"), "o pergaminho libera o arco longo de Faixa II")
+	_ok(Crafting.recipes_for("tailor", false).filter(func(r): return r.has("blueprint")).is_empty(), "projetos não aparecem na lista de receitas")
 	# final com o Guerreiro depois de beber do Frasco (não libera "sem Frasco")
 	Achievements._on_ending("last_ember")
 	_ok(Achievements.is_unlocked("ach_end_warrior") and "warrior" in Achievements.data["classes_done"], "final com o Guerreiro conta a classe")
@@ -293,6 +312,31 @@ func _test_achievements_and_ng() -> void:
 	Game.state["ng_plus"] = 0
 	_ok(Game.ng_level(10) == 10, "fora do NG+ o nível não muda")
 	await _frames(5)
+
+
+## Conjunto completo de Faixa I (20.2) pelos projetos de equipamento (13.5): a arma da classe e as 5
+## peças de armadura (a capa é acessório), com as profissões no nível 1.
+func _test_craft_set() -> void:
+	var cls := str(Game.state["player"]["class_id"])
+	var eq: Dictionary = DB.classes[cls].get("equipment", {})
+	var want_w := str(eq.get("main", ["sword"])[0])
+	var want_a := str((eq.get("armor", ["leather"]) as Array).back())
+	var need := 0
+	var made := 0
+	for st in ["forge", "tailor"]:
+		for bp in Crafting.gear_blueprints(st):
+			if not ((bp["kind"] == "weapon" and bp["type"] == want_w) or (bp["kind"] == "armor" and bp["type"] == want_a)):
+				continue
+			need += 1
+			var c := Crafting.gear_cost(bp, 1)
+			for pr in c["materials"]:
+				Game.inv.add(str(pr[0]), int(pr[1]))
+			Game.inv.add_gold(int(c["gold"]))
+			var it := Crafting.craft_gear(bp, 1)
+			if not it.is_empty():
+				Crafting.finish_gear(it, 0)
+				made += 1
+	_ok(need == 1 + ItemGen.ARMOR_SLOTS.size() and made == need, "conjunto de Faixa I criado: %s e armadura de %s (%d de %d peças)" % [want_w, want_a, made, need])
 
 
 func _on_ability_used(aid: String) -> void:

@@ -1,10 +1,17 @@
 ## Efeitos visuais de combate: faíscas, sangue, explosões, rastros, avisos no chão (telegrafia),
 ## números de dano opcionais e brilhos de aviso. Tudo procedural, pixelado e de vida curta.
+## Orçamento da 19.6: no máximo 300 partículas por sistema e 5.000 ao mesmo tempo; os sistemas de
+## partículas e os textos flutuantes são reaproveitados (pooling) em vez de criados a cada golpe.
 class_name FX
 extends RefCounted
 
+const POOL_MAX := 64
+
 static var _tele_mats := {}
 static var _quad_cache := {}
+static var live_particles := 0                  # partículas vivas agora (todas as explosões)
+static var _burst_pool: Array = []
+static var _label_pool: Array = []
 
 
 static func root() -> Node:
@@ -38,30 +45,92 @@ static func burst(pos: Vector3, kind: String, amount: int = 12, size: float = 0.
 	}
 	if reduce():
 		amount = max(2, amount / 3)
-	var p := CPUParticles3D.new()
-	p.one_shot = true
+	var n := clampi(int(amount * clamp(Settings.gf("graphics", "particles"), 0.2, 1.5)), 1, int(DB.cfgf("performance.max_particles_per_system", 300)))
+	if live_particles + n > int(DB.cfgf("performance.max_particles_total", 5000)):
+		return
+	var r := root()
+	var p: CPUParticles3D = _pooled(_burst_pool, r)
+	if p == null:
+		p = CPUParticles3D.new()
+		p.one_shot = true
+		p.explosiveness = 0.95
+		p.direction = Vector3.UP
+		p.spread = 180.0
+		p.scale_amount_min = 0.6
+		p.scale_amount_max = 1.3
+		p.particle_flag_align_y = false
+		p.local_coords = false
+		p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		r.add_child(p)
 	p.emitting = false
-	p.amount = max(1, int(amount * clamp(Settings.gf("graphics", "particles"), 0.2, 1.5)))
+	p.amount = n
 	p.lifetime = 0.55 if kind != "smoke" else 1.6
-	p.explosiveness = 0.95
 	p.mesh = _quad(size)
 	p.material_override = Shaders.glow_mat(colors.get(kind, Color.WHITE))
-	p.direction = Vector3.UP
-	p.spread = 180.0
 	p.initial_velocity_min = speed * 0.4
 	p.initial_velocity_max = speed
 	p.gravity = Vector3(0, -9.0, 0) if kind in ["blood", "spark", "dust", "bone", "wood", "stone", "gold", "water"] else Vector3(0, 1.0, 0)
-	p.scale_amount_min = 0.6
-	p.scale_amount_max = 1.3
-	p.particle_flag_align_y = false
-	p.local_coords = false
-	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var r := root()
-	r.add_child(p)
+	p.visible = true
 	p.global_position = pos
-	p.emitting = true
+	p.restart()
+	live_particles += n
 	var t := r.get_tree().create_timer(p.lifetime + 0.3)
-	t.timeout.connect(p.queue_free)
+	t.timeout.connect(func():
+		live_particles = maxi(0, live_particles - n)
+		_release(_burst_pool, p))
+
+
+## Tira um nó do pool (descartando os que já foram liberados com a região) e o põe sob "r".
+static func _pooled(pool: Array, r: Node) -> Node:
+	while not pool.is_empty():
+		var nd: Variant = pool.pop_back()
+		if is_instance_valid(nd):
+			var node := nd as Node
+			if node.get_parent() != r:
+				if node.get_parent():
+					node.get_parent().remove_child(node)
+				r.add_child(node)
+			return node
+	return null
+
+
+## Devolve o nó ao pool (escondido) ou o libera quando o pool está cheio.
+static func _release(pool: Array, nd: Variant) -> void:
+	if not is_instance_valid(nd):
+		return
+	var node := nd as Node3D
+	if node is CPUParticles3D:
+		(node as CPUParticles3D).emitting = false
+	node.visible = false
+	if pool.size() < POOL_MAX:
+		pool.append(node)
+	else:
+		node.queue_free()
+
+
+## Texto 3D flutuante reaproveitado (números de dano e avisos curtos).
+static func _float_label(pos: Vector3, text: String, c: Color, font: int, rise: float, t: float) -> void:
+	var r := root()
+	var l: Label3D = _pooled(_label_pool, r)
+	if l == null:
+		l = Label3D.new()
+		l.outline_modulate = Color("#120E12")
+		l.outline_size = 6
+		l.pixel_size = 0.006
+		l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		l.no_depth_test = true
+		l.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		r.add_child(l)
+	l.text = text
+	l.modulate = c
+	l.font_size = font
+	l.visible = true
+	l.global_position = pos
+	var tw := l.create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(l, "global_position", pos + Vector3(0, rise, 0), t)
+	tw.tween_property(l, "modulate:a", 0.0, t)
+	tw.chain().tween_callback(func(): _release(_label_pool, l))
 
 
 ## Luz curta (clarão de magia, explosão, faísca de aparar).
@@ -198,46 +267,14 @@ static func glint(pos: Vector3, c: Color = Color("#FFF2C0"), t: float = 0.3) -> 
 static func damage_number(pos: Vector3, amount: float, crit: bool, c: Color = Color("#E8DFCF")) -> void:
 	if not Settings.gb("game", "damage_numbers"):
 		return
-	var l := Label3D.new()
-	l.text = str(int(round(amount))) + ("!" if crit else "")
-	l.modulate = Color("#F2B544") if crit else c
-	l.outline_modulate = Color("#120E12")
-	l.outline_size = 6
-	l.font_size = 40 if crit else 30
-	l.pixel_size = 0.006
-	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	l.no_depth_test = true
-	l.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	var r := root()
-	r.add_child(l)
-	l.global_position = pos + Vector3(randf_range(-0.3, 0.3), 0.3, randf_range(-0.3, 0.3))
-	var tw := l.create_tween()
-	tw.set_parallel(true)
-	tw.tween_property(l, "global_position", l.global_position + Vector3(0, 1.0, 0), 0.8)
-	tw.tween_property(l, "modulate:a", 0.0, 0.8)
-	tw.chain().tween_callback(l.queue_free)
+	var p := pos + Vector3(randf_range(-0.3, 0.3), 0.3, randf_range(-0.3, 0.3))
+	_float_label(p, str(int(round(amount))) + ("!" if crit else ""), Color("#F2B544") if crit else c, 40 if crit else 30, 1.0, 0.8)
 
 
 ## Ícone de alerta sobre inimigos ("?" suspeita, "!" alerta).
 ## Texto flutuante curto ("Errou", "Imune"...).
 static func float_text(pos: Vector3, text: String, c: Color = Color("#A8A8A8")) -> void:
-	var l := Label3D.new()
-	l.text = text
-	l.modulate = c
-	l.outline_modulate = Color("#120E12")
-	l.outline_size = 6
-	l.font_size = 26
-	l.pixel_size = 0.006
-	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	l.no_depth_test = true
-	l.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	root().add_child(l)
-	l.global_position = pos
-	var tw := l.create_tween()
-	tw.set_parallel(true)
-	tw.tween_property(l, "global_position", pos + Vector3(0, 0.8, 0), 0.7)
-	tw.tween_property(l, "modulate:a", 0.0, 0.7)
-	tw.chain().tween_callback(l.queue_free)
+	_float_label(pos, text, c, 26, 0.8, 0.7)
 
 
 static func alert_icon(parent: Node3D, text: String, height: float, c: Color) -> Label3D:

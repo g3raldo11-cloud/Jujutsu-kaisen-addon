@@ -107,6 +107,8 @@ var _wander_to := Vector3.ZERO
 var _fear_checked := false
 var _footstep_t := 0.0
 var _anim_lock := 0.0
+var full_ai := true             # orçamento de IA (19.6): a região decide quem pensa por completo
+var _lod_acc := 0.0
 
 
 # =============================================================== criação
@@ -387,6 +389,8 @@ func _physics_process(delta: float) -> void:
 	if hidden:
 		_update_attack(delta)
 		return
+	if not full_ai and _simple_tick(delta):
+		return
 	var dot := statuses.tick(delta)
 	if dot > 0.0:
 		apply_dot(dot, "dot")
@@ -431,6 +435,46 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_animate(delta, Vector2(velocity.x, velocity.z).length())
 	_check_stuck(delta)
+
+
+## IA simplificada (19.6): um inimigo calmo a mais de 60 m do jogador, ou além dos 20 que pensam por
+## completo, só atualiza estados, recargas e tempo de vida 4 vezes por segundo, parado e sem
+## percepção nem animação. Devolve false quando precisa do laço completo (no ar, atacando, saltando).
+func _simple_tick(delta: float) -> bool:
+	if not is_on_floor() or atk_phase != "" or leap_t >= 0.0 or charge_left > 0.0:
+		return false
+	_lod_acc += delta
+	if _lod_acc < 0.25:
+		return true
+	var dt := _lod_acc
+	_lod_acc = 0.0
+	var dot := statuses.tick(dt)
+	if dot > 0.0:
+		apply_dot(dot, "dot")
+		if dead:
+			return true
+	_timers(dt)
+	if lifetime > 0.0:
+		lifetime -= dt
+		if lifetime <= 0.0:
+			_expire()
+	velocity = Vector3.ZERO
+	return true
+
+
+## Liga ou desliga a IA completa (chamado pelo orçamento de IA da região).
+func set_full_ai(v: bool) -> void:
+	if v == full_ai:
+		return
+	full_ai = v
+	_lod_acc = 0.0
+	if rig:
+		rig.set_process(v)
+
+
+## Está atento ao jogador (em alerta, combate, busca, fuga ou desconfiado)?
+func is_engaged() -> bool:
+	return not ai_state in ["idle", "eating", "return"]
 
 
 func _timers(delta: float) -> void:
@@ -1638,7 +1682,7 @@ func take_hit(h: Dictionary) -> float:
 	if amount > 0.0 and not h.get("no_flinch", false):
 		rig.flash(Color("#F2E3C0") if not crit else Color("#F2B544"), 0.1)
 		FX.burst(h.get("pos", aim_point()), "blood" if family != "undead" and family != "rift" else "bone", 6 if not crit else 12, 0.08, 3.0)
-		Audio.play("hit_flesh" if not blocked else "block_hit", global_position, -2.0, randf_range(0.9, 1.1))
+		Audio.play(str(def.get("hit_sound", "hit_flesh")) if not blocked else "block_hit", global_position, -2.0, randf_range(0.9, 1.1))
 		if atk_phase == "windup" and cur_attack.get("interruptible", false) and amount >= float(cur_attack.get("interrupt_damage", 0.0)) * dmg_scale:
 			_cancel_attack()
 			_anim_lock = 0.5

@@ -586,46 +586,11 @@ func _herald_tick(_delta: float) -> void:
 		FX.burst(arena_c + Vector3(randf_range(-arena_r, arena_r), 0.2, randf_range(-arena_r, arena_r)), "macula", 4, 0.12, 2.0)
 
 
+## Fase do Espelho (14.6.6): o Arauto usa 3 golpes da classe do jogador (bosses.json, "mirror_attacks").
 func _mirror_attacks() -> Array:
 	var cls := str(Game.state["player"]["class_id"])
-	var lv_d := 180.0
-	match cls:
-		"warrior":
-			return [
-				{"id": "m_charge", "name": "Investida", "damage": lv_d, "type": "impact", "warning": 0.9, "range": 18.0, "kind": "charge", "cooldown": 6},
-				{"id": "m_seismic", "name": "Golpe Sísmico", "damage": lv_d * 1.1, "type": "impact", "warning": 1.0, "range": 6.0, "kind": "aoe", "knockdown": true, "cooldown": 8},
-				{"id": "m_whirl", "name": "Turbilhão", "damage": lv_d * 0.5, "type": "slash", "warning": 0.6, "range": 3.5, "kind": "combo", "hits": 5, "interval": 0.25},
-			]
-		"mage":
-			return [
-				{"id": "m_fireball", "name": "Bola de Fogo", "damage": lv_d, "type": "fire", "warning": 0.8, "range": 30.0, "kind": "projectile", "proj_speed": 24, "radius": 3.0, "buildup": {"burn": 30}},
-				{"id": "m_nova", "name": "Nova Congelante", "damage": lv_d * 0.7, "type": "ice", "warning": 1.0, "range": 6.0, "kind": "aoe", "buildup": {"freeze": 60}, "cooldown": 10},
-				{"id": "m_chain", "name": "Corrente de Raios", "damage": lv_d * 0.8, "type": "lightning", "warning": 0.7, "range": 25.0, "kind": "spread", "count": 3, "spread_deg": 20, "proj_speed": 40},
-			]
-		"archer":
-			return [
-				{"id": "m_volley", "name": "Saraivada", "damage": lv_d * 0.6, "type": "pierce", "warning": 0.7, "range": 35.0, "kind": "spread", "count": 5, "spread_deg": 30, "proj_speed": 40},
-				{"id": "m_rain", "name": "Chuva de Flechas", "damage": lv_d * 0.8, "type": "pierce", "warning": 1.2, "range": 35.0, "kind": "ground_aoe", "count": 4, "radius": 3.5},
-				{"id": "m_back", "name": "Salto para Trás", "damage": lv_d * 0.6, "type": "pierce", "warning": 0.3, "range": 4.0, "kind": "dodge_counter", "cooldown": 6},
-			]
-		"rogue":
-			return [
-				{"id": "m_step", "name": "Passo das Sombras", "damage": 0, "type": "none", "warning": 0.4, "range": 30.0, "kind": "teleport", "cooldown": 6},
-				{"id": "m_dance", "name": "Dança das Lâminas", "damage": lv_d * 0.5, "type": "slash", "warning": 0.5, "range": 3.0, "kind": "combo", "hits": 6, "interval": 0.18, "buildup": {"bleed": 15}},
-				{"id": "m_knives", "name": "Facas", "damage": lv_d * 0.4, "type": "pierce", "warning": 0.4, "range": 25.0, "kind": "spread", "count": 5, "spread_deg": 25, "proj_speed": 45},
-			]
-		"cleric":
-			return [
-				{"id": "m_hammer", "name": "Martelo Sagrado", "damage": lv_d, "type": "shadow", "warning": 0.7, "range": 20.0, "kind": "projectile", "proj_speed": 22},
-				{"id": "m_pillar", "name": "Pilar Invertido", "damage": lv_d * 1.2, "type": "shadow", "warning": 1.0, "range": 30.0, "kind": "ground_aoe", "count": 2, "radius": 4.0},
-				{"id": "m_heal", "name": "Bênção Invertida", "damage": 0, "type": "none", "warning": 1.5, "range": 50.0, "kind": "self_heal", "heal_pct": 0.05, "interruptible": true, "interrupt_damage": 200, "cooldown": 20},
-			]
-		_:
-			return [
-				{"id": "m_spear", "name": "Lança de Osso", "damage": lv_d, "type": "pierce", "warning": 0.6, "range": 30.0, "kind": "projectile", "proj_speed": 35},
-				{"id": "m_raise", "name": "Erguer Mortos", "damage": 0, "type": "none", "warning": 1.0, "range": 50.0, "kind": "summon", "summon": "hollow_knight", "count": 2, "cooldown": 25},
-				{"id": "m_plague", "name": "Praga", "damage": 40, "type": "poison", "warning": 1.0, "range": 25.0, "kind": "pools", "count": 3, "dps": 50, "duration": 6},
-			]
+	var by_class: Dictionary = _phase_def().get("mirror_attacks", {})
+	return (by_class.get(cls, by_class.get("necromancer", [])) as Array).duplicate(true)
 
 
 func _eye_form() -> void:

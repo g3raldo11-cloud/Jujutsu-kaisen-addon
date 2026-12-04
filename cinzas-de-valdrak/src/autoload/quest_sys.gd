@@ -444,7 +444,8 @@ func markers() -> Array:
 		if p != null:
 			out.append({"pos": p, "label": T.field("quest", DB.quests[qid], "name")})
 	if out.is_empty():
-		var reg := str(DB.quests[qid].get("region", ""))
+		var reg_v: Variant = DB.quests[qid].get("region", "")
+		var reg := str(reg_v) if reg_v != null else ""      # null: missão espalhada por várias regiões
 		if reg != "" and reg != Game.region_id() and Game.world.has_method("exit_toward"):
 			var p2: Variant = Game.world.exit_toward(reg)
 			if p2 != null:

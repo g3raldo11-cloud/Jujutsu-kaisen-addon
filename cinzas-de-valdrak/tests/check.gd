@@ -1,10 +1,10 @@
-## Carrega todos os scripts do projeto para revelar erros de compilação (usado nos testes).
+## Carrega todos os scripts do projeto (src/ e os próprios testes) para revelar erros de compilação.
 extends Node
 
 
 func _ready() -> void:
 	var bad := 0
-	for f in _scan("res://src"):
+	for f in _scan("res://src") + _scan("res://tests"):
 		var s: Script = load(f)
 		if s == null or not s.can_instantiate():
 			print("FALHOU: ", f)

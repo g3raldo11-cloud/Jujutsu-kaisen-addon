@@ -61,6 +61,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if fps_label.visible:
 		fps_label.text = "FPS %d" % Engine.get_frames_per_second()
+		if Game.world and is_instance_valid(Game.world) and Game.world.has_method("full_ai_count"):
+			fps_label.text += " · IA %d/%d" % [Game.world.full_ai_count(), Game.world.enemies_root.get_child_count()]
 
 
 func _input(e: InputEvent) -> void:

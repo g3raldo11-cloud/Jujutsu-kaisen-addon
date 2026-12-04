@@ -164,9 +164,11 @@ func item_name(item_id: String) -> String:
 	if item_id.begins_with("scroll_"):
 		var rid := item_id.substr(7)
 		var r: Dictionary = recipes.get(rid, {})
+		if r.has("name"):
+			return T.t("item.scroll_of", [str(r["name"])])
 		if not r.is_empty():
-			return "Pergaminho: " + item_name(str(r["result"]["item"]))
-		return "Pergaminho de Receita"
+			return T.t("item.scroll_of", [item_name(str(r["result"]["item"]))])
+		return T.t("item.recipe_scroll")
 	if item_id.begins_with("rune_"):
 		return ItemGen.rune_name(item_id)
 	return item_id

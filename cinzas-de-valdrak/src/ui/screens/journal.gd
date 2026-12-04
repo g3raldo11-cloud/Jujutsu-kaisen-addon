@@ -141,8 +141,11 @@ func _quest_detail(qid: String) -> void:
 	if q.is_empty():
 		return
 	UI.title(detail, T.field("quest", q, "name"), 18)
-	var reg: Dictionary = DB.regions.get(str(q.get("region", "")), {})
-	UI.label(detail, T.t("journal.quest_meta", [T.t("journal.act", [int(q.get("act", 1))]), str(reg.get("name", "")), int(q.get("level", 1))]), UI.SMALL, UI.TEXT2, "small")
+	var rid_v: Variant = q.get("region", "")
+	var q_region := str(rid_v) if rid_v != null else ""     # null: missão espalhada por várias regiões
+	var reg: Dictionary = DB.regions.get(q_region, {})
+	var reg_name := str(reg.get("name", "")) if not reg.is_empty() else T.t("journal.many_regions")
+	UI.label(detail, T.t("journal.quest_meta", [T.t("journal.act", [int(q.get("act", 1))]), reg_name, int(q.get("level", 1))]), UI.SMALL, UI.TEXT2, "small")
 	UI.wrap_label(detail, T.field("quest", q, "desc"), UI.BODY, UI.TEXT, 380)
 	UI.hsep(detail)
 	if QuestSys.is_done(qid):
@@ -163,7 +166,7 @@ func _quest_detail(qid: String) -> void:
 				_show(), UI.SMALL)
 		else:
 			UI.label(h, T.t("journal.tracked"), UI.SMALL, UI.EMBER, "small")
-		UI.button(h, T.t("journal.show_map"), func(): mgr.replace(self, "map", {"region": str(q.get("region", Game.region_id()))}), UI.SMALL)
+		UI.button(h, T.t("journal.show_map"), func(): mgr.replace(self, "map", {"region": q_region if DB.regions.has(q_region) else Game.region_id()}), UI.SMALL)
 	var rw: Dictionary = q.get("rewards", {})
 	if not rw.is_empty():
 		UI.hsep(detail)

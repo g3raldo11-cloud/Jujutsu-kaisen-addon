@@ -2585,6 +2585,28 @@
     "where": "boss_grok"
    },
    "category": "legendary"
+  },
+  {
+   "id": "r_longbow_gamekeeper",
+   "name": "Arco Longo do Caçador",
+   "desc": "Projeto do arco com que o guarda-caça foi enterrado: libera o Arco Longo do Guarda-Caça (Faixa II) na bancada de couro e madeira, mesmo antes do nível 3 da profissão.",
+   "blueprint": {
+    "kind": "weapon",
+    "type": "longbow",
+    "tier": 2
+   },
+   "result": {
+    "item": "longbow",
+    "qty": 1
+   },
+   "materials": [],
+   "station": "tailor",
+   "profession": "tailoring",
+   "profession_level": 1,
+   "learn": {
+    "type": "secret"
+   },
+   "category": "blueprint"
   }
  ]
 }

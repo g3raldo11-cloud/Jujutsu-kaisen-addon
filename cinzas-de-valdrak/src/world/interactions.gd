@@ -136,7 +136,7 @@ static func open_chest(it: Interactable, _pl: Node) -> void:
 		# Baú Maculado: chance de um guardião elite aparecer
 		var cdef: Dictionary = DB.loot_tables.get("chests", {}).get(kind, {})
 		if kind == "maculate" and randf() < float(cdef.get("elite_chance", 0.0)) and Game.world and Game.world.has_method("spawn_enemy"):
-			var pool := ["goblin_raider", "hollow_knight", "cultist", "drowned"]
+			var pool := ["goblin_raider", "hollow_knight", "rift_cultist", "drowned"]
 			var lv := Game.level() + Game.enemy_level_bonus()
 			var e: Node = Game.world.spawn_enemy(pool[randi() % pool.size()], lv, it.global_position + Vector3(3, 0, 0), {"alerted": true, "elite": true, "maculate": true})
 			if e:

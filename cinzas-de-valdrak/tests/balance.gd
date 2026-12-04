@@ -324,7 +324,10 @@ func _boss_target(cls: String, bid: String) -> Dictionary:
 	var phases: Array = []
 	var pre := 0.0
 	for p in bd.get("phases", []):
-		var ph := {"until": float(p.get("until_hp", 0.0)), "cycle": _cycle(p.get("attacks", []), true, false, float(p.get("speed_mult", 1.0)))}
+		var atks: Array = p.get("attacks", [])
+		if p.get("mirror_class", false):       # fase do Espelho: golpes da classe do jogador
+			atks = p.get("mirror_attacks", {}).get(cls, [])
+		var ph := {"until": float(p.get("until_hp", 0.0)), "cycle": _cycle(atks, true, false, float(p.get("speed_mult", 1.0)))}
 		var wv: Dictionary = p.get("waves", {})
 		if not wv.is_empty():
 			ph["wave_every"] = float(wv.get("every", 30))
@@ -527,7 +530,7 @@ func _test_ttk() -> Array:
 		ids.append(["enemy", eid])
 	for bid in DB.bosses.keys():
 		ids.append(["boss", bid])
-	var header := "%-30s %3s" % ["alvo (meta)", "Nv"]
+	var header := "%-34s %3s" % ["alvo (meta)", "Nv"]
 	for cls in REF.keys():
 		header += " %13s" % cls.substr(0, 13)
 	print("\nTempo para matar no nível nativo (s): com o modelo de luta / só dano. Build de referência + equipamento médio.")
@@ -543,7 +546,7 @@ func _test_ttk() -> Array:
 			var tg := _boss_target(cls, str(row[1])) if is_boss else _enemy_target(str(row[1]), lv)
 			if line == "":
 				g = goal[tg["group"]]
-				line = "%-30s %3d" % [("%s (%s)" % [str(tg["name"]).substr(0, 19), tg["group"]]), lv]
+				line = "%-34s %3d" % [("%s (%s)" % [str(tg["name"]).substr(0, 24), tg["group"]]), lv]
 			var chain_n := CHAIN_FIGHTS if str(tg["group"]) == "comum" else 1
 			var real := _fight(cls, tg, true, chain_n, CHAIN_GAP_S)
 			_setup_build(cls, lv)

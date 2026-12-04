@@ -73,7 +73,7 @@ executável aberto com `--debug` (por exemplo `godot --path cinzas-de-valdrak --
 | `flag <nome> [0\|1]` · `quest <id> start\|complete` | marcadores e missões |
 | `time <hora>` · `weather <tipo>` | hora do dia e clima |
 | `artifact <id>` · `lanterns` · `reveal` | dá artefato, acende as Lanternas da região, revela o mapa |
-| `save [auto\|m1\|m2\|m3]` · `fps` | salva; mostra o FPS |
+| `save [auto\|m1\|m2\|m3]` · `fps` | salva; mostra o FPS e quantos inimigos estão com a IA completa |
 
 ## Testes automáticos
 
@@ -95,14 +95,22 @@ godot --headless --fixed-fps 60 --audio-driver Dummy --path . res://tests/smoke.
 godot --headless --audio-driver Dummy --path . res://tests/balance.tscn
 ```
 
-- **check**: compila todos os scripts e confere os dados (`CHECK_DONE erros=0`).
-- **smoke** (cerca de 40 s): menu, novo jogo, movimento, combate, poderes dos artefatos, Frasco e
-  fôlego, todas as telas, salvar e carregar, conquistas e Novo Jogo+, as 7 regiões de dia e de
-  noite e as 6 classes usando as 5 habilidades (`SMOKE_DONE falhas=0`).
+```bash
+python3 tools/check_data.py
+```
+
+- **check**: compila todos os scripts (`CHECK_DONE erros=0`).
+- **smoke** (cerca de 30 s): menu, novo jogo, movimento, combate, poderes dos artefatos, Frasco e
+  fôlego, todas as telas, salvar e carregar, conquistas, pergaminhos de receita e Novo Jogo+, as 7
+  regiões de dia e de noite (com o tempo de carregamento e o orçamento de IA) e as 6 classes usando
+  as 5 habilidades (`SMOKE_DONE falhas=0`).
 - **balance** (cerca de 3 s): os testes da seção 19.7. Fórmulas com os valores do documento (XP,
   escala dos inimigos, limites suaves, derivados, defesa e dano, escala de arma), as builds de
   referência A2–A4D, a simulação de tempo para matar de cada classe contra cada inimigo e chefe, a
   sobrevivência a um golpe e as 1.140 combinações de 3 artefatos (`BALANCE_DONE falhas=0`).
+- **check_data.py** (Python 3, sem dependências): confere as referências entre os arquivos de
+  `data/` — inimigos, chefes, elites, NPCs, itens, notas, Lanternas, locais, missões, receitas e
+  pontos de entrada citados por missões, regiões e recompensas (`DATA_DONE problemas=0`).
 
 Com uma tela (ou `xvfb-run`), `-- shots dir=<pasta>` no teste de fumaça grava capturas como as de
 `docs/screenshots/`.
@@ -127,7 +135,7 @@ cinzas-de-valdrak/
 │   ├── render/            vista em baixa resolução, shaders, modelos voxel, texturas em pixel art
 │   └── ui/                HUD, gerenciador de telas e as 28 telas do jogo
 ├── assets/                fontes (OFL), efeitos sonoros e amostras de instrumentos gerados
-├── tools/gen_audio.py     gera os sons e as amostras (Python + numpy)
+├── tools/                 gen_audio.py (gera os sons; Python + numpy) e check_data.py (confere os dados)
 ├── tests/                 check, smoke e balance
 └── docs/screenshots/      capturas do teste de fumaça
 ```

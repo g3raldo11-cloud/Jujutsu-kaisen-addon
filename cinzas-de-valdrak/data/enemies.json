@@ -1721,7 +1721,8 @@
     "plates": true,
     "bucket_helm": true
    },
-   "sfx": "ogre_metal"
+   "sfx": "ogre_metal",
+   "hit_sound": "hit_metal"
   },
   {
    "id": "maculate_wolf",
@@ -2031,7 +2032,8 @@
     "marks": "#DCEBF2",
     "eyes": "#6FA8C9"
    },
-   "sfx": "spider"
+   "sfx": "spider",
+   "hit_sound": "hit_bone"
   },
   {
    "id": "hollow_knight",
@@ -2144,7 +2146,8 @@
     "shield": "kite",
     "hollow": true
    },
-   "sfx": "knight"
+   "sfx": "knight",
+   "hit_sound": "hit_metal"
   },
   {
    "id": "rift_cultist",

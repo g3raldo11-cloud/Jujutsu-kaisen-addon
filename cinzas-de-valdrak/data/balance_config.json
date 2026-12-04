@@ -1302,5 +1302,10 @@
    "max_potency_upgrades": 5
   },
   "fletcher_kit_price": 300
+ },
+ "performance": {
+  "_doc": "Orçamentos da seção 19.6 (a IA está em enemies.max_full_ai e enemies.simple_ai_distance).",
+  "max_particles_per_system": 300,
+  "max_particles_total": 5000
  }
 }

@@ -1039,6 +1039,39 @@ func find_target(o: Dictionary) -> Variant:
 	return null
 
 
+## Orçamento de IA (19.6): no máximo 20 inimigos com a IA completa, primeiro os atentos ao jogador e
+## depois os mais próximos; inimigos calmos a mais de 60 m usam a IA simplificada. Chefes e servos
+## sempre pensam por completo.
+func _ai_budget(pp: Vector3) -> void:
+	var cap := int(DB.cfgf("enemies.max_full_ai", 20))
+	var far := DB.cfgf("enemies.simple_ai_distance", 60.0)
+	var ranked: Array = []
+	for e in enemies_root.get_children():
+		if not (e is Enemy) or e.dead:
+			continue
+		if e is Boss or e is Minion or e.faction != "enemy":
+			e.set_full_ai(true)
+			continue
+		var d: float = e.global_position.distance_to(pp)
+		var engaged: bool = e.is_engaged()
+		if not engaged and d > far:
+			e.set_full_ai(false)
+			continue
+		ranked.append([0 if engaged else 1, d, e])
+	ranked.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0] or (a[0] == b[0] and a[1] < b[1]))
+	for i in range(ranked.size()):
+		ranked[i][2].set_full_ai(i < cap)
+
+
+## Quantos inimigos estão com a IA completa agora (para o teste e o console).
+func full_ai_count() -> int:
+	var n := 0
+	for e in enemies_root.get_children():
+		if e is Enemy and not e.dead and e.full_ai:
+			n += 1
+	return n
+
+
 func _ppos() -> Vector3:
 	if Game.player and is_instance_valid(Game.player):
 		return Game.player.global_position
@@ -1071,6 +1104,7 @@ func _process(delta: float) -> void:
 		_check_boss(pp)
 		_check_reach(pp)
 		_update_gates()
+		_ai_budget(pp)
 
 
 func _check_discovery(pp: Vector3) -> void:

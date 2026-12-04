@@ -439,7 +439,7 @@ static func base_name(it: Dictionary) -> String:
 			return str(tiers[clamp(int(it.get("tier", 1)), 1, tiers.size()) - 1].get("name", d.get("name", "?")))
 		"armor":
 			var info: Dictionary = DB.armor_types.get(it.get("type", ""), {})
-			var piece: String = str(info.get("pieces", {}).get(it.get("slot", "chest"), "Peça"))
+			var piece: String = str(info.get("pieces", {}).get(it.get("slot", "chest"), T.t("item.piece")))
 			var s: Dictionary = DB.armors.get(it.get("set", ""), {})
 			return "%s %s" % [piece, _de(str(s.get("name", "")))] if s.has("name") else piece
 		"accessory":
