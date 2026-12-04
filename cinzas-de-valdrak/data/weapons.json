@@ -1,0 +1,192 @@
+{
+  "_doc": "Seções 10.6 e 10.7. Dano base por faixa; escala por atributo (S..E); stamina leve/pesado; peso em kg; alcance em m.",
+  "speed_profiles": {
+    "very_fast":   {"windup": 0.08, "active": 0.08, "recovery": 0.16, "heavy_scale": 0.7},
+    "fast":        {"windup": 0.11, "active": 0.10, "recovery": 0.20, "heavy_scale": 0.8},
+    "medium":      {"windup": 0.15, "active": 0.12, "recovery": 0.25, "heavy_scale": 1.0},
+    "medium_slow": {"windup": 0.19, "active": 0.13, "recovery": 0.30, "heavy_scale": 1.1},
+    "slow":        {"windup": 0.26, "active": 0.15, "recovery": 0.38, "heavy_scale": 1.2},
+    "very_slow":   {"windup": 0.32, "active": 0.16, "recovery": 0.45, "heavy_scale": 1.3}
+  },
+  "weapon_types": [
+    {"id": "sword", "name": "Espada", "category": "melee", "hands": 1, "damage_type": "slash", "speed": "medium",
+     "stamina_light": 12, "stamina_heavy": 25, "scaling": {"str": "B", "dex": "C"}, "primary_attr": "str", "weight": 3.0, "reach": 2.2,
+     "classes": ["warrior"], "posture_mult": 1.0, "max_targets": 1,
+     "tiers": [
+       {"name": "Espada Enferrujada", "damage": 22, "desc": "A ferrugem guarda a memória de quem a empunhou. Não era um herói. Era só alguém que não fugiu."},
+       {"name": "Espada do Vigia", "damage": 34, "desc": "Os vigias de Brumavale dormiam com ela no colo. Poucos acordaram."},
+       {"name": "Lâmina de Ferro-Negro", "damage": 48, "desc": "Forjada com o metal que o rei mandou buscar. O metal ainda lembra do escuro."},
+       {"name": "Espada do Juramento Partido", "damage": 64, "desc": "Um cavaleiro jurou proteger a capital. A espada ficou; o juramento, não."},
+       {"name": "Lâmina Cinzenta de Valdrak", "damage": 82, "desc": "Feita das cinzas da última forja real. Pesa como uma promessa."}
+     ]},
+    {"id": "axe", "name": "Machado", "category": "melee", "hands": 1, "damage_type": "slash", "speed": "medium_slow",
+     "stamina_light": 14, "stamina_heavy": 28, "scaling": {"str": "B"}, "primary_attr": "str", "weight": 3.5, "reach": 2.1,
+     "classes": ["warrior"], "posture_mult": 1.0, "max_targets": 2,
+     "tiers": [
+       {"name": "Machadinha de Lenhador", "damage": 25, "desc": "Cortava lenha para o inverno. Agora corta outras coisas."},
+       {"name": "Machado do Saqueador", "damage": 38, "desc": "Tirado de um goblin que não precisava mais dele."},
+       {"name": "Machado de Ferro-Negro", "damage": 53, "desc": "O fio nunca cega. O dono, sim."},
+       {"name": "Machado do Carrasco", "damage": 70, "desc": "Na praça da capital, ele decidia quem via o amanhecer."},
+       {"name": "Machado da Última Guarda", "damage": 90, "desc": "Os últimos guardas do portão real o passaram de mão em mão até não restar mão nenhuma."}
+     ]},
+    {"id": "mace", "name": "Maça", "category": "melee", "hands": 1, "damage_type": "impact", "speed": "medium_slow",
+     "stamina_light": 15, "stamina_heavy": 30, "scaling": {"str": "A"}, "primary_attr": "str", "weight": 4.0, "reach": 2.0,
+     "classes": ["warrior", "cleric"], "posture_mult": 1.5, "max_targets": 1,
+     "tiers": [
+       {"name": "Clava Cravejada", "damage": 24, "desc": "Pregos de caixão batidos num pedaço de viga. Funciona."},
+       {"name": "Maça do Sentinela", "damage": 36, "desc": "Feita para abrir elmos. Abre portas também."},
+       {"name": "Maça de Ferro-Negro", "damage": 51, "desc": "Cada golpe soa como um sino rachado."},
+       {"name": "Maça do Inquisidor", "damage": 68, "desc": "Os inquisidores chamavam de 'conversa'. Ninguém respondia duas vezes."},
+       {"name": "Maça da Chama Branca", "damage": 87, "desc": "Aquecida no altar de Santa Aurélia. Ainda está morna."}
+     ]},
+    {"id": "greatsword", "name": "Espadão", "category": "melee", "hands": 2, "damage_type": "slash", "speed": "slow",
+     "stamina_light": 20, "stamina_heavy": 40, "scaling": {"str": "A", "dex": "D"}, "primary_attr": "str", "secondary_attr": "dex", "weight": 7.0, "reach": 2.8,
+     "classes": ["warrior"], "posture_mult": 1.3, "max_targets": 3,
+     "tiers": [
+       {"name": "Espadão Torto", "damage": 34, "desc": "Entortou num ogro. O ogro entortou mais."},
+       {"name": "Espadão do Mercenário", "damage": 52, "desc": "Pago em moedas, devolvido em sangue."},
+       {"name": "Espadão de Ferro-Negro", "damage": 72, "desc": "Tão pesado quanto a culpa de quem cavou as minas."},
+       {"name": "Espadão do Cavaleiro Oco", "damage": 96, "desc": "Dentro da armadura não havia ninguém. Só esta lâmina, esperando."},
+       {"name": "Espadão do Rei Caído", "damage": 122, "desc": "O rei não caiu em batalha. Caiu antes. A espada ficou de pé."}
+     ]},
+    {"id": "waraxe", "name": "Machado de guerra", "category": "melee", "hands": 2, "damage_type": "slash", "speed": "slow",
+     "stamina_light": 20, "stamina_heavy": 40, "scaling": {"str": "S"}, "primary_attr": "str", "secondary_attr": "dex", "weight": 8.0, "reach": 2.5,
+     "classes": ["warrior"], "posture_mult": 1.3, "max_targets": 2, "bleed_buildup": 10,
+     "tiers": [
+       {"name": "Machado de Duas Lâminas Gasto", "damage": 38, "desc": "Duas lâminas, nenhuma inteira."},
+       {"name": "Machado do Desbravador", "damage": 57, "desc": "Abria trilhas na floresta real. Hoje abre caminho entre goblins."},
+       {"name": "Machado de Guerra de Ferro-Negro", "damage": 79, "desc": "Os mineiros diziam que o ferro-negro tem fome."},
+       {"name": "Partidor de Ogros", "damage": 104, "desc": "O nome é uma promessa. Cumpra-a."},
+       {"name": "Fúria de Gor'Thak", "damage": 132, "desc": "Roubado do trono dos ogros. Eles querem de volta."}
+     ]},
+    {"id": "warhammer", "name": "Martelo de guerra", "category": "melee", "hands": 2, "damage_type": "impact", "speed": "very_slow",
+     "stamina_light": 22, "stamina_heavy": 40, "scaling": {"str": "S"}, "primary_attr": "str", "secondary_attr": "dex", "weight": 9.0, "reach": 2.5,
+     "classes": ["warrior", "cleric"], "posture_mult": 1.8, "max_targets": 2,
+     "tiers": [
+       {"name": "Marreta de Ferreiro", "damage": 36, "desc": "Bram tem outra igual. Diz que esta bate mais torto."},
+       {"name": "Martelo do Pedreiro", "damage": 55, "desc": "Ergueu as muralhas de Brumavale. Agora as defende."},
+       {"name": "Martelo de Ferro-Negro", "damage": 76, "desc": "Quando bate no chão, a terra demora a esquecer."},
+       {"name": "Martelo do Penitente", "damage": 100, "desc": "Os penitentes o carregavam nas costas até a catedral. Alguns nunca chegaram."},
+       {"name": "Martelo do Juízo", "damage": 128, "desc": "Não pergunta. Não perdoa."}
+     ]},
+    {"id": "dagger", "name": "Adaga", "category": "melee", "hands": 1, "damage_type": "pierce", "speed": "very_fast",
+     "stamina_light": 8, "stamina_heavy": 18, "scaling": {"dex": "A"}, "primary_attr": "dex", "weight": 1.0, "reach": 1.6,
+     "classes": ["archer", "rogue", "mage", "necromancer"], "posture_mult": 0.8, "max_targets": 1, "stealth_mult": 1.25,
+     "tiers": [
+       {"name": "Faca de Caça", "damage": 14, "desc": "Esfolou mais coelhos do que homens. Por enquanto."},
+       {"name": "Adaga do Batedor", "damage": 22, "desc": "Os batedores voltavam com notícias. Esta voltava com orelhas."},
+       {"name": "Adaga de Ferro-Negro", "damage": 31, "desc": "Fria mesmo junto ao fogo."},
+       {"name": "Presa da Tecelã", "damage": 41, "desc": "Arrancada da boca de uma aranha. Ainda goteja."},
+       {"name": "Adaga Sussurro", "damage": 53, "desc": "Dizem que ela conta segredos a quem a segura no escuro."}
+     ]},
+    {"id": "shortsword", "name": "Espada curta", "category": "melee", "hands": 1, "damage_type": "slash", "speed": "fast",
+     "stamina_light": 10, "stamina_heavy": 20, "scaling": {"dex": "B", "str": "D"}, "primary_attr": "dex", "weight": 2.0, "reach": 1.9,
+     "classes": ["archer", "rogue"], "posture_mult": 0.9, "max_targets": 1,
+     "tiers": [
+       {"name": "Gládio Lascado", "damage": 18, "desc": "Uma lasca a menos a cada inverno."},
+       {"name": "Espada Curta do Patrulheiro", "damage": 28, "desc": "Leve o bastante para correr. Afiada o bastante para não precisar."},
+       {"name": "Espada Curta de Ferro-Negro", "damage": 39, "desc": "Curta, negra e sem paciência."},
+       {"name": "Lâmina do Caçador Noturno", "damage": 52, "desc": "Só reflete a lua. Nunca o rosto de quem a usa."},
+       {"name": "Espinho de Valdrak", "damage": 66, "desc": "O reino morreu. O espinho continua no flanco do inimigo."}
+     ]},
+    {"id": "shortbow", "name": "Arco curto", "category": "bow", "hands": 2, "damage_type": "pierce", "speed": "medium",
+     "stamina_light": 0, "stamina_heavy": 0, "scaling": {"dex": "A"}, "primary_attr": "dex", "secondary_attr": "str", "weight": 2.0, "reach": 50.0,
+     "classes": ["archer"], "draw_time": 1.0, "posture_mult": 0.6, "max_targets": 1,
+     "tiers": [
+       {"name": "Arco Curto de Teixo", "damage": 20, "desc": "Teixo cresce sobre túmulos. Dizem que é por isso que os arcos de teixo nunca erram."},
+       {"name": "Arco do Batedor", "damage": 31, "desc": "Disparado de cima de árvores por gente que nunca descia."},
+       {"name": "Arco de Chifre", "damage": 44, "desc": "Feito com o chifre de um cervo que a Mácula tocou. Ainda se debate às vezes."},
+       {"name": "Arco da Lua Pálida", "damage": 58, "desc": "Só canta à noite."},
+       {"name": "Arco do Vento Cinzento", "damage": 74, "desc": "A corda é feita de vento. Ou assim juram os bêbados da taverna."}
+     ]},
+    {"id": "longbow", "name": "Arco longo", "category": "bow", "hands": 2, "damage_type": "pierce", "speed": "slow",
+     "stamina_light": 0, "stamina_heavy": 0, "scaling": {"dex": "A", "str": "D"}, "primary_attr": "dex", "secondary_attr": "str", "weight": 3.0, "reach": 70.0,
+     "classes": ["archer"], "draw_time": 1.4, "posture_mult": 0.8, "max_targets": 1,
+     "tiers": [
+       {"name": "Arco Longo Rachado", "damage": 26, "desc": "Rachado, mas ainda mais longo que a coragem da maioria."},
+       {"name": "Arco Longo do Guarda-Caça", "damage": 40, "desc": "O guarda-caça foi enterrado com outro igual. Este ficou para os vivos."},
+       {"name": "Arco Longo de Freixo-Negro", "damage": 56, "desc": "Freixo que cresceu no escuro das minas, sem nunca ver o sol."},
+       {"name": "Arco do Caçador de Ogros", "damage": 74, "desc": "Feito para derrubar o que anda sobre duas pernas e pesa como quatro bois."},
+       {"name": "Arco do Último Falcão", "damage": 94, "desc": "O último falcão de Valdrak pousou nele e nunca mais voou."}
+     ]},
+    {"id": "crossbow", "name": "Besta", "category": "crossbow", "hands": 2, "damage_type": "pierce", "speed": "medium",
+     "stamina_light": 0, "stamina_heavy": 0, "scaling": {"dex": "D"}, "primary_attr": "dex", "secondary_attr": "str", "weight": 5.0, "reach": 60.0,
+     "classes": ["archer"], "reload_time": 1.6, "posture_mult": 1.2, "max_targets": 1, "pierces_wood_shields": true,
+     "tiers": [
+       {"name": "Besta de Caça", "damage": 32, "desc": "Lenta para carregar, rápida para resolver."},
+       {"name": "Besta do Sentinela", "damage": 49, "desc": "Das torres de Brumavale ela via o mundo acabar, um virote por vez."},
+       {"name": "Besta de Ferro-Negro", "damage": 68, "desc": "O mecanismo range como um osso velho."},
+       {"name": "Besta Pesada de Cerco", "damage": 90, "desc": "Feita para muralhas. Serve para ogros."},
+       {"name": "Besta do Inquisidor", "damage": 114, "desc": "Cada virote foi abençoado. Nem todos com bênçãos limpas."}
+     ]},
+    {"id": "staff", "name": "Cajado", "category": "staff", "hands": 2, "damage_type": "impact", "magic": true, "speed": "medium",
+     "stamina_light": 14, "stamina_heavy": 26, "scaling": {"int": "A"}, "primary_attr": "int", "weight": 3.0, "reach": 2.3,
+     "classes": ["mage", "necromancer", "cleric"], "posture_mult": 1.2, "max_targets": 1,
+     "tiers": [
+       {"name": "Cajado de Freixo Rachado", "damage": 24, "phys_damage": 12, "desc": "A rachadura brilha quando a noite cai. Alguma coisa ainda mora dentro dele."},
+       {"name": "Cajado do Aprendiz", "damage": 37, "phys_damage": 18, "desc": "Todo aprendiz da Torre Cinzenta queimou as sobrancelhas com um destes."},
+       {"name": "Cajado da Torre Cinzenta", "damage": 52, "phys_damage": 25, "desc": "A Torre foi abandonada. Os cajados, não: eles ainda esperam ordens."},
+       {"name": "Cajado do Eclipse", "damage": 69, "phys_damage": 33, "desc": "Escurece o ar em volta, como se a luz tivesse medo."},
+       {"name": "Cajado do Arquimago Caído", "damage": 88, "phys_damage": 42, "desc": "Estava na mão dele quando o chão da capital se abriu."}
+     ]},
+    {"id": "wand", "name": "Varinha", "category": "wand", "hands": 1, "damage_type": "magic", "magic": true, "speed": "fast",
+     "stamina_light": 8, "stamina_heavy": 16, "scaling": {"int": "S"}, "primary_attr": "int", "weight": 1.0, "reach": 1.5,
+     "classes": ["mage", "necromancer"], "posture_mult": 0.5, "max_targets": 1,
+     "tiers": [
+       {"name": "Varinha de Osso", "damage": 19, "desc": "Osso de quem? Melhor não perguntar."},
+       {"name": "Varinha de Junco Encantado", "damage": 29, "desc": "Colhida no Charco. Cheira a lodo e a trovão."},
+       {"name": "Varinha de Cristal Azul", "damage": 41, "desc": "O cristal canta baixinho quando há magia por perto."},
+       {"name": "Varinha da Tempestade", "damage": 55, "desc": "Arrepia os pelos do braço só de segurar."},
+       {"name": "Varinha do Vazio", "damage": 70, "desc": "Olhar pela ponta dela é como olhar para dentro da Fenda."}
+     ]}
+  ],
+  "offhand_types": [
+    {"id": "grimoire", "name": "Grimório", "classes": ["mage", "necromancer"], "weight": 1.5, "effect": "magic_damage_pct", "values": [0.05, 0.08, 0.11, 0.14, 0.18], "shadow_shield": true,
+     "tiers": [
+       {"name": "Diário de Aprendiz", "desc": "Metade das páginas são feitiços. A outra metade, saudade de casa."},
+       {"name": "Grimório Encharcado", "desc": "A tinta escorreu, mas os feitiços aprenderam a nadar."},
+       {"name": "Códice da Torre", "desc": "Copiado à mão por cem aprendizes. Noventa e nove morreram na Noite da Fenda."},
+       {"name": "Livro das Cinzas", "desc": "As páginas viram cinza quando lidas. Depois voltam."},
+       {"name": "Tomo do Eclipse", "desc": "Escrito por quem viu o sol apagar e gostou."}
+     ]},
+    {"id": "orb", "name": "Orbe", "classes": ["mage"], "weight": 1.0, "effect": "shock_chance", "values": [0.06, 0.09, 0.12, 0.15, 0.20],
+     "tiers": [
+       {"name": "Esfera de Vidro Turvo", "desc": "Turva por dentro, como o futuro."},
+       {"name": "Orbe de Cristal Azul", "desc": "Tirado das minas. Ainda brilha no escuro."},
+       {"name": "Olho da Tempestade", "desc": "Dentro dele uma tempestade gira sem fim."},
+       {"name": "Orbe Trovejante", "desc": "Ronca como um trovão distante."},
+       {"name": "Coração do Céu", "desc": "Caiu do céu na Noite da Fenda. O céu ficou com um buraco."}
+     ]},
+    {"id": "shield_small", "name": "Escudo pequeno", "classes": ["warrior", "cleric"], "weight": 3.0, "block_reduction": 0.8, "parry_window": 0.20,
+     "tiers": [
+       {"name": "Broquel Amassado", "defense": 15, "stability": 40, "desc": "Cada amassado é uma morte que não aconteceu."},
+       {"name": "Broquel do Vigia", "defense": 25, "stability": 42, "desc": "Leve o bastante para bater de volta."},
+       {"name": "Broquel de Ferro-Negro", "defense": 37, "stability": 44, "desc": "Pequeno, negro e teimoso."},
+       {"name": "Broquel do Duelista", "defense": 50, "stability": 46, "desc": "Os duelistas da corte o usavam para desviar espadas e insultos."},
+       {"name": "Broquel Espelhado", "defense": 65, "stability": 48, "desc": "Quem olha para ele vê a própria derrota."}
+     ]},
+    {"id": "shield_medium", "name": "Escudo médio", "classes": ["warrior", "cleric"], "weight": 5.0, "block_reduction": 0.9, "parry_window": 0.15,
+     "tiers": [
+       {"name": "Escudo de Tábuas", "defense": 22, "stability": 55, "desc": "Feito às pressas com a porta de uma casa vazia. Ainda tem a marca da fechadura."},
+       {"name": "Escudo do Sentinela", "defense": 35, "stability": 57, "desc": "Pintado com o brasão de Brumavale. A tinta já está quase toda no chão."},
+       {"name": "Escudo de Ferro-Negro", "defense": 50, "stability": 59, "desc": "Faz um som surdo quando atingido, como uma porta fechando."},
+       {"name": "Escudo da Ordem Branca", "defense": 68, "stability": 61, "desc": "A ordem acabou. O escudo continua de guarda."},
+       {"name": "Escudo da Última Muralha", "defense": 88, "stability": 63, "desc": "Quando todas as muralhas caírem, ainda restará esta."}
+     ]},
+    {"id": "shield_tower", "name": "Escudo torre", "classes": ["warrior"], "weight": 9.0, "block_reduction": 1.0, "parry_window": 0.15, "block_speed_penalty": 0.2,
+     "tiers": [
+       {"name": "Pavês Remendado", "defense": 30, "stability": 75, "desc": "Remendado com couro de goblin. Fede, mas segura."},
+       {"name": "Pavês da Guarda", "defense": 48, "stability": 77, "desc": "Atrás dele, a guarda real resistiu três dias."},
+       {"name": "Pavês de Ferro-Negro", "defense": 68, "stability": 79, "desc": "Pesado como uma lápide, e tão silencioso quanto."},
+       {"name": "Muralha de Gor'Thak", "defense": 92, "stability": 81, "desc": "Os ogros usavam como porta. Você usa como escudo."},
+       {"name": "Bastião de Valdrak", "defense": 118, "stability": 83, "desc": "O último pedaço inteiro do reino cabe nas suas mãos."}
+     ]},
+    {"id": "torch", "name": "Tocha", "classes": ["warrior", "mage", "archer", "rogue", "cleric", "necromancer"], "weight": 1.0, "light_radius": 8.0,
+     "tiers": [{"name": "Tocha", "desc": "Fogo é a única coisa honesta que restou."}]}
+  ],
+  "requirements": {
+    "primary_by_tier": [10, 16, 22, 28, 34],
+    "secondary_two_handed_by_tier": [8, 12, 16, 20, 24],
+    "secondary_applies_to": ["greatsword", "waraxe", "warhammer", "shortbow", "longbow", "crossbow"]
+  }
+}

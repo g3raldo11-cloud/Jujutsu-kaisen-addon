@@ -1,0 +1,2612 @@
+{
+ "_doc": "Secao 13. Receitas de armas/armaduras comuns sao geradas em codigo a partir de crafting.gear_patterns.",
+ "recipes": [
+  {
+   "id": "r_iron_ingot",
+   "result": {
+    "item": "iron_ingot",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "iron_ore",
+     "qty": 3
+    },
+    {
+     "item": "coal",
+     "qty": 1
+    }
+   ],
+   "station": "forge",
+   "profession": "smithing",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "intermediate"
+  },
+  {
+   "id": "r_black_iron_ingot",
+   "result": {
+    "item": "black_iron_ingot",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "black_iron",
+     "qty": 3
+    },
+    {
+     "item": "coal",
+     "qty": 2
+    }
+   ],
+   "station": "forge",
+   "profession": "smithing",
+   "profession_level": 5,
+   "learn": {
+    "type": "level"
+   },
+   "category": "intermediate"
+  },
+  {
+   "id": "r_ancient_steel_ingot",
+   "result": {
+    "item": "ancient_steel_ingot",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "ancient_steel",
+     "qty": 2
+    },
+    {
+     "item": "black_iron_ingot",
+     "qty": 1
+    },
+    {
+     "item": "coal",
+     "qty": 2
+    }
+   ],
+   "station": "forge",
+   "profession": "smithing",
+   "profession_level": 7,
+   "learn": {
+    "type": "level"
+   },
+   "category": "intermediate"
+  },
+  {
+   "id": "r_macula_ingot",
+   "result": {
+    "item": "macula_ingot",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "purple_crystal",
+     "qty": 2
+    },
+    {
+     "item": "ancient_steel_ingot",
+     "qty": 1
+    },
+    {
+     "item": "shadow_essence",
+     "qty": 1
+    }
+   ],
+   "station": "forge",
+   "profession": "smithing",
+   "profession_level": 9,
+   "learn": {
+    "type": "level"
+   },
+   "category": "intermediate"
+  },
+  {
+   "id": "r_treated_leather",
+   "result": {
+    "item": "treated_leather",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "worn_leather",
+     "qty": 3
+    },
+    {
+     "any": [
+      "ogre_fat",
+      "animal_fat"
+     ],
+     "qty": 1
+    }
+   ],
+   "station": "tailor",
+   "profession": "tailoring",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "intermediate"
+  },
+  {
+   "id": "r_cloth_roll",
+   "result": {
+    "item": "cloth_roll",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "old_rag",
+     "qty": 4
+    }
+   ],
+   "station": "tailor",
+   "profession": "tailoring",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "intermediate"
+  },
+  {
+   "id": "r_cloth_roll_linen",
+   "result": {
+    "item": "cloth_roll",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "linen",
+     "qty": 2
+    }
+   ],
+   "station": "tailor",
+   "profession": "tailoring",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "intermediate"
+  },
+  {
+   "id": "r_bowstring",
+   "result": {
+    "item": "bowstring",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "spider_silk",
+     "qty": 2
+    }
+   ],
+   "station": "tailor",
+   "profession": "tailoring",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "intermediate"
+  },
+  {
+   "id": "r_bowstring_reed",
+   "result": {
+    "item": "bowstring",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "firm_reed",
+     "qty": 4
+    }
+   ],
+   "station": "tailor",
+   "profession": "tailoring",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "intermediate"
+  },
+  {
+   "id": "r_runic_dust",
+   "result": {
+    "item": "runic_dust",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "ash_dust",
+     "qty": 5
+    },
+    {
+     "item": "blue_crystal",
+     "qty": 1
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 2,
+   "learn": {
+    "type": "level"
+   },
+   "category": "intermediate"
+  },
+  {
+   "id": "r_arrow_common",
+   "result": {
+    "item": "arrow_common",
+    "qty": 10
+   },
+   "materials": [
+    {
+     "item": "dead_wood",
+     "qty": 2
+    },
+    {
+     "item": "grey_feather",
+     "qty": 1
+    },
+    {
+     "item": "iron_ore",
+     "qty": 1
+    }
+   ],
+   "station": "fletcher_kit",
+   "profession": null,
+   "profession_level": 0,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "arrows"
+  },
+  {
+   "id": "r_arrow_barbed",
+   "result": {
+    "item": "arrow_barbed",
+    "qty": 10
+   },
+   "materials": [
+    {
+     "item": "dead_wood",
+     "qty": 2
+    },
+    {
+     "item": "grey_feather",
+     "qty": 1
+    },
+    {
+     "item": "goblin_fang",
+     "qty": 2
+    }
+   ],
+   "station": "fletcher_kit",
+   "profession": null,
+   "profession_level": 0,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "arrows"
+  },
+  {
+   "id": "r_arrow_fire",
+   "result": {
+    "item": "arrow_fire",
+    "qty": 5
+   },
+   "materials": [
+    {
+     "item": "arrow_common",
+     "qty": 5
+    },
+    {
+     "item": "oil_flask",
+     "qty": 1
+    }
+   ],
+   "station": "fletcher_kit",
+   "profession": null,
+   "profession_level": 0,
+   "learn": {
+    "type": "scroll",
+    "where": "hanged_woods"
+   },
+   "category": "arrows"
+  },
+  {
+   "id": "r_arrow_poison",
+   "result": {
+    "item": "arrow_poison",
+    "qty": 5
+   },
+   "materials": [
+    {
+     "item": "arrow_common",
+     "qty": 5
+    },
+    {
+     "item": "poison_gland",
+     "qty": 1
+    }
+   ],
+   "station": "fletcher_kit",
+   "profession": null,
+   "profession_level": 0,
+   "learn": {
+    "type": "scroll",
+    "where": "greenmire_marsh"
+   },
+   "category": "arrows"
+  },
+  {
+   "id": "r_arrow_ice",
+   "result": {
+    "item": "arrow_ice",
+    "qty": 5
+   },
+   "materials": [
+    {
+     "item": "arrow_common",
+     "qty": 5
+    },
+    {
+     "item": "blue_crystal",
+     "qty": 2
+    }
+   ],
+   "station": "fletcher_kit",
+   "profession": null,
+   "profession_level": 0,
+   "learn": {
+    "type": "scroll",
+    "where": "black_iron_mines"
+   },
+   "category": "arrows"
+  },
+  {
+   "id": "r_arrow_explosive",
+   "result": {
+    "item": "arrow_explosive",
+    "qty": 3
+   },
+   "materials": [
+    {
+     "item": "arrow_common",
+     "qty": 3
+    },
+    {
+     "item": "sulfur",
+     "qty": 2
+    },
+    {
+     "item": "coal",
+     "qty": 1
+    }
+   ],
+   "station": "fletcher_kit",
+   "profession": null,
+   "profession_level": 0,
+   "learn": {
+    "type": "scroll",
+    "where": "black_iron_mines"
+   },
+   "category": "arrows"
+  },
+  {
+   "id": "r_arrow_silver",
+   "result": {
+    "item": "arrow_silver",
+    "qty": 5
+   },
+   "materials": [
+    {
+     "item": "arrow_common",
+     "qty": 5
+    },
+    {
+     "item": "blessed_silver",
+     "qty": 1
+    }
+   ],
+   "station": "fletcher_kit",
+   "profession": null,
+   "profession_level": 0,
+   "learn": {
+    "type": "scroll",
+    "where": "saint_aurelia_ruins"
+   },
+   "category": "arrows"
+  },
+  {
+   "id": "r_arrow_stun",
+   "result": {
+    "item": "arrow_stun",
+    "qty": 10
+   },
+   "materials": [
+    {
+     "item": "dead_wood",
+     "qty": 2
+    },
+    {
+     "item": "grey_feather",
+     "qty": 1
+    },
+    {
+     "item": "treated_leather",
+     "qty": 1
+    }
+   ],
+   "station": "fletcher_kit",
+   "profession": null,
+   "profession_level": 0,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "arrows"
+  },
+  {
+   "id": "r_bolt_common",
+   "result": {
+    "item": "bolt_common",
+    "qty": 10
+   },
+   "materials": [
+    {
+     "item": "dead_wood",
+     "qty": 2
+    },
+    {
+     "item": "iron_ore",
+     "qty": 2
+    }
+   ],
+   "station": "fletcher_kit",
+   "profession": null,
+   "profession_level": 0,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "arrows"
+  },
+  {
+   "id": "r_bolt_heavy",
+   "result": {
+    "item": "bolt_heavy",
+    "qty": 5
+   },
+   "materials": [
+    {
+     "item": "dead_wood",
+     "qty": 2
+    },
+    {
+     "item": "iron_ingot",
+     "qty": 1
+    }
+   ],
+   "station": "fletcher_kit",
+   "profession": null,
+   "profession_level": 0,
+   "learn": {
+    "type": "scroll",
+    "where": "greenmire_marsh"
+   },
+   "category": "arrows"
+  },
+  {
+   "id": "r_potion_health_minor",
+   "result": {
+    "item": "potion_health_minor",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "ash_herb",
+     "qty": 2
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_potion_health",
+   "result": {
+    "item": "potion_health",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "mud_herb",
+     "qty": 2
+    },
+    {
+     "item": "ash_herb",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 3,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_potion_health_major",
+   "result": {
+    "item": "potion_health_major",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "ash_flower",
+     "qty": 2
+    },
+    {
+     "item": "mud_herb",
+     "qty": 1
+    },
+    {
+     "item": "sacred_wax",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 6,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_potion_mana_minor",
+   "result": {
+    "item": "potion_mana_minor",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "pale_mushroom",
+     "qty": 2
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_potion_mana",
+   "result": {
+    "item": "potion_mana",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "pale_mushroom",
+     "qty": 2
+    },
+    {
+     "item": "glow_moss",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 4,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_potion_mana_major",
+   "result": {
+    "item": "potion_mana_major",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "glow_moss",
+     "qty": 2
+    },
+    {
+     "item": "rift_lily",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 8,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_tonic_breath",
+   "result": {
+    "item": "tonic_breath",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "bitter_root",
+     "qty": 2
+    },
+    {
+     "item": "jerky",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 2,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_tonic_iron",
+   "result": {
+    "item": "tonic_iron",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "bitter_root",
+     "qty": 2
+    },
+    {
+     "item": "iron_ingot",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 4,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_tonic_fury",
+   "result": {
+    "item": "tonic_fury",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "bitter_root",
+     "qty": 2
+    },
+    {
+     "item": "ogre_fat",
+     "qty": 1
+    },
+    {
+     "item": "goblin_fang",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 6,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_elixir_mind",
+   "result": {
+    "item": "elixir_mind",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "glow_moss",
+     "qty": 2
+    },
+    {
+     "item": "blue_crystal",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 6,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_antidote",
+   "result": {
+    "item": "antidote",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "mud_herb",
+     "qty": 2
+    },
+    {
+     "item": "poison_gland",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 2,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_bandage",
+   "result": {
+    "item": "bandage",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "old_rag",
+     "qty": 2
+    },
+    {
+     "item": "ash_herb",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_ember_ointment",
+   "result": {
+    "item": "ember_ointment",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "ogre_fat",
+     "qty": 1
+    },
+    {
+     "item": "sulfur",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 5,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_salt_oil",
+   "result": {
+    "item": "salt_oil",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "any": [
+      "ogre_fat",
+      "animal_fat"
+     ],
+     "qty": 1
+    },
+    {
+     "item": "mud_herb",
+     "qty": 2
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 5,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_holy_water",
+   "result": {
+    "item": "holy_water",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "sacred_wax",
+     "qty": 1
+    },
+    {
+     "item": "blessed_silver",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 6,
+   "learn": {
+    "type": "osvin"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_white_incense",
+   "result": {
+    "item": "white_incense",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "sacred_wax",
+     "qty": 2
+    },
+    {
+     "item": "ash_flower",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 7,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_oil_flask",
+   "result": {
+    "item": "oil_flask",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "any": [
+      "ogre_fat",
+      "animal_fat"
+     ],
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_bomb_fire",
+   "result": {
+    "item": "bomb_fire",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "oil_flask",
+     "qty": 1
+    },
+    {
+     "item": "sulfur",
+     "qty": 1
+    },
+    {
+     "item": "old_rag",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 3,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_bomb_smoke",
+   "result": {
+    "item": "bomb_smoke",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "pale_mushroom",
+     "qty": 2
+    },
+    {
+     "item": "coal",
+     "qty": 1
+    },
+    {
+     "item": "old_rag",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 3,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_bomb_shrapnel",
+   "result": {
+    "item": "bomb_shrapnel",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "sulfur",
+     "qty": 1
+    },
+    {
+     "item": "iron_ingot",
+     "qty": 1
+    },
+    {
+     "item": "coal",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 5,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_bomb_ice",
+   "result": {
+    "item": "bomb_ice",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "blue_crystal",
+     "qty": 2
+    },
+    {
+     "item": "sulfur",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 6,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_oil_flaming",
+   "result": {
+    "item": "oil_flaming",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "any": [
+      "ogre_fat",
+      "animal_fat"
+     ],
+     "qty": 1
+    },
+    {
+     "item": "sulfur",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 4,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_oil_freezing",
+   "result": {
+    "item": "oil_freezing",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "any": [
+      "ogre_fat",
+      "animal_fat"
+     ],
+     "qty": 1
+    },
+    {
+     "item": "blue_crystal",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 4,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_oil_holy",
+   "result": {
+    "item": "oil_holy",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "any": [
+      "ogre_fat",
+      "animal_fat"
+     ],
+     "qty": 1
+    },
+    {
+     "item": "blessed_silver",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 4,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_oil_venom",
+   "result": {
+    "item": "oil_venom",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "any": [
+      "ogre_fat",
+      "animal_fat"
+     ],
+     "qty": 1
+    },
+    {
+     "item": "poison_gland",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 4,
+   "learn": {
+    "type": "level"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_elixir_cat_eye",
+   "result": {
+    "item": "elixir_cat_eye",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "glow_moss",
+     "qty": 3
+    },
+    {
+     "item": "pale_mushroom",
+     "qty": 1
+    }
+   ],
+   "station": "alchemy_table",
+   "profession": "alchemy",
+   "profession_level": 1,
+   "learn": {
+    "type": "scroll",
+    "where": "black_iron_mines"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_bandage_tailor",
+   "result": {
+    "item": "bandage",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "old_rag",
+     "qty": 2
+    },
+    {
+     "item": "ash_herb",
+     "qty": 1
+    }
+   ],
+   "station": "tailor",
+   "profession": "tailoring",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "alchemy"
+  },
+  {
+   "id": "r_repair_kit",
+   "result": {
+    "item": "repair_kit",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "iron_ingot",
+     "qty": 1
+    },
+    {
+     "item": "treated_leather",
+     "qty": 1
+    },
+    {
+     "item": "coal",
+     "qty": 1
+    }
+   ],
+   "station": "forge",
+   "profession": "smithing",
+   "profession_level": 2,
+   "learn": {
+    "type": "level"
+   },
+   "category": "tools"
+  },
+  {
+   "id": "r_whetstone",
+   "result": {
+    "item": "whetstone",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "iron_ore",
+     "qty": 1
+    },
+    {
+     "item": "coal",
+     "qty": 1
+    }
+   ],
+   "station": "forge",
+   "profession": "smithing",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "tools"
+  },
+  {
+   "id": "r_torch",
+   "result": {
+    "item": "torch",
+    "qty": 2
+   },
+   "materials": [
+    {
+     "item": "dead_wood",
+     "qty": 1
+    },
+    {
+     "item": "old_rag",
+     "qty": 1
+    }
+   ],
+   "station": "campfire",
+   "profession": null,
+   "profession_level": 0,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "tools"
+  },
+  {
+   "id": "r_jerky",
+   "result": {
+    "item": "jerky",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "wolf_meat",
+     "qty": 2
+    },
+    {
+     "item": "salt",
+     "qty": 1
+    }
+   ],
+   "station": "campfire",
+   "profession": null,
+   "profession_level": 0,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "food"
+  },
+  {
+   "id": "r_rat_stew",
+   "result": {
+    "item": "rat_stew",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "rat_meat",
+     "qty": 2
+    },
+    {
+     "item": "pale_mushroom",
+     "qty": 1
+    }
+   ],
+   "station": "campfire",
+   "profession": null,
+   "profession_level": 0,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "food"
+  },
+  {
+   "id": "r_wolf_stew",
+   "result": {
+    "item": "wolf_stew",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "wolf_meat",
+     "qty": 2
+    },
+    {
+     "item": "bitter_root",
+     "qty": 1
+    },
+    {
+     "item": "ash_herb",
+     "qty": 1
+    }
+   ],
+   "station": "campfire",
+   "profession": null,
+   "profession_level": 0,
+   "learn": {
+    "type": "npc",
+    "where": "bram"
+   },
+   "category": "food"
+  },
+  {
+   "id": "r_mushroom_pie",
+   "result": {
+    "item": "mushroom_pie",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "pale_mushroom",
+     "qty": 3
+    },
+    {
+     "item": "flour",
+     "qty": 1
+    }
+   ],
+   "station": "campfire",
+   "profession": null,
+   "profession_level": 0,
+   "learn": {
+    "type": "npc",
+    "where": "tobias"
+   },
+   "category": "food"
+  },
+  {
+   "id": "r_ogre_feast",
+   "result": {
+    "item": "ogre_feast",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "wolf_meat",
+     "qty": 3
+    },
+    {
+     "item": "ogre_fat",
+     "qty": 2
+    },
+    {
+     "item": "wolf_stew",
+     "qty": 2
+    }
+   ],
+   "station": "campfire",
+   "profession": null,
+   "profession_level": 0,
+   "learn": {
+    "type": "scroll",
+    "where": "gorthak_fortress"
+   },
+   "category": "food"
+  },
+  {
+   "id": "r_rune_ember_1",
+   "result": {
+    "item": "rune_ember_1",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 1
+    },
+    {
+     "item": "sulfur",
+     "qty": 1
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_ember_2",
+   "result": {
+    "item": "rune_ember_2",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 2
+    },
+    {
+     "item": "sulfur",
+     "qty": 3
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 5,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_ember_3",
+   "result": {
+    "item": "rune_ember_3",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 4
+    },
+    {
+     "item": "sulfur",
+     "qty": 6
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 9,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_frost_1",
+   "result": {
+    "item": "rune_frost_1",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 1
+    },
+    {
+     "item": "blue_crystal",
+     "qty": 1
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_frost_2",
+   "result": {
+    "item": "rune_frost_2",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 2
+    },
+    {
+     "item": "blue_crystal",
+     "qty": 3
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 5,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_frost_3",
+   "result": {
+    "item": "rune_frost_3",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 4
+    },
+    {
+     "item": "blue_crystal",
+     "qty": 6
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 9,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_thunder_1",
+   "result": {
+    "item": "rune_thunder_1",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 1
+    },
+    {
+     "item": "iron_ingot",
+     "qty": 1
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_thunder_2",
+   "result": {
+    "item": "rune_thunder_2",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 2
+    },
+    {
+     "item": "iron_ingot",
+     "qty": 3
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 5,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_thunder_3",
+   "result": {
+    "item": "rune_thunder_3",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 4
+    },
+    {
+     "item": "iron_ingot",
+     "qty": 6
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 9,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_shadow_1",
+   "result": {
+    "item": "rune_shadow_1",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 1
+    },
+    {
+     "item": "shadow_essence",
+     "qty": 1
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_shadow_2",
+   "result": {
+    "item": "rune_shadow_2",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 2
+    },
+    {
+     "item": "shadow_essence",
+     "qty": 3
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 5,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_shadow_3",
+   "result": {
+    "item": "rune_shadow_3",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 4
+    },
+    {
+     "item": "shadow_essence",
+     "qty": 6
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 9,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_dawn_1",
+   "result": {
+    "item": "rune_dawn_1",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 1
+    },
+    {
+     "item": "blessed_silver",
+     "qty": 1
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_dawn_2",
+   "result": {
+    "item": "rune_dawn_2",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 2
+    },
+    {
+     "item": "blessed_silver",
+     "qty": 3
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 5,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_dawn_3",
+   "result": {
+    "item": "rune_dawn_3",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 4
+    },
+    {
+     "item": "blessed_silver",
+     "qty": 6
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 9,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_bleed_1",
+   "result": {
+    "item": "rune_bleed_1",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 1
+    },
+    {
+     "item": "goblin_fang",
+     "qty": 1
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_bleed_2",
+   "result": {
+    "item": "rune_bleed_2",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 2
+    },
+    {
+     "item": "goblin_fang",
+     "qty": 3
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 5,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_bleed_3",
+   "result": {
+    "item": "rune_bleed_3",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 4
+    },
+    {
+     "item": "goblin_fang",
+     "qty": 6
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 9,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_reaper_1",
+   "result": {
+    "item": "rune_reaper_1",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 1
+    },
+    {
+     "item": "ancient_bone",
+     "qty": 1
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_reaper_2",
+   "result": {
+    "item": "rune_reaper_2",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 2
+    },
+    {
+     "item": "ancient_bone",
+     "qty": 3
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 5,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_reaper_3",
+   "result": {
+    "item": "rune_reaper_3",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 4
+    },
+    {
+     "item": "ancient_bone",
+     "qty": 6
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 9,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_carapace_1",
+   "result": {
+    "item": "rune_carapace_1",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 1
+    },
+    {
+     "item": "iron_ingot",
+     "qty": 1
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_carapace_2",
+   "result": {
+    "item": "rune_carapace_2",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 2
+    },
+    {
+     "item": "iron_ingot",
+     "qty": 3
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 5,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_carapace_3",
+   "result": {
+    "item": "rune_carapace_3",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 4
+    },
+    {
+     "item": "iron_ingot",
+     "qty": 6
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 9,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_wall_1",
+   "result": {
+    "item": "rune_wall_1",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 1
+    },
+    {
+     "item": "ogre_bone",
+     "qty": 1
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_wall_2",
+   "result": {
+    "item": "rune_wall_2",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 2
+    },
+    {
+     "item": "ogre_bone",
+     "qty": 3
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 5,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_wall_3",
+   "result": {
+    "item": "rune_wall_3",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 4
+    },
+    {
+     "item": "ogre_bone",
+     "qty": 6
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 9,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_vigil_1",
+   "result": {
+    "item": "rune_vigil_1",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 1
+    },
+    {
+     "item": "sacred_wax",
+     "qty": 1
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_vigil_2",
+   "result": {
+    "item": "rune_vigil_2",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 2
+    },
+    {
+     "item": "sacred_wax",
+     "qty": 3
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 5,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_vigil_3",
+   "result": {
+    "item": "rune_vigil_3",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 4
+    },
+    {
+     "item": "sacred_wax",
+     "qty": 6
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 9,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_wind_1",
+   "result": {
+    "item": "rune_wind_1",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 1
+    },
+    {
+     "item": "grey_feather",
+     "qty": 1
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_wind_2",
+   "result": {
+    "item": "rune_wind_2",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 2
+    },
+    {
+     "item": "grey_feather",
+     "qty": 3
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 5,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_wind_3",
+   "result": {
+    "item": "rune_wind_3",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 4
+    },
+    {
+     "item": "grey_feather",
+     "qty": 6
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 9,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_echo_1",
+   "result": {
+    "item": "rune_echo_1",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 1
+    },
+    {
+     "item": "ancient_parchment",
+     "qty": 1
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 1,
+   "learn": {
+    "type": "basic"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_echo_2",
+   "result": {
+    "item": "rune_echo_2",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 2
+    },
+    {
+     "item": "ancient_parchment",
+     "qty": 3
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 5,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_rune_echo_3",
+   "result": {
+    "item": "rune_echo_3",
+    "qty": 1
+   },
+   "materials": [
+    {
+     "item": "runic_dust",
+     "qty": 4
+    },
+    {
+     "item": "ancient_parchment",
+     "qty": 6
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 9,
+   "learn": {
+    "type": "level"
+   },
+   "category": "runes"
+  },
+  {
+   "id": "r_leg_ember_tongue",
+   "result": {
+    "item": "leg_ember_tongue",
+    "qty": 1,
+    "legendary": true
+   },
+   "base_item": {
+    "type": "sword",
+    "tier": 4
+   },
+   "materials": [
+    {
+     "item": "boss_essence",
+     "qty": 1,
+     "boss": "grizzik"
+    },
+    {
+     "item": "sulfur",
+     "qty": 5
+    },
+    {
+     "item": "rift_fragment",
+     "qty": 3
+    }
+   ],
+   "station": "forge",
+   "profession": "smithing",
+   "profession_level": 7,
+   "learn": {
+    "type": "scroll",
+    "where": "boss_grizzik"
+   },
+   "category": "legendary"
+  },
+  {
+   "id": "r_leg_executioner_hand",
+   "result": {
+    "item": "leg_executioner_hand",
+    "qty": 1,
+    "legendary": true
+   },
+   "base_item": {
+    "type": "waraxe",
+    "tier": 4
+   },
+   "materials": [
+    {
+     "item": "boss_essence",
+     "qty": 1,
+     "boss": "grok"
+    },
+    {
+     "item": "ogre_bone",
+     "qty": 5
+    },
+    {
+     "item": "rift_fragment",
+     "qty": 3
+    }
+   ],
+   "station": "forge",
+   "profession": "smithing",
+   "profession_level": 7,
+   "learn": {
+    "type": "scroll",
+    "where": "boss_grok"
+   },
+   "category": "legendary"
+  },
+  {
+   "id": "r_leg_penance_bell",
+   "result": {
+    "item": "leg_penance_bell",
+    "qty": 1,
+    "legendary": true
+   },
+   "base_item": {
+    "type": "mace",
+    "tier": 4
+   },
+   "materials": [
+    {
+     "item": "boss_essence",
+     "qty": 1,
+     "boss": "faceless_bishop"
+    },
+    {
+     "item": "blessed_silver",
+     "qty": 5
+    },
+    {
+     "item": "rift_fragment",
+     "qty": 3
+    }
+   ],
+   "station": "forge",
+   "profession": "smithing",
+   "profession_level": 7,
+   "learn": {
+    "type": "scroll",
+    "where": "boss_faceless_bishop"
+   },
+   "category": "legendary"
+  },
+  {
+   "id": "r_leg_gorthak_tooth",
+   "result": {
+    "item": "leg_gorthak_tooth",
+    "qty": 1,
+    "legendary": true
+   },
+   "base_item": {
+    "type": "warhammer",
+    "tier": 4
+   },
+   "materials": [
+    {
+     "item": "boss_essence",
+     "qty": 1,
+     "boss": "grok"
+    },
+    {
+     "item": "ogre_bone",
+     "qty": 6
+    },
+    {
+     "item": "rift_fragment",
+     "qty": 3
+    }
+   ],
+   "station": "forge",
+   "profession": "smithing",
+   "profession_level": 7,
+   "learn": {
+    "type": "scroll",
+    "where": "boss_grok"
+   },
+   "category": "legendary"
+  },
+  {
+   "id": "r_leg_witch_hair_string",
+   "result": {
+    "item": "leg_witch_hair_string",
+    "qty": 1,
+    "legendary": true
+   },
+   "base_item": {
+    "type": "shortbow",
+    "tier": 4
+   },
+   "materials": [
+    {
+     "item": "boss_essence",
+     "qty": 1,
+     "boss": "drowned_mother"
+    },
+    {
+     "item": "poison_gland",
+     "qty": 6
+    },
+    {
+     "item": "spider_silk",
+     "qty": 4
+    }
+   ],
+   "station": "tailor",
+   "profession": "tailoring",
+   "profession_level": 7,
+   "learn": {
+    "type": "scroll",
+    "where": "boss_drowned_mother"
+   },
+   "category": "legendary"
+  },
+  {
+   "id": "r_leg_final_silence",
+   "result": {
+    "item": "leg_final_silence",
+    "qty": 1,
+    "legendary": true
+   },
+   "base_item": {
+    "type": "longbow",
+    "tier": 4
+   },
+   "materials": [
+    {
+     "item": "boss_essence",
+     "qty": 1,
+     "boss": "weaver_mother"
+    },
+    {
+     "item": "spider_silk",
+     "qty": 10
+    }
+   ],
+   "station": "tailor",
+   "profession": "tailoring",
+   "profession_level": 7,
+   "learn": {
+    "type": "scroll",
+    "where": "boss_weaver_mother"
+   },
+   "category": "legendary"
+  },
+  {
+   "id": "r_leg_queen_sting",
+   "result": {
+    "item": "leg_queen_sting",
+    "qty": 1,
+    "legendary": true
+   },
+   "base_item": {
+    "type": "dagger",
+    "tier": 4
+   },
+   "materials": [
+    {
+     "item": "boss_essence",
+     "qty": 1,
+     "boss": "weaver_mother"
+    },
+    {
+     "item": "poison_gland",
+     "qty": 5
+    },
+    {
+     "item": "spider_silk",
+     "qty": 5
+    }
+   ],
+   "station": "forge",
+   "profession": "smithing",
+   "profession_level": 7,
+   "learn": {
+    "type": "scroll",
+    "where": "boss_weaver_mother"
+   },
+   "category": "legendary"
+  },
+  {
+   "id": "r_leg_first_apprentice",
+   "result": {
+    "item": "leg_first_apprentice",
+    "qty": 1,
+    "legendary": true
+   },
+   "base_item": {
+    "type": "staff",
+    "tier": 4
+   },
+   "materials": [
+    {
+     "item": "boss_essence",
+     "qty": 1,
+     "boss": "faceless_bishop"
+    },
+    {
+     "item": "blue_crystal",
+     "qty": 5
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 7,
+   "learn": {
+    "type": "scroll",
+    "where": "burned_library"
+   },
+   "category": "legendary"
+  },
+  {
+   "id": "r_leg_thousand_voices",
+   "result": {
+    "item": "leg_thousand_voices",
+    "qty": 1,
+    "legendary": true
+   },
+   "base_item": {
+    "type": "wand",
+    "tier": 4
+   },
+   "materials": [
+    {
+     "item": "boss_essence",
+     "qty": 1,
+     "boss": "drowned_mother"
+    },
+    {
+     "item": "blue_crystal",
+     "qty": 5
+    },
+    {
+     "item": "shadow_essence",
+     "qty": 2
+    }
+   ],
+   "station": "altar",
+   "profession": "enchanting",
+   "profession_level": 7,
+   "learn": {
+    "type": "scroll",
+    "where": "boss_drowned_mother"
+   },
+   "category": "legendary"
+  },
+  {
+   "id": "r_leg_silent_wall",
+   "result": {
+    "item": "leg_silent_wall",
+    "qty": 1,
+    "legendary": true
+   },
+   "base_item": {
+    "type": "shield_tower",
+    "tier": 4
+   },
+   "materials": [
+    {
+     "item": "boss_essence",
+     "qty": 1,
+     "boss": "grok"
+    },
+    {
+     "item": "ogre_hide",
+     "qty": 6
+    },
+    {
+     "item": "ancient_steel_ingot",
+     "qty": 2
+    }
+   ],
+   "station": "forge",
+   "profession": "smithing",
+   "profession_level": 7,
+   "learn": {
+    "type": "scroll",
+    "where": "boss_grok"
+   },
+   "category": "legendary"
+  },
+  {
+   "id": "r_longbow_gamekeeper",
+   "name": "Arco Longo do Caçador",
+   "desc": "Projeto do arco com que o guarda-caça foi enterrado: libera o Arco Longo do Guarda-Caça (Faixa II) na bancada de couro e madeira, mesmo antes do nível 3 da profissão.",
+   "blueprint": {
+    "kind": "weapon",
+    "type": "longbow",
+    "tier": 2
+   },
+   "result": {
+    "item": "longbow",
+    "qty": 1
+   },
+   "materials": [],
+   "station": "tailor",
+   "profession": "tailoring",
+   "profession_level": 1,
+   "learn": {
+    "type": "secret"
+   },
+   "category": "blueprint"
+  }
+ ]
+}

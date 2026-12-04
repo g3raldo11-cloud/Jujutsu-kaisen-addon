@@ -1,0 +1,366 @@
+{
+ "npcs": [
+  {
+   "id": "maren",
+   "name": "Capitã Maren Dutra",
+   "role": "Líder de Brumavale",
+   "color": "#C9A27A",
+   "spot": "barracks",
+   "phrase": "Não me importa o que você é. Importa de que lado você luta.",
+   "model": {
+    "body": "human",
+    "height": 1.75,
+    "skin": "#C8A088",
+    "hair": "#9A9A9A",
+    "cloth": "#5C5A57",
+    "armor": "chain",
+    "scar": true
+   },
+   "voice": 0.9
+  },
+  {
+   "id": "osvin",
+   "name": "Irmão Osvin",
+   "role": "Sacerdote da Chama Branca",
+   "color": "#F2E3B0",
+   "spot": "chapel",
+   "station": "altar",
+   "phrase": "A luz não some. Ela só espera alguém que a carregue.",
+   "model": {
+    "body": "human",
+    "height": 1.72,
+    "skin": "#D0A890",
+    "hair": "#4B3A2C",
+    "cloth": "#CFC6B4",
+    "candle": true
+   },
+   "voice": 1.0
+  },
+  {
+   "id": "bram",
+   "name": "Bram, o Ferreiro",
+   "role": "Ferreiro",
+   "color": "#E07A2E",
+   "spot": "forge",
+   "station": "forge",
+   "shop": "bram",
+   "phrase": "Me traga ferro e eu te trago uma chance.",
+   "model": {
+    "body": "human",
+    "height": 1.85,
+    "skin": "#B08068",
+    "hair": "#2B2A2E",
+    "cloth": "#4B3A2C",
+    "apron": true,
+    "beard": true
+   },
+   "voice": 0.8
+  },
+  {
+   "id": "vela",
+   "name": "Vela, a Herbalista",
+   "role": "Herbalista",
+   "color": "#7CC06A",
+   "spot": "alchemy",
+   "station": "alchemy_table",
+   "shop": "vela",
+   "phrase": "Isso é venenoso. Ou delicioso. Vamos descobrir!",
+   "model": {
+    "body": "human",
+    "height": 1.6,
+    "skin": "#E0B89A",
+    "hair": "#8E4A2A",
+    "cloth": "#3E4A36",
+    "glasses": true
+   },
+   "voice": 1.25
+  },
+  {
+   "id": "ilsa",
+   "name": "Dona Ilsa",
+   "role": "Costureira",
+   "color": "#B89AD0",
+   "spot": "tailor",
+   "station": "tailor",
+   "shop": "ilsa",
+   "phrase": "Remendar é o que fazemos agora. Roupas, pessoas, o mundo.",
+   "model": {
+    "body": "human",
+    "height": 1.55,
+    "skin": "#D8B8A0",
+    "hair": "#DCDCDC",
+    "cloth": "#1E1A22",
+    "shawl": true,
+    "glasses": true
+   },
+   "voice": 1.1
+  },
+  {
+   "id": "tobias",
+   "name": "Tobias, o Taverneiro",
+   "role": "Taverneiro",
+   "color": "#D4A23A",
+   "spot": "tavern",
+   "shop": "tobias",
+   "station": "campfire",
+   "phrase": "Bebida não cura nada. Mas ajuda a esquecer o que não tem cura.",
+   "model": {
+    "body": "human",
+    "height": 1.7,
+    "girth": 1.35,
+    "skin": "#D09878",
+    "hair": "#6B4A2A",
+    "cloth": "#6B5038",
+    "beard": true
+   },
+   "voice": 0.85
+  },
+  {
+   "id": "corvo",
+   "name": "Corvo",
+   "role": "Mercador Errante",
+   "color": "#8A8A9A",
+   "spot": "wanderer",
+   "shop": "corvo",
+   "phrase": "Tudo tem um preço. O meu é razoável.",
+   "model": {
+    "body": "human",
+    "height": 1.8,
+    "skin": "#2B2A2E",
+    "cloth": "#141218",
+    "beak_mask": true,
+    "feather_cloak": true
+   },
+   "voice": 0.7
+  },
+  {
+   "id": "lise",
+   "name": "Lise",
+   "role": "Menina da paliçada",
+   "color": "#E8C8A0",
+   "spot": "palisade",
+   "phrase": "...",
+   "model": {
+    "body": "child",
+    "height": 1.15,
+    "skin": "#E8C0A0",
+    "hair": "#B8863A",
+    "cloth": "#6E5A4A",
+    "doll": true
+   },
+   "voice": 1.5
+  },
+  {
+   "id": "hal",
+   "name": "Mestre Hal",
+   "role": "Mercador resgatado",
+   "color": "#C8B070",
+   "spot": "market",
+   "shop": "hal",
+   "phrase": "Ainda sei reconhecer um bom metal. Mesmo depois daquela jaula.",
+   "model": {
+    "body": "human",
+    "height": 1.68,
+    "skin": "#C8A080",
+    "hair": "#7B7A82",
+    "cloth": "#5A4632",
+    "beard": true
+   },
+   "voice": 0.95
+  },
+  {
+   "id": "gate_guard",
+   "name": "Guarda do Portão",
+   "role": "Guarda",
+   "color": "#A89F92",
+   "spot": "gate",
+   "phrase": "Pare aí!",
+   "model": {
+    "body": "human",
+    "height": 1.78,
+    "skin": "#C09070",
+    "hair": "#3A2A1E",
+    "cloth": "#4A4850",
+    "armor": "chain",
+    "spear": true
+   },
+   "voice": 0.9
+  },
+  {
+   "id": "board",
+   "name": "Quadro de Recompensas",
+   "role": "Contratos",
+   "color": "#E8DFCF",
+   "spot": "tavern",
+   "object": true
+  },
+  {
+   "id": "echo_01",
+   "name": "Eco da Torre Cinzenta",
+   "role": "Eco",
+   "color": "#6FA8C9",
+   "echo": true,
+   "model": {
+    "body": "human",
+    "height": 1.75,
+    "ghost": true,
+    "cloth": "#6FA8C9"
+   },
+   "voice": 1.0
+  },
+  {
+   "id": "echo_02",
+   "name": "Eco da Torre Cinzenta",
+   "role": "Eco",
+   "color": "#6FA8C9",
+   "echo": true,
+   "model": {
+    "body": "human",
+    "height": 1.75,
+    "ghost": true,
+    "cloth": "#6FA8C9"
+   },
+   "voice": 1.0
+  },
+  {
+   "id": "echo_03",
+   "name": "Eco da Torre Cinzenta",
+   "role": "Eco",
+   "color": "#6FA8C9",
+   "echo": true,
+   "model": {
+    "body": "human",
+    "height": 1.75,
+    "ghost": true,
+    "cloth": "#6FA8C9"
+   },
+   "voice": 1.0
+  },
+  {
+   "id": "echo_04",
+   "name": "Eco da Torre Cinzenta",
+   "role": "Eco",
+   "color": "#6FA8C9",
+   "echo": true,
+   "model": {
+    "body": "human",
+    "height": 1.75,
+    "ghost": true,
+    "cloth": "#6FA8C9"
+   },
+   "voice": 1.0
+  },
+  {
+   "id": "echo_05",
+   "name": "Eco da Torre Cinzenta",
+   "role": "Eco",
+   "color": "#6FA8C9",
+   "echo": true,
+   "model": {
+    "body": "human",
+    "height": 1.75,
+    "ghost": true,
+    "cloth": "#6FA8C9"
+   },
+   "voice": 1.0
+  },
+  {
+   "id": "echo_06",
+   "name": "Eco da Torre Cinzenta",
+   "role": "Eco",
+   "color": "#6FA8C9",
+   "echo": true,
+   "model": {
+    "body": "human",
+    "height": 1.75,
+    "ghost": true,
+    "cloth": "#6FA8C9"
+   },
+   "voice": 1.0
+  },
+  {
+   "id": "echo_07",
+   "name": "Eco da Torre Cinzenta",
+   "role": "Eco",
+   "color": "#6FA8C9",
+   "echo": true,
+   "model": {
+    "body": "human",
+    "height": 1.75,
+    "ghost": true,
+    "cloth": "#6FA8C9"
+   },
+   "voice": 1.0
+  },
+  {
+   "id": "echo_08",
+   "name": "Eco da Torre Cinzenta",
+   "role": "Eco",
+   "color": "#6FA8C9",
+   "echo": true,
+   "model": {
+    "body": "human",
+    "height": 1.75,
+    "ghost": true,
+    "cloth": "#6FA8C9"
+   },
+   "voice": 1.0
+  },
+  {
+   "id": "echo_09",
+   "name": "Eco da Torre Cinzenta",
+   "role": "Eco",
+   "color": "#6FA8C9",
+   "echo": true,
+   "model": {
+    "body": "human",
+    "height": 1.75,
+    "ghost": true,
+    "cloth": "#6FA8C9"
+   },
+   "voice": 1.0
+  },
+  {
+   "id": "echo_10",
+   "name": "Eco da Torre Cinzenta",
+   "role": "Eco",
+   "color": "#6FA8C9",
+   "echo": true,
+   "model": {
+    "body": "human",
+    "height": 1.75,
+    "ghost": true,
+    "cloth": "#6FA8C9"
+   },
+   "voice": 1.0
+  },
+  {
+   "id": "echo_11",
+   "name": "Eco da Torre Cinzenta",
+   "role": "Eco",
+   "color": "#6FA8C9",
+   "echo": true,
+   "model": {
+    "body": "human",
+    "height": 1.75,
+    "ghost": true,
+    "cloth": "#6FA8C9"
+   },
+   "voice": 1.0
+  },
+  {
+   "id": "echo_12",
+   "name": "Eco da Torre Cinzenta",
+   "role": "Eco",
+   "color": "#6FA8C9",
+   "echo": true,
+   "model": {
+    "body": "human",
+    "height": 1.75,
+    "ghost": true,
+    "cloth": "#6FA8C9"
+   },
+   "voice": 1.0
+  }
+ ]
+}

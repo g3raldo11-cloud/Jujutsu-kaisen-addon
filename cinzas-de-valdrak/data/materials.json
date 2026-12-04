@@ -1,0 +1,680 @@
+{
+ "_doc": "Seção 12.7. Materiais ficam na Bolsa de Materiais, sem peso e sem limite.",
+ "items": [
+  {
+   "id": "dead_wood",
+   "name": "Madeira Morta",
+   "tiers": [
+    1
+   ],
+   "where": "Bosque, árvores caídas",
+   "use": "flechas, cabos, escudos de madeira",
+   "category": "plant",
+   "value": 2
+  },
+  {
+   "id": "firm_reed",
+   "name": "Junco Firme",
+   "tiers": [
+    1,
+    2
+   ],
+   "where": "Charco",
+   "use": "flechas, arcos",
+   "category": "plant",
+   "value": 2
+  },
+  {
+   "id": "black_ash_wood",
+   "name": "Freixo-Negro",
+   "tiers": [
+    3
+   ],
+   "where": "Minas (entrada), Ruínas",
+   "use": "arcos e cajados de faixa III",
+   "category": "plant",
+   "value": 12
+  },
+  {
+   "id": "ancient_yew",
+   "name": "Teixo Antigo",
+   "tiers": [
+    4
+   ],
+   "where": "Ruínas (cemitério)",
+   "use": "arcos de faixa IV",
+   "category": "plant",
+   "value": 24
+  },
+  {
+   "id": "mother_tree_branch",
+   "name": "Galho da Árvore-Mãe",
+   "tiers": [
+    5
+   ],
+   "where": "Bosque, só após o Ato III",
+   "use": "arcos e cajados de faixa V",
+   "category": "plant",
+   "value": 40
+  },
+  {
+   "id": "ash_herb",
+   "name": "Erva-Cinza",
+   "tiers": [
+    1
+   ],
+   "where": "Bosque",
+   "use": "poções de vida",
+   "category": "plant",
+   "value": 2
+  },
+  {
+   "id": "pale_mushroom",
+   "name": "Cogumelo-Pálido",
+   "tiers": [
+    1
+   ],
+   "where": "Bosque e Minas",
+   "use": "poções de mana, culinária",
+   "category": "plant",
+   "value": 2
+  },
+  {
+   "id": "mud_herb",
+   "name": "Erva-de-Lodo",
+   "tiers": [
+    2
+   ],
+   "where": "Charco",
+   "use": "antídotos, poções de vida",
+   "category": "plant",
+   "value": 5
+  },
+  {
+   "id": "bitter_root",
+   "name": "Raiz Amarga",
+   "tiers": [
+    2
+   ],
+   "where": "Charco",
+   "use": "tônicos",
+   "category": "plant",
+   "value": 5
+  },
+  {
+   "id": "ash_flower",
+   "name": "Flor de Cinza",
+   "tiers": [
+    3
+   ],
+   "where": "Ruínas",
+   "use": "poções maiores",
+   "category": "plant",
+   "value": 12
+  },
+  {
+   "id": "glow_moss",
+   "name": "Musgo Luminoso",
+   "tiers": [
+    3
+   ],
+   "where": "Minas",
+   "use": "elixires de visão",
+   "category": "plant",
+   "value": 12
+  },
+  {
+   "id": "rift_lily",
+   "name": "Lírio da Fenda",
+   "tiers": [
+    5
+   ],
+   "where": "A Fenda",
+   "use": "elixires e poções de faixa V",
+   "category": "plant",
+   "value": 40
+  },
+  {
+   "id": "iron_ore",
+   "name": "Minério de Ferro",
+   "tiers": [
+    1,
+    2
+   ],
+   "where": "Bosque, Minas",
+   "use": "armas e armaduras de faixas I e II",
+   "category": "ore",
+   "value": 2
+  },
+  {
+   "id": "coal",
+   "name": "Carvão",
+   "tiers": [
+    1,
+    2,
+    3
+   ],
+   "where": "Minas",
+   "use": "necessário em toda forja",
+   "category": "ore",
+   "value": 2
+  },
+  {
+   "id": "black_iron",
+   "name": "Ferro-Negro",
+   "tiers": [
+    3
+   ],
+   "where": "Minas (galerias profundas)",
+   "use": "armas e armaduras de faixa III",
+   "category": "ore",
+   "value": 12
+  },
+  {
+   "id": "blessed_silver",
+   "name": "Prata Benta",
+   "tiers": [
+    3,
+    4
+   ],
+   "where": "Ruínas",
+   "use": "Flechas de Prata, encantamentos de luz",
+   "category": "ore",
+   "value": 12
+  },
+  {
+   "id": "ancient_steel",
+   "name": "Aço Antigo",
+   "tiers": [
+    4
+   ],
+   "where": "Fortaleza",
+   "use": "armas e armaduras de faixa IV",
+   "category": "ore",
+   "value": 24
+  },
+  {
+   "id": "sulfur",
+   "name": "Enxofre",
+   "tiers": [
+    2,
+    3
+   ],
+   "where": "Minas",
+   "use": "bombas, Flechas Explosivas",
+   "category": "ore",
+   "value": 5
+  },
+  {
+   "id": "blue_crystal",
+   "name": "Cristal Azul",
+   "tiers": [
+    3
+   ],
+   "where": "Minas",
+   "use": "varinhas, orbes, runas",
+   "category": "ore",
+   "value": 12
+  },
+  {
+   "id": "purple_crystal",
+   "name": "Cristal Roxo",
+   "tiers": [
+    5
+   ],
+   "where": "A Fenda",
+   "use": "armas e armaduras de faixa V",
+   "category": "ore",
+   "value": 40
+  },
+  {
+   "id": "iron_ingot",
+   "name": "Lingote de Ferro",
+   "tiers": [
+    1,
+    2
+   ],
+   "where": "Forja (3 minérios + 1 carvão)",
+   "use": "melhorias de faixas I e II",
+   "category": "ingot",
+   "value": 15
+  },
+  {
+   "id": "black_iron_ingot",
+   "name": "Lingote de Ferro-Negro",
+   "tiers": [
+    3
+   ],
+   "where": "Forja",
+   "use": "melhorias de faixa III",
+   "category": "ingot",
+   "value": 40
+  },
+  {
+   "id": "ancient_steel_ingot",
+   "name": "Lingote de Aço Antigo",
+   "tiers": [
+    4
+   ],
+   "where": "Forja",
+   "use": "melhorias de faixa IV",
+   "category": "ingot",
+   "value": 80
+  },
+  {
+   "id": "macula_ingot",
+   "name": "Lingote Maculado",
+   "tiers": [
+    5
+   ],
+   "where": "Forja",
+   "use": "melhorias de faixa V",
+   "category": "ingot",
+   "value": 140
+  },
+  {
+   "id": "worn_leather",
+   "name": "Couro Gasto",
+   "tiers": [
+    1
+   ],
+   "where": "goblins, lobos",
+   "use": "armaduras de couro de faixa I",
+   "category": "hide",
+   "value": 2
+  },
+  {
+   "id": "tanned_leather",
+   "name": "Couro Curtido",
+   "tiers": [
+    2
+   ],
+   "where": "lobos, Charco",
+   "use": "armaduras de couro de faixa II",
+   "category": "hide",
+   "value": 5
+  },
+  {
+   "id": "maculate_wolf_leather",
+   "name": "Couro de Lobo Maculado",
+   "tiers": [
+    3
+   ],
+   "where": "Lobos Maculados",
+   "use": "conjunto de faixa III",
+   "category": "hide",
+   "value": 12
+  },
+  {
+   "id": "thick_leather",
+   "name": "Couro Espesso",
+   "tiers": [
+    4
+   ],
+   "where": "ogros",
+   "use": "armaduras de faixa IV",
+   "category": "hide",
+   "value": 24
+  },
+  {
+   "id": "ogre_hide",
+   "name": "Pele de Ogro",
+   "tiers": [
+    4
+   ],
+   "where": "ogros",
+   "use": "armaduras, capas, escudos",
+   "category": "hide",
+   "value": 24
+  },
+  {
+   "id": "treated_leather",
+   "name": "Couro Tratado",
+   "tiers": [
+    1,
+    2
+   ],
+   "where": "Tenda de Ilsa",
+   "use": "melhorias de couro",
+   "category": "hide",
+   "value": 15
+  },
+  {
+   "id": "cloth_roll",
+   "name": "Rolo de Tecido",
+   "tiers": [
+    1,
+    2
+   ],
+   "where": "Tenda de Ilsa",
+   "use": "melhorias de tecido",
+   "category": "cloth",
+   "value": 15
+  },
+  {
+   "id": "old_rag",
+   "name": "Trapo Velho",
+   "tiers": [
+    1
+   ],
+   "where": "goblins, baús",
+   "use": "tecido de faixa I, bandagens",
+   "category": "cloth",
+   "value": 2
+  },
+  {
+   "id": "linen",
+   "name": "Linho",
+   "tiers": [
+    2
+   ],
+   "where": "Brumavale (comprado)",
+   "use": "tecido de faixa II",
+   "category": "cloth",
+   "value": 5
+  },
+  {
+   "id": "fine_cloth",
+   "name": "Tecido Fino",
+   "tiers": [
+    3
+   ],
+   "where": "Ruínas",
+   "use": "tecido de faixa III",
+   "category": "cloth",
+   "value": 12
+  },
+  {
+   "id": "spider_silk",
+   "name": "Seda de Aranha",
+   "tiers": [
+    3
+   ],
+   "where": "Aranhas Tecelãs",
+   "use": "tecido de faixas III e IV, cordas de arco",
+   "category": "cloth",
+   "value": 12
+  },
+  {
+   "id": "shadow_silk",
+   "name": "Seda Sombria",
+   "tiers": [
+    5
+   ],
+   "where": "A Fenda",
+   "use": "tecido de faixa V",
+   "category": "cloth",
+   "value": 40
+  },
+  {
+   "id": "goblin_fang",
+   "name": "Presa de Goblin",
+   "tiers": [
+    1,
+    2
+   ],
+   "where": "goblins",
+   "use": "amuletos, Flechas Farpadas",
+   "category": "part",
+   "value": 2
+  },
+  {
+   "id": "goblin_ear",
+   "name": "Orelha de Goblin",
+   "tiers": [
+    1,
+    2,
+    3
+   ],
+   "where": "goblins",
+   "use": "prova de caça, venda",
+   "category": "part",
+   "value": 2
+  },
+  {
+   "id": "poison_gland",
+   "name": "Glândula de Veneno",
+   "tiers": [
+    2
+   ],
+   "where": "Charco (sanguessugas, aranhas)",
+   "use": "veneno, Flechas de Veneno",
+   "category": "part",
+   "value": 5
+  },
+  {
+   "id": "ancient_bone",
+   "name": "Osso Antigo",
+   "tiers": [
+    3
+   ],
+   "where": "Ruínas",
+   "use": "anéis, encantamentos",
+   "category": "part",
+   "value": 12
+  },
+  {
+   "id": "ogre_bone",
+   "name": "Osso de Ogro",
+   "tiers": [
+    4
+   ],
+   "where": "ogros",
+   "use": "armas pesadas, martelos",
+   "category": "part",
+   "value": 24
+  },
+  {
+   "id": "ogre_fat",
+   "name": "Gordura de Ogro",
+   "tiers": [
+    4
+   ],
+   "where": "ogros",
+   "use": "óleos, Frasco de Óleo, culinária",
+   "category": "part",
+   "value": 24
+  },
+  {
+   "id": "grey_feather",
+   "name": "Pena Cinzenta",
+   "tiers": [
+    1,
+    2,
+    3
+   ],
+   "where": "corvos",
+   "use": "flechas",
+   "category": "part",
+   "value": 2
+  },
+  {
+   "id": "wolf_meat",
+   "name": "Carne de Lobo",
+   "tiers": [
+    1,
+    2,
+    3
+   ],
+   "where": "lobos",
+   "use": "culinária",
+   "category": "part",
+   "value": 2
+  },
+  {
+   "id": "rat_meat",
+   "name": "Carne de Rato",
+   "tiers": [
+    1
+   ],
+   "where": "ratos, despensas",
+   "use": "culinária",
+   "category": "part",
+   "value": 2
+  },
+  {
+   "id": "ash_dust",
+   "name": "Pó de Cinza",
+   "tiers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "where": "qualquer inimigo corrompido",
+   "use": "base de runas e encantamentos",
+   "category": "mystic",
+   "value": 2
+  },
+  {
+   "id": "runic_dust",
+   "name": "Pó Rúnico",
+   "tiers": [
+    3,
+    4,
+    5
+   ],
+   "where": "Altar (desmontagem), baús raros",
+   "use": "melhorias +7 a +10",
+   "category": "mystic",
+   "value": 30
+  },
+  {
+   "id": "shadow_essence",
+   "name": "Essência Sombria",
+   "tiers": [
+    4,
+    5
+   ],
+   "where": "inimigos maculados, Fenda",
+   "use": "encantamentos de sombra, faixa V",
+   "category": "mystic",
+   "value": 24
+  },
+  {
+   "id": "sacred_wax",
+   "name": "Cera Sagrada",
+   "tiers": [
+    3
+   ],
+   "where": "Ruínas",
+   "use": "Água Benta, Incenso Branco",
+   "category": "mystic",
+   "value": 12
+  },
+  {
+   "id": "ancient_parchment",
+   "name": "Pergaminho Antigo",
+   "tiers": [
+    3
+   ],
+   "where": "Ruínas",
+   "use": "runas e receitas",
+   "category": "mystic",
+   "value": 12
+  },
+  {
+   "id": "rift_fragment",
+   "name": "Fragmento da Fenda",
+   "tiers": [
+    5
+   ],
+   "where": "inimigos maculados, chefes, baús raros",
+   "use": "Despertar e faixa V",
+   "category": "mystic",
+   "value": 60
+  },
+  {
+   "id": "boss_essence",
+   "name": "Essência de Chefe",
+   "tiers": [
+    5
+   ],
+   "where": "chefes",
+   "use": "Despertar e lendários",
+   "category": "mystic",
+   "value": 0
+  },
+  {
+   "id": "oil_ingredient",
+   "name": "Óleo Bruto",
+   "tiers": [
+    1
+   ],
+   "where": "Brumavale (comprado), barris",
+   "use": "flechas de fogo, óleos",
+   "category": "part",
+   "value": 4
+  },
+  {
+   "id": "animal_fat",
+   "name": "Gordura Animal",
+   "tiers": [
+    1,
+    2
+   ],
+   "where": "lobos, ratos, açougue de Brumavale",
+   "use": "óleos, Couro Tratado, Frasco de Óleo",
+   "category": "part",
+   "value": 3
+  },
+  {
+   "id": "salt",
+   "name": "Sal",
+   "tiers": [
+    1
+   ],
+   "where": "Taverna (comprado)",
+   "use": "culinária",
+   "category": "part",
+   "value": 2
+  },
+  {
+   "id": "flour",
+   "name": "Farinha",
+   "tiers": [
+    1
+   ],
+   "where": "Taverna (comprada)",
+   "use": "culinária",
+   "category": "part",
+   "value": 2
+  },
+  {
+   "id": "bowstring",
+   "name": "Corda de Arco",
+   "tiers": [
+    1,
+    2,
+    3
+   ],
+   "where": "Costura",
+   "use": "arcos",
+   "category": "cloth",
+   "value": 10
+  },
+  {
+   "id": "dark_mead_raw",
+   "name": "Barril de Hidromel",
+   "tiers": [
+    1
+   ],
+   "where": "baús, taverna",
+   "use": "venda",
+   "category": "part",
+   "value": 20
+  },
+  {
+   "id": "drowned_jewel",
+   "name": "Joia Afogada",
+   "tiers": [
+    2
+   ],
+   "where": "Afogados",
+   "use": "venda",
+   "category": "part",
+   "value": 60
+  }
+ ]
+}

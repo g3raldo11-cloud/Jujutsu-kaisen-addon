@@ -1,0 +1,26 @@
+{
+ "_doc": "Conquistas (20.4). Valem para o perfil inteiro (user://achievements.json), não para um salvamento. 'kind' diz qual condição src/autoload/achievements.gd verifica; os outros campos são os parâmetros dela.",
+ "achievements": [
+  {"id": "ach_first_boss", "kind": "boss", "boss": "grizzik", "name": "Abaixo o Rei", "desc": "Derrote Grizzik, o Rei dos Trapos."},
+  {"id": "ach_all_bosses", "kind": "all_bosses", "name": "Caçador de Coroas", "desc": "Derrote os 6 chefes numa mesma partida."},
+  {"id": "ach_grok_flawless", "kind": "boss_flawless", "boss": "grok", "name": "Intocado", "desc": "Derrote Grok sem levar dano."},
+  {"id": "ach_level_50", "kind": "level", "level": 50, "name": "Brasa Plena", "desc": "Chegue ao nível 50."},
+  {"id": "ach_lanterns", "kind": "lanterns", "count": 36, "name": "Acendedor de Valdrak", "desc": "Acenda todas as 36 Lanternas numa mesma partida."},
+  {"id": "ach_all_artifacts", "kind": "artifacts", "count": 20, "name": "Relicário Completo", "desc": "Obtenha os 20 artefatos."},
+  {"id": "ach_awaken", "kind": "artifact_level", "level": 3, "name": "Despertar", "desc": "Desperte um artefato até o nível 3."},
+  {"id": "ach_plus_ten", "kind": "upgrade", "level": 10, "name": "Obra-Prima", "desc": "Melhore um item até +10."},
+  {"id": "ach_master", "kind": "profession", "level": 10, "name": "Mestre de Ofício", "desc": "Leve uma profissão ao nível 10."},
+  {"id": "ach_legendary", "kind": "legendary", "name": "Lenda nas Mãos", "desc": "Encontre um item lendário."},
+  {"id": "ach_end_warrior", "kind": "ending_class", "class": "warrior", "name": "Aço até o Fim", "desc": "Zere o jogo com o Guerreiro."},
+  {"id": "ach_end_mage", "kind": "ending_class", "class": "mage", "name": "A Última Palavra", "desc": "Zere o jogo com o Mago."},
+  {"id": "ach_end_archer", "kind": "ending_class", "class": "archer", "name": "Olho que Não Erra", "desc": "Zere o jogo com o Arqueiro."},
+  {"id": "ach_end_rogue", "kind": "ending_class", "class": "rogue", "name": "Sombra entre Sombras", "desc": "Zere o jogo com o Ladino."},
+  {"id": "ach_end_cleric", "kind": "ending_class", "class": "cleric", "name": "Brasa da Fé", "desc": "Zere o jogo com o Clérigo."},
+  {"id": "ach_end_necromancer", "kind": "ending_class", "class": "necromancer", "name": "Senhor dos Ossos", "desc": "Zere o jogo com o Necromante."},
+  {"id": "ach_all_classes", "kind": "all_classes", "name": "Seis Brasas", "desc": "Zere o jogo com as 6 classes."},
+  {"id": "ach_all_endings", "kind": "all_endings", "name": "Todos os Caminhos", "desc": "Veja os 3 finais."},
+  {"id": "ach_no_flask", "kind": "ending_no_flask", "name": "Sede de Cinzas", "desc": "Zere o jogo sem usar o Frasco Vigilante."},
+  {"id": "ach_one_ember", "kind": "ending_one_ember", "name": "Uma Só Brasa", "desc": "Zere o jogo no modo Brasa Única."},
+  {"id": "ach_ng_plus", "kind": "ng_plus", "name": "Mais uma Vez", "desc": "Comece o Novo Jogo+."}
+ ]
+}

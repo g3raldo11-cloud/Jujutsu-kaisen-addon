@@ -1,0 +1,224 @@
+{
+ "notes": [
+  {
+   "id": "note_cart_letter",
+   "title": "Bilhete na carroça",
+   "region": "brumavale",
+   "text": "Mãe, se você ler isso, fomos pela Estrada do Rei. O Tomás tossiu a noite toda. A Lia não quer soltar o boneco. Dizem que em Brumavale ainda tem portão fechado e pão. Se não chegarmos, foi o frio. Não foi culpa sua. Não foi culpa de ninguém."
+  },
+  {
+   "id": "note_woodcutter_3",
+   "title": "Diário do Lenhador, página 3",
+   "region": "hanged_woods",
+   "text": "As cordas nas árvores não são de enforcamento. Eu sei, porque eu as amarrei. Eram para secar a caça, no tempo do rei. Agora os goblins penduram outras coisas nelas. Ontem vi uma bota que era minha. Não lembro de ter perdido aquela bota."
+  },
+  {
+   "id": "note_rag_order",
+   "title": "Ordem do Clã dos Trapos",
+   "region": "hanged_woods",
+   "text": "GRIZZIK MANDA. Tudo que brilha é de Grizzik. Tudo que come é de Grizzik. Quem pegar brilho e não dar a Grizzik vira comida do Bolota. Bolota está com fome. Bolota sempre está com fome.",
+   "style": "scrawl"
+  },
+  {
+   "id": "note_marta_letter",
+   "title": "Carta para Marta",
+   "region": "greenmire_marsh",
+   "text": "Marta, a água subiu de novo. A mulher cantou a noite toda na lagoa. Os vizinhos dizem que é a Hilda, a que perdeu os três filhos na febre. Dizem que ela entrou na água para buscá-los. Eu vi a lagoa se mexer como se respirasse. Não deixe as crianças chegarem perto do rio."
+  },
+  {
+   "id": "note_mad_alchemist",
+   "title": "Anotações do Alquimista Louco",
+   "region": "greenmire_marsh",
+   "text": "Dia 40. A Mácula não mata as ervas. Ela as faz lembrar. A Erva-de-Lodo agora cura o que antes envenenava. Se a Mácula é só transformação, então talvez o problema não seja ela. Talvez seja o que nós somos quando ela nos toca. Dia 41. Bebi a última dose. Me sinto ótimo. Me sinto ótimo. Me sinto..."
+  },
+  {
+   "id": "note_miner_1",
+   "title": "Relatório do Mestre Minerador, parte 1",
+   "region": "black_iron_mines",
+   "text": "Encontramos a câmara no nível doze. Porta de pedra sem dobradiça, sem fechadura, sem marca de ferramenta. Ninguém fez aquela porta. Ela simplesmente estava lá. Os homens não querem descer. Vou dobrar o pagamento. O rei quer o metal até o fim do inverno."
+  },
+  {
+   "id": "note_miner_2",
+   "title": "Relatório do Mestre Minerador, parte 2",
+   "region": "black_iron_mines",
+   "text": "O ferro daqui é preto até por dentro. Bram, o ferreiro do rei, disse que nunca viu metal assim. Disse que canta quando esfria. Os goblins da Picareta apareceram de novo. Roubam picaretas e deixam ratos mortos em troca. Acho que pensam que é um negócio justo."
+  },
+  {
+   "id": "note_miner_3",
+   "title": "Relatório do Mestre Minerador, parte 3",
+   "region": "black_iron_mines",
+   "text": "Perdemos três homens na galeria leste. Teias por toda parte, grossas como corda. Vi uma aranha do tamanho de uma carroça descendo pelo fosso. Mandei lacrar o nível onze. O mensageiro da Igreja disse que o Bispo quer a pedra intacta. A pedra. Não os homens."
+  },
+  {
+   "id": "note_miner_4",
+   "title": "Relatório do Mestre Minerador, parte 4",
+   "region": "black_iron_mines",
+   "text": "A pedra fala. Não com voz. Com lembranças que não são minhas. Lembro de um céu rachado. Lembro de estar com fome há mil anos. Os magos da Torre chegaram hoje e um deles chorou quando tocou nela. Disse que ela era linda. Eu não acho que seja linda. Acho que ela está acordando."
+  },
+  {
+   "id": "note_torn_sermon",
+   "title": "Sermão rasgado",
+   "region": "saint_aurelia_ruins",
+   "text": "...e a Chama Branca nos mentiu. A luz não protege, a luz aprisiona. A Fenda não é ferida, é porta. Ela nos ouve. Ela nos ouve. Quem for tocado e não tiver medo será transformado em algo maior que...",
+   "style": "torn"
+  },
+  {
+   "id": "note_wolf_stew",
+   "title": "Receita de Ensopado de Lobo",
+   "region": "brumavale",
+   "text": "Carne de lobo, duas porções. Raiz amarga, uma. Erva-cinza, uma pitada, senão fica com gosto de medo. Ferva até a carne parar de parecer carne. Coma rápido, antes de pensar no que está comendo. — B.",
+   "teaches": "r_wolf_stew"
+  },
+  {
+   "id": "note_soldier_1",
+   "title": "Carta de soldado (1 de 8)",
+   "region": "hanged_woods",
+   "text": "Pai, aqui no posto da ponte faz frio, mas o capitão é bom. Comemos pouco e dormimos menos. Ontem matei meu primeiro goblin. Ele chorou. Eu não sabia que eles choravam. Não conte isso à mãe. Conte que estou bem. Estou bem.",
+   "item": "qi_soldier_letter"
+  },
+  {
+   "id": "note_soldier_2",
+   "title": "Carta de soldado (2 de 8)",
+   "region": "hanged_woods",
+   "text": "Ana, guardei a fita do seu cabelo no bolso do peito. Se ela voltar sem mim, use de novo. Não fique de luto por muito tempo. Você fica feia de preto. Mentira. Você fica linda de qualquer jeito.",
+   "item": "qi_soldier_letter"
+  },
+  {
+   "id": "note_soldier_3",
+   "title": "Carta de soldado (3 de 8)",
+   "region": "hanged_woods",
+   "text": "Irmão, a ponte caiu ontem. Ficamos do lado errado. O sargento diz que vem reforço. O sargento também diz que lobos não sobem em árvore. Eu estou numa árvore.",
+   "item": "qi_soldier_letter"
+  },
+  {
+   "id": "note_soldier_4",
+   "title": "Carta de soldado (4 de 8)",
+   "region": "greenmire_marsh",
+   "text": "Mãe, troquei minhas botas por pão com um homem do Charco. Os pés doem, mas a barriga não. Diga ao pequeno Davi que o irmão dele viu um ogro e não fugiu. Fugiu um pouco.",
+   "item": "qi_soldier_letter"
+  },
+  {
+   "id": "note_soldier_5",
+   "title": "Carta de soldado (5 de 8)",
+   "region": "black_iron_mines",
+   "text": "Senhora Ilsa, seu filho Joran morreu como soldado. Rápido, de frente, sem medo. Era o melhor de nós. Ele pediu que eu dissesse que a capa que a senhora costurou o aqueceu até o fim.",
+   "item": "qi_soldier_letter"
+  },
+  {
+   "id": "note_soldier_6",
+   "title": "Carta de soldado (6 de 8)",
+   "region": "saint_aurelia_ruins",
+   "text": "Querido Teo, a capela daqui tem vitrais que contam a história de um rei que desceu ao inferno. O padre diz que é só uma lenda. Hoje vi o padre rezando de joelhos para o vitral. Ele chorava.",
+   "item": "qi_soldier_letter"
+  },
+  {
+   "id": "note_soldier_7",
+   "title": "Carta de soldado (7 de 8)",
+   "region": "gorthak_fortress",
+   "text": "Velho Martim, o seu cavalo morreu bem. Comemos ele bem também. Me perdoe. Juro que quando voltar trabalho de graça na sua fazenda até pagar o animal. Se houver fazenda. Se eu voltar.",
+   "item": "qi_soldier_letter"
+  },
+  {
+   "id": "note_soldier_8",
+   "title": "Carta de soldado (8 de 8)",
+   "region": "greenmire_marsh",
+   "text": "A quem encontrar: sou Edrin, da guarda de Brumavale. Não tenho família viva. Entregue esta carta para quem precisar de uma carta. Diga que alguém pensou nela. Isso basta.",
+   "item": "qi_soldier_letter"
+  },
+  {
+   "id": "note_aldren_1",
+   "title": "Página do Diário de Aldren IV (1 de 6)",
+   "region": "gorthak_fortress",
+   "text": "Os magos dizem que a pedra pode curar a terra, acabar com as pragas, encher os celeiros. O Bispo diz que é uma bênção. Minha filha está doente há três invernos. Se existe uma chance, qualquer chance, eu a tomarei. Que os deuses me perdoem se eu estiver errado.",
+   "item": "qi_aldren_page_1"
+  },
+  {
+   "id": "note_aldren_2",
+   "title": "Página do Diário de Aldren IV (2 de 6)",
+   "region": "hanged_woods",
+   "text": "A Torre Cinzenta pede mais tempo. O Bispo pede menos. Os médicos dizem que Elena não verá outra primavera. Mandei trazer a pedra para a cripta da catedral. Ninguém deve saber. Nem a rainha.",
+   "item": "qi_aldren_page_2"
+  },
+  {
+   "id": "note_aldren_3",
+   "title": "Página do Diário de Aldren IV (3 de 6)",
+   "region": "greenmire_marsh",
+   "text": "Os magos se recusaram a conduzir o ritual. O Bispo o fará sozinho, com os seus. Mandei fechar a Torre. Deus me perdoe, mandei prender os que protestaram. Elena tossiu sangue hoje.",
+   "item": "qi_aldren_page_3"
+  },
+  {
+   "id": "note_aldren_4",
+   "title": "Página do Diário de Aldren IV (4 de 6)",
+   "region": "saint_aurelia_ruins",
+   "text": "A noite do ritual. O céu rachou como vidro. A pedra abriu um olho. Elena se levantou da cama sozinha pela primeira vez em três anos. Sorriu para mim. O sorriso não era dela.",
+   "item": "qi_aldren_page_4"
+  },
+  {
+   "id": "note_aldren_5",
+   "title": "Página do Diário de Aldren IV (5 de 6)",
+   "region": "black_iron_mines",
+   "text": "As Lanternas da cidade se apagaram todas ao mesmo tempo, exceto as mais antigas. A Igreja diz que é a fé. Eu sei que não é. Algo mais velho que a fé mantém aquela luz acesa.",
+   "item": "qi_aldren_page_5"
+  },
+  {
+   "id": "note_aldren_6",
+   "title": "Página do Diário de Aldren IV (6 de 6)",
+   "region": "the_rift",
+   "text": "Eu estava errado. A pedra não cura. Ela devora e devolve outra coisa no lugar. Minha filha está viva, mas não é mais minha filha. Desço agora ao fundo da ferida que eu abri. Se alguém encontrar isto: a luz que mantém as Lanternas acesas não vem da Igreja. Vem de antes. Procure a primeira chama.",
+   "item": "qi_aldren_page_6"
+  },
+  {
+   "id": "note_grizzik_letter",
+   "title": "Carta encontrada com Grizzik",
+   "region": "hanged_woods",
+   "text": "Ao rei dos goblins do bosque. Os homens da estrada não devem chegar a Brumavale. O Bispo pagará pelos olhos do xamã, como combinado. Mapa das Minas em anexo. Queime esta carta. — Um amigo da Fenda."
+  },
+  {
+   "id": "note_aldren_letter",
+   "title": "Carta do rei no tesouro",
+   "region": "gorthak_fortress",
+   "text": "A quem guardar esta fortaleza: o rei não fugiu. O rei desceu à Fenda para desfazer o que fiz. Não mandem homens atrás de mim. Mandem fogo, se ainda houver fogo que não seja dela. — Aldren IV"
+  },
+  {
+   "id": "note_chamber_lore",
+   "title": "Inscrição da Câmara Selada",
+   "region": "black_iron_mines",
+   "text": "Na pedra lisa, alguém riscou com as unhas: ELA NÃO CAIU DO CÉU. ELA ESTAVA AQUI ANTES DO CÉU. Abaixo, em letra eclesiástica caprichada: Propriedade da Santa Igreja da Chama Branca. Não tocar sem ordem do Bispo."
+  },
+  {
+   "id": "note_alchemist_1",
+   "title": "Receita do Alquimista Louco (1 de 5)",
+   "region": "greenmire_marsh",
+   "text": "Página 1: Erva-de-Lodo fervida três vezes perde o amargor e ganha... outra coisa. Cuidado com a terceira fervura.",
+   "item": "qi_alchemist_page"
+  },
+  {
+   "id": "note_alchemist_2",
+   "title": "Receita do Alquimista Louco (2 de 5)",
+   "region": "greenmire_marsh",
+   "text": "Página 2: Cogumelo-Pálido e Musgo-Luzente. A mente fica clara como água de poço. Clara demais. Vi números nas paredes.",
+   "item": "qi_alchemist_page"
+  },
+  {
+   "id": "note_alchemist_3",
+   "title": "Receita do Alquimista Louco (3 de 5)",
+   "region": "greenmire_marsh",
+   "text": "Página 3: Raiz amarga, gordura de ogro, presa de goblin. Bebi e quebrei a porta com a cabeça. Recomendo com moderação.",
+   "item": "qi_alchemist_page"
+  },
+  {
+   "id": "note_alchemist_4",
+   "title": "Receita do Alquimista Louco (4 de 5)",
+   "region": "greenmire_marsh",
+   "text": "Página 4: A Mácula nas ervas dobra o efeito e a dose. Escrevo isto de lado porque não consigo mais segurar a pena reto.",
+   "item": "qi_alchemist_page"
+  },
+  {
+   "id": "note_alchemist_5",
+   "title": "Receita do Alquimista Louco (5 de 5)",
+   "region": "greenmire_marsh",
+   "text": "Página 5: Se alguém achar estas páginas, entregue à primeira pessoa curiosa que encontrar. Os sérios queimam tudo que não entendem.",
+   "item": "qi_alchemist_page"
+  }
+ ]
+}

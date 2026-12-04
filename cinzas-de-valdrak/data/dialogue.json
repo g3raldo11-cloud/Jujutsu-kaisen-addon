@@ -1,0 +1,1587 @@
+{
+ "rumors": [
+  "Dizem que há uma árvore oca no Bosque que guarda o olho de um xamã.",
+  "Um caçador foi enterrado no Bosque com o arco dele. E com a receita.",
+  "Na Vila Afundada, tem um poço que chora à noite.",
+  "Uma galeria desabou nas Minas. Os mineiros juram que ouviram um coração batendo lá dentro.",
+  "Os sinos afundados do Charco tocam do menor ao maior. Pelo menos era assim antes.",
+  "Nas Ruínas, a Cripta dos Reis só abre para quem olha os vitrais com atenção.",
+  "Em Gor'Thak tem um tesouro que nem os ogros ousam tocar.",
+  "O Corvo aparece em Lanternas diferentes. Ninguém nunca viu ele chegar.",
+  "À noite, a Árvore-Mãe estende a mão. Dizem que guarda algo para quem tiver coragem.",
+  "Não beba a água do Charco. Nem se estiver com muita sede."
+ ],
+ "dialogues": {
+  "gate_guard": {
+   "start": [
+    {
+     "if": {
+      "objective": [
+       "q_closed_gates",
+       0
+      ]
+     },
+     "goto": "gate_scene"
+    },
+    {
+     "goto": "idle"
+    }
+   ],
+   "nodes": {
+    "gate_scene": {
+     "lines": [
+      [
+       "GUARDA 1",
+       "Pare aí! Mais um passo e você ganha uma lança na barriga."
+      ],
+      [
+       "GUARDA 2",
+       "Olha os olhos dele. Brilham. É um deles."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "Eu só quero entrar.",
+       "goto": "osvin_arrives"
+      },
+      {
+       "text": "Se eu fosse um deles, você já estaria morto.",
+       "goto": "osvin_arrives"
+      },
+      {
+       "text": "(Ficar em silêncio.)",
+       "goto": "osvin_arrives"
+      }
+     ]
+    },
+    "osvin_arrives": {
+     "lines": [
+      [
+       "IRMÃO OSVIN",
+       "Abaixem as lanças. Isso não é a Mácula. Olhem o peito dele."
+      ],
+      [
+       "GUARDA 1",
+       "Que diabos é isso?"
+      ],
+      [
+       "IRMÃO OSVIN",
+       "Uma brasa. A mesma que mantém as Lanternas acesas. Deixem-no passar. Eu respondo por ele."
+      ]
+     ],
+     "next": "maren_top"
+    },
+    "maren_top": {
+     "lines": [
+      [
+       "CAPITÃ MAREN",
+       "Você responde, Osvin. E se ele virar monstro, eu mesma corto as duas cabeças. A dele e a sua."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "gate_guard",
+      "set_flag": "gate_open"
+     },
+     "end": true
+    },
+    "idle": {
+     "lines": [
+      [
+       "GUARDA",
+       "Ande na linha dentro da paliçada, Portador."
+      ]
+     ],
+     "end": true
+    }
+   }
+  },
+  "maren": {
+   "start": [
+    {
+     "if": {
+      "objective": [
+       "q_closed_gates",
+       1
+      ]
+     },
+     "goto": "first"
+    },
+    {
+     "if": {
+      "objective": [
+       "q_smoke_north",
+       2
+      ]
+     },
+     "goto": "smoke_back"
+    },
+    {
+     "if": {
+      "objective": [
+       "q_rag_king",
+       1
+      ]
+     },
+     "goto": "rag_back"
+    },
+    {
+     "if": {
+      "quest_available": "q_two_paths"
+     },
+     "goto": "two_paths"
+    },
+    {
+     "if": {
+      "objective": [
+       "q_two_paths",
+       0
+      ]
+     },
+     "goto": "two_paths"
+    },
+    {
+     "if": {
+      "objective": [
+       "sq_captain_varlan",
+       1
+      ]
+     },
+     "goto": "varlan"
+    },
+    {
+     "if": {
+      "objective": [
+       "q_last_vigil",
+       1
+      ]
+     },
+     "goto": "vigil"
+    },
+    {
+     "if": {
+      "flag": "boss_grok"
+     },
+     "goto": "after_grok"
+    },
+    {
+     "if": {
+      "flag": "boss_faceless_bishop"
+     },
+     "goto": "after_bishop"
+    },
+    {
+     "if": {
+      "flag": "boss_grizzik"
+     },
+     "goto": "after_grizzik"
+    },
+    {
+     "goto": "idle"
+    }
+   ],
+   "nodes": {
+    "first": {
+     "lines": [
+      [
+       "MAREN",
+       "Osvin acha que você é um sinal. Eu acho que você é mais uma boca para alimentar."
+      ],
+      [
+       "MAREN",
+       "Mas os goblins estão atacando mais perto a cada semana. Alguém está organizando aqueles vermes."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "O que você precisa?",
+       "goto": "need"
+      },
+      {
+       "text": "Por que eu ajudaria?",
+       "goto": "why"
+      },
+      {
+       "text": "Quem é você?",
+       "goto": "who"
+      }
+     ]
+    },
+    "need": {
+     "lines": [
+      [
+       "MAREN",
+       "Olhos. Vá ao norte. Descubra de onde vem a fumaça."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "maren",
+      "start_quest": [
+       "q_smoke_north",
+       "q_fallen_bridge",
+       "sq_letters_home"
+      ]
+     },
+     "end": true
+    },
+    "why": {
+     "lines": [
+      [
+       "MAREN",
+       "Porque aqui tem muro, comida e uma Lanterna acesa. Lá fora tem fome e dentes. Escolha."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "O que você precisa?",
+       "goto": "need"
+      }
+     ]
+    },
+    "who": {
+     "lines": [
+      [
+       "MAREN",
+       "Fui capitã da guarda real. Agora sou capitã de duzentos famintos e uma paliçada torta. Mais alguma pergunta?"
+      ]
+     ],
+     "choices": [
+      {
+       "text": "O que você precisa?",
+       "goto": "need"
+      }
+     ]
+    },
+    "smoke_back": {
+     "lines": [
+      [
+       "MAREN",
+       "Um acampamento inteiro? Com um rei de lata e um ogro acorrentado?"
+      ],
+      [
+       "MAREN",
+       "Então é isso. Grizzik. Vá lá e arranque a coroa dele. Com a cabeça junto, se puder."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "maren",
+      "start_quest": [
+       "q_rag_king"
+      ]
+     },
+     "end": true
+    },
+    "rag_back": {
+     "lines": [
+      [
+       "MAREN",
+       "\"O Bispo pagará pelos olhos do xamã.\" Um humano pagando goblins."
+      ],
+      [
+       "MAREN",
+       "Bom trabalho, Portador. A paliçada vai aguentar mais um inverno."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "maren"
+     },
+     "end": true
+    },
+    "two_paths": {
+     "lines": [
+      [
+       "MAREN",
+       "Os ataques vêm de dois lados. Do Charco, a leste. E das Minas, a noroeste."
+      ],
+      [
+       "MAREN",
+       "Não tenho gente para os dois. Tenho você. Escolha por onde começar."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "maren",
+      "start_quest": [
+       "q_two_paths",
+       "q_marsh_lament",
+       "q_iron_darkness",
+       "q_first_oblivion"
+      ]
+     },
+     "end": true
+    },
+    "varlan": {
+     "lines": [
+      [
+       "MAREN",
+       "A espada do Varlan..."
+      ],
+      [
+       "MAREN",
+       "Treinamos juntos, na guarda. Ele ria alto demais. Obrigada por deixá-lo descansar."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "maren",
+      "take": [
+       [
+        "qi_varlan_sword",
+        1
+       ]
+      ]
+     },
+     "end": true
+    },
+    "vigil": {
+     "lines": [
+      [
+       "MAREN",
+       "Eu não sei se você volta. Mas se voltar, tem um lugar na minha mesa. Não é muito. É o que tem."
+      ],
+      [
+       "MAREN",
+       "Leve isto. Era da guarda real. Ficaria melhor em você do que num baú."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "maren"
+     },
+     "end": true
+    },
+    "after_grizzik": {
+     "lines": [
+      [
+       "MAREN",
+       "Desde que Grizzik caiu, os vigias dormem um pouco mais. Não se acostume com elogios."
+      ]
+     ],
+     "end": true
+    },
+    "after_bishop": {
+     "lines": [
+      [
+       "MAREN",
+       "O Bispo... Eu me ajoelhei diante daquele homem. Que a Chama me perdoe."
+      ]
+     ],
+     "end": true
+    },
+    "after_grok": {
+     "lines": [
+      [
+       "MAREN",
+       "A fortaleza está livre e há uma ponte para o abismo. Descanse antes de atravessá-la."
+      ]
+     ],
+     "end": true
+    },
+    "idle": {
+     "lines": [
+      [
+       "MAREN",
+       "Não me importa o que você é. Importa de que lado você luta."
+      ]
+     ],
+     "end": true
+    }
+   }
+  },
+  "osvin": {
+   "start": [
+    {
+     "if": {
+      "objective": [
+       "q_first_oblivion",
+       0
+      ]
+     },
+     "goto": "oblivion"
+    },
+    {
+     "if": {
+      "objective": [
+       "q_weight_of_relics",
+       1
+      ]
+     },
+     "goto": "relics"
+    },
+    {
+     "if": {
+      "objective": [
+       "sq_last_mass",
+       2
+      ]
+     },
+     "goto": "last_mass_done"
+    },
+    {
+     "if": {
+      "objective": [
+       "q_last_vigil",
+       0
+      ],
+      "not_flag": "farewell_osvin"
+     },
+     "goto": "farewell"
+    },
+    {
+     "if": {
+      "flag": "act1_done",
+      "not_flag": "osvin_ember_talk"
+     },
+     "goto": "ember"
+    },
+    {
+     "if": {
+      "flag": "boss_faceless_bishop",
+      "not_flag": "osvin_guilt"
+     },
+     "goto": "guilt"
+    },
+    {
+     "goto": "menu"
+    }
+   ],
+   "nodes": {
+    "menu": {
+     "lines": [
+      [
+       "OSVIN",
+       "A luz não some. Ela só espera alguém que a carregue."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "Usar o Altar de Encantamento.",
+       "effects": {
+        "open_station": "altar"
+       }
+      },
+      {
+       "text": "Ver mercadorias.",
+       "effects": {
+        "open_shop": "osvin"
+       }
+      },
+      {
+       "text": "Melhorar o Frasco Vigilante.",
+       "effects": {
+        "open_screen": "flask"
+       }
+      },
+      {
+       "text": "Tenho uma missão para você?",
+       "goto": "quests"
+      },
+      {
+       "text": "Até logo."
+      }
+     ]
+    },
+    "quests": {
+     "lines": [
+      [
+       "OSVIN",
+       "Se encontrar uma relíquia da catedral, traga-a para mim. E tome cuidado com os sinos."
+      ]
+     ],
+     "effects": {
+      "start_quest": [
+       "sq_last_mass"
+      ]
+     },
+     "end": true
+    },
+    "ember": {
+     "lines": [
+      [
+       "OSVIN",
+       "Antes da Igreja, antes dos reis, havia uma chama. A Igreja a guardou dentro das Lanternas e chamou de sagrada."
+      ],
+      [
+       "OSVIN",
+       "Quando a Fenda se abriu, a maioria das pessoas tocadas pela Mácula enlouqueceu. Mas algumas tinham um pedaço daquela chama dentro de si."
+      ],
+      [
+       "OSVIN",
+       "Você é um Portador da Brasa. A Mácula tenta entrar e a sua brasa a queima."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "Existem outros como eu?",
+       "goto": "others"
+      },
+      {
+       "text": "Por que eu?",
+       "goto": "whyme"
+      }
+     ],
+     "effects": {
+      "set_flag": "osvin_ember_talk"
+     }
+    },
+    "others": {
+     "lines": [
+      [
+       "OSVIN",
+       "Existiram. A brasa se apaga se o portador desistir."
+      ]
+     ],
+     "end": true
+    },
+    "whyme": {
+     "lines": [
+      [
+       "OSVIN",
+       "Ninguém escolhe. Talvez a chama só procure quem ainda não desistiu."
+      ]
+     ],
+     "end": true
+    },
+    "oblivion": {
+     "lines": [
+      [
+       "OSVIN",
+       "Você mudou desde que chegou. Talvez queira mudar de novo."
+      ],
+      [
+       "OSVIN",
+       "Esta é uma Lágrima do Esquecimento. Ela devolve os pontos que você gastou. Use com sabedoria."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "osvin"
+     },
+     "end": true
+    },
+    "relics": {
+     "lines": [
+      [
+       "OSVIN",
+       "Cinco artefatos... Cada um guarda um pedaço de alguém."
+      ],
+      [
+       "OSVIN",
+       "Deixe-me mostrar como carregar mais um sem que eles briguem dentro de você."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "osvin"
+     },
+     "end": true
+    },
+    "last_mass_done": {
+     "lines": [
+      [
+       "OSVIN",
+       "A relíquia de Santa Aurélia... Obrigado. Fique com esta vela. Ela não apaga."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "osvin",
+      "take": [
+       [
+        "qi_holy_relic",
+        1
+       ]
+      ]
+     },
+     "end": true
+    },
+    "guilt": {
+     "lines": [
+      [
+       "ECO DA TORRE (relato)",
+       "Nós avisamos o Bispo. A pedra não cura. A pedra lembra."
+      ],
+      [
+       "OSVIN",
+       "Então a culpa foi nossa. Da Igreja. Fomos nós que demos ao rei a coragem de errar."
+      ]
+     ],
+     "effects": {
+      "set_flag": "osvin_guilt"
+     },
+     "end": true
+    },
+    "farewell": {
+     "lines": [
+      [
+       "OSVIN",
+       "Seja qual for a escolha lá embaixo... a luz não some. Ela só espera alguém que a carregue."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "osvin",
+      "set_flag": "farewell_osvin"
+     },
+     "end": true
+    }
+   }
+  },
+  "bram": {
+   "start": [
+    {
+     "if": {
+      "objective": [
+       "q_last_vigil",
+       0
+      ],
+      "not_flag": "farewell_bram"
+     },
+     "goto": "farewell"
+    },
+    {
+     "goto": "menu"
+    }
+   ],
+   "nodes": {
+    "menu": {
+     "lines": [
+      [
+       "BRAM",
+       "Me traga ferro e eu te trago uma chance."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "Usar a bancada.",
+       "effects": {
+        "open_station": "forge"
+       }
+      },
+      {
+       "text": "Ver mercadorias.",
+       "effects": {
+        "open_shop": "bram"
+       }
+      },
+      {
+       "text": "Consertar meu equipamento.",
+       "effects": {
+        "repair_all": true
+       }
+      },
+      {
+       "text": "Até logo."
+      }
+     ]
+    },
+    "farewell": {
+     "lines": [
+      [
+       "BRAM",
+       "Sua arma está pronta. Eu nunca fiz nada melhor. Traga ela de volta, ou traga você de volta. De preferência os dois."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "bram",
+      "set_flag": "farewell_bram"
+     },
+     "end": true
+    }
+   }
+  },
+  "vela": {
+   "start": [
+    {
+     "if": {
+      "objective": [
+       "sq_mad_alchemist",
+       1
+      ]
+     },
+     "goto": "alch_done"
+    },
+    {
+     "if": {
+      "objective": [
+       "q_last_vigil",
+       0
+      ],
+      "not_flag": "farewell_vela"
+     },
+     "goto": "farewell"
+    },
+    {
+     "goto": "menu"
+    }
+   ],
+   "nodes": {
+    "menu": {
+     "lines": [
+      [
+       "VELA",
+       "Isso é venenoso. Ou delicioso. Vamos descobrir!"
+      ]
+     ],
+     "choices": [
+      {
+       "text": "Usar a bancada.",
+       "effects": {
+        "open_station": "alchemy_table"
+       }
+      },
+      {
+       "text": "Ver mercadorias.",
+       "effects": {
+        "open_shop": "vela"
+       }
+      },
+      {
+       "text": "Sobre o Alquimista Louco...",
+       "goto": "alch"
+      },
+      {
+       "text": "Até logo."
+      }
+     ]
+    },
+    "farewell": {
+     "lines": [
+      [
+       "VELA",
+       "Fiz uma poção nova. Não sei o que faz. Prometo que não é veneno. Quase certeza."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "vela",
+      "set_flag": "farewell_vela"
+     },
+     "end": true
+    },
+    "alch": {
+     "lines": [
+      [
+       "VELA",
+       "Dizem que ele morava no Charco e escrevia receitas em tudo. Se achar as páginas, me traga!"
+      ]
+     ],
+     "effects": {
+      "start_quest": [
+       "sq_mad_alchemist"
+      ]
+     },
+     "end": true
+    },
+    "alch_done": {
+     "lines": [
+      [
+       "VELA",
+       "As páginas! Olha essa letra... ele estava louco mesmo. E genial. Tome, copiei as melhores receitas."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "vela",
+      "take": [
+       [
+        "qi_alchemist_page",
+        5
+       ]
+      ]
+     },
+     "end": true
+    }
+   }
+  },
+  "ilsa": {
+   "start": [
+    {
+     "if": {
+      "objective": [
+       "q_last_vigil",
+       0
+      ],
+      "not_flag": "farewell_ilsa"
+     },
+     "goto": "farewell"
+    },
+    {
+     "goto": "menu"
+    }
+   ],
+   "nodes": {
+    "menu": {
+     "lines": [
+      [
+       "ILSA",
+       "Remendar é o que fazemos agora. Roupas, pessoas, o mundo."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "Usar a bancada.",
+       "effects": {
+        "open_station": "tailor"
+       }
+      },
+      {
+       "text": "Ver mercadorias.",
+       "effects": {
+        "open_shop": "ilsa"
+       }
+      },
+      {
+       "text": "Mudar a aparência e tinturas.",
+       "effects": {
+        "open_screen": "appearance"
+       }
+      },
+      {
+       "text": "Até logo."
+      }
+     ]
+    },
+    "farewell": {
+     "lines": [
+      [
+       "ILSA",
+       "Remendei sua capa. Fica mais bonita com o remendo, sabia? Mostra que alguém se importou."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "ilsa",
+      "set_flag": "farewell_ilsa"
+     },
+     "end": true
+    }
+   }
+  },
+  "tobias": {
+   "start": [
+    {
+     "if": {
+      "objective": [
+       "sq_woodcutter",
+       2
+      ]
+     },
+     "goto": "wood_done"
+    },
+    {
+     "if": {
+      "objective": [
+       "sq_letters_home",
+       1
+      ]
+     },
+     "goto": "letters"
+    },
+    {
+     "goto": "menu"
+    }
+   ],
+   "nodes": {
+    "menu": {
+     "lines": [
+      [
+       "TOBIAS",
+       "Bebida não cura nada. Mas ajuda a esquecer o que não tem cura."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "Usar a bancada.",
+       "effects": {
+        "open_station": "campfire"
+       }
+      },
+      {
+       "text": "Ver mercadorias.",
+       "effects": {
+        "open_shop": "tobias"
+       }
+      },
+      {
+       "text": "Algum boato?",
+       "goto": "rumor"
+      },
+      {
+       "text": "Ver o Quadro de Recompensas.",
+       "effects": {
+        "open_screen": "bounty"
+       }
+      },
+      {
+       "text": "Sobre o lenhador...",
+       "goto": "woodcutter"
+      },
+      {
+       "text": "Até logo."
+      }
+     ]
+    },
+    "farewell": {
+     "lines": [
+      [
+       "TOBIAS",
+       ""
+      ]
+     ],
+     "effects": {
+      "complete_talk": "tobias",
+      "set_flag": "farewell_tobias"
+     },
+     "end": true
+    },
+    "rumor": {
+     "lines": [
+      [
+       "TOBIAS",
+       "{rumor}"
+      ]
+     ],
+     "effects": {
+      "rumor": true
+     },
+     "end": true
+    },
+    "woodcutter": {
+     "lines": [
+      [
+       "TOBIAS",
+       "A mulher do lenhador pergunta por ele toda noite. Ele foi para a cabana dele no Bosque e não voltou."
+      ]
+     ],
+     "effects": {
+      "start_quest": [
+       "sq_woodcutter"
+      ]
+     },
+     "end": true
+    },
+    "wood_done": {
+     "lines": [
+      [
+       "TOBIAS",
+       "Um Afogado... no rio. Vou contar a ela com cuidado. Fique com o medalhão, ela insistiria."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "tobias",
+      "take": [
+       [
+        "qi_woodcutter_medallion",
+        1
+       ]
+      ]
+     },
+     "end": true
+    },
+    "letters": {
+     "lines": [
+      [
+       "TOBIAS",
+       "Oito cartas... Conheço quase todas essas famílias. Elas vão chorar, mas vão agradecer."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "tobias",
+      "take": [
+       [
+        "qi_soldier_letter",
+        8
+       ]
+      ]
+     },
+     "end": true
+    }
+   }
+  },
+  "corvo": {
+   "start": [
+    {
+     "goto": "menu"
+    }
+   ],
+   "nodes": {
+    "menu": {
+     "lines": [
+      [
+       "CORVO",
+       "Tudo tem um preço. O meu é razoável."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "Ver mercadorias.",
+       "effects": {
+        "open_shop": "corvo"
+       }
+      },
+      {
+       "text": "Vender Orelhas de Goblin.",
+       "effects": {
+        "sell_ears": true
+       }
+      },
+      {
+       "text": "Até logo."
+      }
+     ]
+    }
+   }
+  },
+  "lise": {
+   "start": [
+    {
+     "if": {
+      "objective": [
+       "sq_palisade_girl",
+       1
+      ]
+     },
+     "goto": "doll"
+    },
+    {
+     "if": {
+      "flag": "lise_gifts"
+     },
+     "goto": "happy"
+    },
+    {
+     "if": {
+      "quest_state": [
+       "sq_palisade_girl",
+       "none"
+      ]
+     },
+     "goto": "ask"
+    },
+    {
+     "goto": "idle"
+    }
+   ],
+   "nodes": {
+    "ask": {
+     "lines": [
+      [
+       "LISE",
+       "..."
+      ],
+      [
+       "LISE",
+       "O boneco do meu irmão caiu da carroça. No Bosque. Perto da estrada do rei."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "Eu vou encontrar.",
+       "effects": {
+        "start_quest": [
+         "sq_palisade_girl"
+        ]
+       }
+      },
+      {
+       "text": "Agora não."
+      }
+     ]
+    },
+    "doll": {
+     "lines": [
+      [
+       "LISE",
+       "!"
+      ],
+      [
+       "LISE",
+       "(Ela abraça o boneco e sai correndo, olhando para trás uma vez.)"
+      ]
+     ],
+     "effects": {
+      "complete_talk": "lise",
+      "take": [
+       [
+        "qi_rag_doll",
+        1
+       ]
+      ]
+     },
+     "end": true
+    },
+    "happy": {
+     "lines": [
+      [
+       "LISE",
+       "(Ela sorri e mostra o boneco.)"
+      ]
+     ],
+     "end": true
+    },
+    "idle": {
+     "lines": [
+      [
+       "LISE",
+       "(Ela observa você de longe, segurando um boneco de pano.)"
+      ]
+     ],
+     "end": true
+    }
+   }
+  },
+  "hal": {
+   "start": [
+    {
+     "if": {
+      "objective": [
+       "sq_prisoner",
+       0
+      ]
+     },
+     "goto": "found"
+    },
+    {
+     "if": {
+      "flag": "hal_merchant"
+     },
+     "goto": "menu"
+    },
+    {
+     "goto": "wait"
+    }
+   ],
+   "nodes": {
+    "found": {
+     "lines": [
+      [
+       "MESTRE HAL",
+       "Uma pessoa! Uma pessoa de verdade! Me tire daqui e eu juro que pago com o melhor metal de Valdrak."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "hal",
+      "follow": true
+     },
+     "end": true
+    },
+    "wait": {
+     "lines": [
+      [
+       "MESTRE HAL",
+       "Vamos, vamos, antes que eles voltem!"
+      ]
+     ],
+     "end": true
+    },
+    "menu": {
+     "lines": [
+      [
+       "MESTRE HAL",
+       "Ainda sei reconhecer um bom metal. Mesmo depois daquela jaula."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "Ver mercadorias.",
+       "effects": {
+        "open_shop": "hal"
+       }
+      },
+      {
+       "text": "Até logo."
+      }
+     ]
+    }
+   }
+  },
+  "board": {
+   "start": [
+    {
+     "goto": "menu"
+    }
+   ],
+   "nodes": {
+    "menu": {
+     "lines": [
+      [
+       "QUADRO",
+       "Contratos pregados com pregos tortos."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "Ver contratos.",
+       "effects": {
+        "open_screen": "bounty"
+       }
+      },
+      {
+       "text": "Trocar Orelhas de Goblin (5 moedas cada).",
+       "effects": {
+        "sell_ears": true
+       }
+      },
+      {
+       "text": "Sair."
+      }
+     ]
+    }
+   }
+  },
+  "echo_01": {
+   "start": [
+    {
+     "goto": "echo"
+    }
+   ],
+   "nodes": {
+    "echo": {
+     "lines": [
+      [
+       "ECO DA TORRE",
+       "A pedra não foi achada. Ela foi... deixada. Para que alguém a achasse."
+      ],
+      [
+       "ECO DA TORRE",
+       "A pedra não foi achada. Ela foi... deixada. Para que alguém a achasse."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "echo_01",
+      "echo_heard": 1,
+      "set_flag": "echo_01"
+     },
+     "end": true
+    }
+   }
+  },
+  "echo_02": {
+   "start": [
+    {
+     "goto": "echo"
+    }
+   ],
+   "nodes": {
+    "echo": {
+     "lines": [
+      [
+       "ECO DA TORRE",
+       "Medimos o calor dela por três luas. Nunca esfriou. Nunca esquentou. Só... esperou."
+      ],
+      [
+       "ECO DA TORRE",
+       "Medimos o calor dela por três luas. Nunca esfriou. Nunca esquentou. Só... esperou."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "echo_02",
+      "echo_heard": 2,
+      "set_flag": "echo_02"
+     },
+     "end": true
+    }
+   }
+  },
+  "echo_03": {
+   "start": [
+    {
+     "goto": "echo"
+    }
+   ],
+   "nodes": {
+    "echo": {
+     "lines": [
+      [
+       "ECO DA TORRE",
+       "O Bispo pediu nossos olhos. Não sabíamos que falava sério."
+      ],
+      [
+       "ECO DA TORRE",
+       "O Bispo pediu nossos olhos. Não sabíamos que falava sério."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "echo_03",
+      "echo_heard": 3,
+      "set_flag": "echo_03"
+     },
+     "end": true
+    }
+   }
+  },
+  "echo_04": {
+   "start": [
+    {
+     "goto": "echo"
+    }
+   ],
+   "nodes": {
+    "echo": {
+     "lines": [
+      [
+       "ECO DA TORRE",
+       "Escreva a receita no braço, aprendiz: cinza, cristal azul, e nunca, nunca na lua nova."
+      ],
+      [
+       "ECO DA TORRE",
+       "Escreva a receita no braço, aprendiz: cinza, cristal azul, e nunca, nunca na lua nova."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "echo_04",
+      "echo_heard": 4,
+      "set_flag": "echo_04"
+     },
+     "end": true
+    }
+   }
+  },
+  "echo_05": {
+   "start": [
+    {
+     "goto": "echo"
+    }
+   ],
+   "nodes": {
+    "echo": {
+     "lines": [
+      [
+       "ECO DA TORRE",
+       "As Lanternas foram acesas antes da Igreja. Nós lemos os registros. Eles queimaram os registros."
+      ],
+      [
+       "ECO DA TORRE",
+       "As Lanternas foram acesas antes da Igreja. Nós lemos os registros. Eles queimaram os registros."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "echo_05",
+      "echo_heard": 5,
+      "set_flag": "echo_05"
+     },
+     "end": true
+    }
+   }
+  },
+  "echo_06": {
+   "start": [
+    {
+     "goto": "echo"
+    }
+   ],
+   "nodes": {
+    "echo": {
+     "lines": [
+      [
+       "ECO DA TORRE",
+       "Nós avisamos o Bispo. A pedra não cura. A pedra lembra. Lembra de quando o mundo era dela."
+      ],
+      [
+       "ECO DA TORRE",
+       "Nós avisamos o Bispo. A pedra não cura. A pedra lembra. Lembra de quando o mundo era dela."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "echo_06",
+      "echo_heard": 6,
+      "set_flag": "echo_06"
+     },
+     "end": true
+    }
+   }
+  },
+  "echo_07": {
+   "start": [
+    {
+     "goto": "echo"
+    }
+   ],
+   "nodes": {
+    "echo": {
+     "lines": [
+      [
+       "ECO DA TORRE",
+       "Ele não ouviu. O rei não ouviu. Todos queriam um milagre. Ninguém quis o preço."
+      ],
+      [
+       "ECO DA TORRE",
+       "Ele não ouviu. O rei não ouviu. Todos queriam um milagre. Ninguém quis o preço."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "echo_07",
+      "echo_heard": 7,
+      "set_flag": "echo_07"
+     },
+     "end": true
+    }
+   }
+  },
+  "echo_08": {
+   "start": [
+    {
+     "goto": "echo"
+    }
+   ],
+   "nodes": {
+    "echo": {
+     "lines": [
+      [
+       "ECO DA TORRE",
+       "O fogo de cinza aceita qualquer metal. O fogo azul só aceita o metal que já sangrou."
+      ],
+      [
+       "ECO DA TORRE",
+       "O fogo de cinza aceita qualquer metal. O fogo azul só aceita o metal que já sangrou."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "echo_08",
+      "echo_heard": 8,
+      "set_flag": "echo_08"
+     },
+     "end": true
+    }
+   }
+  },
+  "echo_09": {
+   "start": [
+    {
+     "goto": "echo"
+    }
+   ],
+   "nodes": {
+    "echo": {
+     "lines": [
+      [
+       "ECO DA TORRE",
+       "Quando a torre caiu, eu estava lendo. Ainda estou lendo. Não consigo virar a página."
+      ],
+      [
+       "ECO DA TORRE",
+       "Quando a torre caiu, eu estava lendo. Ainda estou lendo. Não consigo virar a página."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "echo_09",
+      "echo_heard": 9,
+      "set_flag": "echo_09"
+     },
+     "end": true
+    }
+   }
+  },
+  "echo_10": {
+   "start": [
+    {
+     "goto": "echo"
+    }
+   ],
+   "nodes": {
+    "echo": {
+     "lines": [
+      [
+       "ECO DA TORRE",
+       "A Mácula não é veneno. É memória de outro mundo, escorrendo para o nosso."
+      ],
+      [
+       "ECO DA TORRE",
+       "A Mácula não é veneno. É memória de outro mundo, escorrendo para o nosso."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "echo_10",
+      "echo_heard": 10,
+      "set_flag": "echo_10"
+     },
+     "end": true
+    }
+   }
+  },
+  "echo_11": {
+   "start": [
+    {
+     "goto": "echo"
+    }
+   ],
+   "nodes": {
+    "echo": {
+     "lines": [
+      [
+       "ECO DA TORRE",
+       "Se um portador carregar a chama até o fundo, a ferida pode fechar. Ou pode engolir a chama."
+      ],
+      [
+       "ECO DA TORRE",
+       "Se um portador carregar a chama até o fundo, a ferida pode fechar. Ou pode engolir a chama."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "echo_11",
+      "echo_heard": 11,
+      "set_flag": "echo_11"
+     },
+     "end": true
+    }
+   }
+  },
+  "echo_12": {
+   "start": [
+    {
+     "goto": "echo"
+    }
+   ],
+   "nodes": {
+    "echo": {
+     "lines": [
+      [
+       "ECO DA TORRE",
+       "Procure a primeira chama. Ela não arde em altar nenhum. Arde em quem não desiste."
+      ],
+      [
+       "ECO DA TORRE",
+       "Procure a primeira chama. Ela não arde em altar nenhum. Arde em quem não desiste."
+      ]
+     ],
+     "effects": {
+      "complete_talk": "echo_12",
+      "echo_heard": 12,
+      "set_flag": "echo_12"
+     },
+     "end": true
+    }
+   }
+  },
+  "_ending_choice": {
+   "start": [
+    {
+     "goto": "choice"
+    }
+   ],
+   "nodes": {
+    "choice": {
+     "lines": [
+      [
+       "O ARAUTO",
+       "Você pode me fechar. Pode me tomar. Ou pode descobrir o que vem antes de mim."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "Fechar a Fenda com a minha Brasa.",
+       "effects": {
+        "ending": "last_ember"
+       }
+      },
+      {
+       "text": "Tomar o poder da Fenda.",
+       "effects": {
+        "ending": "ash_crown"
+       }
+      },
+      {
+       "text": "Acender a Chama Primordial.",
+       "effects": {
+        "ending": "primordial_flame"
+       },
+       "if": {
+        "true_ending": true
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

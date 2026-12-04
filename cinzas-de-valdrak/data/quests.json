@@ -1,0 +1,2335 @@
+{
+ "_doc": "Secao 15.",
+ "bounty_board": {
+  "slots": 3,
+  "refresh": "rest",
+  "kinds": [
+   "hunt",
+   "gather",
+   "elite"
+  ],
+  "gold": [
+   100,
+   2000
+  ],
+  "xp_pct_next_level": 0.2,
+  "bonus_chance": 0.25,
+  "bonus": [
+   "dye_random",
+   "rune_random",
+   "recipe_scroll"
+  ],
+  "goblin_ear_gold": 5,
+  "hunt_counts": [
+   6,
+   12
+  ],
+  "gather": [
+   [
+    "poison_gland",
+    8
+   ],
+   [
+    "worn_leather",
+    10
+   ],
+   [
+    "ash_herb",
+    12
+   ],
+   [
+    "iron_ore",
+    10
+   ],
+   [
+    "spider_silk",
+    8
+   ],
+   [
+    "blessed_silver",
+    4
+   ],
+   [
+    "ogre_fat",
+    5
+   ],
+   [
+    "wolf_meat",
+    8
+   ],
+   [
+    "mud_herb",
+    10
+   ],
+   [
+    "coal",
+    10
+   ]
+  ]
+ },
+ "endings": [
+  {
+   "id": "last_ember",
+   "name": "A Última Brasa",
+   "choice": "Fechar a Fenda com a minha Brasa.",
+   "slides": [
+    "Você entrou na Fenda carregando a única coisa que ela não conseguia devorar.",
+    "A Brasa queimou até a última fagulha. A ferida se fechou atrás de você.",
+    "A Mácula parou de se espalhar. Os campos continuaram cinzentos, mas ninguém mais desaparecia à noite.",
+    "Em Brumavale, ergueram uma estátua de pedra com uma brasa entalhada no peito. Lise deixa flores ali todas as manhãs."
+   ]
+  },
+  {
+   "id": "ash_crown",
+   "name": "A Coroa de Cinzas",
+   "choice": "Tomar o poder da Fenda.",
+   "slides": [
+    "Você estendeu a mão para a Fenda, e ela estendeu a mão de volta.",
+    "O poder entrou pelo peito e apagou a Brasa como quem sopra uma vela.",
+    "Brumavale foi abandonada no inverno seguinte. As Lanternas se apagaram uma a uma.",
+    "No fundo do abismo, num trono de cristal, o novo Arauto espera o próximo portador."
+   ]
+  },
+  {
+   "id": "primordial_flame",
+   "name": "A Chama Primordial",
+   "choice": "Acender a Chama Primordial.",
+   "requires": {
+    "flags": [
+     "true_ending_pages"
+    ],
+    "artifact": "art_primordial_ember"
+   },
+   "slides": [
+    "A luz das Lanternas não vinha da Igreja. Vinha de antes. Você a trouxe de volta.",
+    "A Brasa Primordial ardeu sem consumir ninguém. A Fenda se encolheu como uma ferida que finalmente para de sangrar.",
+    "Pela primeira vez desde a Noite da Fenda, o sol atravessou a névoa sobre Valdrak.",
+    "Os mortos não voltaram. Mas os vivos, pela primeira vez, voltaram a plantar."
+   ]
+  }
+ ],
+ "confirm_text": "Esta escolha não pode ser desfeita nesta partida. Continuar?",
+ "quests": [
+  {
+   "id": "q_awakening",
+   "act": 1,
+   "kind": "main",
+   "name": "O Despertar",
+   "giver": null,
+   "region": "brumavale",
+   "level": 1,
+   "desc": "Você acordou numa vala comum. Uma luz dourada pulsa no seu peito.",
+   "stages": [
+    {
+     "text": "Pegue a arma no corpo próximo.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "tutorial_corpse"
+      }
+     ]
+    },
+    {
+     "text": "Derrote os goblins.",
+     "objectives": [
+      {
+       "type": "kill",
+       "enemy": "goblin_raider",
+       "count": 2,
+       "tag": "tutorial"
+      }
+     ]
+    },
+    {
+     "text": "Acenda a Lanterna de Vigília.",
+     "objectives": [
+      {
+       "type": "light_lantern",
+       "lantern": "ln_brum_ditch"
+      }
+     ]
+    },
+    {
+     "text": "Chegue aos portões de Brumavale.",
+     "objectives": [
+      {
+       "type": "reach",
+       "spot": "gate",
+       "region": "brumavale"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 300
+   },
+   "auto_start": true
+  },
+  {
+   "id": "q_closed_gates",
+   "act": 1,
+   "kind": "main",
+   "name": "Os Portões Fechados",
+   "giver": "osvin",
+   "region": "brumavale",
+   "level": 2,
+   "desc": "Os guardas não querem deixá-lo entrar. Alguém precisa responder por você.",
+   "stages": [
+    {
+     "text": "Fale com os guardas no portão.",
+     "objectives": [
+      {
+       "type": "talk",
+       "npc": "gate_guard"
+      }
+     ]
+    },
+    {
+     "text": "Fale com a Capitã Maren no quartel.",
+     "objectives": [
+      {
+       "type": "talk",
+       "npc": "maren"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 200,
+    "items": [
+     [
+      "qi_captain_letter",
+      1
+     ]
+    ]
+   },
+   "requires": [
+    "q_awakening"
+   ]
+  },
+  {
+   "id": "q_smoke_north",
+   "act": 1,
+   "kind": "main",
+   "name": "Fumaça no Norte",
+   "giver": "maren",
+   "region": "hanged_woods",
+   "level": 3,
+   "desc": "Maren quer saber de onde vêm os ataques goblins. Vá ao norte e siga a fumaça.",
+   "stages": [
+    {
+     "text": "Explore o Bosque dos Enforcados.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "hw_gallows_clearing"
+      }
+     ]
+    },
+    {
+     "text": "Encontre o acampamento do Clã dos Trapos.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "hw_rag_camp"
+      }
+     ]
+    },
+    {
+     "text": "Volte e fale com a Capitã Maren.",
+     "objectives": [
+      {
+       "type": "talk",
+       "npc": "maren"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 800,
+    "items": [
+     [
+      "scroll_r_arrow_fire",
+      1
+     ]
+    ]
+   },
+   "requires": [
+    "q_closed_gates"
+   ]
+  },
+  {
+   "id": "q_fallen_bridge",
+   "act": 1,
+   "kind": "main",
+   "name": "A Ponte Caída",
+   "giver": "maren",
+   "region": "hanged_woods",
+   "level": 5,
+   "desc": "Consertar a Ponte Caída abre um atalho entre Brumavale e o fundo do Bosque.",
+   "stages": [
+    {
+     "text": "Junte 10 Madeira Morta e 1 Corda de Arco.",
+     "objectives": [
+      {
+       "type": "collect",
+       "item": "dead_wood",
+       "count": 10
+      },
+      {
+       "type": "collect",
+       "item": "bowstring",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "text": "Conserte a Ponte Caída.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "fallen_bridge",
+       "consume": [
+        [
+         "dead_wood",
+         10
+        ],
+        [
+         "bowstring",
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 600,
+    "flags": [
+     "bridge_fixed"
+    ]
+   },
+   "requires": [
+    "q_smoke_north"
+   ]
+  },
+  {
+   "id": "q_rag_king",
+   "act": 1,
+   "kind": "main",
+   "name": "O Rei dos Trapos",
+   "giver": "maren",
+   "region": "hanged_woods",
+   "level": 8,
+   "desc": "Invada o acampamento do Clã dos Trapos e derrote Grizzik.",
+   "stages": [
+    {
+     "text": "Derrote Grizzik, o Rei dos Trapos.",
+     "objectives": [
+      {
+       "type": "kill_boss",
+       "boss": "grizzik"
+      }
+     ]
+    },
+    {
+     "text": "Leve a carta encontrada à Capitã Maren.",
+     "objectives": [
+      {
+       "type": "talk",
+       "npc": "maren"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 1500,
+    "flags": [
+     "palisade_reinforced",
+     "act1_done"
+    ],
+    "notes": [
+     "note_grizzik_letter"
+    ]
+   },
+   "requires": [
+    "q_smoke_north"
+   ]
+  },
+  {
+   "id": "q_two_paths",
+   "act": 2,
+   "kind": "main",
+   "name": "Dois Caminhos",
+   "giver": "maren",
+   "region": "brumavale",
+   "level": 10,
+   "desc": "Os ataques vêm de dois lados: o Charco e as Minas. Escolha a ordem.",
+   "stages": [
+    {
+     "text": "Ouça o plano da Capitã Maren.",
+     "objectives": [
+      {
+       "type": "talk",
+       "npc": "maren"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 500,
+    "flags": [
+     "act2"
+    ]
+   },
+   "requires": [
+    "q_rag_king"
+   ]
+  },
+  {
+   "id": "q_marsh_lament",
+   "act": 2,
+   "kind": "main",
+   "name": "O Lamento do Charco",
+   "giver": "maren",
+   "region": "greenmire_marsh",
+   "level": 12,
+   "desc": "Os aldeões falam de uma mulher que canta na Lagoa Negra e leva as crianças.",
+   "stages": [
+    {
+     "text": "Encontre a Vila Afundada.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "gm_sunken_village"
+      }
+     ]
+    },
+    {
+     "text": "Destrua o Altar do Clã do Lodo.",
+     "objectives": [
+      {
+       "type": "destroy",
+       "target": "gm_mud_altar"
+      }
+     ]
+    },
+    {
+     "text": "Derrote A Afogada-Mãe na Lagoa Negra.",
+     "objectives": [
+      {
+       "type": "kill_boss",
+       "boss": "drowned_mother"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 3000,
+    "flags": [
+     "marsh_done"
+    ]
+   },
+   "requires": [
+    "q_two_paths"
+   ]
+  },
+  {
+   "id": "q_iron_darkness",
+   "act": 2,
+   "kind": "main",
+   "name": "A Escuridão de Ferro",
+   "giver": "maren",
+   "region": "black_iron_mines",
+   "level": 15,
+   "desc": "Algo nas Minas de Ferro-Negro está armando os goblins.",
+   "stages": [
+    {
+     "text": "Recupere a manivela com os goblins da Picareta.",
+     "objectives": [
+      {
+       "type": "collect",
+       "item": "qi_crank",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "text": "Restaure o Elevador Principal.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "bm_elevator",
+       "consume": [
+        [
+         "qi_crank",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Chegue à Câmara Selada.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "bm_sealed_chamber"
+      }
+     ]
+    },
+    {
+     "text": "Derrote a Mãe-Tecelã.",
+     "objectives": [
+      {
+       "type": "kill_boss",
+       "boss": "weaver_mother"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 3500,
+    "items": [
+     [
+      "qi_sealed_chamber_key",
+      1
+     ]
+    ],
+    "flags": [
+     "mines_done"
+    ]
+   },
+   "requires": [
+    "q_two_paths"
+   ]
+  },
+  {
+   "id": "q_first_oblivion",
+   "act": 2,
+   "kind": "main",
+   "name": "O Primeiro Esquecimento",
+   "giver": "osvin",
+   "region": "brumavale",
+   "level": 14,
+   "desc": "O Irmão Osvin tem algo a lhe ensinar sobre recomeços.",
+   "stages": [
+    {
+     "text": "Fale com o Irmão Osvin na capela.",
+     "objectives": [
+      {
+       "type": "talk",
+       "npc": "osvin"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 300,
+    "items": [
+     [
+      "tear_of_oblivion",
+      1
+     ]
+    ]
+   },
+   "requires": [
+    "q_two_paths"
+   ],
+   "requires_any": [
+    "marsh_done",
+    "mines_done"
+   ]
+  },
+  {
+   "id": "q_silent_cathedral",
+   "act": 3,
+   "kind": "main",
+   "name": "A Catedral Calada",
+   "giver": "maren",
+   "region": "saint_aurelia_ruins",
+   "level": 25,
+   "desc": "Investigue o Culto da Fenda e o desaparecimento do Bispo.",
+   "stages": [
+    {
+     "text": "Desligue os 3 altares do Culto.",
+     "objectives": [
+      {
+       "type": "destroy",
+       "target": "sa_cult_altar",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "text": "Ouça o Eco da Torre na Biblioteca Queimada.",
+     "objectives": [
+      {
+       "type": "talk",
+       "npc": "echo_06"
+      }
+     ]
+    },
+    {
+     "text": "Derrote O Bispo Sem Rosto.",
+     "objectives": [
+      {
+       "type": "kill_boss",
+       "boss": "faceless_bishop"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 5000,
+    "flags": [
+     "ruins_done"
+    ]
+   },
+   "requires": [
+    "q_two_paths"
+   ],
+   "requires_flags": [
+    "marsh_done",
+    "mines_done"
+   ]
+  },
+  {
+   "id": "q_weight_of_relics",
+   "act": 3,
+   "kind": "main",
+   "name": "O Peso das Relíquias",
+   "giver": "osvin",
+   "region": "brumavale",
+   "level": 26,
+   "desc": "Osvin quer estudar cinco artefatos.",
+   "stages": [
+    {
+     "text": "Tenha 5 artefatos.",
+     "objectives": [
+      {
+       "type": "artifacts",
+       "count": 5
+      }
+     ]
+    },
+    {
+     "text": "Mostre os artefatos ao Irmão Osvin.",
+     "objectives": [
+      {
+       "type": "talk",
+       "npc": "osvin"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 2000,
+    "flags": [
+     "artifact_slot_3"
+    ]
+   },
+   "requires": [
+    "q_silent_cathedral"
+   ]
+  },
+  {
+   "id": "q_gorthak_gates",
+   "act": 3,
+   "kind": "main",
+   "name": "Os Portões de Gor'Thak",
+   "giver": "maren",
+   "region": "gorthak_fortress",
+   "level": 30,
+   "desc": "Abra caminho pela Muralha Externa da fortaleza dos ogros.",
+   "stages": [
+    {
+     "text": "Destrua os 3 montes de pedra dos arremessadores.",
+     "objectives": [
+      {
+       "type": "destroy",
+       "target": "gf_rock_pile",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "text": "Atravesse o portão da Muralha Externa.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "gf_slave_yard"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 2500
+   },
+   "requires": [
+    "q_silent_cathedral"
+   ]
+  },
+  {
+   "id": "q_devourer",
+   "act": 3,
+   "kind": "main",
+   "name": "O Devorador",
+   "giver": "maren",
+   "region": "gorthak_fortress",
+   "level": 36,
+   "desc": "Chegue ao Salão do Trono e derrote Grok.",
+   "stages": [
+    {
+     "text": "Derrote Grok, o Devorador.",
+     "objectives": [
+      {
+       "type": "kill_boss",
+       "boss": "grok"
+      }
+     ]
+    },
+    {
+     "text": "Encontre a carta no tesouro.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "gf_treasury_letter"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 6000,
+    "flags": [
+     "rift_bridge_open",
+     "act3_done"
+    ],
+    "notes": [
+     "note_aldren_letter"
+    ]
+   },
+   "requires": [
+    "q_gorthak_gates"
+   ]
+  },
+  {
+   "id": "q_last_vigil",
+   "act": 4,
+   "kind": "main",
+   "name": "Última Vigília",
+   "giver": "maren",
+   "region": "brumavale",
+   "level": 40,
+   "desc": "Brumavale se prepara para uma última noite.",
+   "stages": [
+    {
+     "text": "Despeça-se de Bram, Vela, Ilsa e Osvin.",
+     "objectives": [
+      {
+       "type": "talk",
+       "npc": "bram",
+       "tag": "farewell"
+      },
+      {
+       "type": "talk",
+       "npc": "vela",
+       "tag": "farewell"
+      },
+      {
+       "type": "talk",
+       "npc": "ilsa",
+       "tag": "farewell"
+      },
+      {
+       "type": "talk",
+       "npc": "osvin",
+       "tag": "farewell"
+      }
+     ]
+    },
+    {
+     "text": "Fale com a Capitã Maren.",
+     "objectives": [
+      {
+       "type": "talk",
+       "npc": "maren"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 1000,
+    "items": [
+     [
+      "cape_royal_guard",
+      1
+     ]
+    ]
+   },
+   "requires": [
+    "q_devourer"
+   ]
+  },
+  {
+   "id": "q_wound_edges",
+   "act": 4,
+   "kind": "main",
+   "name": "As Bordas da Ferida",
+   "giver": "maren",
+   "region": "the_rift",
+   "level": 42,
+   "desc": "Atravesse as Bordas da Ferida e as Ilhas Suspensas.",
+   "stages": [
+    {
+     "text": "Acenda as 3 Lanternas raras da Fenda.",
+     "objectives": [
+      {
+       "type": "light_lanterns",
+       "region": "the_rift",
+       "count": 3
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 4000
+   },
+   "requires": [
+    "q_last_vigil"
+   ]
+  },
+  {
+   "id": "q_inverted_palace",
+   "act": 4,
+   "kind": "main",
+   "name": "O Palácio Invertido",
+   "giver": "maren",
+   "region": "the_rift",
+   "level": 45,
+   "desc": "O palácio do rei pende de cabeça para baixo sobre o abismo.",
+   "stages": [
+    {
+     "text": "Encontre o Palácio Invertido.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "rf_inverted_palace"
+      }
+     ]
+    },
+    {
+     "text": "Examine o corpo do rei Aldren IV.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "rf_king_body"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 4000,
+    "items_if": {
+     "has_pages": 5,
+     "items": [
+      [
+       "qi_aldren_page_6",
+       1
+      ]
+     ]
+    }
+   },
+   "requires": [
+    "q_wound_edges"
+   ]
+  },
+  {
+   "id": "q_herald",
+   "act": 4,
+   "kind": "main",
+   "name": "O Arauto",
+   "giver": "maren",
+   "region": "the_rift",
+   "level": 48,
+   "desc": "No Coração da Fenda, algo espera por você.",
+   "stages": [
+    {
+     "text": "Derrote O Arauto da Fenda.",
+     "objectives": [
+      {
+       "type": "kill_boss",
+       "boss": "rift_herald"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 0,
+    "ending": true
+   },
+   "requires": [
+    "q_inverted_palace"
+   ]
+  },
+  {
+   "id": "sq_woodcutter",
+   "act": 1,
+   "kind": "side",
+   "name": "O Lenhador Que Não Voltou",
+   "giver": "tobias",
+   "region": "hanged_woods",
+   "level": 6,
+   "desc": "A esposa do lenhador pergunta por ele todas as noites na taverna.",
+   "stages": [
+    {
+     "text": "Procure a Cabana do Lenhador.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "hw_woodcutter_hut"
+      }
+     ]
+    },
+    {
+     "text": "Siga o rastro até o rio.",
+     "objectives": [
+      {
+       "type": "kill",
+       "enemy": "drowned",
+       "count": 1,
+       "tag": "woodcutter"
+      }
+     ]
+    },
+    {
+     "text": "Leve o medalhão de volta à taverna.",
+     "objectives": [
+      {
+       "type": "talk",
+       "npc": "tobias"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 600,
+    "items": [
+     [
+      "amulet_mother",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sq_palisade_girl",
+   "act": 1,
+   "kind": "side",
+   "name": "A Menina da Paliçada",
+   "giver": "lise",
+   "region": "brumavale",
+   "level": 3,
+   "desc": "Lise perdeu o boneco de pano do irmão no Bosque.",
+   "stages": [
+    {
+     "text": "Encontre o boneco de pano no Bosque.",
+     "objectives": [
+      {
+       "type": "collect",
+       "item": "qi_rag_doll",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "text": "Devolva o boneco a Lise.",
+     "objectives": [
+      {
+       "type": "talk",
+       "npc": "lise"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 400,
+    "flags": [
+     "lise_gifts"
+    ]
+   }
+  },
+  {
+   "id": "sq_alpha_hunt",
+   "act": 1,
+   "kind": "side",
+   "name": "Caçada ao Alfa",
+   "giver": "board",
+   "region": "hanged_woods",
+   "level": 8,
+   "desc": "Um lobo alfa cinzento caça perto da Toca dos Lobos à noite.",
+   "stages": [
+    {
+     "text": "Mate o Lobo Alfa Cinzento (à noite).",
+     "objectives": [
+      {
+       "type": "kill_elite",
+       "elite": "elite_grey_alpha"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 900,
+    "items": [
+     [
+      "cape_wolf_pelt",
+      1
+     ]
+    ]
+   },
+   "requires": [
+    "q_closed_gates"
+   ]
+  },
+  {
+   "id": "sq_mad_alchemist",
+   "act": 2,
+   "kind": "side",
+   "name": "A Receita do Alquimista Louco",
+   "giver": "vela",
+   "region": "greenmire_marsh",
+   "level": 12,
+   "desc": "Vela ouviu falar de um alquimista que vivia no Charco.",
+   "stages": [
+    {
+     "text": "Reúna 5 páginas na Casa do Alquimista.",
+     "objectives": [
+      {
+       "type": "collect",
+       "item": "qi_alchemist_page",
+       "count": 5
+      }
+     ]
+    },
+    {
+     "text": "Leve as páginas a Vela.",
+     "objectives": [
+      {
+       "type": "talk",
+       "npc": "vela"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 1200,
+    "items": [
+     [
+      "scroll_r_elixir_mind",
+      1
+     ],
+     [
+      "scroll_r_potion_mana",
+      1
+     ],
+     [
+      "scroll_r_tonic_fury",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sq_sunken_bells",
+   "act": 2,
+   "kind": "side",
+   "name": "Sinos Afundados",
+   "giver": null,
+   "region": "greenmire_marsh",
+   "level": 14,
+   "desc": "Três sinos submersos esperam ser tocados na ordem certa: do menor ao maior.",
+   "stages": [
+    {
+     "text": "Toque os 3 sinos na ordem certa.",
+     "objectives": [
+      {
+       "type": "puzzle",
+       "target": "gm_bells"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 1000,
+    "items": [
+     [
+      "dye_05",
+      1
+     ],
+     [
+      "scroll_r_rune_thunder_1",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sq_master_miner",
+   "act": 2,
+   "kind": "side",
+   "name": "O Mestre Minerador",
+   "giver": null,
+   "region": "black_iron_mines",
+   "level": 16,
+   "desc": "Partes do diário do Mestre Minerador estão espalhadas pelas galerias.",
+   "stages": [
+    {
+     "text": "Encontre as 4 partes do diário.",
+     "objectives": [
+      {
+       "type": "notes",
+       "notes": [
+        "note_miner_1",
+        "note_miner_2",
+        "note_miner_3",
+        "note_miner_4"
+       ]
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 1500,
+    "items": [
+     [
+      "unique_master_pickaxe",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sq_spark",
+   "act": 2,
+   "kind": "side",
+   "name": "Fagulha",
+   "giver": "board",
+   "region": "black_iron_mines",
+   "level": 20,
+   "desc": "Uma sapadora chamada Fagulha está explodindo as galerias.",
+   "stages": [
+    {
+     "text": "Derrote a Sapadora Fagulha.",
+     "objectives": [
+      {
+       "type": "kill_elite",
+       "elite": "elite_spark"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 1400,
+    "items": [
+     [
+      "scroll_r_arrow_explosive",
+      1
+     ]
+    ]
+   },
+   "requires": [
+    "q_two_paths"
+   ]
+  },
+  {
+   "id": "sq_last_mass",
+   "act": 3,
+   "kind": "side",
+   "name": "A Última Missa",
+   "giver": "osvin",
+   "region": "saint_aurelia_ruins",
+   "level": 26,
+   "desc": "Osvin pede que você acenda as velas do altar da catedral e traga uma relíquia.",
+   "stages": [
+    {
+     "text": "Acenda as velas do altar da catedral.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "sa_altar_candles"
+      }
+     ]
+    },
+    {
+     "text": "Pegue a relíquia sagrada.",
+     "objectives": [
+      {
+       "type": "collect",
+       "item": "qi_holy_relic",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "text": "Leve a relíquia ao Irmão Osvin.",
+     "objectives": [
+      {
+       "type": "talk",
+       "npc": "osvin"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 2500,
+    "artifacts": [
+     "art_unquenched_candle"
+    ]
+   }
+  },
+  {
+   "id": "sq_tower_echoes",
+   "act": 2,
+   "kind": "side",
+   "name": "Os Ecos da Torre",
+   "giver": null,
+   "region": null,
+   "level": 10,
+   "desc": "Espíritos azuis de magos mortos repetem as mesmas palavras pelo mundo.",
+   "stages": [
+    {
+     "text": "Ouça os 12 Ecos da Torre Cinzenta.",
+     "objectives": [
+      {
+       "type": "echoes",
+       "count": 12
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 4000,
+    "items": [
+     [
+      "tome_of_knowledge",
+      1
+     ]
+    ],
+    "set": "cloth_3"
+   }
+  },
+  {
+   "id": "sq_captain_varlan",
+   "act": 3,
+   "kind": "side",
+   "name": "Capitão Varlan",
+   "giver": "maren",
+   "region": "saint_aurelia_ruins",
+   "level": 28,
+   "desc": "Maren lutou ao lado do capitão Varlan. Ela quer que ele descanse.",
+   "stages": [
+    {
+     "text": "Derrote o Capitão Oco Varlan.",
+     "objectives": [
+      {
+       "type": "kill_elite",
+       "elite": "elite_varlan"
+      }
+     ]
+    },
+    {
+     "text": "Devolva a espada de Varlan a Maren.",
+     "objectives": [
+      {
+       "type": "talk",
+       "npc": "maren"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 2200,
+    "items": [
+     [
+      "unique_white_order_shield",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sq_broken_chains",
+   "act": 3,
+   "kind": "side",
+   "name": "Correntes Partidas",
+   "giver": null,
+   "region": "gorthak_fortress",
+   "level": 32,
+   "desc": "Goblins escravos apodrecem nas jaulas do Pátio.",
+   "stages": [
+    {
+     "text": "Liberte os goblins das 6 jaulas.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "gf_cage",
+       "count": 6
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 2000,
+    "artifacts": [
+     "art_broken_shackle"
+    ]
+   }
+  },
+  {
+   "id": "sq_bone_arena",
+   "act": 3,
+   "kind": "side",
+   "name": "A Arena dos Ossos",
+   "giver": null,
+   "region": "gorthak_fortress",
+   "level": 34,
+   "desc": "Os ogros fazem prisioneiros lutar por diversão.",
+   "stages": [
+    {
+     "text": "Sobreviva a 5 ondas na Arena dos Ossos.",
+     "objectives": [
+      {
+       "type": "arena",
+       "waves": 5
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 3000,
+    "gear": {
+     "tier": 4,
+     "rarity": "epic",
+     "class_weapon": true
+    }
+   }
+  },
+  {
+   "id": "sq_prisoner",
+   "act": 3,
+   "kind": "side",
+   "name": "O Prisioneiro",
+   "giver": null,
+   "region": "gorthak_fortress",
+   "level": 33,
+   "desc": "Alguém pede ajuda numa cela escondida.",
+   "stages": [
+    {
+     "text": "Encontre o prisioneiro.",
+     "objectives": [
+      {
+       "type": "talk",
+       "npc": "hal"
+      }
+     ]
+    },
+    {
+     "text": "Escolte Mestre Hal até a saída.",
+     "objectives": [
+      {
+       "type": "escort",
+       "npc": "hal",
+       "to": "gf_exit"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 1800,
+    "flags": [
+     "hal_merchant"
+    ]
+   }
+  },
+  {
+   "id": "sq_king_diary",
+   "act": 3,
+   "kind": "side",
+   "name": "O Diário do Rei",
+   "giver": null,
+   "region": null,
+   "level": 20,
+   "desc": "As páginas do diário do rei Aldren IV estão espalhadas pelo reino.",
+   "stages": [
+    {
+     "text": "Colete as 6 páginas do diário.",
+     "objectives": [
+      {
+       "type": "collect",
+       "item": "qi_aldren_page",
+       "count": 6,
+       "prefix": true
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "items": [
+     [
+      "tome_of_knowledge",
+      1
+     ]
+    ],
+    "flags": [
+     "true_ending_pages"
+    ]
+   }
+  },
+  {
+   "id": "sq_master_butcher",
+   "act": 3,
+   "kind": "side",
+   "name": "O Açougueiro-Mestre",
+   "giver": null,
+   "region": "gorthak_fortress",
+   "level": 38,
+   "desc": "Nas cozinhas de Gor'Thak, um açougueiro maior que os outros.",
+   "stages": [
+    {
+     "text": "Derrote o Mestre Açougueiro Brug.",
+     "objectives": [
+      {
+       "type": "kill_elite",
+       "elite": "elite_brug"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 2600,
+    "items": [
+     [
+      "scroll_r_ogre_feast",
+      1
+     ],
+     [
+      "tonic_fury",
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sq_letters_home",
+   "act": 1,
+   "kind": "side",
+   "name": "Cartas Para Casa",
+   "giver": "tobias",
+   "region": null,
+   "level": 5,
+   "desc": "Soldados mortos carregavam cartas que nunca chegaram.",
+   "stages": [
+    {
+     "text": "Encontre 8 cartas de soldados.",
+     "objectives": [
+      {
+       "type": "collect",
+       "item": "qi_soldier_letter",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "text": "Entregue as cartas às famílias (taverna).",
+     "objectives": [
+      {
+       "type": "talk",
+       "npc": "tobias",
+       "tag": "letters"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 2000,
+    "items": [
+     [
+      "tome_of_knowledge",
+      1
+     ],
+     [
+      "ring_oath",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sq_camp_scavengers",
+   "act": 1,
+   "kind": "side",
+   "name": "Os Saqueadores da Colina",
+   "giver": null,
+   "region": "brumavale",
+   "level": 3,
+   "desc": "Goblins montaram um acampamento nos arredores de Brumavale e roubam quem passa.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Acampamento dos Saqueadores.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "br_scavenger_camp"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "br_scavenger_camp"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "br_scavenger_camp_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 300,
+    "gold": 80,
+    "items": [
+     [
+      "potion_health_minor",
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sq_camp_poachers",
+   "act": 1,
+   "kind": "side",
+   "name": "Caçadores de Gente",
+   "giver": null,
+   "region": "hanged_woods",
+   "level": 9,
+   "desc": "Goblins caçadores armaram tendas na mata do sudeste e levam viajantes como presa.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Acampamento dos Caçadores Goblins.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "hw_poachers_camp"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "hw_poachers_camp"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "hw_poachers_camp_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 800,
+    "gold": 220,
+    "gear": {
+     "tier": 1,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_wolf_hollow",
+   "act": 1,
+   "kind": "side",
+   "name": "A Velha Presa",
+   "giver": null,
+   "region": "hanged_woods",
+   "level": 10,
+   "desc": "Um covil de lobos maculados no oeste do bosque, guardado por uma loba enorme.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Covil da Velha Presa.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "hw_wolf_hollow"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "hw_wolf_hollow"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "hw_wolf_hollow_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 900,
+    "gold": 240,
+    "gear": {
+     "tier": 1,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_mudscale",
+   "act": 2,
+   "kind": "side",
+   "name": "Clã Escama-de-Lodo",
+   "giver": null,
+   "region": "greenmire_marsh",
+   "level": 18,
+   "desc": "Um clã goblin ergueu tendas sobre a lama do noroeste do pântano.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Acampamento Escama-de-Lodo.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "gm_mudscale_camp"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "gm_mudscale_camp"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "gm_mudscale_camp_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 1600,
+    "gold": 450,
+    "gear": {
+     "tier": 2,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_drowned_shrine",
+   "act": 2,
+   "kind": "side",
+   "name": "O Santuário dos Afogados",
+   "giver": null,
+   "region": "greenmire_marsh",
+   "level": 18,
+   "desc": "Os afogados se juntam em volta de um santuário esquecido no leste do pântano.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Santuário dos Afogados.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "gm_drowned_shrine"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "gm_drowned_shrine"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "gm_drowned_shrine_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 1600,
+    "gold": 450,
+    "gear": {
+     "tier": 2,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_deep_dig",
+   "act": 2,
+   "kind": "side",
+   "name": "A Escavação Funda",
+   "giver": null,
+   "region": "black_iron_mines",
+   "level": 26,
+   "desc": "Sapadores goblins cavam uma galeria nova no nordeste das minas, cheia de pólvora.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Escavação Funda.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "bm_deep_dig"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "bm_deep_dig"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "bm_deep_dig_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 2300,
+    "gold": 650,
+    "gear": {
+     "tier": 3,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_ogre_den",
+   "act": 2,
+   "kind": "side",
+   "name": "Ogros nas Galerias",
+   "giver": null,
+   "region": "black_iron_mines",
+   "level": 26,
+   "desc": "Ogros mineiros tomaram uma caverna do sudoeste e não deixam ninguém passar.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Toca dos Ogros Mineiros.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "bm_ogre_den"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "bm_ogre_den"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "bm_ogre_den_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 2300,
+    "gold": 650,
+    "gear": {
+     "tier": 3,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_fallen_pilgrims",
+   "act": 2,
+   "kind": "side",
+   "name": "Peregrinos Caídos",
+   "giver": null,
+   "region": "saint_aurelia_ruins",
+   "level": 33,
+   "desc": "Cultistas acampam entre os túmulos do sudeste, fingindo ser peregrinos.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Acampamento dos Peregrinos Caídos.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "sa_fallen_pilgrims"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "sa_fallen_pilgrims"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "sa_fallen_pilgrims_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 3000,
+    "gold": 850,
+    "gear": {
+     "tier": 4,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_hollow_vigil",
+   "act": 2,
+   "kind": "side",
+   "name": "A Vigília dos Ocos",
+   "giver": null,
+   "region": "saint_aurelia_ruins",
+   "level": 33,
+   "desc": "Cavaleiros ocos ainda montam guarda num posto em ruínas a oeste da catedral.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Vigília dos Ocos.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "sa_hollow_vigil"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "sa_hollow_vigil"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "sa_hollow_vigil_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 3000,
+    "gold": 850,
+    "gear": {
+     "tier": 4,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_scouts",
+   "act": 3,
+   "kind": "side",
+   "name": "Os Batedores de Gor'Thak",
+   "giver": null,
+   "region": "gorthak_fortress",
+   "level": 43,
+   "desc": "Ogros batedores vigiam a encosta do sudoeste antes da muralha.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Acampamento dos Batedores.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "gf_scout_camp"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "gf_scout_camp"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "gf_scout_camp_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 3900,
+    "gold": 1100,
+    "gear": {
+     "tier": 5,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_north_slaughter",
+   "act": 3,
+   "kind": "side",
+   "name": "O Matadouro do Norte",
+   "giver": null,
+   "region": "gorthak_fortress",
+   "level": 43,
+   "desc": "Um matadouro de ogros no nordeste da fortaleza, longe dos olhos do chefe.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Matadouro do Norte.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "gf_north_slaughter"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "gf_north_slaughter"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "gf_north_slaughter_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 3900,
+    "gold": 1100,
+    "gear": {
+     "tier": 5,
+     "rarity": "epic"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_cult_circle",
+   "act": 4,
+   "kind": "side",
+   "name": "O Círculo do Arauto",
+   "giver": null,
+   "region": "the_rift",
+   "level": 51,
+   "desc": "Numa ilha do sudoeste da Fenda, cultistas cantam para o Arauto.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Círculo do Arauto.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "rf_cult_circle"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "rf_cult_circle"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "rf_cult_circle_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 4600,
+    "gold": 1400,
+    "gear": {
+     "tier": 5,
+     "rarity": "epic"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_ogre_shelf",
+   "act": 4,
+   "kind": "side",
+   "name": "A Plataforma dos Ogros",
+   "giver": null,
+   "region": "the_rift",
+   "level": 51,
+   "desc": "Ogros tomados pela Mácula vivem numa ilha do nordeste da Fenda.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Plataforma dos Ogros.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "rf_ogre_shelf"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "rf_ogre_shelf"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "rf_ogre_shelf_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 4600,
+    "gold": 1400,
+    "gear": {
+     "tier": 5,
+     "rarity": "epic"
+    }
+   }
+  },
+  {
+   "id": "sq_waystones",
+   "act": 1,
+   "kind": "side",
+   "name": "As Pedras do Caminho",
+   "giver": null,
+   "region": "brumavale",
+   "level": 3,
+   "desc": "O Marco Antigo de Brumavale perdeu as pedras que apontavam as estradas. Elas foram parar nos arredores.",
+   "stages": [
+    {
+     "text": "Encontre o Marco Antigo, a oeste de Brumavale.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "br_old_waymark"
+      }
+     ]
+    },
+    {
+     "text": "Ache as 4 Pedras do Caminho nos arredores de Brumavale.",
+     "objectives": [
+      {
+       "type": "collect",
+       "item": "qi_waystone",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "text": "Devolva as pedras ao Marco Antigo.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "br_waymark",
+       "consume": [
+        [
+         "qi_waystone",
+         4
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 350,
+    "gold": 120,
+    "gear": {
+     "tier": 1,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_board_wolves",
+   "act": 1,
+   "kind": "side",
+   "name": "Lobos na Estrada do Rei",
+   "giver": "board",
+   "region": "hanged_woods",
+   "level": 6,
+   "desc": "Lobos maculados atacam quem passa pela Estrada do Rei, no Bosque dos Enforcados.",
+   "stages": [
+    {
+     "text": "Derrote os inimigos pedidos no contrato.",
+     "objectives": [
+      {
+       "type": "kill",
+       "enemy": "maculate_wolf",
+       "count": 8
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 600,
+    "gold": 150,
+    "gear": {
+     "tier": 1,
+     "rarity": "rare"
+    }
+   },
+   "requires": [
+    "q_closed_gates"
+   ]
+  },
+  {
+   "id": "sq_board_drowned",
+   "act": 2,
+   "kind": "side",
+   "name": "Os Que Voltam da Água",
+   "giver": "board",
+   "region": "greenmire_marsh",
+   "level": 15,
+   "desc": "Os afogados do Pântano Verdelodo saem da água à noite. O quadro paga para que voltem ao fundo.",
+   "stages": [
+    {
+     "text": "Derrote os inimigos pedidos no contrato.",
+     "objectives": [
+      {
+       "type": "kill",
+       "enemy": "drowned",
+       "count": 8
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 1400,
+    "gold": 380,
+    "gear": {
+     "tier": 2,
+     "rarity": "rare"
+    }
+   },
+   "requires": [
+    "q_two_paths"
+   ]
+  },
+  {
+   "id": "sq_board_spiders",
+   "act": 2,
+   "kind": "side",
+   "name": "Teias nas Galerias",
+   "giver": "board",
+   "region": "black_iron_mines",
+   "level": 20,
+   "desc": "As aranhas tecelãs fecharam as galerias das Minas de Ferro Negro com teia.",
+   "stages": [
+    {
+     "text": "Derrote os inimigos pedidos no contrato.",
+     "objectives": [
+      {
+       "type": "kill",
+       "enemy": "weaver_spider",
+       "count": 6
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 1800,
+    "gold": 500,
+    "gear": {
+     "tier": 2,
+     "rarity": "rare"
+    }
+   },
+   "requires": [
+    "q_two_paths"
+   ]
+  },
+  {
+   "id": "sq_board_knights",
+   "act": 2,
+   "kind": "side",
+   "name": "Armaduras Vazias",
+   "giver": "board",
+   "region": "saint_aurelia_ruins",
+   "level": 28,
+   "desc": "Armaduras sem ninguém dentro ainda patrulham as Ruínas de Santa Aurélia.",
+   "stages": [
+    {
+     "text": "Derrote os inimigos pedidos no contrato.",
+     "objectives": [
+      {
+       "type": "kill",
+       "enemy": "hollow_knight",
+       "count": 6
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 2600,
+    "gold": 700,
+    "gear": {
+     "tier": 3,
+     "rarity": "rare"
+    }
+   },
+   "requires_any": [
+    "marsh_done",
+    "mines_done"
+   ]
+  },
+  {
+   "id": "sq_board_ogres",
+   "act": 3,
+   "kind": "side",
+   "name": "Cabeças de Ogro",
+   "giver": "board",
+   "region": "gorthak_fortress",
+   "level": 36,
+   "desc": "Cada ogro brutamontes a menos é uma aldeia a mais de pé. O quadro paga bem.",
+   "stages": [
+    {
+     "text": "Derrote os inimigos pedidos no contrato.",
+     "objectives": [
+      {
+       "type": "kill",
+       "enemy": "ogre_brute",
+       "count": 5
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 3400,
+    "gold": 950,
+    "gear": {
+     "tier": 4,
+     "rarity": "rare"
+    }
+   },
+   "requires": [
+    "q_silent_cathedral"
+   ]
+  },
+  {
+   "id": "sq_board_cultists",
+   "act": 4,
+   "kind": "side",
+   "name": "Silêncio na Fenda",
+   "giver": "board",
+   "region": "the_rift",
+   "level": 45,
+   "desc": "Os cultistas da Fenda chamam o Arauto sem parar. Cale quantos puder.",
+   "stages": [
+    {
+     "text": "Derrote os inimigos pedidos no contrato.",
+     "objectives": [
+      {
+       "type": "kill",
+       "enemy": "rift_cultist",
+       "count": 8
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 4200,
+    "gold": 1300,
+    "gear": {
+     "tier": 5,
+     "rarity": "epic"
+    }
+   },
+   "requires": [
+    "q_last_vigil"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4164 @@
+{
+ "_doc": "Secoes 3.5-3.10. Mapa de 448 m por regiao (x,z em metros; -z = norte). A area de jogo vai ate cerca de 170 m do centro; depois dela sobe uma cordilheira que nao se escala, com um vale em cada saida. Acampamentos (camps) ficam no anel externo. Simplificacao documentada no README.",
+ "size": 448,
+ "regions": [
+  {
+   "id": "brumavale",
+   "name": "Brumavale",
+   "level": [
+    1,
+    3
+   ],
+   "safe_zone": {
+    "center": [
+     0,
+     0
+    ],
+    "r": 42
+   },
+   "seed": 11,
+   "env": {
+    "sky_top": "#3A3F4E",
+    "sky_horizon": "#7B7A82",
+    "fog_color": "#8A8A92",
+    "fog_density": 0.015,
+    "ambient": "#5A5A66",
+    "sun": "#E8D8C0",
+    "sun_energy": 0.9,
+    "weather": {
+     "clear": 0.45,
+     "cloudy": 0.25,
+     "rain": 0.3
+    },
+    "particles": "ash_light",
+    "music": "brumavale",
+    "ambience": "village"
+   },
+   "terrain": {
+    "amp": 3.0,
+    "freq": 0.012,
+    "ground": [
+     "#4A4436",
+     "#5A5240",
+     "#3E4A36"
+    ],
+    "grass": 0.5,
+    "trees": 0.06,
+    "tree_kind": "dead",
+    "rocks": 0.04,
+    "water": null
+   },
+   "spawns": {
+    "start": [
+     -40,
+     92
+    ],
+    "from_hanged_woods": [
+     0,
+     -176
+    ],
+    "from_greenmire_marsh": [
+     176,
+     0
+    ],
+    "default": [
+     0,
+     6
+    ]
+   },
+   "exits": [
+    {
+     "to": "hanged_woods",
+     "pos": [
+      0,
+      -190
+     ],
+     "spawn": "from_brumavale",
+     "requires_flag": "gate_open"
+    },
+    {
+     "to": "greenmire_marsh",
+     "pos": [
+      190,
+      0
+     ],
+     "spawn": "from_brumavale",
+     "requires_flag": "act2"
+    }
+   ],
+   "roads": [
+    [
+     [
+      -40,
+      92
+     ],
+     [
+      -30,
+      70
+     ],
+     [
+      -12,
+      55
+     ],
+     [
+      0,
+      42
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      -42
+     ],
+     [
+      0,
+      -126
+     ],
+     [
+      0,
+      -190
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      42,
+      0
+     ],
+     [
+      126,
+      0
+     ],
+     [
+      190,
+      0
+     ]
+    ]
+   ],
+   "village": {
+    "palisade_r": 40,
+    "gates": [
+     [
+      0,
+      -40
+     ],
+     [
+      40,
+      0
+     ],
+     [
+      0,
+      40
+     ]
+    ],
+    "spots": {
+     "square": [
+      0,
+      0
+     ],
+     "forge": [
+      -14,
+      -10
+     ],
+     "alchemy": [
+      14,
+      -12
+     ],
+     "tailor": [
+      -16,
+      12
+     ],
+     "chapel": [
+      0,
+      -26
+     ],
+     "tavern": [
+      18,
+      12
+     ],
+     "barracks": [
+      -24,
+      -24
+     ],
+     "chest": [
+      5,
+      5
+     ],
+     "palisade": [
+      28,
+      22
+     ],
+     "market": [
+      -6,
+      18
+     ],
+     "wanderer": [
+      8,
+      -6
+     ],
+     "gate": [
+      0,
+      44
+     ]
+    },
+    "buildings": [
+     {
+      "kind": "forge",
+      "pos": [
+       -17,
+       -12
+      ],
+      "size": [
+       8,
+       6
+      ],
+      "rot": 0.4
+     },
+     {
+      "kind": "hut",
+      "pos": [
+       17,
+       -15
+      ],
+      "size": [
+       6,
+       5
+      ],
+      "rot": -0.5
+     },
+     {
+      "kind": "tent",
+      "pos": [
+       -19,
+       15
+      ],
+      "size": [
+       6,
+       5
+      ],
+      "rot": 2.3
+     },
+     {
+      "kind": "chapel",
+      "pos": [
+       0,
+       -31
+      ],
+      "size": [
+       9,
+       14
+      ],
+      "rot": 0
+     },
+     {
+      "kind": "tavern",
+      "pos": [
+       22,
+       15
+      ],
+      "size": [
+       11,
+       8
+      ],
+      "rot": -2.2
+     },
+     {
+      "kind": "barracks",
+      "pos": [
+       -27,
+       -27
+      ],
+      "size": [
+       10,
+       7
+      ],
+      "rot": 0.8
+     },
+     {
+      "kind": "house",
+      "pos": [
+       -28,
+       6
+      ],
+      "size": [
+       6,
+       5
+      ],
+      "rot": 1.6
+     },
+     {
+      "kind": "house",
+      "pos": [
+       28,
+       -6
+      ],
+      "size": [
+       6,
+       5
+      ],
+      "rot": -1.5
+     },
+     {
+      "kind": "house",
+      "pos": [
+       -8,
+       30
+      ],
+      "size": [
+       5,
+       5
+      ],
+      "rot": 3.0
+     },
+     {
+      "kind": "house",
+      "pos": [
+       10,
+       28
+      ],
+      "size": [
+       6,
+       4
+      ],
+      "rot": 2.9
+     }
+    ]
+   },
+   "lanterns": [
+    {
+     "id": "ln_brum_square",
+     "name": "Lanterna da Praça",
+     "pos": [
+      0,
+      0
+     ],
+     "main": true
+    },
+    {
+     "id": "ln_brum_ditch",
+     "name": "Lanterna da Vala",
+     "pos": [
+      -22,
+      64
+     ]
+    }
+   ],
+   "areas": [
+    {
+     "id": "br_mass_grave",
+     "name": "Vala Comum",
+     "pos": [
+      -40,
+      92
+     ],
+     "r": 12,
+     "kind": "grave",
+     "level_bonus": 0
+    },
+    {
+     "id": "br_kings_road",
+     "name": "Estrada do Rei",
+     "pos": [
+      -14,
+      52
+     ],
+     "r": 14,
+     "kind": "road",
+     "level_bonus": 0
+    },
+    {
+     "id": "br_scavenger_camp",
+     "kind": "camp",
+     "pos": [
+      128,
+      -128
+     ],
+     "r": 28,
+     "level_bonus": 0,
+     "name": "Acampamento dos Saqueadores"
+    },
+    {
+     "id": "br_old_waymark",
+     "kind": "waymark",
+     "pos": [
+      -136,
+      -60
+     ],
+     "r": 14,
+     "level_bonus": 0,
+     "name": "Marco Antigo"
+    }
+   ],
+   "tutorial": {
+    "corpse": [
+     -35,
+     84
+    ],
+    "goblin_eating": [
+     -28,
+     72
+    ],
+    "goblins": [
+     [
+      -20,
+      68
+     ],
+     [
+      -16,
+      74
+     ]
+    ],
+    "cart_note": [
+     -10,
+     50
+    ],
+    "chest": [
+     -6,
+     58
+    ],
+    "wagon": [
+     -32,
+     79
+    ]
+   },
+   "secrets": [
+    {
+     "id": "br_s1",
+     "kind": "hidden_chest",
+     "pos": [
+      -60,
+      -60
+     ],
+     "reward": "iron"
+    },
+    {
+     "id": "br_s2",
+     "kind": "hidden_chest",
+     "pos": [
+      70,
+      70
+     ],
+     "reward": "wood"
+    }
+   ],
+   "notes": [
+    [
+     "note_cart_letter",
+     [
+      -10,
+      50
+     ]
+    ],
+    [
+     "note_wolf_stew",
+     [
+      -15,
+      -8
+     ]
+    ]
+   ],
+   "resources": [
+    [
+     "ash_herb",
+     3
+    ],
+    [
+     "dead_wood",
+     3
+    ],
+    [
+     "pale_mushroom",
+     1
+    ]
+   ],
+   "resource_nodes": 18,
+   "encounters": 0,
+   "chests": 3,
+   "camps": [
+    {
+     "id": "br_scavenger_camp",
+     "name": "Acampamento dos Saqueadores",
+     "pos": [
+      128,
+      -128
+     ],
+     "r": 13,
+     "style": "goblin",
+     "tents": 3,
+     "enemies": [
+      [
+       "goblin_raider",
+       3
+      ],
+      [
+       "goblin_archer",
+       1
+      ]
+     ],
+     "leader": {
+      "enemy": "goblin_raider",
+      "name": "Snikk, o Rato-Rei",
+      "level_bonus": 1
+     },
+     "chest": "wood"
+    }
+   ],
+   "interactables": [
+    {
+     "id": "br_waymark",
+     "kind": "waymark",
+     "pos": [
+      -136,
+      -60
+     ]
+    }
+   ],
+   "quest_items": [
+    [
+     "qi_waystone",
+     [
+      -148,
+      120
+     ]
+    ],
+    [
+     "qi_waystone",
+     [
+      146,
+      132
+     ]
+    ],
+    [
+     "qi_waystone",
+     [
+      150,
+      -40
+     ]
+    ],
+    [
+     "qi_waystone",
+     [
+      -40,
+      -148
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "hanged_woods",
+   "name": "Bosque dos Enforcados",
+   "level": [
+    1,
+    10
+   ],
+   "seed": 23,
+   "env": {
+    "sky_top": "#2E3440",
+    "sky_horizon": "#6A6E66",
+    "fog_color": "#7A7E70",
+    "fog_density": 0.022,
+    "ambient": "#4A5048",
+    "sun": "#D8D0B0",
+    "sun_energy": 0.8,
+    "weather": {
+     "clear": 0.35,
+     "cloudy": 0.35,
+     "rain": 0.2,
+     "fog": 0.1
+    },
+    "particles": "leaves",
+    "music": "hanged_woods",
+    "ambience": "forest_wind",
+    "wind": true
+   },
+   "terrain": {
+    "amp": 7.0,
+    "freq": 0.018,
+    "ground": [
+     "#3E4A36",
+     "#4B3A2C",
+     "#525A3E"
+    ],
+    "grass": 0.9,
+    "trees": 0.55,
+    "tree_kind": "dead_pine",
+    "rocks": 0.12,
+    "river": {
+     "points": [
+      [
+       -212,
+       -36
+      ],
+      [
+       -60,
+       -42
+      ],
+      [
+       0,
+       -36
+      ],
+      [
+       60,
+       -44
+      ],
+      [
+       212,
+       -42
+      ]
+     ],
+     "width": 9,
+     "depth": 3.5
+    },
+    "water_level": -1.6
+   },
+   "spawns": {
+    "from_brumavale": [
+     0,
+     176
+    ],
+    "from_black_iron_mines": [
+     -176,
+     -110
+    ],
+    "default": [
+     0,
+     110
+    ]
+   },
+   "exits": [
+    {
+     "to": "brumavale",
+     "pos": [
+      0,
+      190
+     ],
+     "spawn": "from_hanged_woods"
+    },
+    {
+     "to": "black_iron_mines",
+     "pos": [
+      -190,
+      -110
+     ],
+     "spawn": "from_hanged_woods",
+     "requires_flag": "act2"
+    }
+   ],
+   "roads": [
+    [
+     [
+      0,
+      190
+     ],
+     [
+      0,
+      127
+     ],
+     [
+      0,
+      90
+     ],
+     [
+      -20,
+      50
+     ],
+     [
+      -40,
+      20
+     ],
+     [
+      -60,
+      -10
+     ],
+     [
+      -60,
+      -60
+     ],
+     [
+      -20,
+      -90
+     ]
+    ],
+    [
+     [
+      0,
+      90
+     ],
+     [
+      40,
+      60
+     ],
+     [
+      60,
+      40
+     ]
+    ],
+    [
+     [
+      -40,
+      20
+     ],
+     [
+      20,
+      0
+     ],
+     [
+      60,
+      -30
+     ],
+     [
+      100,
+      -40
+     ],
+     [
+      90,
+      -70
+     ],
+     [
+      70,
+      -60
+     ]
+    ],
+    [
+     [
+      -60,
+      -60
+     ],
+     [
+      -100,
+      -90
+     ],
+     [
+      -126,
+      -110
+     ],
+     [
+      -190,
+      -110
+     ]
+    ]
+   ],
+   "bridges": [
+    {
+     "id": "fallen_bridge",
+     "pos": [
+      -60,
+      -40
+     ],
+     "rot": 0.0,
+     "length": 14,
+     "broken": true,
+     "fix_flag": "bridge_fixed"
+    },
+    {
+     "id": "ford",
+     "pos": [
+      100,
+      -40
+     ],
+     "rot": 0.0,
+     "length": 12
+    }
+   ],
+   "lanterns": [
+    {
+     "id": "ln_hw_road",
+     "name": "Lanterna da Estrada do Rei",
+     "pos": [
+      6,
+      100
+     ]
+    },
+    {
+     "id": "ln_hw_clearing",
+     "name": "Lanterna da Clareira",
+     "pos": [
+      -28,
+      34
+     ]
+    },
+    {
+     "id": "ln_hw_hut",
+     "name": "Lanterna do Lenhador",
+     "pos": [
+      48,
+      56
+     ]
+    },
+    {
+     "id": "ln_hw_den",
+     "name": "Lanterna da Toca",
+     "pos": [
+      86,
+      -58
+     ]
+    },
+    {
+     "id": "ln_hw_tower",
+     "name": "Lanterna da Torre Queimada",
+     "pos": [
+      30,
+      -6
+     ]
+    },
+    {
+     "id": "ln_hw_camp",
+     "name": "Lanterna do Acampamento",
+     "pos": [
+      -48,
+      -72
+     ]
+    }
+   ],
+   "areas": [
+    {
+     "id": "hw_kings_road",
+     "name": "Estrada do Rei",
+     "pos": [
+      0,
+      80
+     ],
+     "r": 28,
+     "kind": "road",
+     "level_bonus": 0
+    },
+    {
+     "id": "hw_gallows_clearing",
+     "name": "Clareira das Forcas",
+     "pos": [
+      -45,
+      15
+     ],
+     "r": 26,
+     "kind": "gallows",
+     "level_bonus": 1
+    },
+    {
+     "id": "hw_woodcutter_hut",
+     "name": "Cabana do Lenhador",
+     "pos": [
+      62,
+      42
+     ],
+     "r": 14,
+     "kind": "hut",
+     "level_bonus": 1
+    },
+    {
+     "id": "hw_wolf_den",
+     "name": "Toca dos Lobos",
+     "pos": [
+      78,
+      -70
+     ],
+     "r": 20,
+     "kind": "den",
+     "level_bonus": 2
+    },
+    {
+     "id": "hw_fallen_bridge",
+     "name": "Ponte Caída",
+     "pos": [
+      -60,
+      -40
+     ],
+     "r": 12,
+     "kind": "bridge",
+     "level_bonus": 2
+    },
+    {
+     "id": "hw_watchtower",
+     "name": "Torre de Vigia Queimada",
+     "pos": [
+      36,
+      -14
+     ],
+     "r": 12,
+     "kind": "tower",
+     "level_bonus": 2
+    },
+    {
+     "id": "hw_rag_camp",
+     "name": "Acampamento do Clã dos Trapos",
+     "pos": [
+      -20,
+      -96
+     ],
+     "r": 26,
+     "kind": "goblin_camp",
+     "level_bonus": 4,
+     "boss": "grizzik"
+    },
+    {
+     "id": "hw_poachers_camp",
+     "kind": "camp",
+     "pos": [
+      138,
+      112
+     ],
+     "r": 30,
+     "level_bonus": 1,
+     "name": "Acampamento dos Caçadores Goblins"
+    },
+    {
+     "id": "hw_wolf_hollow",
+     "kind": "camp",
+     "pos": [
+      -140,
+      52
+     ],
+     "r": 28,
+     "level_bonus": 1,
+     "name": "Covil da Velha Presa"
+    }
+   ],
+   "boss": {
+    "id": "grizzik",
+    "arena": [
+     -20,
+     -100
+    ],
+    "r": 20
+   },
+   "elites": [
+    {
+     "id": "elite_chained_ogre",
+     "pos": [
+      -52,
+      6
+     ]
+    },
+    {
+     "id": "elite_grey_alpha",
+     "pos": [
+      80,
+      -74
+     ],
+     "night_only": true
+    }
+   ],
+   "secrets": [
+    {
+     "id": "hw_hollow_tree",
+     "kind": "hollow_tree",
+     "pos": [
+      -96,
+      58
+     ],
+     "reward": {
+      "artifact": "art_shaman_eye"
+     }
+    },
+    {
+     "id": "hw_gamekeeper_tomb",
+     "kind": "tomb",
+     "pos": [
+      96,
+      88
+     ],
+     "reward": {
+      "items": [
+       [
+        "scroll_r_longbow_gamekeeper",
+        1
+       ],
+       [
+        "arrow_barbed",
+        20
+       ]
+      ]
+     }
+    },
+    {
+     "id": "hw_mother_hand",
+     "kind": "mother_tree",
+     "pos": [
+      -45,
+      15
+     ],
+     "reward": {
+      "artifact": "art_hanged_hand"
+     },
+     "night_only": true
+    },
+    {
+     "id": "hw_s4",
+     "kind": "false_wall",
+     "pos": [
+      -100,
+      -20
+     ],
+     "reward": {
+      "chest": "iron"
+     }
+    },
+    {
+     "id": "hw_s5",
+     "kind": "high_ledge",
+     "pos": [
+      20,
+      30
+     ],
+     "reward": {
+      "chest": "wood"
+     }
+    },
+    {
+     "id": "hw_s6",
+     "kind": "dark_spot",
+     "pos": [
+      110,
+      10
+     ],
+     "reward": {
+      "chest": "ornate"
+     }
+    }
+   ],
+   "notes": [
+    [
+     "note_woodcutter_3",
+     [
+      64,
+      40
+     ]
+    ],
+    [
+     "note_rag_order",
+     [
+      -12,
+      -88
+     ]
+    ],
+    [
+     "note_soldier_1",
+     [
+      -56,
+      -34
+     ]
+    ],
+    [
+     "note_soldier_2",
+     [
+      104,
+      -36
+     ]
+    ],
+    [
+     "note_soldier_3",
+     [
+      -30,
+      60
+     ]
+    ],
+    [
+     "note_aldren_2",
+     [
+      -96,
+      58
+     ]
+    ]
+   ],
+   "quest_items": [
+    [
+     "qi_rag_doll",
+     [
+      14,
+      70
+     ]
+    ]
+   ],
+   "echoes": [
+    [
+     "echo_01",
+     [
+      -80,
+      100
+     ]
+    ],
+    [
+     "echo_02",
+     [
+      70,
+      10
+     ]
+    ]
+   ],
+   "special_enemies": [
+    {
+     "enemy": "drowned",
+     "tag": "woodcutter",
+     "pos": [
+      66,
+      -38
+     ],
+     "level": 6,
+     "name": "Lenhador Afogado"
+    }
+   ],
+   "resources": [
+    [
+     "dead_wood",
+     5
+    ],
+    [
+     "ash_herb",
+     4
+    ],
+    [
+     "pale_mushroom",
+     3
+    ],
+    [
+     "iron_ore",
+     1
+    ],
+    [
+     "firm_reed",
+     1
+    ]
+   ],
+   "resource_nodes": 60,
+   "encounters": 16,
+   "chests": 8,
+   "field_bench": [
+    10,
+    96
+   ],
+   "camps": [
+    {
+     "id": "hw_poachers_camp",
+     "name": "Acampamento dos Caçadores Goblins",
+     "pos": [
+      138,
+      112
+     ],
+     "r": 15,
+     "style": "goblin",
+     "tents": 4,
+     "enemies": [
+      [
+       "goblin_raider",
+       2
+      ],
+      [
+       "goblin_archer",
+       2
+      ],
+      [
+       "goblin_spearman",
+       1
+      ]
+     ],
+     "leader": {
+      "enemy": "goblin_wolf_rider",
+      "name": "Grenk Dente-Lascado",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    },
+    {
+     "id": "hw_wolf_hollow",
+     "name": "Covil da Velha Presa",
+     "pos": [
+      -140,
+      52
+     ],
+     "r": 13,
+     "style": "beast",
+     "tents": 3,
+     "enemies": [
+      [
+       "maculate_wolf",
+       4
+      ]
+     ],
+     "leader": {
+      "enemy": "maculate_wolf",
+      "name": "Velha Presa",
+      "level_bonus": 2
+     },
+     "chest": "wood"
+    }
+   ]
+  },
+  {
+   "id": "greenmire_marsh",
+   "name": "Charco de Lodoverde",
+   "level": [
+    8,
+    18
+   ],
+   "seed": 37,
+   "env": {
+    "sky_top": "#2A3330",
+    "sky_horizon": "#56645A",
+    "fog_color": "#5F6E5E",
+    "fog_density": 0.03,
+    "ambient": "#404A40",
+    "sun": "#C8D0B0",
+    "sun_energy": 0.65,
+    "weather": {
+     "clear": 0.15,
+     "cloudy": 0.25,
+     "rain": 0.6
+    },
+    "particles": "spores",
+    "music": "greenmire_marsh",
+    "ambience": "marsh"
+   },
+   "terrain": {
+    "amp": 2.5,
+    "freq": 0.02,
+    "ground": [
+     "#3E4A36",
+     "#4A4A30",
+     "#36402E"
+    ],
+    "grass": 0.7,
+    "trees": 0.2,
+    "tree_kind": "willow",
+    "rocks": 0.05,
+    "water_level": 0.15,
+    "marsh": true
+   },
+   "spawns": {
+    "from_brumavale": [
+     -176,
+     0
+    ],
+    "from_saint_aurelia_ruins": [
+     120,
+     176
+    ],
+    "default": [
+     -110,
+     6
+    ]
+   },
+   "exits": [
+    {
+     "to": "brumavale",
+     "pos": [
+      -190,
+      0
+     ],
+     "spawn": "from_greenmire_marsh"
+    },
+    {
+     "to": "saint_aurelia_ruins",
+     "pos": [
+      120,
+      190
+     ],
+     "spawn": "from_greenmire_marsh",
+     "requires_flag": "marsh_done"
+    }
+   ],
+   "roads": [
+    [
+     [
+      -190,
+      0
+     ],
+     [
+      -127,
+      0
+     ],
+     [
+      -90,
+      10
+     ],
+     [
+      -40,
+      30
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      40,
+      -20
+     ],
+     [
+      60,
+      -60
+     ],
+     [
+      70,
+      -80
+     ]
+    ],
+    [
+     [
+      -40,
+      30
+     ],
+     [
+      -60,
+      -40
+     ]
+    ],
+    [
+     [
+      0,
+      10
+     ],
+     [
+      20,
+      60
+     ],
+     [
+      60,
+      60
+     ],
+     [
+      120,
+      122
+     ],
+     [
+      120,
+      190
+     ]
+    ],
+    [
+     [
+      -90,
+      10
+     ],
+     [
+      -80,
+      80
+     ]
+    ]
+   ],
+   "lanterns": [
+    {
+     "id": "ln_gm_entry",
+     "name": "Lanterna da Trilha Encharcada",
+     "pos": [
+      -104,
+      12
+     ]
+    },
+    {
+     "id": "ln_gm_village",
+     "name": "Lanterna da Vila Afundada",
+     "pos": [
+      -18,
+      46
+     ]
+    },
+    {
+     "id": "ln_gm_mill",
+     "name": "Lanterna do Moinho Torto",
+     "pos": [
+      26,
+      -4
+     ]
+    },
+    {
+     "id": "ln_gm_altar",
+     "name": "Lanterna do Altar",
+     "pos": [
+      -48,
+      -30
+     ]
+    },
+    {
+     "id": "ln_gm_lagoon",
+     "name": "Lanterna da Lagoa Negra",
+     "pos": [
+      44,
+      -58
+     ]
+    },
+    {
+     "id": "ln_gm_tree",
+     "name": "Lanterna da Árvore",
+     "pos": [
+      86,
+      26
+     ]
+    }
+   ],
+   "areas": [
+    {
+     "id": "gm_sunken_village",
+     "name": "Vila Afundada",
+     "pos": [
+      -32,
+      32
+     ],
+     "r": 24,
+     "kind": "sunken_village",
+     "level_bonus": 1
+    },
+    {
+     "id": "gm_crooked_mill",
+     "name": "Moinho Torto",
+     "pos": [
+      42,
+      -18
+     ],
+     "r": 12,
+     "kind": "mill",
+     "level_bonus": 2
+    },
+    {
+     "id": "gm_leech_nest",
+     "name": "Ninho de Sanguessugas",
+     "pos": [
+      62,
+      62
+     ],
+     "r": 18,
+     "kind": "poison_air",
+     "level_bonus": 3
+    },
+    {
+     "id": "gm_mud_altar",
+     "name": "Altar do Clã do Lodo",
+     "pos": [
+      -62,
+      -50
+     ],
+     "r": 16,
+     "kind": "goblin_altar",
+     "level_bonus": 3
+    },
+    {
+     "id": "gm_black_lagoon",
+     "name": "Lagoa Negra",
+     "pos": [
+      72,
+      -86
+     ],
+     "r": 26,
+     "kind": "lagoon",
+     "level_bonus": 4,
+     "boss": "drowned_mother"
+    },
+    {
+     "id": "gm_alchemist_house",
+     "name": "Casa do Alquimista",
+     "pos": [
+      -82,
+      82
+     ],
+     "r": 12,
+     "kind": "house",
+     "level_bonus": 2
+    },
+    {
+     "id": "gm_sunken_bells",
+     "name": "Sinos Afundados",
+     "pos": [
+      20,
+      74
+     ],
+     "r": 14,
+     "kind": "bells",
+     "level_bonus": 2
+    },
+    {
+     "id": "gm_mudscale_camp",
+     "kind": "camp",
+     "pos": [
+      -132,
+      -128
+     ],
+     "r": 30,
+     "level_bonus": 1,
+     "name": "Acampamento Escama-de-Lodo"
+    },
+    {
+     "id": "gm_drowned_shrine",
+     "kind": "camp",
+     "pos": [
+      142,
+      -48
+     ],
+     "r": 29,
+     "level_bonus": 1,
+     "name": "Santuário dos Afogados"
+    }
+   ],
+   "boss": {
+    "id": "drowned_mother",
+    "arena": [
+     72,
+     -90
+    ],
+    "r": 22
+   },
+   "destroyables": [
+    {
+     "id": "gm_mud_altar",
+     "pos": [
+      -62,
+      -50
+     ],
+     "hp": 400,
+     "kind": "goblin_altar"
+    }
+   ],
+   "puzzles": [
+    {
+     "id": "gm_bells",
+     "kind": "bells",
+     "positions": [
+      [
+       14,
+       70
+      ],
+      [
+       22,
+       80
+      ],
+      [
+       28,
+       68
+      ]
+     ],
+     "order": [
+      2,
+      0,
+      1
+     ],
+     "sizes": [
+      0.8,
+      1.2,
+      1.0
+     ]
+    }
+   ],
+   "secrets": [
+    {
+     "id": "gm_well",
+     "kind": "well",
+     "pos": [
+      -36,
+      26
+     ],
+     "reward": {
+      "artifact": "art_drowned_tear"
+     }
+    },
+    {
+     "id": "gm_alchemist",
+     "kind": "house",
+     "pos": [
+      -82,
+      82
+     ],
+     "reward": {
+      "artifact": "art_ancient_blood_flask"
+     }
+    },
+    {
+     "id": "gm_s3",
+     "kind": "dark_spot",
+     "pos": [
+      100,
+      -20
+     ],
+     "reward": {
+      "chest": "iron"
+     }
+    },
+    {
+     "id": "gm_s4",
+     "kind": "high_ledge",
+     "pos": [
+      42,
+      -18
+     ],
+     "reward": {
+      "chest": "ornate"
+     }
+    },
+    {
+     "id": "gm_s5",
+     "kind": "false_wall",
+     "pos": [
+      -100,
+      60
+     ],
+     "reward": {
+      "chest": "iron"
+     }
+    },
+    {
+     "id": "gm_s6",
+     "kind": "hidden_chest",
+     "pos": [
+      0,
+      -100
+     ],
+     "reward": {
+      "chest": "wood"
+     }
+    }
+   ],
+   "notes": [
+    [
+     "note_marta_letter",
+     [
+      -28,
+      36
+     ]
+    ],
+    [
+     "note_mad_alchemist",
+     [
+      -80,
+      84
+     ]
+    ],
+    [
+     "note_soldier_4",
+     [
+      10,
+      0
+     ]
+    ],
+    [
+     "note_soldier_8",
+     [
+      90,
+      40
+     ]
+    ],
+    [
+     "note_aldren_3",
+     [
+      -60,
+      -52
+     ]
+    ]
+   ],
+   "quest_items": [
+    [
+     "qi_alchemist_page",
+     [
+      -84,
+      80
+     ]
+    ],
+    [
+     "qi_alchemist_page",
+     [
+      -78,
+      86
+     ]
+    ],
+    [
+     "qi_alchemist_page",
+     [
+      -90,
+      76
+     ]
+    ],
+    [
+     "qi_alchemist_page",
+     [
+      -70,
+      90
+     ]
+    ],
+    [
+     "qi_alchemist_page",
+     [
+      -86,
+      92
+     ]
+    ]
+   ],
+   "echoes": [
+    [
+     "echo_03",
+     [
+      -100,
+      -80
+     ]
+    ],
+    [
+     "echo_04",
+     [
+      100,
+      90
+     ]
+    ]
+   ],
+   "resources": [
+    [
+     "mud_herb",
+     5
+    ],
+    [
+     "bitter_root",
+     4
+    ],
+    [
+     "firm_reed",
+     4
+    ],
+    [
+     "pale_mushroom",
+     2
+    ],
+    [
+     "glow_moss",
+     1
+    ]
+   ],
+   "resource_nodes": 55,
+   "encounters": 15,
+   "chests": 8,
+   "field_bench": [
+    -96,
+    18
+   ],
+   "night_encounters": true,
+   "camps": [
+    {
+     "id": "gm_mudscale_camp",
+     "name": "Acampamento Escama-de-Lodo",
+     "pos": [
+      -132,
+      -128
+     ],
+     "r": 15,
+     "style": "goblin",
+     "tents": 4,
+     "enemies": [
+      [
+       "goblin_raider",
+       2
+      ],
+      [
+       "goblin_spearman",
+       2
+      ],
+      [
+       "goblin_shaman",
+       1
+      ]
+     ],
+     "leader": {
+      "enemy": "goblin_shaman",
+      "name": "Borra-Verde",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    },
+    {
+     "id": "gm_drowned_shrine",
+     "name": "Santuário dos Afogados",
+     "pos": [
+      142,
+      -48
+     ],
+     "r": 14,
+     "style": "undead",
+     "tents": 3,
+     "enemies": [
+      [
+       "drowned",
+       4
+      ]
+     ],
+     "leader": {
+      "enemy": "drowned",
+      "name": "O Inchado",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    }
+   ]
+  },
+  {
+   "id": "black_iron_mines",
+   "name": "Minas de Ferro-Negro",
+   "level": [
+    15,
+    25
+   ],
+   "seed": 41,
+   "indoor": true,
+   "env": {
+    "sky_top": "#0A0A0C",
+    "sky_horizon": "#141216",
+    "fog_color": "#1A1816",
+    "fog_density": 0.03,
+    "ambient": "#26222A",
+    "sun": "#000000",
+    "sun_energy": 0.0,
+    "weather": {
+     "clear": 1.0
+    },
+    "particles": "dust",
+    "music": "black_iron_mines",
+    "ambience": "cave",
+    "dark_vision": 10,
+    "ceiling": 11
+   },
+   "terrain": {
+    "amp": 1.5,
+    "freq": 0.03,
+    "ground": [
+     "#2B2A2E",
+     "#3A3436",
+     "#4A4850"
+    ],
+    "grass": 0.0,
+    "trees": 0.0,
+    "rocks": 0.25,
+    "cave": true,
+    "lava": {
+     "points": [
+      [
+       -166,
+       22
+      ],
+      [
+       -60,
+       10
+      ],
+      [
+       -20,
+       -10
+      ]
+     ],
+     "width": 5
+    }
+   },
+   "spawns": {
+    "from_hanged_woods": [
+     176,
+     112
+    ],
+    "from_saint_aurelia_ruins": [
+     -176,
+     70
+    ],
+    "from_gorthak_fortress": [
+     -104,
+     -176
+    ],
+    "default": [
+     108,
+     100
+    ]
+   },
+   "exits": [
+    {
+     "to": "hanged_woods",
+     "pos": [
+      190,
+      112
+     ],
+     "spawn": "from_black_iron_mines"
+    },
+    {
+     "to": "saint_aurelia_ruins",
+     "pos": [
+      -190,
+      70
+     ],
+     "spawn": "from_black_iron_mines",
+     "requires_item": "qi_sealed_chamber_key"
+    },
+    {
+     "to": "gorthak_fortress",
+     "pos": [
+      -104,
+      -190
+     ],
+     "spawn": "from_black_iron_mines",
+     "requires_flag": "ruins_done"
+    }
+   ],
+   "roads": [
+    [
+     [
+      190,
+      112
+     ],
+     [
+      124,
+      112
+     ],
+     [
+      90,
+      90
+     ],
+     [
+      40,
+      40
+     ],
+     [
+      60,
+      -30
+     ]
+    ],
+    [
+     [
+      40,
+      40
+     ],
+     [
+      0,
+      20
+     ],
+     [
+      -30,
+      -40
+     ],
+     [
+      -80,
+      -90
+     ]
+    ],
+    [
+     [
+      0,
+      20
+     ],
+     [
+      -80,
+      40
+     ],
+     [
+      -124,
+      70
+     ],
+     [
+      -190,
+      70
+     ]
+    ],
+    [
+     [
+      90,
+      90
+     ],
+     [
+      0,
+      90
+     ]
+    ],
+    [
+     [
+      -30,
+      -40
+     ],
+     [
+      -104,
+      -124
+     ],
+     [
+      -104,
+      -190
+     ]
+    ]
+   ],
+   "gates": [
+    {
+     "id": "bm_elevator",
+     "pos": [
+      22,
+      30
+     ],
+     "rot": 0.8,
+     "open_flag": "elevator_fixed",
+     "kind": "elevator"
+    }
+   ],
+   "lanterns": [
+    {
+     "id": "ln_bm_entry",
+     "name": "Lanterna da Entrada",
+     "pos": [
+      100,
+      96
+     ]
+    },
+    {
+     "id": "ln_bm_elevator",
+     "name": "Lanterna do Elevador",
+     "pos": [
+      46,
+      50
+     ]
+    },
+    {
+     "id": "ln_bm_galleries",
+     "name": "Lanterna das Galerias",
+     "pos": [
+      70,
+      -14
+     ]
+    },
+    {
+     "id": "ln_bm_nest",
+     "name": "Lanterna do Ninhal",
+     "pos": [
+      -14,
+      -24
+     ]
+    },
+    {
+     "id": "ln_bm_chamber",
+     "name": "Lanterna da Câmara",
+     "pos": [
+      -66,
+      50
+     ]
+    },
+    {
+     "id": "ln_bm_pit",
+     "name": "Lanterna do Fosso",
+     "pos": [
+      -60,
+      -70
+     ]
+    }
+   ],
+   "areas": [
+    {
+     "id": "bm_entrance",
+     "name": "Entrada",
+     "pos": [
+      100,
+      90
+     ],
+     "r": 20,
+     "kind": "mine_entrance",
+     "level_bonus": 0
+    },
+    {
+     "id": "bm_main_elevator",
+     "name": "Elevador Principal",
+     "pos": [
+      36,
+      38
+     ],
+     "r": 14,
+     "kind": "elevator",
+     "level_bonus": 1
+    },
+    {
+     "id": "bm_pickaxe_galleries",
+     "name": "Galerias do Clã da Picareta",
+     "pos": [
+      64,
+      -34
+     ],
+     "r": 24,
+     "kind": "goblin_camp",
+     "level_bonus": 2,
+     "carries": "qi_crank"
+    },
+    {
+     "id": "bm_weaver_nest",
+     "name": "Ninhal das Tecelãs",
+     "pos": [
+      -30,
+      -42
+     ],
+     "r": 24,
+     "kind": "webs",
+     "level_bonus": 3
+    },
+    {
+     "id": "bm_sealed_chamber",
+     "name": "Câmara Selada",
+     "pos": [
+      -84,
+      42
+     ],
+     "r": 14,
+     "kind": "sealed_chamber",
+     "level_bonus": 3
+    },
+    {
+     "id": "bm_weaver_pit",
+     "name": "Fosso da Tecelã",
+     "pos": [
+      -84,
+      -92
+     ],
+     "r": 24,
+     "kind": "pit",
+     "level_bonus": 4,
+     "boss": "weaver_mother"
+    },
+    {
+     "id": "bm_collapsed_gallery",
+     "name": "Galeria Desabada",
+     "pos": [
+      4,
+      94
+     ],
+     "r": 14,
+     "kind": "collapsed",
+     "level_bonus": 4
+    },
+    {
+     "id": "bm_deep_dig",
+     "kind": "camp",
+     "pos": [
+      140,
+      -122
+     ],
+     "r": 30,
+     "level_bonus": 1,
+     "name": "Escavação Funda"
+    },
+    {
+     "id": "bm_ogre_den",
+     "kind": "camp",
+     "pos": [
+      -128,
+      142
+     ],
+     "r": 31,
+     "level_bonus": 1,
+     "name": "Toca dos Ogros Mineiros"
+    }
+   ],
+   "boss": {
+    "id": "weaver_mother",
+    "arena": [
+     -84,
+     -94
+    ],
+    "r": 22
+   },
+   "elites": [
+    {
+     "id": "elite_spark",
+     "pos": [
+      60,
+      -40
+     ]
+    },
+    {
+     "id": "elite_heart_guardian",
+     "pos": [
+      4,
+      96
+     ]
+    }
+   ],
+   "secrets": [
+    {
+     "id": "bm_collapsed",
+     "kind": "collapsed",
+     "pos": [
+      6,
+      98
+     ],
+     "reward": {
+      "artifact": "art_ancestral_ogre_heart"
+     }
+    },
+    {
+     "id": "bm_sealed",
+     "kind": "sealed_chamber",
+     "pos": [
+      -86,
+      44
+     ],
+     "reward": {
+      "artifact": "art_ash_hourglass"
+     }
+    },
+    {
+     "id": "bm_s3",
+     "kind": "dark_spot",
+     "pos": [
+      110,
+      0
+     ],
+     "reward": {
+      "chest": "iron"
+     }
+    },
+    {
+     "id": "bm_s4",
+     "kind": "false_wall",
+     "pos": [
+      -110,
+      -20
+     ],
+     "reward": {
+      "chest": "ornate"
+     }
+    },
+    {
+     "id": "bm_s5",
+     "kind": "hidden_chest",
+     "pos": [
+      30,
+      -100
+     ],
+     "reward": {
+      "chest": "iron"
+     }
+    },
+    {
+     "id": "bm_s6",
+     "kind": "dark_spot",
+     "pos": [
+      -40,
+      100
+     ],
+     "reward": {
+      "chest": "maculate"
+     }
+    }
+   ],
+   "notes": [
+    [
+     "note_miner_1",
+     [
+      92,
+      82
+     ]
+    ],
+    [
+     "note_miner_2",
+     [
+      54,
+      -40
+     ]
+    ],
+    [
+     "note_miner_3",
+     [
+      -24,
+      -50
+     ]
+    ],
+    [
+     "note_miner_4",
+     [
+      -82,
+      40
+     ]
+    ],
+    [
+     "note_chamber_lore",
+     [
+      -88,
+      38
+     ]
+    ],
+    [
+     "note_soldier_5",
+     [
+      20,
+      60
+     ]
+    ],
+    [
+     "note_aldren_5",
+     [
+      -100,
+      -100
+     ]
+    ]
+   ],
+   "echoes": [
+    [
+     "echo_05",
+     [
+      -50,
+      0
+     ]
+    ]
+   ],
+   "resources": [
+    [
+     "iron_ore",
+     5
+    ],
+    [
+     "black_iron",
+     3
+    ],
+    [
+     "coal",
+     4
+    ],
+    [
+     "blue_crystal",
+     2
+    ],
+    [
+     "sulfur",
+     2
+    ],
+    [
+     "spider_silk",
+     1
+    ]
+   ],
+   "resource_nodes": 60,
+   "encounters": 15,
+   "chests": 8,
+   "field_bench": [
+    96,
+    104
+   ],
+   "camps": [
+    {
+     "id": "bm_deep_dig",
+     "name": "Escavação Funda",
+     "pos": [
+      140,
+      -122
+     ],
+     "r": 15,
+     "style": "goblin",
+     "tents": 3,
+     "enemies": [
+      [
+       "goblin_sapper",
+       2
+      ],
+      [
+       "goblin_spearman",
+       2
+      ],
+      [
+       "goblin_raider",
+       1
+      ]
+     ],
+     "leader": {
+      "enemy": "goblin_sapper",
+      "name": "Capataz Pólvora",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    },
+    {
+     "id": "bm_ogre_den",
+     "name": "Toca dos Ogros Mineiros",
+     "pos": [
+      -128,
+      142
+     ],
+     "r": 16,
+     "style": "ogre",
+     "tents": 3,
+     "enemies": [
+      [
+       "ogre_armored",
+       1
+      ],
+      [
+       "ogre_thrower",
+       1
+      ],
+      [
+       "goblin_raider",
+       2
+      ]
+     ],
+     "leader": {
+      "enemy": "ogre_armored",
+      "name": "Mão-de-Bigorna",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    }
+   ]
+  },
+  {
+   "id": "saint_aurelia_ruins",
+   "name": "Ruínas de Santa Aurélia",
+   "level": [
+    22,
+    32
+   ],
+   "seed": 53,
+   "env": {
+    "sky_top": "#3A2A3A",
+    "sky_horizon": "#9A5A4A",
+    "fog_color": "#7A5A5A",
+    "fog_density": 0.018,
+    "ambient": "#4A3A44",
+    "sun": "#E09060",
+    "sun_energy": 0.55,
+    "weather": {
+     "clear": 0.7,
+     "ash": 0.3
+    },
+    "particles": "ash_heavy",
+    "music": "saint_aurelia_ruins",
+    "ambience": "bells",
+    "permanent_dusk": true
+   },
+   "terrain": {
+    "amp": 4.0,
+    "freq": 0.015,
+    "ground": [
+     "#4A4850",
+     "#5C5A57",
+     "#4B3A2C"
+    ],
+    "grass": 0.3,
+    "trees": 0.1,
+    "tree_kind": "dead",
+    "rocks": 0.15,
+    "ruins": 0.35
+   },
+   "spawns": {
+    "from_greenmire_marsh": [
+     -124,
+     -176
+    ],
+    "from_black_iron_mines": [
+     -176,
+     80
+    ],
+    "from_gorthak_fortress": [
+     104,
+     -176
+    ],
+    "default": [
+     -104,
+     -104
+    ]
+   },
+   "exits": [
+    {
+     "to": "greenmire_marsh",
+     "pos": [
+      -124,
+      -190
+     ],
+     "spawn": "from_saint_aurelia_ruins"
+    },
+    {
+     "to": "black_iron_mines",
+     "pos": [
+      -190,
+      80
+     ],
+     "spawn": "from_saint_aurelia_ruins"
+    },
+    {
+     "to": "gorthak_fortress",
+     "pos": [
+      104,
+      -190
+     ],
+     "spawn": "from_saint_aurelia_ruins",
+     "requires_flag": "ruins_done"
+    }
+   ],
+   "roads": [
+    [
+     [
+      -124,
+      -190
+     ],
+     [
+      -124,
+      -124
+     ],
+     [
+      -90,
+      -80
+     ],
+     [
+      -40,
+      -60
+     ],
+     [
+      0,
+      -60
+     ]
+    ],
+    [
+     [
+      -90,
+      -80
+     ],
+     [
+      -40,
+      30
+     ],
+     [
+      40,
+      50
+     ],
+     [
+      60,
+      -40
+     ],
+     [
+      0,
+      -60
+     ]
+    ],
+    [
+     [
+      -40,
+      30
+     ],
+     [
+      -70,
+      70
+     ],
+     [
+      -124,
+      80
+     ],
+     [
+      -190,
+      80
+     ]
+    ],
+    [
+     [
+      60,
+      -40
+     ],
+     [
+      90,
+      0
+     ],
+     [
+      104,
+      -125
+     ],
+     [
+      104,
+      -190
+     ]
+    ]
+   ],
+   "lanterns": [
+    {
+     "id": "ln_sa_gate",
+     "name": "Lanterna do Portão dos Peregrinos",
+     "pos": [
+      -96,
+      -92
+     ]
+    },
+    {
+     "id": "ln_sa_cemetery",
+     "name": "Lanterna do Cemitério",
+     "pos": [
+      -30,
+      20
+     ]
+    },
+    {
+     "id": "ln_sa_library",
+     "name": "Lanterna da Biblioteca",
+     "pos": [
+      50,
+      -30
+     ]
+    },
+    {
+     "id": "ln_sa_cloister",
+     "name": "Lanterna do Claustro",
+     "pos": [
+      30,
+      40
+     ]
+    },
+    {
+     "id": "ln_sa_nave",
+     "name": "Lanterna da Nave",
+     "pos": [
+      -20,
+      -40
+     ]
+    },
+    {
+     "id": "ln_sa_crypt",
+     "name": "Lanterna da Cripta",
+     "pos": [
+      -66,
+      60
+     ]
+    }
+   ],
+   "areas": [
+    {
+     "id": "sa_pilgrims_gate",
+     "name": "Portão dos Peregrinos",
+     "pos": [
+      -90,
+      -82
+     ],
+     "r": 18,
+     "kind": "ruin_gate",
+     "level_bonus": 0
+    },
+    {
+     "id": "sa_saints_cemetery",
+     "name": "Cemitério dos Santos",
+     "pos": [
+      -42,
+      30
+     ],
+     "r": 26,
+     "kind": "cemetery",
+     "level_bonus": 1
+    },
+    {
+     "id": "sa_burned_library",
+     "name": "Biblioteca Queimada",
+     "pos": [
+      62,
+      -42
+     ],
+     "r": 18,
+     "kind": "library",
+     "level_bonus": 2
+    },
+    {
+     "id": "sa_cult_cloister",
+     "name": "Claustro do Culto",
+     "pos": [
+      40,
+      54
+     ],
+     "r": 22,
+     "kind": "cloister",
+     "level_bonus": 2
+    },
+    {
+     "id": "sa_cathedral_nave",
+     "name": "Nave da Catedral",
+     "pos": [
+      0,
+      -76
+     ],
+     "r": 24,
+     "kind": "cathedral",
+     "level_bonus": 4,
+     "boss": "faceless_bishop"
+    },
+    {
+     "id": "sa_crypt_of_kings",
+     "name": "Cripta dos Reis",
+     "pos": [
+      -72,
+      74
+     ],
+     "r": 12,
+     "kind": "crypt",
+     "level_bonus": 3
+    },
+    {
+     "id": "sa_bell_tower",
+     "name": "Campanário",
+     "pos": [
+      92,
+      4
+     ],
+     "r": 10,
+     "kind": "tower",
+     "level_bonus": 3
+    },
+    {
+     "id": "sa_fallen_pilgrims",
+     "kind": "camp",
+     "pos": [
+      140,
+      118
+     ],
+     "r": 30,
+     "level_bonus": 1,
+     "name": "Acampamento dos Peregrinos Caídos"
+    },
+    {
+     "id": "sa_hollow_vigil",
+     "kind": "camp",
+     "pos": [
+      -142,
+      -14
+     ],
+     "r": 29,
+     "level_bonus": 1,
+     "name": "Vigília dos Ocos"
+    }
+   ],
+   "boss": {
+    "id": "faceless_bishop",
+    "arena": [
+     0,
+     -80
+    ],
+    "r": 20
+   },
+   "destroyables": [
+    {
+     "id": "sa_cult_altar",
+     "pos": [
+      34,
+      58
+     ],
+     "hp": 500,
+     "kind": "cult_altar"
+    },
+    {
+     "id": "sa_cult_altar",
+     "pos": [
+      54,
+      38
+     ],
+     "hp": 500,
+     "kind": "cult_altar"
+    },
+    {
+     "id": "sa_cult_altar",
+     "pos": [
+      22,
+      74
+     ],
+     "hp": 500,
+     "kind": "cult_altar"
+    }
+   ],
+   "interactables": [
+    {
+     "id": "sa_altar_candles",
+     "pos": [
+      0,
+      -64
+     ],
+     "kind": "candles"
+    }
+   ],
+   "elites": [
+    {
+     "id": "elite_varlan",
+     "pos": [
+      -46,
+      36
+     ],
+     "drops": [
+      [
+       "qi_varlan_sword",
+       1
+      ]
+     ]
+    }
+   ],
+   "secrets": [
+    {
+     "id": "sa_crypt",
+     "kind": "crypt",
+     "pos": [
+      -74,
+      76
+     ],
+     "reward": {
+      "artifact": "art_drowned_king_crown"
+     }
+    },
+    {
+     "id": "sa_bell",
+     "kind": "bell_tower",
+     "pos": [
+      92,
+      4
+     ],
+     "reward": {
+      "artifact": "art_saint_aurelia_bell"
+     }
+    },
+    {
+     "id": "sa_spur",
+     "kind": "grave",
+     "pos": [
+      -50,
+      40
+     ],
+     "reward": {
+      "artifact": "art_hollow_spur"
+     },
+     "day_only": true
+    },
+    {
+     "id": "sa_skull",
+     "kind": "library",
+     "pos": [
+      66,
+      -46
+     ],
+     "reward": {
+      "artifact": "art_talking_skull"
+     }
+    },
+    {
+     "id": "sa_s5",
+     "kind": "false_wall",
+     "pos": [
+      100,
+      80
+     ],
+     "reward": {
+      "chest": "ornate"
+     }
+    },
+    {
+     "id": "sa_s6",
+     "kind": "dark_spot",
+     "pos": [
+      -110,
+      20
+     ],
+     "reward": {
+      "chest": "maculate"
+     }
+    }
+   ],
+   "notes": [
+    [
+     "note_torn_sermon",
+     [
+      44,
+      50
+     ]
+    ],
+    [
+     "note_soldier_6",
+     [
+      -60,
+      -40
+     ]
+    ],
+    [
+     "note_aldren_4",
+     [
+      -70,
+      72
+     ]
+    ]
+   ],
+   "quest_items": [
+    [
+     "qi_holy_relic",
+     [
+      4,
+      -88
+     ]
+    ]
+   ],
+   "echoes": [
+    [
+     "echo_06",
+     [
+      62,
+      -42
+     ]
+    ],
+    [
+     "echo_07",
+     [
+      -20,
+      90
+     ]
+    ],
+    [
+     "echo_08",
+     [
+      100,
+      -80
+     ]
+    ]
+   ],
+   "resources": [
+    [
+     "blessed_silver",
+     2
+    ],
+    [
+     "ancient_parchment",
+     3
+    ],
+    [
+     "sacred_wax",
+     3
+    ],
+    [
+     "ancient_bone",
+     3
+    ],
+    [
+     "fine_cloth",
+     2
+    ],
+    [
+     "ash_flower",
+     2
+    ]
+   ],
+   "resource_nodes": 50,
+   "encounters": 15,
+   "chests": 8,
+   "night_undead": true,
+   "field_bench": [
+    -100,
+    -98
+   ],
+   "camps": [
+    {
+     "id": "sa_fallen_pilgrims",
+     "name": "Acampamento dos Peregrinos Caídos",
+     "pos": [
+      140,
+      118
+     ],
+     "r": 15,
+     "style": "cult",
+     "tents": 4,
+     "enemies": [
+      [
+       "rift_cultist",
+       3
+      ],
+      [
+       "drowned",
+       1
+      ]
+     ],
+     "leader": {
+      "enemy": "rift_cultist",
+      "name": "Diaconisa Cinzenta",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    },
+    {
+     "id": "sa_hollow_vigil",
+     "name": "Vigília dos Ocos",
+     "pos": [
+      -142,
+      -14
+     ],
+     "r": 14,
+     "style": "undead",
+     "tents": 3,
+     "enemies": [
+      [
+       "hollow_knight",
+       3
+      ]
+     ],
+     "leader": {
+      "enemy": "hollow_knight",
+      "name": "Sir Odric, o Vazio",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    }
+   ]
+  },
+  {
+   "id": "gorthak_fortress",
+   "name": "Fortaleza de Gor'Thak",
+   "level": [
+    30,
+    42
+   ],
+   "seed": 67,
+   "env": {
+    "sky_top": "#3A3E48",
+    "sky_horizon": "#8A8E96",
+    "fog_color": "#9A9EA6",
+    "fog_density": 0.02,
+    "ambient": "#50545E",
+    "sun": "#D8DCE6",
+    "sun_energy": 0.7,
+    "weather": {
+     "snow": 0.6,
+     "cloudy": 0.3,
+     "clear": 0.1
+    },
+    "particles": "snow",
+    "music": "gorthak_fortress",
+    "ambience": "wind_strong",
+    "wind": true
+   },
+   "terrain": {
+    "amp": 6.0,
+    "freq": 0.014,
+    "ground": [
+     "#8A8E96",
+     "#6A6A70",
+     "#B8BCC4"
+    ],
+    "grass": 0.1,
+    "trees": 0.05,
+    "tree_kind": "dead_pine",
+    "rocks": 0.2,
+    "snow": true
+   },
+   "spawns": {
+    "from_saint_aurelia_ruins": [
+     64,
+     176
+    ],
+    "from_black_iron_mines": [
+     -64,
+     176
+    ],
+    "from_the_rift": [
+     0,
+     -176
+    ],
+    "default": [
+     60,
+     112
+    ]
+   },
+   "exits": [
+    {
+     "to": "saint_aurelia_ruins",
+     "pos": [
+      64,
+      190
+     ],
+     "spawn": "from_gorthak_fortress"
+    },
+    {
+     "to": "black_iron_mines",
+     "pos": [
+      -64,
+      190
+     ],
+     "spawn": "from_gorthak_fortress"
+    },
+    {
+     "to": "the_rift",
+     "pos": [
+      0,
+      -190
+     ],
+     "spawn": "from_gorthak_fortress",
+     "requires_flag": "rift_bridge_open"
+    }
+   ],
+   "roads": [
+    [
+     [
+      64,
+      190
+     ],
+     [
+      64,
+      126
+     ],
+     [
+      30,
+      90
+     ],
+     [
+      0,
+      70
+     ],
+     [
+      0,
+      20
+     ],
+     [
+      0,
+      -60
+     ],
+     [
+      0,
+      -126
+     ],
+     [
+      0,
+      -190
+     ]
+    ],
+    [
+     [
+      -64,
+      190
+     ],
+     [
+      -64,
+      126
+     ],
+     [
+      -30,
+      90
+     ],
+     [
+      0,
+      70
+     ]
+    ],
+    [
+     [
+      0,
+      20
+     ],
+     [
+      -60,
+      -20
+     ]
+    ],
+    [
+     [
+      0,
+      20
+     ],
+     [
+      60,
+      -20
+     ]
+    ],
+    [
+     [
+      0,
+      -60
+     ],
+     [
+      -40,
+      -100
+     ]
+    ],
+    [
+     [
+      60,
+      -20
+     ],
+     [
+      90,
+      -60
+     ]
+    ],
+    [
+     [
+      -60,
+      -20
+     ],
+     [
+      -90,
+      30
+     ]
+    ]
+   ],
+   "walls": [
+    {
+     "from": [
+      -212,
+      60
+     ],
+     "to": [
+      212,
+      60
+     ],
+     "height": 9,
+     "gate": [
+      0,
+      60
+     ],
+     "gate_flag": "gorthak_gate_open"
+    }
+   ],
+   "lanterns": [
+    {
+     "id": "ln_gf_approach",
+     "name": "Lanterna da Encosta",
+     "pos": [
+      40,
+      100
+     ]
+    },
+    {
+     "id": "ln_gf_wall",
+     "name": "Lanterna da Muralha",
+     "pos": [
+      -20,
+      78
+     ]
+    },
+    {
+     "id": "ln_gf_yard",
+     "name": "Lanterna do Pátio",
+     "pos": [
+      16,
+      24
+     ]
+    },
+    {
+     "id": "ln_gf_kitchens",
+     "name": "Lanterna das Cozinhas",
+     "pos": [
+      -50,
+      -6
+     ]
+    },
+    {
+     "id": "ln_gf_arena",
+     "name": "Lanterna da Arena",
+     "pos": [
+      50,
+      -6
+     ]
+    },
+    {
+     "id": "ln_gf_throne",
+     "name": "Lanterna do Salão",
+     "pos": [
+      16,
+      -56
+     ]
+    }
+   ],
+   "areas": [
+    {
+     "id": "gf_outer_wall",
+     "name": "Muralha Externa",
+     "pos": [
+      0,
+      70
+     ],
+     "r": 30,
+     "kind": "wall",
+     "level_bonus": 0
+    },
+    {
+     "id": "gf_slave_yard",
+     "name": "Pátio dos Escravos",
+     "pos": [
+      0,
+      20
+     ],
+     "r": 22,
+     "kind": "slave_yard",
+     "level_bonus": 1
+    },
+    {
+     "id": "gf_kitchens",
+     "name": "Cozinhas de Gor'Thak",
+     "pos": [
+      -62,
+      -22
+     ],
+     "r": 20,
+     "kind": "kitchens",
+     "level_bonus": 2
+    },
+    {
+     "id": "gf_bone_arena",
+     "name": "Arena dos Ossos",
+     "pos": [
+      62,
+      -22
+     ],
+     "r": 20,
+     "kind": "arena",
+     "level_bonus": 2
+    },
+    {
+     "id": "gf_throne_hall",
+     "name": "Salão do Trono",
+     "pos": [
+      0,
+      -84
+     ],
+     "r": 24,
+     "kind": "throne_hall",
+     "level_bonus": 4,
+     "boss": "grok"
+    },
+    {
+     "id": "gf_treasury",
+     "name": "Tesouro",
+     "pos": [
+      -44,
+      -104
+     ],
+     "r": 10,
+     "kind": "treasury",
+     "level_bonus": 4
+    },
+    {
+     "id": "gf_east_tower",
+     "name": "Torre Leste",
+     "pos": [
+      92,
+      -62
+     ],
+     "r": 10,
+     "kind": "tower",
+     "level_bonus": 3
+    },
+    {
+     "id": "gf_prison",
+     "name": "Cela Escondida",
+     "pos": [
+      -92,
+      30
+     ],
+     "r": 10,
+     "kind": "prison",
+     "level_bonus": 2
+    },
+    {
+     "id": "gf_exit",
+     "name": "Saída da Encosta",
+     "pos": [
+      64,
+      112
+     ],
+     "r": 10,
+     "kind": "exit",
+     "level_bonus": 0
+    },
+    {
+     "id": "gf_scout_camp",
+     "kind": "camp",
+     "pos": [
+      -140,
+      128
+     ],
+     "r": 30,
+     "level_bonus": 1,
+     "name": "Acampamento dos Batedores"
+    },
+    {
+     "id": "gf_north_slaughter",
+     "kind": "camp",
+     "pos": [
+      140,
+      -122
+     ],
+     "r": 31,
+     "level_bonus": 1,
+     "name": "Matadouro do Norte"
+    }
+   ],
+   "boss": {
+    "id": "grok",
+    "arena": [
+     0,
+     -88
+    ],
+    "r": 22
+   },
+   "destroyables": [
+    {
+     "id": "gf_rock_pile",
+     "pos": [
+      -40,
+      64
+     ],
+     "hp": 300,
+     "kind": "rock_pile"
+    },
+    {
+     "id": "gf_rock_pile",
+     "pos": [
+      10,
+      64
+     ],
+     "hp": 300,
+     "kind": "rock_pile"
+    },
+    {
+     "id": "gf_rock_pile",
+     "pos": [
+      50,
+      64
+     ],
+     "hp": 300,
+     "kind": "rock_pile"
+    }
+   ],
+   "interactables": [
+    {
+     "id": "gf_cage",
+     "pos": [
+      -12,
+      14
+     ],
+     "kind": "cage"
+    },
+    {
+     "id": "gf_cage",
+     "pos": [
+      -6,
+      26
+     ],
+     "kind": "cage"
+    },
+    {
+     "id": "gf_cage",
+     "pos": [
+      6,
+      30
+     ],
+     "kind": "cage"
+    },
+    {
+     "id": "gf_cage",
+     "pos": [
+      14,
+      14
+     ],
+     "kind": "cage"
+    },
+    {
+     "id": "gf_cage",
+     "pos": [
+      -16,
+      2
+     ],
+     "kind": "cage"
+    },
+    {
+     "id": "gf_cage",
+     "pos": [
+      16,
+      2
+     ],
+     "kind": "cage"
+    },
+    {
+     "id": "gf_treasury_letter",
+     "pos": [
+      -44,
+      -106
+     ],
+     "kind": "letter"
+    },
+    {
+     "id": "gf_arena_gate",
+     "pos": [
+      62,
+      -8
+     ],
+     "kind": "arena"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "hal",
+     "pos": [
+      -92,
+      30
+     ],
+     "flag_hidden": "hal_merchant"
+    }
+   ],
+   "elites": [
+    {
+     "id": "elite_brug",
+     "pos": [
+      -64,
+      -24
+     ]
+    }
+   ],
+   "secrets": [
+    {
+     "id": "gf_treasury",
+     "kind": "treasury",
+     "pos": [
+      -46,
+      -102
+     ],
+     "reward": {
+      "artifact": "art_whispering_blade"
+     }
+    },
+    {
+     "id": "gf_nest",
+     "kind": "nest",
+     "pos": [
+      92,
+      -62
+     ],
+     "reward": {
+      "artifact": "art_last_falcon_feather"
+     }
+    },
+    {
+     "id": "gf_s3",
+     "kind": "false_wall",
+     "pos": [
+      -110,
+      -60
+     ],
+     "reward": {
+      "chest": "ornate"
+     }
+    },
+    {
+     "id": "gf_s4",
+     "kind": "high_ledge",
+     "pos": [
+      80,
+      40
+     ],
+     "reward": {
+      "chest": "iron"
+     }
+    },
+    {
+     "id": "gf_s5",
+     "kind": "dark_spot",
+     "pos": [
+      -100,
+      100
+     ],
+     "reward": {
+      "chest": "maculate"
+     }
+    },
+    {
+     "id": "gf_s6",
+     "kind": "hidden_chest",
+     "pos": [
+      110,
+      0
+     ],
+     "reward": {
+      "chest": "iron"
+     }
+    }
+   ],
+   "notes": [
+    [
+     "note_aldren_1",
+     [
+      -42,
+      -100
+     ]
+    ],
+    [
+     "note_soldier_7",
+     [
+      30,
+      90
+     ]
+    ]
+   ],
+   "echoes": [
+    [
+     "echo_09",
+     [
+      -80,
+      90
+     ]
+    ],
+    [
+     "echo_10",
+     [
+      90,
+      70
+     ]
+    ]
+   ],
+   "resources": [
+    [
+     "ogre_hide",
+     2
+    ],
+    [
+     "ogre_bone",
+     3
+    ],
+    [
+     "ancient_steel",
+     3
+    ],
+    [
+     "thick_leather",
+     2
+    ],
+    [
+     "ogre_fat",
+     2
+    ],
+    [
+     "coal",
+     2
+    ]
+   ],
+   "resource_nodes": 45,
+   "encounters": 14,
+   "chests": 8,
+   "field_bench": [
+    56,
+    106
+   ],
+   "camps": [
+    {
+     "id": "gf_scout_camp",
+     "name": "Acampamento dos Batedores",
+     "pos": [
+      -140,
+      128
+     ],
+     "r": 15,
+     "style": "ogre",
+     "tents": 3,
+     "enemies": [
+      [
+       "ogre_thrower",
+       2
+      ],
+      [
+       "goblin_archer",
+       2
+      ]
+     ],
+     "leader": {
+      "enemy": "ogre_brute",
+      "name": "Quebra-Escudos",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    },
+    {
+     "id": "gf_north_slaughter",
+     "name": "Matadouro do Norte",
+     "pos": [
+      140,
+      -122
+     ],
+     "r": 16,
+     "style": "ogre",
+     "tents": 4,
+     "enemies": [
+      [
+       "ogre_butcher",
+       1
+      ],
+      [
+       "ogre_brute",
+       1
+      ],
+      [
+       "goblin_raider",
+       2
+      ]
+     ],
+     "leader": {
+      "enemy": "ogre_totemic",
+      "name": "Totem Rachado",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    }
+   ]
+  },
+  {
+   "id": "the_rift",
+   "name": "A Fenda",
+   "level": [
+    40,
+    50
+   ],
+   "seed": 79,
+   "macula_per_s": 2.0,
+   "env": {
+    "sky_top": "#1A0E22",
+    "sky_horizon": "#4A1A4A",
+    "fog_color": "#3A1F4A",
+    "fog_density": 0.035,
+    "ambient": "#3A2A48",
+    "sun": "#C2307A",
+    "sun_energy": 0.5,
+    "weather": {
+     "clear": 1.0
+    },
+    "particles": "rift",
+    "music": "the_rift",
+    "ambience": "rift_whispers",
+    "maculate_enemies": true
+   },
+   "terrain": {
+    "amp": 5.0,
+    "freq": 0.016,
+    "ground": [
+     "#2B2A2E",
+     "#3A1F4A",
+     "#4A4850"
+    ],
+    "grass": 0.0,
+    "trees": 0.0,
+    "rocks": 0.3,
+    "crystals": 0.15,
+    "islands": true
+   },
+   "islands": [
+    {
+     "pos": [
+      0,
+      96
+     ],
+     "r": 34
+    },
+    {
+     "pos": [
+      -40,
+      50
+     ],
+     "r": 22
+    },
+    {
+     "pos": [
+      30,
+      40
+     ],
+     "r": 20
+    },
+    {
+     "pos": [
+      -70,
+      0
+     ],
+     "r": 24
+    },
+    {
+     "pos": [
+      70,
+      -10
+     ],
+     "r": 26
+    },
+    {
+     "pos": [
+      -20,
+      -20
+     ],
+     "r": 18
+    },
+    {
+     "pos": [
+      10,
+      -60
+     ],
+     "r": 16
+    },
+    {
+     "pos": [
+      0,
+      -92
+     ],
+     "r": 26
+    },
+    {
+     "pos": [
+      -126,
+      124
+     ],
+     "r": 26
+    },
+    {
+     "pos": [
+      130,
+      -104
+     ],
+     "r": 26
+    }
+   ],
+   "spawns": {
+    "from_gorthak_fortress": [
+     0,
+     176
+    ],
+    "default": [
+     0,
+     108
+    ]
+   },
+   "exits": [
+    {
+     "to": "gorthak_fortress",
+     "pos": [
+      0,
+      190
+     ],
+     "spawn": "from_the_rift"
+    }
+   ],
+   "roads": [
+    [
+     [
+      0,
+      190
+     ],
+     [
+      0,
+      127
+     ],
+     [
+      0,
+      96
+     ],
+     [
+      -40,
+      50
+     ],
+     [
+      -70,
+      0
+     ],
+     [
+      -20,
+      -20
+     ],
+     [
+      10,
+      -60
+     ],
+     [
+      0,
+      -92
+     ]
+    ],
+    [
+     [
+      0,
+      96
+     ],
+     [
+      30,
+      40
+     ],
+     [
+      70,
+      -10
+     ],
+     [
+      10,
+      -60
+     ]
+    ],
+    [
+     [
+      0,
+      96
+     ],
+     [
+      -60,
+      112
+     ],
+     [
+      -126,
+      124
+     ]
+    ],
+    [
+     [
+      70,
+      -10
+     ],
+     [
+      112,
+      -52
+     ],
+     [
+      130,
+      -104
+     ]
+    ]
+   ],
+   "lanterns": [
+    {
+     "id": "ln_rf_edge",
+     "name": "Lanterna das Bordas",
+     "pos": [
+      8,
+      100
+     ],
+     "rare": true
+    },
+    {
+     "id": "ln_rf_islands",
+     "name": "Lanterna das Ilhas",
+     "pos": [
+      -68,
+      6
+     ],
+     "rare": true
+    },
+    {
+     "id": "ln_rf_palace",
+     "name": "Lanterna do Palácio",
+     "pos": [
+      66,
+      -4
+     ],
+     "rare": true
+    },
+    {
+     "id": "ln_rf_heart",
+     "name": "Lanterna do Coração",
+     "pos": [
+      14,
+      -62
+     ]
+    }
+   ],
+   "areas": [
+    {
+     "id": "rf_wound_edges",
+     "name": "Bordas da Ferida",
+     "pos": [
+      0,
+      90
+     ],
+     "r": 30,
+     "kind": "edges",
+     "level_bonus": 0
+    },
+    {
+     "id": "rf_floating_islands",
+     "name": "Ilhas Suspensas",
+     "pos": [
+      -60,
+      20
+     ],
+     "r": 40,
+     "kind": "islands",
+     "level_bonus": 1
+    },
+    {
+     "id": "rf_inverted_palace",
+     "name": "Palácio Invertido",
+     "pos": [
+      72,
+      -12
+     ],
+     "r": 22,
+     "kind": "inverted_palace",
+     "level_bonus": 2
+    },
+    {
+     "id": "rf_rift_heart",
+     "name": "Coração da Fenda",
+     "pos": [
+      0,
+      -94
+     ],
+     "r": 24,
+     "kind": "rift_heart",
+     "level_bonus": 3,
+     "boss": "rift_herald"
+    },
+    {
+     "id": "rf_cult_circle",
+     "kind": "camp",
+     "pos": [
+      -126,
+      124
+     ],
+     "r": 29,
+     "level_bonus": 1,
+     "name": "Círculo do Arauto"
+    },
+    {
+     "id": "rf_ogre_shelf",
+     "kind": "camp",
+     "pos": [
+      130,
+      -104
+     ],
+     "r": 29,
+     "level_bonus": 1,
+     "name": "Plataforma dos Ogros"
+    }
+   ],
+   "boss": {
+    "id": "rift_herald",
+    "arena": [
+     0,
+     -94
+    ],
+    "r": 22
+   },
+   "interactables": [
+    {
+     "id": "rf_king_body",
+     "pos": [
+      76,
+      -14
+     ],
+     "kind": "king_body"
+    }
+   ],
+   "secrets": [
+    {
+     "id": "rf_fragment",
+     "kind": "island",
+     "pos": [
+      -72,
+      -4
+     ],
+     "reward": {
+      "artifact": "art_rift_fragment"
+     }
+    },
+    {
+     "id": "rf_s2",
+     "kind": "dark_spot",
+     "pos": [
+      36,
+      44
+     ],
+     "reward": {
+      "chest": "maculate"
+     }
+    },
+    {
+     "id": "rf_s3",
+     "kind": "high_ledge",
+     "pos": [
+      -40,
+      54
+     ],
+     "reward": {
+      "chest": "maculate"
+     }
+    },
+    {
+     "id": "rf_primordial",
+     "kind": "altar",
+     "pos": [
+      0,
+      -100
+     ],
+     "reward": {
+      "artifact": "art_primordial_ember"
+     },
+     "requires_artifacts": 15
+    }
+   ],
+   "notes": [
+    [
+     "note_aldren_6",
+     [
+      76,
+      -16
+     ]
+    ]
+   ],
+   "echoes": [
+    [
+     "echo_11",
+     [
+      -24,
+      -24
+     ]
+    ],
+    [
+     "echo_12",
+     [
+      30,
+      36
+     ]
+    ]
+   ],
+   "resources": [
+    [
+     "shadow_essence",
+     3
+    ],
+    [
+     "rift_fragment",
+     1
+    ],
+    [
+     "purple_crystal",
+     3
+    ],
+    [
+     "rift_lily",
+     2
+    ]
+   ],
+   "resource_nodes": 30,
+   "encounters": 12,
+   "chests": 6,
+   "camps": [
+    {
+     "id": "rf_cult_circle",
+     "name": "Círculo do Arauto",
+     "pos": [
+      -126,
+      124
+     ],
+     "r": 14,
+     "style": "cult",
+     "tents": 3,
+     "enemies": [
+      [
+       "rift_cultist",
+       3
+      ],
+      [
+       "hollow_knight",
+       1
+      ]
+     ],
+     "leader": {
+      "enemy": "rift_cultist",
+      "name": "Voz do Arauto",
+      "level_bonus": 2
+     },
+     "chest": "maculate"
+    },
+    {
+     "id": "rf_ogre_shelf",
+     "name": "Plataforma dos Ogros",
+     "pos": [
+      130,
+      -104
+     ],
+     "r": 14,
+     "style": "rift",
+     "tents": 3,
+     "enemies": [
+      [
+       "ogre_brute",
+       2
+      ],
+      [
+       "ogre_totemic",
+       1
+      ]
+     ],
+     "leader": {
+      "enemy": "ogre_brute",
+      "name": "Colosso da Fenda",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    }
+   ]
+  }
+ ]
+}

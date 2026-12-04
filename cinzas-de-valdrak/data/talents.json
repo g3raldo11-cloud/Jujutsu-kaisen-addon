@@ -1,0 +1,1552 @@
+{
+ "_doc": "Árvores de talentos: 3 ramos por classe, 40 pontos. Desbloqueio por ramo: nó 1 (0), 2 (2), 3 (4), 4 (6), 5 (8), 6 (11).",
+ "trees": {
+  "warrior": {
+   "unlock_thresholds": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    11
+   ],
+   "branches": [
+    {
+     "id": "bastion",
+     "name": "Bastião",
+     "subtitle": "defesa e escudo",
+     "points": 14,
+     "talents": [
+      {
+       "id": "w_stone_skin",
+       "node": 1,
+       "name": "Pele de Pedra",
+       "max": 3,
+       "stat": "defense_pct",
+       "values": [
+        0.04,
+        0.08,
+        0.12
+       ],
+       "text": "+4% / +8% / +12% de defesa."
+      },
+      {
+       "id": "w_living_wall",
+       "node": 2,
+       "name": "Muralha Viva",
+       "max": 3,
+       "stat": "block_stamina_pct",
+       "values": [
+        -0.1,
+        -0.2,
+        -0.3
+       ],
+       "text": "Bloquear custa −10% / −20% / −30% de stamina."
+      },
+      {
+       "id": "w_counter",
+       "node": 3,
+       "name": "Contra-Ataque",
+       "max": 2,
+       "stat": "parry_next_hit_pct",
+       "values": [
+        0.4,
+        0.8
+       ],
+       "text": "Após aparar, o próximo golpe causa +40% / +80% de dano."
+      },
+      {
+       "id": "w_unshakable",
+       "node": 4,
+       "name": "Guardião Inabalável",
+       "max": 2,
+       "stat": "posture_flat",
+       "values": [
+        15,
+        30
+       ],
+       "text": "+15 / +30 de Postura."
+      },
+      {
+       "id": "w_thorn_shield",
+       "node": 5,
+       "name": "Escudo Espinhoso",
+       "max": 3,
+       "stat": "block_reflect_pct",
+       "values": [
+        0.1,
+        0.2,
+        0.3
+       ],
+       "text": "Bloquear devolve 10% / 20% / 30% do dano bloqueado ao atacante."
+      },
+      {
+       "id": "w_fortress",
+       "node": 6,
+       "name": "Fortaleza",
+       "max": 1,
+       "stat": "last_breath_cd_set",
+       "values": [
+        60
+       ],
+       "text": "Último Fôlego recarrega em 60 s em vez de 120 s."
+      }
+     ]
+    },
+    {
+     "id": "butcher",
+     "name": "Carniceiro",
+     "subtitle": "dano e sangramento",
+     "points": 13,
+     "talents": [
+      {
+       "id": "w_sharp_blade",
+       "node": 1,
+       "name": "Lâmina Afiada",
+       "max": 3,
+       "stat": "dmg_slash_pct",
+       "values": [
+        0.04,
+        0.08,
+        0.12
+       ],
+       "text": "+4% / +8% / +12% de dano de corte."
+      },
+      {
+       "id": "w_bloodletting",
+       "node": 2,
+       "name": "Sangria",
+       "max": 2,
+       "stat": "bleed_buildup_pct",
+       "values": [
+        0.25,
+        0.5
+       ],
+       "text": "+25% / +50% de acúmulo de Sangramento."
+      },
+      {
+       "id": "w_mercy_stroke",
+       "node": 3,
+       "name": "Golpe de Misericórdia",
+       "max": 2,
+       "stat": "execute_dmg_pct",
+       "values": [
+        0.2,
+        0.4
+       ],
+       "text": "+20% / +40% de dano contra inimigos com menos de 30% de vida."
+      },
+      {
+       "id": "w_carnage",
+       "node": 4,
+       "name": "Carnificina",
+       "max": 3,
+       "stat": "heal_on_kill_pct",
+       "values": [
+        0.02,
+        0.04,
+        0.06
+       ],
+       "text": "Abates recuperam 2% / 4% / 6% da vida máxima."
+      },
+      {
+       "id": "w_thirst",
+       "node": 5,
+       "name": "Sede",
+       "max": 2,
+       "stat": "blood_fury_lifesteal",
+       "values": [
+        0.05,
+        0.1
+       ],
+       "text": "Fúria de Sangue com +5% / +10% de roubo de vida."
+      },
+      {
+       "id": "w_reaper",
+       "node": 6,
+       "name": "Ceifador",
+       "max": 1,
+       "stat": "whirlwind_free_in_fury",
+       "values": [
+        1
+       ],
+       "text": "Redemoinho de Aço não tem custo de stamina durante a Fúria de Sangue."
+      }
+     ]
+    },
+    {
+     "id": "warlord",
+     "name": "Senhor da Guerra",
+     "subtitle": "Fúria e controle",
+     "points": 13,
+     "talents": [
+      {
+       "id": "w_hot_blood",
+       "node": 1,
+       "name": "Sangue Quente",
+       "max": 3,
+       "stat": "resource_gain_pct",
+       "values": [
+        0.1,
+        0.2,
+        0.3
+       ],
+       "text": "+10% / +20% / +30% de Fúria gerada."
+      },
+      {
+       "id": "w_command_voice",
+       "node": 2,
+       "name": "Voz de Comando",
+       "max": 2,
+       "stat": "warcry_radius",
+       "values": [
+        2,
+        4
+       ],
+       "text": "Raio do Grito de Guerra +2 m / +4 m."
+      },
+      {
+       "id": "w_earthquake",
+       "node": 3,
+       "name": "Terremoto",
+       "max": 2,
+       "stat": "seismic_knockdown_s",
+       "values": [
+        0.5,
+        1.0
+       ],
+       "text": "Golpe Sísmico derruba por +0,5 s / +1,0 s."
+      },
+      {
+       "id": "w_ram",
+       "node": 4,
+       "name": "Aríete",
+       "max": 3,
+       "stat": "charge_range",
+       "values": [
+        1,
+        2,
+        3
+       ],
+       "stat2": "charge_posture_pct",
+       "values2": [
+        0.1,
+        0.2,
+        0.3
+       ],
+       "text": "Investida Brutal com +1 / +2 / +3 m de alcance e +10% / +20% / +30% de dano à Postura."
+      },
+      {
+       "id": "w_lasting_wrath",
+       "node": 5,
+       "name": "Ira Duradoura",
+       "max": 2,
+       "stat": "resource_decay_delay",
+       "values": [
+        8,
+        12
+       ],
+       "text": "A Fúria só começa a cair após 8 s / 12 s fora de combate."
+      },
+      {
+       "id": "w_battle_king",
+       "node": 6,
+       "name": "Rei da Batalha",
+       "max": 1,
+       "stat": "stunned_kill_fury",
+       "values": [
+        25
+       ],
+       "text": "Matar um inimigo atordoado gera 25 de Fúria extra."
+      }
+     ]
+    }
+   ]
+  },
+  "mage": {
+   "unlock_thresholds": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    11
+   ],
+   "branches": [
+    {
+     "id": "pyromancer",
+     "name": "Piromante",
+     "subtitle": "fogo",
+     "points": 14,
+     "talents": [
+      {
+       "id": "m_inner_flame",
+       "node": 1,
+       "name": "Chama Interior",
+       "max": 3,
+       "stat": "dmg_fire_pct",
+       "values": [
+        0.04,
+        0.08,
+        0.12
+       ],
+       "text": "+4% / +8% / +12% de dano de fogo."
+      },
+      {
+       "id": "m_combustion",
+       "node": 2,
+       "name": "Combustão",
+       "max": 3,
+       "stat": "burn_buildup_pct",
+       "values": [
+        0.15,
+        0.3,
+        0.45
+       ],
+       "text": "+15% / +30% / +45% de acúmulo de Queimadura."
+      },
+      {
+       "id": "m_short_fuse",
+       "node": 3,
+       "name": "Pavio Curto",
+       "max": 2,
+       "stat": "fireball_charge_speed",
+       "values": [
+        0.25,
+        0.5
+       ],
+       "text": "Bola de Fogo carrega 25% / 50% mais rápido."
+      },
+      {
+       "id": "m_scorched_earth",
+       "node": 4,
+       "name": "Terra Queimada",
+       "max": 2,
+       "stat": "burning_ground_s",
+       "values": [
+        1,
+        2
+       ],
+       "text": "O chão em chamas dura +1 s / +2 s."
+      },
+      {
+       "id": "m_incendiary",
+       "node": 5,
+       "name": "Incendiário",
+       "max": 3,
+       "stat": "burning_death_explosion_pct",
+       "values": [
+        30,
+        45,
+        60
+       ],
+       "text": "Inimigos que morrem queimando explodem em 2 m com 30% / 45% / 60% PM de fogo."
+      },
+      {
+       "id": "m_ember_heart",
+       "node": 6,
+       "name": "Coração de Brasa",
+       "max": 1,
+       "stat": "fire_kill_fireball_reset",
+       "values": [
+        5
+       ],
+       "text": "Bola de Fogo sem recarga durante 5 s após um abate com fogo."
+      }
+     ]
+    },
+    {
+     "id": "stormcaller",
+     "name": "Tempestário",
+     "subtitle": "gelo e raio",
+     "points": 13,
+     "talents": [
+      {
+       "id": "m_biting_cold",
+       "node": 1,
+       "name": "Frio Cortante",
+       "max": 3,
+       "stat": "dmg_ice_lightning_pct",
+       "values": [
+        0.04,
+        0.08,
+        0.12
+       ],
+       "text": "+4% / +8% / +12% de dano de gelo e raio."
+      },
+      {
+       "id": "m_early_winter",
+       "node": 2,
+       "name": "Inverno Precoce",
+       "max": 2,
+       "stat": "freeze_duration_s",
+       "values": [
+        0.5,
+        1.0
+       ],
+       "text": "Congelamento dura +0,5 s / +1,0 s."
+      },
+      {
+       "id": "m_conductor",
+       "node": 3,
+       "name": "Condutor",
+       "max": 2,
+       "stat": "chain_jumps",
+       "values": [
+        1,
+        2
+       ],
+       "text": "Corrente Relâmpago com +1 / +2 saltos."
+      },
+      {
+       "id": "m_inner_storm",
+       "node": 4,
+       "name": "Tempestade Interna",
+       "max": 3,
+       "stat": "shock_stun_chance",
+       "values": [
+        0.1,
+        0.2,
+        0.3
+       ],
+       "text": "Choque tem 10% / 20% / 30% de chance de atordoar por 1 s."
+      },
+      {
+       "id": "m_crystallize",
+       "node": 5,
+       "name": "Cristalizar",
+       "max": 2,
+       "stat": "frost_nova_cd",
+       "values": [
+        -2,
+        -4
+       ],
+       "text": "Nova Glacial com recarga −2 s / −4 s."
+      },
+      {
+       "id": "m_storm_eye",
+       "node": 6,
+       "name": "Olho da Tormenta",
+       "max": 1,
+       "stat": "frozen_lightning_crit",
+       "values": [
+        1
+       ],
+       "text": "Alvos Congelados recebem dano crítico garantido de raio."
+      }
+     ]
+    },
+    {
+     "id": "occultist",
+     "name": "Ocultista",
+     "subtitle": "sombra e vida",
+     "points": 13,
+     "talents": [
+      {
+       "id": "m_shadow_touch",
+       "node": 1,
+       "name": "Toque Sombrio",
+       "max": 3,
+       "stat": "dmg_shadow_pct",
+       "values": [
+        0.04,
+        0.08,
+        0.12
+       ],
+       "text": "+4% / +8% / +12% de dano de sombra."
+      },
+      {
+       "id": "m_blood_pact",
+       "node": 2,
+       "name": "Pacto de Sangue",
+       "max": 2,
+       "stat": "overload_hp_per_mana_set",
+       "values": [
+        1.75,
+        1.5
+       ],
+       "text": "A Sobrecarga Arcana custa 1,75 / 1,5 de vida por mana."
+      },
+      {
+       "id": "m_siphon",
+       "node": 3,
+       "name": "Sifão",
+       "max": 2,
+       "stat": "missile_lifesteal",
+       "values": [
+        0.01,
+        0.02
+       ],
+       "text": "Míssil Arcano rouba 1% / 2% do dano como vida."
+      },
+      {
+       "id": "m_veil",
+       "node": 4,
+       "name": "Véu",
+       "max": 3,
+       "stat": "mana_shield_set",
+       "values": [
+        0.15,
+        0.2,
+        0.25
+       ],
+       "text": "Escudo de Mana absorve 15% / 20% / 25% do dano."
+      },
+      {
+       "id": "m_hungry_abyss",
+       "node": 5,
+       "name": "Abismo Faminto",
+       "max": 2,
+       "stat": "void_rift_radius",
+       "values": [
+        1.5,
+        3.0
+       ],
+       "text": "Fenda do Vazio com raio +1,5 m / +3 m."
+      },
+      {
+       "id": "m_void_lord",
+       "node": 6,
+       "name": "Senhor do Vazio",
+       "max": 1,
+       "stat": "shadow_step_rift_cdr",
+       "values": [
+        5
+       ],
+       "text": "Passo Sombrio reduz a recarga da Fenda do Vazio em 5 s a cada uso."
+      }
+     ]
+    }
+   ]
+  },
+  "archer": {
+   "unlock_thresholds": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    11
+   ],
+   "branches": [
+    {
+     "id": "marksman",
+     "name": "Atirador",
+     "subtitle": "precisão e crítico",
+     "points": 14,
+     "talents": [
+      {
+       "id": "a_steady_aim",
+       "node": 1,
+       "name": "Mira Firme",
+       "max": 3,
+       "stat": "ranged_dmg_pct",
+       "values": [
+        0.04,
+        0.08,
+        0.12
+       ],
+       "text": "+4% / +8% / +12% de dano à distância."
+      },
+      {
+       "id": "a_clinical_eye",
+       "node": 2,
+       "name": "Olho Clínico",
+       "max": 3,
+       "stat": "crit_chance",
+       "values": [
+        0.03,
+        0.06,
+        0.09
+       ],
+       "text": "+3% / +6% / +9% de chance de crítico."
+      },
+      {
+       "id": "a_quick_draw",
+       "node": 3,
+       "name": "Disparo Rápido",
+       "max": 2,
+       "stat": "draw_speed_pct",
+       "values": [
+        0.1,
+        0.2
+       ],
+       "text": "Tensão do arco 10% / 20% mais rápida."
+      },
+      {
+       "id": "a_iron_lungs",
+       "node": 4,
+       "name": "Pulmões de Ferro",
+       "max": 2,
+       "stat": "held_breath_cost_pct",
+       "values": [
+        -0.25,
+        -0.5
+       ],
+       "text": "Respiração Contida custa −25% / −50% de stamina."
+      },
+      {
+       "id": "a_giant_slayer",
+       "node": 5,
+       "name": "Matador de Gigantes",
+       "max": 3,
+       "stat": "weak_dmg_vs_big_pct",
+       "values": [
+        0.1,
+        0.2,
+        0.3
+       ],
+       "text": "+10% / +20% / +30% de dano em ponto fraco de ogros e chefes."
+      },
+      {
+       "id": "a_impossible_shot",
+       "node": 6,
+       "name": "Tiro Impossível",
+       "max": 1,
+       "stat": "long_headshot_pct",
+       "values": [
+        0.5
+       ],
+       "text": "Tiros na cabeça acima de 40 m causam +50% de dano."
+      }
+     ]
+    },
+    {
+     "id": "hunter",
+     "name": "Caçador",
+     "subtitle": "armadilhas e veneno",
+     "points": 13,
+     "talents": [
+      {
+       "id": "a_sharp_iron",
+       "node": 1,
+       "name": "Ferro Afiado",
+       "max": 3,
+       "stat": "trap_dmg_pct",
+       "values": [
+        0.1,
+        0.2,
+        0.3
+       ],
+       "text": "Armadilhas com +10% / +20% / +30% de dano."
+      },
+      {
+       "id": "a_quick_hands",
+       "node": 2,
+       "name": "Mãos Rápidas",
+       "max": 2,
+       "stat": "jaw_trap_cd",
+       "values": [
+        -2,
+        -4
+       ],
+       "text": "Recarga da Armadilha de Mandíbula −2 s / −4 s."
+      },
+      {
+       "id": "a_venom",
+       "node": 3,
+       "name": "Peçonha",
+       "max": 2,
+       "stat": "poison_buildup_pct",
+       "values": [
+        0.25,
+        0.5
+       ],
+       "text": "+25% / +50% de acúmulo de Veneno."
+      },
+      {
+       "id": "a_prey_knowledge",
+       "node": 4,
+       "name": "Conhecimento da Presa",
+       "max": 3,
+       "stat": "dmg_vs_status_pct",
+       "values": [
+        0.05,
+        0.1,
+        0.15
+       ],
+       "text": "+5% / +10% / +15% de dano contra inimigos com qualquer efeito de status."
+      },
+      {
+       "id": "a_lure",
+       "node": 5,
+       "name": "Isca",
+       "max": 2,
+       "stat": "trap_lure_radius",
+       "values": [
+        5,
+        10
+       ],
+       "text": "Armadilhas atraem inimigos num raio de 5 m / 10 m."
+      },
+      {
+       "id": "a_master_trapper",
+       "node": 6,
+       "name": "Mestre Armadilheiro",
+       "max": 1,
+       "stat": "master_trapper",
+       "values": [
+        1
+       ],
+       "text": "+1 armadilha ativa e armadilhas imobilizam ogros pelo tempo total."
+      }
+     ]
+    },
+    {
+     "id": "ranger",
+     "name": "Patrulheiro",
+     "subtitle": "mobilidade e furtividade",
+     "points": 13,
+     "talents": [
+      {
+       "id": "a_light_steps",
+       "node": 1,
+       "name": "Passos Leves",
+       "max": 3,
+       "stat": "noise_pct",
+       "values": [
+        -0.1,
+        -0.2,
+        -0.3
+       ],
+       "text": "−10% / −20% / −30% de ruído ao se mover."
+      },
+      {
+       "id": "a_runner_breath",
+       "node": 2,
+       "name": "Fôlego de Corredor",
+       "max": 2,
+       "stat": "sprint_cost_pct",
+       "values": [
+        -0.2,
+        -0.4
+       ],
+       "text": "Correr custa −20% / −40% de stamina."
+      },
+      {
+       "id": "a_acrobat",
+       "node": 3,
+       "name": "Acrobata",
+       "max": 2,
+       "stat": "dodge_iframes_s",
+       "values": [
+        0.05,
+        0.1
+       ],
+       "text": "Esquiva com +0,05 s / +0,10 s de invulnerabilidade."
+      },
+      {
+       "id": "a_forest_shadow",
+       "node": 4,
+       "name": "Sombra da Mata",
+       "max": 3,
+       "stat": "still_crouch_detection",
+       "values": [
+        -0.2,
+        -0.35,
+        -0.5
+       ],
+       "text": "Ficar parado agachado por 2 s reduz a detecção em 20% / 35% / 50%."
+      },
+      {
+       "id": "a_perfect_escape",
+       "node": 5,
+       "name": "Fuga Perfeita",
+       "max": 2,
+       "stat": "back_leap_distance",
+       "values": [
+        2,
+        4
+       ],
+       "text": "Salto Recuado com +2 m / +4 m de distância."
+      },
+      {
+       "id": "a_ghost",
+       "node": 6,
+       "name": "Fantasma",
+       "max": 1,
+       "stat": "assassinate_invis_s",
+       "values": [
+        3
+       ],
+       "text": "Após um Assassinato, fica invisível por 3 s."
+      }
+     ]
+    }
+   ]
+  },
+  "rogue": {
+   "unlock_thresholds": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    11
+   ],
+   "branches": [
+    {
+     "id": "assassin",
+     "name": "Assassino",
+     "subtitle": "dano e críticos",
+     "points": 14,
+     "talents": [
+      {
+       "id": "r_keen_edge",
+       "node": 1,
+       "name": "Gume Afiado",
+       "max": 3,
+       "stat": "dmg_slash_pierce_pct",
+       "values": [
+        0.04,
+        0.08,
+        0.12
+       ],
+       "text": "+4% / +8% / +12% de dano de corte e perfuração."
+      },
+      {
+       "id": "r_eagle_eye",
+       "node": 2,
+       "name": "Olho de Águia",
+       "max": 3,
+       "stat": "crit_chance",
+       "values": [
+        0.03,
+        0.06,
+        0.09
+       ],
+       "text": "+3% / +6% / +9% de chance de crítico."
+      },
+      {
+       "id": "r_deadly_blow",
+       "node": 3,
+       "name": "Golpe Mortal",
+       "max": 2,
+       "stat": "crit_damage",
+       "values": [
+        0.15,
+        0.3
+       ],
+       "text": "+15% / +30% de dano crítico."
+      },
+      {
+       "id": "r_quick_dance",
+       "node": 4,
+       "name": "Dança Rápida",
+       "max": 2,
+       "stat": "attack_speed_pct",
+       "values": [
+        0.08,
+        0.16
+       ],
+       "text": "+8% / +16% de velocidade de ataque."
+      },
+      {
+       "id": "r_blind_spot",
+       "node": 5,
+       "name": "Ponto Cego",
+       "max": 3,
+       "stat": "backstab_dmg_pct",
+       "values": [
+        0.2,
+        0.3,
+        0.4
+       ],
+       "text": "+20% / +30% / +40% de dano em ataques pelas costas."
+      },
+      {
+       "id": "r_last_dance",
+       "node": 6,
+       "name": "Última Dança",
+       "max": 1,
+       "stat": "fatal_cut_master",
+       "values": [
+        1
+       ],
+       "text": "Corte Fatal com 5 pontos sempre crítico e ignora 50% da defesa."
+      }
+     ]
+    },
+    {
+     "id": "shadow",
+     "name": "Sombra",
+     "subtitle": "furtividade e mobilidade",
+     "points": 13,
+     "talents": [
+      {
+       "id": "r_light_foot",
+       "node": 1,
+       "name": "Pé Leve",
+       "max": 3,
+       "stat": "noise_pct",
+       "values": [
+        -0.1,
+        -0.2,
+        -0.3
+       ],
+       "text": "−10% / −20% / −30% de ruído."
+      },
+      {
+       "id": "r_dive",
+       "node": 2,
+       "name": "Mergulho",
+       "max": 2,
+       "stat": "dodge_iframes_s",
+       "values": [
+        0.05,
+        0.1
+       ],
+       "text": "Esquiva com +0,05 s / +0,10 s de invulnerabilidade."
+      },
+      {
+       "id": "r_dense_smoke",
+       "node": 3,
+       "name": "Fumaça Densa",
+       "max": 2,
+       "stat": "smoke_duration_s",
+       "values": [
+        1,
+        2
+       ],
+       "text": "Cortina de Fumaça dura +1 s / +2 s."
+      },
+      {
+       "id": "r_phantom",
+       "node": 4,
+       "name": "Fantasma",
+       "max": 3,
+       "stat": "still_crouch_detection",
+       "values": [
+        -0.25,
+        -0.4,
+        -0.55
+       ],
+       "text": "Ficar parado agachado por 2 s reduz a detecção em 25% / 40% / 55%."
+      },
+      {
+       "id": "r_shadow_return",
+       "node": 5,
+       "name": "Retorno Sombrio",
+       "max": 2,
+       "stat": "shadow_stride_cd",
+       "values": [
+        -1,
+        -2
+       ],
+       "text": "Passo de Sombra −1 s / −2 s de recarga."
+      },
+      {
+       "id": "r_shadow_master",
+       "node": 6,
+       "name": "Mestre das Sombras",
+       "max": 1,
+       "stat": "assassinate_invis_s",
+       "values": [
+        3
+       ],
+       "text": "Após um Assassinato, invisível por 3 s."
+      }
+     ]
+    },
+    {
+     "id": "trickster",
+     "name": "Trapaceiro",
+     "subtitle": "veneno, armadilhas e dinheiro",
+     "points": 13,
+     "talents": [
+      {
+       "id": "r_poisoned_blade",
+       "node": 1,
+       "name": "Lâmina Envenenada",
+       "max": 3,
+       "stat": "poison_proc_chance",
+       "values": [
+        0.1,
+        0.2,
+        0.3
+       ],
+       "text": "Ataques têm 10% / 20% / 30% de chance de aplicar +30 de Veneno."
+      },
+      {
+       "id": "r_extra_knives",
+       "node": 2,
+       "name": "Facas Extras",
+       "max": 2,
+       "stat": "knife_bonus",
+       "values": [
+        1,
+        2
+       ],
+       "text": "+3 / +6 facas de arremesso e +15% / +30% de dano delas."
+      },
+      {
+       "id": "r_full_pockets",
+       "node": 3,
+       "name": "Bolsos Cheios",
+       "max": 2,
+       "stat": "gold_material_find_pct",
+       "values": [
+        0.1,
+        0.2
+       ],
+       "text": "+10% / +20% de moedas e materiais encontrados."
+      },
+      {
+       "id": "r_low_blow",
+       "node": 4,
+       "name": "Golpe Baixo",
+       "max": 3,
+       "stat": "dmg_vs_bleed_poison_pct",
+       "values": [
+        0.05,
+        0.1,
+        0.15
+       ],
+       "text": "+5% / +10% / +15% de dano em inimigos Sangrando ou Envenenados."
+      },
+      {
+       "id": "r_trip_trap",
+       "node": 5,
+       "name": "Armadilha de Tropeço",
+       "max": 2,
+       "stat": "knife_root_s",
+       "values": [
+        1.0,
+        1.5
+       ],
+       "text": "Facas de Arremesso podem prender o inimigo por 1 s / 1,5 s."
+      },
+      {
+       "id": "r_thief_luck",
+       "node": 6,
+       "name": "Sorte do Ladrão",
+       "max": 1,
+       "stat": "steal_chance",
+       "values": [
+        0.1
+       ],
+       "text": "10% de chance de roubar um item ao acertar um alvo vivo."
+      }
+     ]
+    }
+   ]
+  },
+  "cleric": {
+   "unlock_thresholds": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    11
+   ],
+   "branches": [
+    {
+     "id": "protector",
+     "name": "Protetor",
+     "subtitle": "defesa e cura",
+     "points": 14,
+     "talents": [
+      {
+       "id": "c_holy_skin",
+       "node": 1,
+       "name": "Pele Sagrada",
+       "max": 3,
+       "stat": "defense_pct",
+       "values": [
+        0.04,
+        0.08,
+        0.12
+       ],
+       "text": "+4% / +8% / +12% de defesa."
+      },
+      {
+       "id": "c_quick_heal",
+       "node": 2,
+       "name": "Cura Rápida",
+       "max": 3,
+       "stat": "healing_received_pct",
+       "values": [
+        0.1,
+        0.2,
+        0.3
+       ],
+       "text": "+10% / +20% / +30% de cura recebida."
+      },
+      {
+       "id": "c_bright_shield",
+       "node": 3,
+       "name": "Escudo Brilhante",
+       "max": 2,
+       "stat": "block_stamina_pct",
+       "values": [
+        -0.15,
+        -0.3
+       ],
+       "text": "Bloquear gasta −15% / −30% de stamina."
+      },
+      {
+       "id": "c_martyr",
+       "node": 4,
+       "name": "Mártir",
+       "max": 2,
+       "stat": "martyr_def_pct",
+       "values": [
+        0.2,
+        0.4
+       ],
+       "text": "Com a vida abaixo de 25%, +20% / +40% de defesa por 6 s (1 vez a cada 60 s)."
+      },
+      {
+       "id": "c_light_aura",
+       "node": 5,
+       "name": "Aura de Luz",
+       "max": 3,
+       "stat": "regen_pct_s",
+       "values": [
+        0.005,
+        0.01,
+        0.015
+       ],
+       "text": "Cura 0,5% / 1% / 1,5% da vida por segundo."
+      },
+      {
+       "id": "c_intercession",
+       "node": 6,
+       "name": "Intercessão",
+       "max": 1,
+       "stat": "intercession",
+       "values": [
+        1
+       ],
+       "text": "O primeiro golpe fatal deixa 1 de vida e cura 30% (a cada 120 s)."
+      }
+     ]
+    },
+    {
+     "id": "inquisitor",
+     "name": "Inquisidor",
+     "subtitle": "dano de luz",
+     "points": 13,
+     "talents": [
+      {
+       "id": "c_cutting_light",
+       "node": 1,
+       "name": "Luz Cortante",
+       "max": 3,
+       "stat": "dmg_light_pct",
+       "values": [
+        0.04,
+        0.08,
+        0.12
+       ],
+       "text": "+4% / +8% / +12% de dano de luz."
+      },
+      {
+       "id": "c_purger",
+       "node": 2,
+       "name": "Purgador",
+       "max": 2,
+       "stat": "dmg_vs_corrupted_pct",
+       "values": [
+        0.15,
+        0.3
+       ],
+       "text": "+15% / +30% de dano contra corrompidos."
+      },
+      {
+       "id": "c_swift_hammer",
+       "node": 3,
+       "name": "Martelo Veloz",
+       "max": 2,
+       "stat": "sacred_hammer_cd",
+       "values": [
+        -1,
+        -2
+       ],
+       "text": "Martelo Sagrado com −1 s / −2 s de recarga."
+      },
+      {
+       "id": "c_white_flame",
+       "node": 4,
+       "name": "Chama Branca",
+       "max": 3,
+       "stat": "melee_light_burn",
+       "values": [
+        5,
+        10,
+        15
+       ],
+       "text": "Ataques corpo a corpo aplicam +5 / +10 / +15 de Queimadura de luz."
+      },
+      {
+       "id": "c_judgement",
+       "node": 5,
+       "name": "Julgamento",
+       "max": 2,
+       "stat": "pillar_duration_s",
+       "values": [
+        1,
+        2
+       ],
+       "text": "Coluna de Luz dura +1 s / +2 s."
+      },
+      {
+       "id": "c_avenging_angel",
+       "node": 6,
+       "name": "Anjo Vingador",
+       "max": 1,
+       "stat": "judgment_stun_s",
+       "values": [
+        2
+       ],
+       "text": "Juízo da Chama Branca também atordoa inimigos vivos por 2 s."
+      }
+     ]
+    },
+    {
+     "id": "ember_keeper",
+     "name": "Guardião da Brasa",
+     "subtitle": "Fé e resistência à Mácula",
+     "points": 13,
+     "talents": [
+      {
+       "id": "c_burning_faith",
+       "node": 1,
+       "name": "Fé Ardente",
+       "max": 3,
+       "stat": "resource_gain_pct",
+       "values": [
+        0.1,
+        0.2,
+        0.3
+       ],
+       "text": "+10% / +20% / +30% de Fé ganha."
+      },
+      {
+       "id": "c_cleanse_soul",
+       "node": 2,
+       "name": "Limpar a Alma",
+       "max": 2,
+       "stat": "macula_decay_pct",
+       "values": [
+        0.2,
+        0.4
+       ],
+       "text": "A Mácula cai 20% / 40% mais rápido."
+      },
+      {
+       "id": "c_bearer",
+       "node": 3,
+       "name": "Portador",
+       "max": 2,
+       "stat": "res_macula",
+       "values": [
+        0.05,
+        0.1
+       ],
+       "text": "+5% / +10% de resistência à Mácula."
+      },
+      {
+       "id": "c_flame_echo",
+       "node": 4,
+       "name": "Eco da Chama",
+       "max": 3,
+       "stat": "blessing_free_chance",
+       "values": [
+        0.2,
+        0.35,
+        0.5
+       ],
+       "text": "Bênção da Brasa tem 20% / 35% / 50% de chance de não gastar Fé."
+      },
+      {
+       "id": "c_sanctuary",
+       "node": 5,
+       "name": "Santuário",
+       "max": 2,
+       "stat": "shield_cleanse_s",
+       "values": [
+        6,
+        10
+       ],
+       "text": "Escudo da Fé protege contra Veneno e Queimadura por 6 s / 10 s."
+      },
+      {
+       "id": "c_primordial_flame",
+       "node": 6,
+       "name": "Chama Primordial",
+       "max": 1,
+       "stat": "primordial_light_pct",
+       "values": [
+        0.25
+       ],
+       "text": "+25% de dano de luz com a Brasa Primordial equipada."
+      }
+     ]
+    }
+   ]
+  },
+  "necromancer": {
+   "unlock_thresholds": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    11
+   ],
+   "branches": [
+    {
+     "id": "servant_master",
+     "name": "Mestre dos Servos",
+     "subtitle": "servos",
+     "points": 14,
+     "talents": [
+      {
+       "id": "n_strong_bones",
+       "node": 1,
+       "name": "Ossos Fortes",
+       "max": 3,
+       "stat": "minion_hp_pct",
+       "values": [
+        0.08,
+        0.16,
+        0.24
+       ],
+       "text": "Servos +8% / +16% / +24% de vida."
+      },
+      {
+       "id": "n_bone_blades",
+       "node": 2,
+       "name": "Lâminas de Osso",
+       "max": 3,
+       "stat": "minion_dmg_pct",
+       "values": [
+        0.08,
+        0.16,
+        0.24
+       ],
+       "text": "Servos +8% / +16% / +24% de dano."
+      },
+      {
+       "id": "n_quick_command",
+       "node": 3,
+       "name": "Comando Rápido",
+       "max": 2,
+       "stat": "minion_command_delay",
+       "values": [
+        -0.2,
+        -0.4
+       ],
+       "text": "Ordens de servos têm −0,2 s / −0,4 s de atraso."
+      },
+      {
+       "id": "n_one_more",
+       "node": 4,
+       "name": "Mais Um",
+       "max": 2,
+       "stat": "minion_limit",
+       "values": [
+        1,
+        2
+       ],
+       "text": "+1 / +2 servos no limite."
+      },
+      {
+       "id": "n_protective_shadow",
+       "node": 5,
+       "name": "Sombra Protetora",
+       "max": 3,
+       "stat": "minion_dmg_taken_pct",
+       "values": [
+        -0.08,
+        -0.15,
+        -0.22
+       ],
+       "text": "Servos recebem −8% / −15% / −22% de dano."
+      },
+      {
+       "id": "n_eternal_legion",
+       "node": 6,
+       "name": "Legião Eterna",
+       "max": 1,
+       "stat": "army_duration_s",
+       "values": [
+        10
+       ],
+       "text": "Servos temporários do Exército duram +10 s."
+      }
+     ]
+    },
+    {
+     "id": "pestilent",
+     "name": "Pestilento",
+     "subtitle": "veneno e sombra",
+     "points": 13,
+     "talents": [
+      {
+       "id": "n_plague_touch",
+       "node": 1,
+       "name": "Toque da Praga",
+       "max": 3,
+       "stat": "dmg_poison_shadow_pct",
+       "values": [
+        0.04,
+        0.08,
+        0.12
+       ],
+       "text": "+4% / +8% / +12% de dano de veneno e sombra."
+      },
+      {
+       "id": "n_contagion",
+       "node": 2,
+       "name": "Contágio",
+       "max": 2,
+       "stat": "poison_spread",
+       "values": [
+        0.3,
+        0.6
+       ],
+       "text": "Veneno se espalha a inimigos em 3 m (30% / 60% do acúmulo)."
+      },
+      {
+       "id": "n_lingering_cloud",
+       "node": 3,
+       "name": "Nuvem Persistente",
+       "max": 2,
+       "stat": "plague_duration_s",
+       "values": [
+        1,
+        2
+       ],
+       "text": "Nuvem de Praga dura +1 s / +2 s."
+      },
+      {
+       "id": "n_soul_thirst",
+       "node": 4,
+       "name": "Sede de Almas",
+       "max": 3,
+       "stat": "soul_chance_pct",
+       "values": [
+        0.1,
+        0.2,
+        0.3
+       ],
+       "text": "+10% / +20% / +30% de chance de gerar Almas."
+      },
+      {
+       "id": "n_greater_plague",
+       "node": 5,
+       "name": "Praga Maior",
+       "max": 2,
+       "stat": "spear_vs_poisoned_pct",
+       "values": [
+        0.1,
+        0.2
+       ],
+       "text": "Lança de Osso com +10% / +20% de dano em alvos envenenados."
+      },
+      {
+       "id": "n_reaper",
+       "node": 6,
+       "name": "Ceifador",
+       "max": 1,
+       "stat": "poison_death_burst_pct",
+       "values": [
+        50
+       ],
+       "text": "Inimigos mortos por veneno explodem em 3 m (50% PM)."
+      }
+     ]
+    },
+    {
+     "id": "dark_occultist",
+     "name": "Ocultista Sombrio",
+     "subtitle": "vida e Mácula",
+     "points": 13,
+     "talents": [
+      {
+       "id": "n_blood_pact",
+       "node": 1,
+       "name": "Pacto de Sangue",
+       "max": 3,
+       "stat": "shadow_lifesteal",
+       "values": [
+        0.01,
+        0.02,
+        0.03
+       ],
+       "text": "Drena 1% / 2% / 3% do dano de sombra como vida."
+      },
+      {
+       "id": "n_controlled_macula",
+       "node": 2,
+       "name": "Mácula Controlada",
+       "max": 2,
+       "stat": "tamed_macula_cap",
+       "values": [
+        40,
+        50
+       ],
+       "stat2": "minion_dmg_pct",
+       "values2": [
+        0.1,
+        0.2
+       ],
+       "text": "O limite de Mácula passiva sobe para 40 / 50, mas os servos ganham +10% / +20% de dano."
+      },
+      {
+       "id": "n_shadow_barrier",
+       "node": 3,
+       "name": "Barreira de Sombras",
+       "max": 2,
+       "stat": "pact_barrier_pct",
+       "values": [
+        0.2,
+        0.4
+       ],
+       "text": "Pacto Macabro (Barreira) +20% / +40% de absorção."
+      },
+      {
+       "id": "n_nightmare",
+       "node": 4,
+       "name": "Pesadelo",
+       "max": 3,
+       "stat": "minion_vs_ruin_pct",
+       "values": [
+        0.04,
+        0.08,
+        0.12
+       ],
+       "text": "Inimigos com Ruína recebem +4% / +8% / +12% de dano de servos."
+      },
+      {
+       "id": "n_mortal_cure",
+       "node": 5,
+       "name": "Cura do Mortal",
+       "max": 2,
+       "stat": "pact_heal_pct",
+       "values": [
+        0.1,
+        0.2
+       ],
+       "text": "Cura de Pacto Macabro +10% / +20%."
+      },
+      {
+       "id": "n_king_of_dead",
+       "node": 6,
+       "name": "Rei dos Mortos",
+       "max": 1,
+       "stat": "king_of_dead",
+       "values": [
+        1
+       ],
+       "text": "Ao morrer, todos os servos explodem e o Necromante renasce com 30% da vida (1 vez a cada 180 s)."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
