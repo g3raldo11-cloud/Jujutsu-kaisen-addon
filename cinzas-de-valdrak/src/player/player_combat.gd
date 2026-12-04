@@ -43,6 +43,7 @@ var held_breath := false
 var sway := Vector2.ZERO
 var _sway_clock := 0.0
 var fire_cd := 0.0
+var _missile_n := 0          # disparos de Míssil Arcano (bônus de conjunto: 1 extra a cada 5)
 var reload_t := 0.0
 var loaded := true
 var ammo := ""
@@ -550,7 +551,7 @@ func _extra_packets(t: Node, h: Dictionary, dealt: float) -> void:
 			return
 	if cls == "cleric" and dealt > 0.0:
 		var fam := str(t.get("family"))
-		if fam in ["undead", "corrupted"] or bool(t.get("maculate")):
+		if fam in ["undead", "corrupted"] or t.get("maculate") == true:
 			t.take_hit({"amount": dealt * 0.2, "type": "light", "level": Game.level(), "source": pl, "faction": "player",
 				"mult": 1.0, "posture": 0.0, "kind": "melee_add", "no_flinch": true, "dot": true, "true_dot": true, "pos": h.get("pos", t.aim_point())})
 
@@ -779,8 +780,9 @@ func on_parry() -> void:
 				pl.heal(pl.max_hp() * float(basic.get("shield", {}).get("parry_heal_pct", 0.03)))
 			"combo":
 				pl.res.add(float(basic.get("cross_guard", {}).get("parry_combo", 2)))
+	# bônus de 4 peças do conjunto (armors.json): "Aparar restaura 10% da vida máxima"
 	if Game.m("flag_parry_heal") > 0.0:
-		pl.heal(pl.max_hp() * 0.05)
+		pl.heal(pl.max_hp() * 0.10)
 
 
 func on_blocked(raw: float) -> void:
@@ -1184,7 +1186,8 @@ func _cast_light() -> void:
 			fire_cd = 1.0 / rate / float(Game.stats.get("attack_speed", 1.0))
 			var h := Hits.player_hit("pm", float(am.get("dmg_pct", 40)), str(am.get("type", "shadow")), {"kind": "spell", "posture": 4.0, "ability": "arcane_missile"})
 			Projectile.spawn("missile", _muzzle(true), dir, float(am.get("speed", 40)), h, {"faction": "player", "range": float(am.get("range", 30)), "exclude": [pl.get_rid()], "color": "#8A4AB8"})
-			if Game.m("flag_arcane_extra_missile") > 0.0:
+			_missile_n += 1
+			if Game.m("flag_arcane_extra_missile") > 0.0 and _missile_n % 5 == 0:
 				var d2 := dir.rotated(Vector3.UP, 0.06)
 				Projectile.spawn("missile", _muzzle(true), d2, float(am.get("speed", 40)), h.duplicate(), {"faction": "player", "range": float(am.get("range", 30)), "exclude": [pl.get_rid()], "color": "#8A4AB8"})
 			pl.vm.play_cast("missile", false)

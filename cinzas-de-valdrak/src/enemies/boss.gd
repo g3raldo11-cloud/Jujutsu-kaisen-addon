@@ -65,7 +65,7 @@ func setup_boss(bid: String, center: Vector3, r: float) -> void:
 		"model": bdef.get("model", {}), "speed": {"walk": sp[0], "run": sp[1]}, "attacks": phases[0].get("attacks", []) if phases.size() > 0 else [],
 		"behavior": {}, "immune": bdef.get("immune", []), "sfx": "boss_" + fam,
 	}
-	setup(bid, int(bdef.get("level", 10)), {"def": d, "uid": "boss_" + bid})
+	setup(bid, Game.ng_level(int(bdef.get("level", 10))), {"def": d, "uid": "boss_" + bid})
 	display_name = str(bdef.get("name", bid))
 	statuses.immune.append("fear")
 	start_pos = global_position

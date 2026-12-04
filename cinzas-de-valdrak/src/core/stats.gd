@@ -236,8 +236,8 @@ static func compute(state: Dictionary, mods: Dictionary) -> Dictionary:
 		all_bonus = floor(lv / 10.0) * mget(mods, "all_attr_per_10_levels")
 	for a in ATTRS:
 		var v := float(base_attrs.get(a, 5)) + mget(mods, a) + all_bonus
-		if a == "str":
-			v *= 1.0 + mget(mods, "str_mult")
+		# multiplicadores de atributo (Coração do Ogro: str_mult; Estômago de Grok: str_mult e vit_mult)
+		v *= 1.0 + mget(mods, a + "_mult")
 		attrs[a] = v
 	var e := {}
 	for a in ATTRS:
@@ -280,7 +280,10 @@ static func compute(state: Dictionary, mods: Dictionary) -> Dictionary:
 		if typeof(it) != TYPE_DICTIONARY or it.is_empty():
 			continue
 		var inactive: bool = ((slot == "main2" or slot == "off2") and ws == 0) or ((slot == "main1" or slot == "off1") and ws == 1)
-		w_equip += ItemGen.weight(it) * (1.0 + mget(mods, "item_weight_mult"))
+		var w_mult := 1.0 + mget(mods, "item_weight_mult")
+		if it.get("kind", "") == "armor" and str(it.get("type", "")) == "plate":
+			w_mult += mget(mods, "plate_weight_pct")      # preço do Grilhão Partido
+		w_equip += ItemGen.weight(it) * w_mult
 		if inactive:
 			continue
 		if it.get("kind", "") == "armor":

@@ -1968,7 +1968,7 @@ func minion_stats(kind: String) -> Dictionary:
 func _normal_minions() -> Array:
 	var out: Array = []
 	for m in pl.minions:
-		if is_instance_valid(m) and m.is_alive() and not bool(m.get("temporary")):
+		if is_instance_valid(m) and m.is_alive() and m.get("temporary") != true:
 			out.append(m)
 	return out
 
@@ -2067,7 +2067,7 @@ func _cast_pact(d: Dictionary) -> bool:
 	pool.sort_custom(func(x, y): return x.global_position.distance_to(pl.global_position) < y.global_position.distance_to(pl.global_position))
 	var m: Node3D = pool[0]
 	var kind := str(m.get("kind"))
-	var was_temp := bool(m.get("temporary"))
+	var was_temp: bool = m.get("temporary") == true
 	var mp := m.global_position
 	match PACT_MODES[pact_mode]:
 		"heal":
@@ -2274,7 +2274,7 @@ func _on_enemy_killed(e: Node, killer: Node) -> void:
 			var full := cooldown_of("rogue_smoke_screen", d2)
 			cd["rogue_smoke_screen"] = max(0.0, float(cd.get("rogue_smoke_screen", 0.0)) - (full - f(d2, "kill_cooldown", 10) * (1.0 - float(Game.stats.get("cdr", 0.0)))))
 	# Exército dos Mortos Grau 5: abates da legião dão Alma e estendem a duração
-	if killer and is_instance_valid(killer) and bool(killer.get("temporary")) and killer.get("minion_owner") == pl:
+	if killer and is_instance_valid(killer) and killer.get("temporary") == true and killer.get("minion_owner") == pl:
 		var ad := data("necro_army_of_dead")
 		if _mod(ad, "kills_extend"):
 			if pl.res:

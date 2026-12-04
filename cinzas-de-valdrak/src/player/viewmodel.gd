@@ -189,8 +189,10 @@ func refresh() -> void:
 	var sleeve := Color(str(DB.classes.get(cls, {}).get("color", "#5A4A3A"))).darkened(0.35)
 	var chest: Dictionary = Game.inv.equipped("chest")
 	if not chest.is_empty():
-		var at := str(chest.get("armor_type", chest.get("type", "")))
+		var at := str(chest.get("look", chest.get("armor_type", chest.get("type", ""))))
 		sleeve = {"cloth": sleeve, "leather": Color("#6A4A32"), "chain": Color("#7A7A82"), "plate": Color("#8A8A94")}.get(at, sleeve)
+		if chest.has("dye"):
+			sleeve = Color(str(chest["dye"]))
 	var hands: Dictionary = Game.inv.equipped("hands")
 	var gaunt := not hands.is_empty() and str(hands.get("armor_type", hands.get("type", ""))) in ["chain", "plate"]
 	var arm_mesh := Models.fp_arm(sleeve, Color("#C8A088"), gaunt)
@@ -288,7 +290,7 @@ func _rest_l() -> Vector3:
 	if dual:
 		return Vector3(-0.27, -0.26, -0.48)
 	if otype.begins_with("shield"):
-		return Vector3(-0.34, -0.30, -0.46)
+		return Vector3(-0.40, -0.37, -0.46) + _shield_drop()
 	if otype == "grimoire":
 		return Vector3(-0.28, -0.30, -0.46)
 	if otype == "orb":
@@ -312,6 +314,21 @@ func _rest_l_rot() -> Vector3:
 	return Vector3.ZERO
 
 
+## Escudos maiores ficam mais baixos e mais para o canto, para a borda ficar no mesmo lugar da tela.
+func _shield_drop() -> Vector3:
+	match otype:
+		"shield_medium":
+			return Vector3(-0.04, -0.09, 0.0)
+		"shield_tower":
+			return Vector3(-0.06, -0.27, 0.0)
+	return Vector3.ZERO
+
+
+## Pose do escudo erguido: a borda de cima fica logo abaixo da mira.
+func _shield_guard() -> Vector3:
+	return Vector3(-0.06, -0.22 + _shield_drop().y, -0.40)
+
+
 ## Pose desejada agora (sem animação em andamento).
 func _target_r() -> Array:
 	var p := _rest_r()
@@ -332,7 +349,7 @@ func _target_l() -> Array:
 	var r := _rest_l_rot()
 	if blocking:
 		if otype.begins_with("shield"):
-			p = Vector3(-0.06, -0.14, -0.40)
+			p = _shield_guard()
 			r = Vector3(0.0, 0.05, 0.0)
 		elif otype == "grimoire":
 			p = Vector3(-0.04, -0.10, -0.42)
@@ -554,7 +571,8 @@ func play_block_hit() -> void:
 func play_parry() -> void:
 	var shield := otype.begins_with("shield")
 	if shield:
-		_seq(true, [[Vector3(0.02, -0.08, -0.50), Vector3(0.2, -0.5, 0.0), 0.05], [Vector3(-0.30, -0.22, -0.44), Vector3(0.0, 0.8, 0.0), 0.12], [_target_l()[0], _target_l()[1], 0.25]])
+		var dy := Vector3(0, _shield_drop().y, 0)
+		_seq(true, [[Vector3(0.02, -0.16, -0.50) + dy, Vector3(0.2, -0.5, 0.0), 0.05], [Vector3(-0.30, -0.26, -0.44) + dy, Vector3(0.0, 0.8, 0.0), 0.12], [_target_l()[0], _target_l()[1], 0.25]])
 	else:
 		_seq(false, [[Vector3(0.10, -0.10, -0.48), Vector3(0.1, 0.0, 1.5), 0.04], [Vector3(0.36, -0.06, -0.40), Vector3(-0.3, -0.4, -0.6), 0.12], [_target_r()[0], _target_r()[1], 0.25]])
 	_kick += Vector3(0, 0.01, 0.03)
@@ -569,7 +587,8 @@ func play_guard_break() -> void:
 
 func play_bash() -> void:
 	var tl := _target_l()
-	_seq(true, [[Vector3(-0.16, -0.18, -0.36), Vector3(0.0, 0.3, 0.0), 0.08], [Vector3(-0.04, -0.12, -0.66), Vector3(0.0, 0.0, 0.0), 0.1], [tl[0], tl[1], 0.3]])
+	var dy := Vector3(0, _shield_drop().y, 0)
+	_seq(true, [[Vector3(-0.16, -0.24, -0.36) + dy, Vector3(0.0, 0.3, 0.0), 0.08], [Vector3(-0.04, -0.18, -0.66) + dy, Vector3(0.0, 0.0, 0.0), 0.1], [tl[0], tl[1], 0.3]])
 	_kick += Vector3(0, 0, -0.04)
 
 
@@ -704,7 +723,7 @@ func play_ability(kind: String) -> void:
 		"charge":
 			_seq(false, [[Vector3(0.18, -0.34, -0.42), Vector3(-1.2, 0.0, 0.3), 0.1], [Vector3(0.18, -0.34, -0.42), Vector3(-1.2, 0.0, 0.3), 0.35], [tr[0], tr[1], 0.3]])
 			if otype.begins_with("shield"):
-				_seq(true, [[Vector3(-0.06, -0.14, -0.40), Vector3.ZERO, 0.1], [Vector3(-0.06, -0.14, -0.40), Vector3.ZERO, 0.35], [tl[0], tl[1], 0.3]])
+				_seq(true, [[_shield_guard(), Vector3.ZERO, 0.1], [_shield_guard(), Vector3.ZERO, 0.35], [tl[0], tl[1], 0.3]])
 		"roar":
 			_kick += Vector3(0, 0.02, 0.06)
 			_seq(false, [[Vector3(0.48, -0.36, -0.38), Vector3(0.2, -0.4, -0.9), 0.15], [Vector3(0.48, -0.36, -0.38), Vector3(0.2, -0.4, -0.9), 0.5], [tr[0], tr[1], 0.35]])

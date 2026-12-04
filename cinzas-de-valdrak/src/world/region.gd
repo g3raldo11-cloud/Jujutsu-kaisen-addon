@@ -817,7 +817,7 @@ func _depth_level(p: Vector2) -> int:
 	for a in data.get("areas", []):
 		if p.distance_to(v2(a["pos"])) < float(a.get("r", 10)):
 			lv += int(a.get("level_bonus", 0))
-	return clamp(lv + (int(DB.cfg("difficulty.ng_plus_min_level", 40)) - level_min if Game.ng_plus() > 0 and level_min < 40 else 0), 1, 70)
+	return Game.ng_level(clampi(lv, 1, 70))
 
 
 func _spawn_enemies() -> void:
@@ -879,15 +879,15 @@ func _spawn_enemies() -> void:
 			continue
 		var ed: Dictionary = DB.elites_fixed.get(eid, {})
 		var opts2 := {"uid": eid, "elite_id": eid, "drops": e.get("drops", [])}
-		spawn_enemy(str(ed.get("base", "goblin_raider")), int(ed.get("level", level_max)), gpos(e["pos"]), opts2)
+		spawn_enemy(str(ed.get("base", "goblin_raider")), Game.ng_level(int(ed.get("level", level_max))), gpos(e["pos"]), opts2)
 	# inimigos especiais (missões)
 	for s in data.get("special_enemies", []):
 		var uid2 := "sp_%s_%s" % [id, str(s.get("tag", ""))]
 		if Game.w()["dead"].has(uid2):
 			continue
-		spawn_enemy(str(s["enemy"]), int(s.get("level", level_min)), gpos(s["pos"]), {"uid": uid2, "tag": str(s.get("tag", "")), "name": str(s.get("name", ""))})
+		spawn_enemy(str(s["enemy"]), Game.ng_level(int(s.get("level", level_min))), gpos(s["pos"]), {"uid": uid2, "tag": str(s.get("tag", "")), "name": str(s.get("name", ""))})
 	# tutorial
-	if data.has("tutorial") and not QuestSys.is_done("q_awakening") and QuestSys.stage("q_awakening") <= 1:
+	if data.has("tutorial") and Game.ng_plus() == 0 and not QuestSys.is_done("q_awakening") and QuestSys.stage("q_awakening") <= 1:
 		var gi := 0
 		for gp in data["tutorial"].get("goblins", []):
 			var uid3 := "tut_gob_%d" % gi
@@ -1085,8 +1085,12 @@ func _check_discovery(pp: Vector3) -> void:
 			Events.location_discovered.emit(aid)
 	if not Game.w()["map_reveal"].has(id):
 		Game.w()["map_reveal"][id] = {}
-	var cell := "%d_%d" % [int(pp.x / 16), int(pp.z / 16)]
-	Game.w()["map_reveal"][id][cell] = true
+	var rev: Dictionary = Game.w()["map_reveal"][id]
+	var cx := floori(pp.x / 16.0)
+	var cz := floori(pp.z / 16.0)
+	for dz in range(-1, 2):
+		for dx in range(-1, 2):
+			rev["%d_%d" % [cx + dx, cz + dz]] = true
 
 
 func _check_reach(pp: Vector3) -> void:

@@ -217,3 +217,27 @@ func first_free_slot() -> int:
 		if slot_summary(s).is_empty():
 			return s
 	return -1
+
+
+# ------------------------------------------------------------------ perfil (fora dos espaços)
+## Dados que valem para todas as partidas: finais vistos, modo "Brasa Única" desbloqueado.
+const PROFILE := "user://profile.json"
+
+
+func profile() -> Dictionary:
+	if not FileAccess.file_exists(PROFILE):
+		return {}
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(PROFILE))
+	return d if typeof(d) == TYPE_DICTIONARY else {}
+
+
+func profile_set(key: String, value: Variant) -> void:
+	var d := profile()
+	d[key] = value
+	var f := FileAccess.open(PROFILE, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(d, "\t"))
+
+
+func one_ember_unlocked() -> bool:
+	return bool(profile().get("game_beaten", false))

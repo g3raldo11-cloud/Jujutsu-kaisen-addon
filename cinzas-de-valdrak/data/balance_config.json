@@ -319,7 +319,10 @@
    "strike": 0.15,
    "recovery": 0.45
   },
-  "combo_max": 3
+  "combo_max": 3,
+  "breath_s": 20,
+  "drown_pct_per_s": 0.1,
+  "dive_speed": 1.6
  },
  "stamina": {
   "sprint_per_s": 8,

@@ -7,7 +7,7 @@ const FILES := [
 	"balance_config", "classes", "abilities", "talents", "enemies", "bosses",
 	"weapons", "armors", "accessories", "legendaries", "affixes", "consumables",
 	"materials", "artifacts", "recipes", "loot_tables", "quests", "npcs",
-	"dialogue", "regions", "notes", "merchants",
+	"dialogue", "regions", "notes", "merchants", "achievements",
 ]
 
 var raw: Dictionary = {}          # nome do arquivo -> conteúdo

@@ -52,7 +52,7 @@ func new_game(class_id: String, pname: String, difficulty: String, appearance: D
 		},
 		"inventory": {},
 		"flask": {"charges": 3, "max": 3, "potency": 0},
-		"artifacts": {"owned": {}, "equipped": [], "slots": int(DB.raw.get("artifacts", {}).get("rules", {}).get("start_slots", 2))},
+		"artifacts": {"owned": {}, "equipped": [], "slots": int(DB.raw.get("artifacts", {}).get("rules", {}).get("slots_start", 2))},
 		"quests": {}, "flags": {}, "bounties": [], "merchants": {}, "bad_luck": 0,
 		"world": {
 			"region": "brumavale", "spawn": "start", "pos": null, "yaw": 0.0, "time": 17.2, "day": 1, "weather": "rain",
@@ -143,6 +143,13 @@ func _apply_macula_mods() -> void:
 
 func m(key: String, fallback: float = 0.0) -> float:
 	return float(mods.get(key, fallback))
+
+
+## Cargas máximas do Frasco Vigilante já com o preço do Frasco de Sangue Antigo (mínimo 1).
+func flask_max() -> int:
+	if not state.has("flask"):
+		return 1
+	return maxi(1, int(state["flask"]["max"]) + int(m("flask_charges")))
 
 
 # ------------------------------------------------------------------ XP e níveis
@@ -361,16 +368,38 @@ func toggle_artifact(aid: String) -> bool:
 	return true
 
 
+## Custo do Despertar (11.2) para o próximo nível: {item_id: qtd, "gold": n}.
 func awaken_cost(aid: String) -> Dictionary:
 	var lv := int(state["artifacts"]["owned"].get(aid, 1))
 	var rules: Dictionary = DB.raw.get("artifacts", {}).get("rules", {})
-	var costs: Dictionary = rules.get("awaken_costs", {})
-	return costs.get(str(lv + 1), {})
+	var names := {"rift_fragments": "rift_fragment", "boss_essence": "boss_essence", "boss_essences": "boss_essence"}
+	var list: Array = rules.get("awaken", [])
+	var entry: Dictionary = {}
+	for e in list:
+		if int(e.get("to", 0)) == lv + 1:
+			entry = e
+	if entry.is_empty() and lv + 1 == 4 and list.size() > 0:
+		# Despertar 4 (Novo Jogo+): o dobro do custo do nível 3
+		entry = list[list.size() - 1].duplicate()
+		for k in entry.keys():
+			if k != "to":
+				entry[k] = int(entry[k]) * 2
+	var out := {}
+	for k in entry.keys():
+		if k == "to":
+			continue
+		out[str(names.get(k, k))] = int(entry[k])
+	return out
+
+
+func artifact_max_level() -> int:
+	var rules: Dictionary = DB.raw.get("artifacts", {}).get("rules", {})
+	return int(rules.get("max_level_ng_plus", 4)) if ng_plus() > 0 else int(rules.get("max_level", 3))
 
 
 func awaken(aid: String) -> bool:
 	var lv := int(state["artifacts"]["owned"].get(aid, 0))
-	var cap := 4 if int(state.get("ng_plus", 0)) > 0 else 3
+	var cap := artifact_max_level()
 	if lv <= 0 or lv >= cap:
 		return false
 	var cost := awaken_cost(aid)
@@ -470,6 +499,18 @@ func enemy_level_bonus() -> int:
 
 func ng_plus() -> int:
 	return int(state.get("ng_plus", 0))
+
+
+## Nível de um inimigo no Novo Jogo+ (20.4): a faixa do jogo normal (1 a 50) passa a ir do nível
+## mínimo 40 até 60 na Fenda. Fora do Novo Jogo+ devolve o próprio nível.
+func ng_level(lv: int) -> int:
+	if ng_plus() <= 0:
+		return lv
+	var lo := DB.cfgf("difficulty.ng_plus_min_level", 40)
+	var hi := DB.cfgf("difficulty.ng_plus_rift_level", 60)
+	var top := DB.cfgf("xp.max_level", 50)
+	var v := lo + (float(lv) - 1.0) * (hi - lo) / maxf(top - 1.0, 1.0)
+	return clampi(int(round(v)), 1, int(DB.cfgf("xp.max_level_ng_plus", 70)))
 
 
 ## Inicia o Novo Jogo+ (20.4): mantém personagem, itens e artefatos; reinicia missões e mundo.

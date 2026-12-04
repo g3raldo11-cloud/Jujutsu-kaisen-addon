@@ -16,6 +16,8 @@ var cam: Camera3D
 var vm: Viewmodel
 var combat: PlayerCombat
 var abil: Abilities
+var arts: ArtifactPowers
+var body: PlayerBody                # sombra e reflexo do corpo inteiro (2.9)
 var res: ClassResource
 var statuses: StatusSet
 var hp := 100.0
@@ -91,6 +93,8 @@ var stealth_bonus_t := 0.0
 var levitating := false
 var _last_damaged_t := 99.0
 var _special_prompt := ""
+var breath := 1.0                    # fôlego debaixo d'água (1 = cheio)
+var _drown_t := 0.0
 
 
 func _ready() -> void:
@@ -137,6 +141,12 @@ func _ready() -> void:
 	abil = Abilities.new()
 	abil.name = "Abilities"
 	add_child(abil)
+	arts = ArtifactPowers.new()
+	arts.name = "ArtifactPowers"
+	add_child(arts)
+	body = PlayerBody.new()
+	body.name = "Body"
+	add_child(body)
 	var p: Dictionary = Game.state["player"]
 	Game.player = self
 	Game.recompute()
@@ -162,6 +172,7 @@ func _ready() -> void:
 	Events.settings_changed.connect(_apply_settings)
 	_apply_settings()
 	vm.setup(self)
+	body.setup(self)
 
 
 func _apply_settings() -> void:
@@ -225,7 +236,7 @@ func in_combat() -> bool:
 
 
 func in_light() -> bool:
-	if torch_on:
+	if torch_on or (arts != null and arts.has_own_light()):
 		return true
 	if Game.world and Game.world.has_method("in_lantern_light"):
 		return Game.world.in_lantern_light(global_position, 12.0)
@@ -576,7 +587,11 @@ func _physics_process(delta: float) -> void:
 	if swimming:
 		var wl: float = Game.world.terrain.water_level if Game.world and Game.world.get("terrain") else -100.0
 		var depth := wl - global_position.y
-		velocity.y = lerp(velocity.y, clamp(depth - 1.1, -1.0, 1.5) * 3.0, delta * 3.0)
+		var want_vy: float = clamp(depth - 1.1, -1.0, 1.5) * 3.0
+		# mergulho: Agachar afunda; soltar volta à superfície
+		if crouching:
+			want_vy = -DB.cfgf("player.dive_speed", 1.6)
+		velocity.y = lerp(velocity.y, want_vy, delta * 3.0)
 	elif levitating:
 		velocity.y = lerp(velocity.y, 1.2 if statuses.time_left("levitate") > 1.0 else -2.0, delta * 2.0)
 	else:
@@ -633,6 +648,8 @@ func _try_dodge(input: Vector2) -> bool:
 	dodge_speed = float(d[0]) / dur * 1.1
 	dodge_t = dur
 	dodge_iframes = float(d[1]) + Game.m("dodge_iframes_s")
+	if arts:
+		arts.on_dodge(global_position)
 	combat.cancel_for_dodge()
 	vm.play_dodge()
 	Audio.play("dodge", global_position, -6.0)
@@ -704,6 +721,7 @@ func _update_swim() -> void:
 		Audio.play("splash", global_position)
 		FX.burst(global_position + Vector3(0, 1, 0), "water", 16)
 		statuses.apply("wet", 12.0)
+		crouching = false
 		if torch_on:
 			toggle_torch()
 	if global_position.y < wl - 0.2:
@@ -786,8 +804,16 @@ func _tick_vitals(delta: float) -> void:
 	if stamina_wait <= 0.0 and exhausted_t <= 0.0 and not (combat and combat.blocking) and not sprinting:
 		stamina = min(max_stamina(), stamina + float(Game.stats.get("stamina_regen", 30.0)) * delta)
 	var regen := float(Game.stats.get("mana_regen", 1.5))
+	if not in_combat():
+		regen *= DB.cfgf("derived.mana_regen.out_of_combat_mult", 2)
 	mana = min(max_mana(), mana + regen * delta)
 	_last_damaged_t += delta
+	# vida fora de combate (5.3): 1% por segundo até 30%, após 6 s sem dano (o Coração do Ogro impede)
+	if not in_combat() and _last_damaged_t >= DB.cfgf("derived.hp_regen_out_of_combat.delay_s", 6) and Game.m("no_ooc_regen") <= 0.0:
+		var cap := max_hp() * DB.cfgf("derived.hp_regen_out_of_combat.cap_pct", 30) / 100.0
+		if hp < cap:
+			hp = min(cap, hp + max_hp() * DB.cfgf("derived.hp_regen_out_of_combat.per_second_pct", 1) / 100.0 * delta)
+	_tick_breath(delta)
 	# cura ao longo do tempo (poções, comida, Frasco)
 	for i in range(heal_over.size() - 1, -1, -1):
 		var ho: Dictionary = heal_over[i]
@@ -857,6 +883,27 @@ func _tick_vitals(delta: float) -> void:
 		hp = max_hp()
 
 
+## Fôlego: debaixo d'água ele acaba em 20 s; depois, afogamento (10% da vida por segundo).
+## A Lágrima da Afogada deixa respirar sem limite.
+func underwater() -> bool:
+	if Game.world == null or Game.world.get("terrain") == null:
+		return false
+	return eye().y < float(Game.world.terrain.water_level) - 0.05
+
+
+func _tick_breath(delta: float) -> void:
+	if underwater() and Game.m("water_breathing") <= 0.0 and not god:
+		breath = maxf(0.0, breath - delta / maxf(DB.cfgf("player.breath_s", 20), 1.0))
+		if breath <= 0.0:
+			_drown_t += delta
+			if _drown_t >= 1.0:
+				_drown_t = 0.0
+				environment_damage(max_hp() * DB.cfgf("player.drown_pct_per_s", 0.1), "drown", true)
+	else:
+		breath = minf(1.0, breath + delta / 2.5)
+		_drown_t = 0.0
+
+
 func heal(v: float) -> void:
 	if dead or v <= 0.0:
 		return
@@ -883,7 +930,7 @@ func add_macula(v: float, natural: bool = false) -> void:
 		if macula_immune_t > 0.0 or god:
 			return
 		v *= 1.0 - float(Game.stats.get("macula_res", 0.0))
-	m = clamp(m + v, 0.0, DB.cfgf("macula.max", 100))
+	m = clamp(m + v, minf(Game.m("macula_floor"), DB.cfgf("macula.max", 100)), DB.cfgf("macula.max", 100))
 	Game.state["player"]["macula"] = m
 	if not natural and v > 1.0:
 		Events.status_applied.emit(self, "macula")
@@ -1032,9 +1079,10 @@ func take_hit(h: Dictionary) -> float:
 	var sres := float(Game.stats.get("status_res", 0.0))
 	for s in bu.keys():
 		statuses.add(s, float(bu[s]) * (0.5 if blocked else 1.0), sres + float(resist.get(statuses._status_res_type(s) if statuses.has_method("_status_res_type") else s, 0.0)) * 0.5)
+	var kd_immune: bool = Game.m("immune_knockdown") > 0.0 or (Game.m("immune_goblin_knockdown") > 0.0 and src != null and is_instance_valid(src) and str(src.get("family")) == "goblin")
 	if h.has("applies") and not blocked:
 		var ap: Array = h["applies"]
-		if not (cc_immune and str(ap[0]) in ["stun", "knockdown", "fear", "rooted", "freeze"]):
+		if not (cc_immune and str(ap[0]) in ["stun", "knockdown", "fear", "rooted", "freeze"]) and not (kd_immune and str(ap[0]) == "knockdown"):
 			statuses.apply(str(ap[0]), float(ap[1]))
 	if h.has("slow"):
 		var sl: Array = h["slow"]
@@ -1042,7 +1090,7 @@ func take_hit(h: Dictionary) -> float:
 	if h.has("stun") and not blocked and not cc_immune:
 		statuses.apply("stun", float(h["stun"]))
 		combat.interrupt()
-	if h.has("knockdown") and not blocked and not cc_immune:
+	if h.has("knockdown") and not blocked and not cc_immune and not kd_immune:
 		statuses.apply("knockdown", float(h["knockdown"]))
 		combat.interrupt()
 	if h.has("macula") and float(h["macula"]) > 0.0:
@@ -1117,6 +1165,8 @@ func _die() -> void:
 		invuln_t = 2.0
 		Events.notify.emit(T.t("combat.revived"), "good")
 		FX.flash_light(aim_point(), Color("#FFD070"), 8.0, 1.0)
+		if Game.m("revive_burst") > 0.0:
+			_revive_burst()
 		return
 	dead = true
 	hp = 0.0
@@ -1132,6 +1182,19 @@ func _die() -> void:
 			m.die(null, true)
 	minions.clear()
 	get_tree().create_timer(1.4).timeout.connect(func(): Events.open_screen.emit("death", {}))
+
+
+## Brasa Primordial (nível 3+): explosão de fogo de 6 m ao renascer.
+func _revive_burst() -> void:
+	FX.burst(global_position + Vector3(0, 0.8, 0), "fire", 30, 0.14, 7.0)
+	FX.ring(global_position + Vector3(0, 0.2, 0), 6.0, Color("#E06020"), 0.6)
+	Audio.play("explosion", global_position)
+	var h := Hits.player_hit("pf", 250.0, "fire", {"kind": "aoe", "posture": 40.0, "buildup": {"burn": 60.0}})
+	for a in Hits.actors_in(global_position, 6.0, "player"):
+		var hh: Dictionary = h.duplicate(true)
+		hh["pos"] = a.global_position + Vector3(0, 1.0, 0)
+		hh["dir"] = (a.global_position - global_position).normalized()
+		Hits.deliver(a, hh)
 
 
 func on_parry_success(_enemy: Node) -> void:
@@ -1164,6 +1227,8 @@ func _on_enemy_killed(e: Node, killer: Node) -> void:
 			heal(max_hp() * Game.m("heal_on_kill_pct"))
 		var stats_kills: Dictionary = Game.state["stats"]["kills"]
 		var key := str(e.get("enemy_id"))
+		if e is Boss and str((e as Boss).boss_id) != "":
+			key = str((e as Boss).boss_id)
 		stats_kills[key] = int(stats_kills.get(key, 0)) + 1
 		if abil:
 			abil.on_kill(e)
@@ -1179,6 +1244,7 @@ func _on_equipment_changed() -> void:
 	Game.recompute()
 	vm.refresh()
 	combat.refresh()
+	body.rebuild()
 
 
 # =============================================================== câmera
@@ -1345,19 +1411,29 @@ func _finish_use() -> void:
 	var e: Dictionary = cdef.get("effect", {})
 	if id == "vigil_flask":
 		Game.state["flask"]["charges"] = int(Game.state["flask"]["charges"]) - 1
+		var gst: Dictionary = Game.state.get("stats", {})
+		gst["flask_used"] = int(gst.get("flask_used", 0)) + 1
 	elif not Game.inv.remove(id, 1):
 		return
-	var pot := 1.0 + Game.m("potion_heal_pct") + Game.m("healing_items_pct")
+	var cat := str(cdef.get("category", ""))
+	var pot := 1.0 + Game.m("healing_items_pct")
+	if cat == "healing":
+		pot += Game.m("potion_heal_pct")          # "Poções curam 30% menos" (Estômago de Grok)
+	elif cat == "food" and Game.m("food_heal_mult") > 0.0:
+		pot *= Game.m("food_heal_mult")           # "Comida cura o dobro"
 	if e.has("heal_pct"):
 		var hp_amt := max_hp() * (float(e["heal_pct"]) + float(Game.state["flask"].get("potency", 0)) * (float(cdef.get("potency_step", 0.05)) if id == "vigil_flask" else 0.0))
 		_heal_over(hp_amt * pot, float(e.get("over_s", 0.0)))
 	if e.has("heal"):
-		var amt := float(e["heal"]) * pot
-		if cdef.get("category", "") == "food":
-			amt *= 1.0 + Game.m("food_vit_pct")
-		_heal_over(amt, float(e.get("over_s", 0.0)))
+		_heal_over(float(e["heal"]) * pot, float(e.get("over_s", 0.0)))
 	if e.has("mana"):
-		mana = min(max_mana(), mana + float(e["mana"]) * pot)
+		mana = min(max_mana(), mana + float(e["mana"]) * (1.0 + Game.m("healing_items_pct")))
+	if id == "vigil_flask" and Game.m("flask_restore") > 0.0:
+		# Frasco de Sangue Antigo: o Frasco também devolve mana e stamina
+		mana = min(max_mana(), mana + Game.m("flask_restore"))
+		stamina = min(max_stamina(), stamina + Game.m("flask_restore"))
+	if cat == "food" and (Game.m("food_str_pct") > 0.0 or Game.m("food_vit_pct") > 0.0):
+		add_buff("grok_stomach", {"str_mult": Game.m("food_str_pct"), "vit_mult": Game.m("food_vit_pct")}, 60.0)
 	if e.has("stamina"):
 		stamina = min(max_stamina(), stamina + float(e["stamina"]))
 	if e.has("cure"):
@@ -1389,7 +1465,7 @@ func _finish_use() -> void:
 	if e.has("flask_charge"):
 		var fl: Dictionary = Game.state["flask"]
 		fl["max"] = min(int(DB.consumables.get("vigil_flask", {}).get("max_charges", 8)), int(fl["max"]) + 1)
-		fl["charges"] = int(fl["max"])
+		fl["charges"] = Game.flask_max()
 		Events.notify.emit(T.t("item.flask_upgraded", [int(fl["max"])]), "good")
 	if e.has("flask_potency"):
 		var fl2: Dictionary = Game.state["flask"]

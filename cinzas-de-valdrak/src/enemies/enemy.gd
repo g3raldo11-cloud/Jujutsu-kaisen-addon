@@ -177,7 +177,7 @@ func _compute_stats() -> void:
 		if night:
 			dmg_mult *= float(def.get("night", {}).get("damage_mult", DB.cfgf("enemies.night_damage_mult", 1.15)))
 		if ng > 0:
-			dmg_mult *= pow(DB.cfgf("difficulty.ng_plus_enemy_mult", 1.6), ng) * 0.75
+			dmg_mult *= pow(DB.cfgf("difficulty.ng_plus_enemy_mult", 1.6), ng)
 	xp_value = float(def.get("xp", 10)) * Stats.enemy_mult("xp", level) / Stats.enemy_mult("xp", native_level)
 	hp = hp_max
 	posture = posture_max
@@ -508,6 +508,8 @@ func _sense() -> void:
 		vision *= 1.3
 	if eating:
 		vision *= 0.5
+	# preço da Lâmina Sussurrante: o jogador é visto de mais longe
+	vision *= 1.0 + Game.m("detection_range_pct")
 	var fwd := forward()
 	var flat := Vector3(to.x, 0, to.z)
 	var ang := rad_to_deg(fwd.angle_to(flat)) if flat.length() > 0.01 else 0.0
@@ -586,6 +588,8 @@ func _nearest_hostile(r: float) -> Node3D:
 func alert(by: Node3D, spread: bool = true) -> void:
 	if dead or by == null:
 		return
+	if ai_state == "flee" and flee_t > 0.0:
+		return
 	var was := ai_state
 	if taunt_t <= 0.0:
 		target = by
@@ -597,6 +601,11 @@ func alert(by: Node3D, spread: bool = true) -> void:
 	ai_state = "alert"
 	_react_t = randf_range(0.3, 0.6) * Game.difficulty_v("reaction_mult", 1.0)
 	_show_icon("!", Color("#B8242A"))
+	# Dente de Grizzik: goblins comuns podem fugir ao ver o jogador
+	if family == "goblin" and not is_elite and not is_boss() and by == Game.player and randf() < Game.m("goblin_flee_chance"):
+		ai_state = "flee"
+		flee_t = 8.0
+		_show_icon("!", Color("#F2D27A"))
 	Audio.play(str(def.get("sfx", "goblin")) + "_alert", global_position)
 	Events.enemy_alerted.emit(self)
 	if spread:
@@ -1255,10 +1264,15 @@ func _execute(a: Dictionary) -> void:
 			atk_hits_left = 1
 		"grab":
 			if target and dist_to(target) <= rng + radius + 0.5 and not (target.has_method("is_dodging") and target.is_dodging()):
-				grabbed = target
-				if grabbed.get("statuses"):
-					grabbed.statuses.apply("stun", 1.2)
-				get_tree().create_timer(0.8).timeout.connect(_grab_bite.bind(h))
+				if target == Game.player and family == "ogre" and Game.m("immune_grab") > 0.0:
+					# Grilhão Partido: o agarrão de ogro vira um golpe comum
+					_deliver(target, h)
+					FX.float_text(target.global_position + Vector3(0, 1.9, 0), T.t("combat.grab_immune"))
+				else:
+					grabbed = target
+					if grabbed.get("statuses"):
+						grabbed.statuses.apply("stun", 1.2)
+					get_tree().create_timer(0.8).timeout.connect(_grab_bite.bind(h))
 		"pull":
 			if target and _can_see(target, rng + 2.0):
 				var to := global_position - target.global_position
@@ -1604,6 +1618,8 @@ func take_hit(h: Dictionary) -> float:
 	if h.has("applies"):
 		var ap: Array = h["applies"]
 		statuses.apply(str(ap[0]), float(ap[1]), float(ap[2]) if ap.size() > 2 else 0.25)
+	if h.get("wet", false):
+		statuses.apply("wet", DB.cfgf("status.wet.duration_after", 10))   # Lágrima da Afogada
 	if h.has("stun") and float(h["stun"]) > 0.0:
 		statuses.apply("stun", float(h["stun"]) * (0.5 if is_heavy() else 1.0))
 	if h.has("knockdown") and float(h["knockdown"]) > 0.0 and not is_heavy():

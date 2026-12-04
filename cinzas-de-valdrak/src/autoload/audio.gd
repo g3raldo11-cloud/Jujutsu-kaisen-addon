@@ -170,11 +170,9 @@ func _free3d() -> AudioStreamPlayer3D:
 	return _pool3d[_rng.randi() % _pool3d.size()]
 
 
-const CAPTIONS := {
-	"ogre_roar": "Ogro rugindo", "wolf_howl": "Uivo de lobo", "goblin_alert": "Goblin gritando", "warn_unblockable": "Ataque imbloqueável",
-	"warn_heavy": "Ataque pesado", "warn_cast": "Conjuração", "explosion": "Explosão", "bell": "Sino", "boss_roar": "Rugido", "spider_click": "Patas de aranha",
-	"drowned_gurgle": "Gorgolejo", "cultist_whisper": "Sussurros",
-}
+## Sons que ganham legenda (texto em data/strings_pt_BR.json, chave "caption.<som>").
+const CAPTIONS := ["ogre_roar", "wolf_howl", "goblin_alert", "warn_unblockable", "warn_heavy", "warn_cast", "explosion", "bell",
+	"boss_roar", "spider_click", "drowned_gurgle", "cultist_whisper"]
 
 
 func _caption(name: String, pos: Vector3) -> void:
@@ -184,10 +182,10 @@ func _caption(name: String, pos: Vector3) -> void:
 	var side := ""
 	if Game.player and is_instance_valid(Game.player):
 		var local: Vector3 = Game.player.global_transform.affine_inverse() * pos
-		side = " à esquerda" if local.x < -2.0 else (" à direita" if local.x > 2.0 else "")
+		side = T.t("caption.left") if local.x < -2.0 else (T.t("caption.right") if local.x > 2.0 else "")
 	elif cam == null:
 		return
-	Events.subtitle.emit("", "[%s%s]" % [CAPTIONS[name], side], 2.0)
+	Events.subtitle.emit("", "[%s%s]" % [T.t("caption." + name), side], 2.0)
 
 
 # ------------------------------------------------------------------ ambiente

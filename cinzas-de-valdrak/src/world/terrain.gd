@@ -60,6 +60,38 @@ func build(r: Dictionary) -> void:
 	_build_meshes()
 
 
+## Só as alturas (sem malhas): usado pelo mapa para desenhar regiões que não estão carregadas.
+func build_heights(r: Dictionary) -> void:
+	region = r
+	var ter: Dictionary = r.get("terrain", {})
+	cave = ter.get("cave", false)
+	noise.seed = int(r.get("seed", 1))
+	noise.frequency = float(ter.get("freq", 0.015))
+	noise.fractal_octaves = 4
+	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	noise2.seed = int(r.get("seed", 1)) + 99
+	noise2.frequency = 0.05
+	water_level = float(ter.get("water_level", -100.0))
+	for road in r.get("roads", []):
+		var pts: Array = []
+		for p in road:
+			pts.append(Vector2(float(p[0]), float(p[1])))
+		roads.append(pts)
+	if ter.has("river"):
+		for p in ter["river"]["points"]:
+			river.append(Vector2(float(p[0]), float(p[1])))
+		river_w = float(ter["river"].get("width", 8))
+		river_d = float(ter["river"].get("depth", 3))
+	if ter.has("lava"):
+		for p in ter["lava"]["points"]:
+			lava.append(Vector2(float(p[0]), float(p[1])))
+		lava_w = float(ter["lava"].get("width", 5))
+	for isl in r.get("islands", []):
+		islands.append([Vector2(float(isl["pos"][0]), float(isl["pos"][1])), float(isl["r"])])
+	_collect_flat_spots(r)
+	_generate_heights(ter)
+
+
 func _collect_flat_spots(r: Dictionary) -> void:
 	if r.has("safe_zone"):
 		var sz: Dictionary = r["safe_zone"]

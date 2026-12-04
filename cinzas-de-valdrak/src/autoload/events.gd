@@ -32,6 +32,8 @@ signal equipment_changed()
 signal gold_changed(total: int)
 signal artifact_obtained(artifact_id: String)
 signal artifact_awakened(artifact_id: String)
+signal item_upgraded(item: Dictionary)
+signal profession_leveled(profession: String, level: int)
 
 # --- Mundo e história ---
 signal region_entered(region_id: String)

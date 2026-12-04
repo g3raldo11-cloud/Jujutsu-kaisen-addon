@@ -257,6 +257,8 @@ static func player_hit(pwr: String, pct: float, dmg_type: String, extra: Diction
 		h[k] = extra[k]
 	if extra.has("posture_abs"):
 		h["posture"] = float(extra["posture_abs"])
+	if Game.m("apply_wet") > 0.0 and kind != "reflect":
+		h["wet"] = true                       # Lágrima da Afogada: todo ataque aplica Molhado
 	return h
 
 

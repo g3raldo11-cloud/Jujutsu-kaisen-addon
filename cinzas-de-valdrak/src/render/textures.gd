@@ -329,6 +329,16 @@ static func icon(kind: String, c: Color) -> ImageTexture:
 				for x in range(4, 12):
 					pts.append([x, y, c])
 			pts += [[7, 6, o], [8, 6, o], [8, 7, o], [7, 9, o]]
+		"arrow":
+			for i in range(11):
+				pts.append([3 + i, 13 - i, Color("#7A5A3A")])
+			pts += [[13, 3, c], [14, 2, c], [12, 2, c], [14, 4, c], [13, 2, l], [2, 12, Color("#D8D0B8")], [3, 14, Color("#D8D0B8")], [2, 13, Color("#D8D0B8")], [4, 14, Color("#B8B0A0")]]
+		"bomb":
+			for y in range(6, 15):
+				for x in range(3, 13):
+					if (x - 8) * (x - 8) + (y - 10) * (y - 10) < 20:
+						pts.append([x, y, c if (x + y) % 4 else l])
+			pts += [[8, 5, Color("#8A7A5A")], [9, 4, Color("#8A7A5A")], [10, 3, Color("#FFB040")], [11, 2, Color("#FFE080")]]
 		"torch":
 			for i in range(9):
 				pts.append([7, 6 + i, Color("#5A4632")])

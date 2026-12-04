@@ -1,0 +1,379 @@
+## Teste de fumaça do jogo rodando: menu → novo jogo em Brumavale → movimento, combate e inimigos →
+## poderes de artefato → Frasco, comida e fôlego → telas do jogo → salvar e carregar → conquistas e
+## Novo Jogo+ → as sete regiões, de dia e de noite → as seis classes. Termina com "SMOKE_DONE falhas=N".
+##   godot --headless --fixed-fps 60 --path . res://tests/smoke.tscn
+## Com uma tela (xvfb-run, por exemplo), "-- shots dir=<pasta>" também grava capturas.
+extends Node
+
+const REGIONS := ["hanged_woods", "greenmire_marsh", "black_iron_mines", "saint_aurelia_ruins", "gorthak_fortress", "the_rift", "brumavale"]
+const CLASSES := ["warrior", "mage", "archer", "rogue", "cleric", "necromancer"]
+const SCREENS := ["inventory", "character", "skills", "map", "journal", "artifacts", "craft", "flask", "stash", "board", "wait", "save", "load", "options", "pause", "appearance", "credits", "achievements"]
+
+var main: Node
+var fails := 0
+var shots := false
+var shot_dir := "user://shots"
+var used: Array = []
+var dealt := 0.0
+
+
+func _ready() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a == "shots":
+			shots = true
+		elif a.begins_with("dir="):
+			shot_dir = a.substr(4)
+	Achievements.persist = false      # o teste não grava as conquistas do perfil
+	main = load("res://main.tscn").instantiate()
+	add_child(main)
+	_run.call_deferred()
+
+
+func _frames(n: int) -> void:
+	for i in range(n):
+		await get_tree().process_frame
+
+
+func _until(cond: Callable, max_frames: int) -> bool:
+	for i in range(max_frames):
+		if cond.call():
+			return true
+		await get_tree().process_frame
+	return bool(cond.call())
+
+
+func _ok(cond: bool, what: String) -> void:
+	print(("OK     " if cond else "FALHOU ") + what)
+	if not cond:
+		fails += 1
+
+
+func _shot(shot_name: String) -> void:
+	if not shots:
+		return
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	DirAccess.make_dir_recursive_absolute(shot_dir)
+	img.save_png(shot_dir.path_join(shot_name + ".png"))
+	print("captura ", shot_name)
+
+
+func _loaded(rid: String) -> bool:
+	return not main.loading and Game.player != null and is_instance_valid(Game.player) and Game.region_id() == rid and Game.world != null
+
+
+func _run() -> void:
+	await _frames(20)
+	_ok(main.screens.is_open("main_menu"), "menu principal aberto")
+	await _shot("01_menu")
+	main.screens.open("new_game")
+	await _frames(10)
+	await _shot("02_novo_jogo")
+	main.screens.clear()
+	# ------------------------------------------------------------ novo jogo
+	main.start_new_game("warrior", "Teste", "bearer", {})
+	_ok(await _until(_loaded.bind("brumavale"), 6000), "novo jogo carregou Brumavale")
+	var pl: Player = Game.player
+	await _frames(60)
+	_ok(main.hud.visible, "HUD visível")
+	await _shot("03_brumavale")
+	# movimento
+	var p0 := pl.global_position
+	Input.action_press("move_forward")
+	await _frames(60)
+	Input.action_release("move_forward")
+	await _frames(5)
+	_ok(pl.global_position.distance_to(p0) > 0.5, "o jogador anda (%.1f m)" % pl.global_position.distance_to(p0))
+	# combate contra goblins gerados
+	pl.god = true
+	print(Debug.run("spawn goblin_raider 1 2"))
+	await _frames(30)
+	# um barulho (como um golpe no escudo) chama a atenção mesmo de quem está de costas
+	pl.noise_event(pl.global_position, 20.0)
+	await _frames(240)
+	var alerted := 0
+	for e in get_tree().get_nodes_in_group("enemy"):
+		var en := e as Enemy
+		print("  %s estado=%s atenção=%.2f dist=%.1f" % [en.enemy_id, en.ai_state, en.awareness, en.global_position.distance_to(pl.global_position)])
+		if en.ai_state in ["alert", "combat", "flee"]:
+			alerted += 1
+	_ok(alerted > 0, "goblins viram o jogador (%d)" % alerted)
+	for i in range(6):
+		Input.action_press("attack")
+		await _frames(4)
+		Input.action_release("attack")
+		await _frames(26)
+	await _shot("04_combate")
+	print(Debug.run("kill"))
+	await _frames(30)
+	pl.god = false
+	# ------------------------------------------------------------ artefatos
+	await _test_artifacts(pl)
+	# ------------------------------------------------------------ telas
+	for sid in SCREENS:
+		var s: Variant = main.screens.open(sid, {})
+		await _frames(6)
+		_ok(s != null, "tela " + sid)
+		if sid in ["inventory", "character", "skills", "map", "journal", "craft", "achievements"]:
+			await _shot("05_tela_" + sid)
+		main.screens.close_all()
+		await _frames(3)
+	# ------------------------------------------------------------ salvar e carregar
+	var lv := Game.level()
+	_ok(SaveSys.save("manual"), "salvar")
+	main.load_game(SaveSys.slot, "manual")
+	_ok(await _until(_loaded.bind("brumavale"), 6000), "carregar o jogo salvo")
+	_ok(Game.level() == lv, "nível preservado no salvamento")
+	# ------------------------------------------------------------ conquistas e Novo Jogo+
+	await _test_achievements_and_ng()
+	# ------------------------------------------------------------ regiões
+	var n := 6
+	for rid in REGIONS:
+		Game.travel(rid, "default")
+		await _frames(2)
+		var ok: bool = await _until(_loaded.bind(rid), 9000)
+		_ok(ok, "região " + rid)
+		if not ok:
+			continue
+		Game.player.god = true
+		Game.w()["time"] = 11.0
+		await _frames(120)
+		await _shot("%02d_%s" % [n, rid])
+		Game.w()["time"] = 22.5
+		await _frames(120)
+		if rid in ["hanged_woods", "greenmire_marsh", "the_rift"]:
+			await _shot("%02d_%s_noite" % [n, rid])
+		n += 1
+		var enemies := get_tree().get_nodes_in_group("enemy").size()
+		print("  inimigos em %s: %d" % [rid, enemies])
+	# ------------------------------------------------------------ as seis classes e suas habilidades
+	Events.ability_used.connect(_on_ability_used)
+	Events.damage_dealt.connect(_on_damage_dealt)
+	for cls in CLASSES:
+		await _test_class(cls)
+	print("SMOKE_DONE falhas=", fails)
+	get_tree().quit(1 if fails > 0 else 0)
+
+
+func _test_artifacts(pl: Player) -> void:
+	var all: Array = DB.artifacts.keys()
+	for aid in all:
+		Game.state["artifacts"]["owned"][aid] = 4
+	var set_a := ["art_unquenched_candle", "art_saint_aurelia_bell", "art_weaver_silk", "art_broken_shackle",
+		"art_drowned_king_crown", "art_talking_skull", "art_shaman_eye", "art_ancient_blood_flask",
+		"art_grok_stomach", "art_primordial_ember", "art_drowned_tear", "art_bishop_mask"]
+	Game.state["artifacts"]["equipped"] = set_a.duplicate()
+	Game.recompute()
+	await _frames(5)
+	_ok(pl.arts.light_radius >= 12.0 and pl.in_light(), "Vela: luz própria")
+	_ok("slow" in pl.statuses.immune and "rooted" in pl.statuses.immune and "knockdown" in pl.statuses.immune, "Grilhão: imunidades")
+	_ok(Game.flask_max() == int(Game.state["flask"]["max"]) - 1, "Frasco de Sangue Antigo: uma carga a menos")
+	await _frames(20)
+	_ok(float(Game.state["player"]["macula"]) >= 30.0, "Coroa: Mácula mínima 30")
+	# Sino: atordoa um morto-vivo por perto
+	var fwd := pl.forward_flat()
+	var kp := pl.global_position + fwd * 5.0
+	kp.y = Game.world.height_at(kp.x, kp.z)
+	var knight: Enemy = Game.world.spawn_enemy("hollow_knight", 1, kp)
+	await _frames(3)
+	pl.arts._bell_t = 99.0
+	await _frames(3)
+	_ok(knight != null and knight.statuses.has("stun"), "Sino: atordoa mortos-vivos")
+	# Crânio Falante: ataque pelas costas
+	if knight != null and is_instance_valid(knight):
+		knight.global_position = pl.global_position - fwd * 3.0
+		knight.atk_phase = "windup"
+		knight.target = pl
+		pl.arts._scan_t = 0.0
+		pl.arts._tick_backstab(0.1)
+		_ok(pl.arts.warn_marks.size() > 0, "Crânio: aviso de ataque pelas costas")
+		knight.queue_free()
+	await _frames(5)
+	# Seda: teia na esquiva
+	pl.stamina = pl.max_stamina()
+	pl.arts._web_cd = 0.0
+	await _until(pl.is_on_floor, 120)
+	pl._try_dodge(Vector2(1, 0))
+	var webs := 0
+	for a in get_tree().get_nodes_in_group("area_effect"):
+		if str(a.get("kind")) == "web":
+			webs += 1
+	_ok(webs > 0, "Seda: teia ao esquivar")
+	await _frames(40)
+	# Estômago de Grok: comida dá FOR
+	var str0 := float(Game.stats["attrs"]["str"])
+	Game.inv.add("jerky", 2)
+	_ok(pl.use_item("jerky"), "comer")
+	await _frames(150)
+	Game.recompute()
+	_ok(float(Game.stats["attrs"]["str"]) > str0, "Estômago de Grok: +FOR depois de comer (%.1f → %.1f)" % [str0, float(Game.stats["attrs"]["str"])])
+	# Frasco de Sangue Antigo: mana e stamina
+	pl.stamina = 0.0
+	Game.state["flask"]["charges"] = 1
+	_ok(pl.use_item("vigil_flask"), "beber do Frasco")
+	await _frames(90)
+	_ok(pl.stamina >= 40.0, "Frasco devolve stamina (%.0f)" % pl.stamina)
+	# Lágrima da Afogada e fôlego
+	var wl := float(Game.world.terrain.water_level)
+	var keep := pl.global_position
+	pl.global_position = Vector3(keep.x, wl - 4.0, keep.z)
+	pl.breath = 1.0
+	pl._tick_breath(1.0)
+	_ok(pl.breath >= 0.999, "Lágrima: respira debaixo d'água")
+	Game.state["artifacts"]["equipped"].erase("art_drowned_tear")
+	Game.recompute()
+	pl._tick_breath(1.0)
+	_ok(pl.breath < 0.99, "sem a Lágrima o fôlego acaba (%.2f)" % pl.breath)
+	pl.global_position = keep
+	pl.breath = 1.0
+	await _frames(10)
+	# Brasa Primordial: renasce, e de novo após descansar
+	pl.revive_used = false
+	pl.hp = 1.0
+	pl._die()
+	_ok(not pl.dead and pl.hp > 1.0 and pl.revive_used, "Brasa: renasce ao morrer")
+	Events.lantern_rested.emit("")
+	_ok(not pl.revive_used, "Brasa: volta a valer após descansar")
+	await _frames(30)
+	# HUD e mapa com as revelações ligadas
+	main.screens.open("map", {})
+	await _frames(6)
+	main.screens.close_all()
+	Game.state["artifacts"]["equipped"] = []
+	Game.recompute()
+	await _frames(5)
+	_ok(pl.statuses.immune.is_empty() and not pl.arts.has_own_light(), "artefatos retirados desfazem os efeitos")
+	pl.heal_full()
+
+
+## Conquistas (sem gravar o arquivo do perfil) e os níveis e o dano dos inimigos no Novo Jogo+.
+func _test_achievements_and_ng() -> void:
+	Achievements.reset_for_tests()
+	_ok(Achievements.list().size() >= 20 and Achievements.unlocked_count() == 0, "conquistas carregadas (%d)" % Achievements.list().size())
+	# Grok sem levar dano: com dano não libera, sem dano libera
+	var gs := GDScript.new()
+	gs.source_code = "extends Node\nvar boss_id := \"grok\"\n"
+	gs.reload()
+	var fake: Node = gs.new()
+	Achievements._on_boss_started(fake)
+	Achievements._on_player_damaged({"amount": 12.0})
+	Achievements._on_boss_defeated("grok")
+	_ok(not Achievements.is_unlocked("ach_grok_flawless"), "Grok com dano não libera \"Intocado\"")
+	Achievements._on_boss_started(fake)
+	Achievements._on_boss_defeated("grok")
+	_ok(Achievements.is_unlocked("ach_grok_flawless"), "Grok sem dano libera \"Intocado\"")
+	fake.free()
+	# melhoria +10 e item lendário
+	var it := ItemGen.make_weapon("sword", 2, "rare", 15, false)
+	it["upgrade"] = 10
+	Game.inv.add(it)
+	Events.item_upgraded.emit(it)
+	_ok(Achievements.is_unlocked("ach_plus_ten"), "\"Obra-Prima\" com um item +10")
+	var leg_ids: Array = DB.legendaries.keys()
+	if leg_ids.size() > 0:
+		Game.inv.add(ItemGen.make_legendary(str(leg_ids[0]), 2, 15))
+		_ok(Achievements.is_unlocked("ach_legendary"), "\"Lenda nas Mãos\" ao pegar um lendário")
+	# final com o Guerreiro depois de beber do Frasco (não libera "sem Frasco")
+	Achievements._on_ending("last_ember")
+	_ok(Achievements.is_unlocked("ach_end_warrior") and "warrior" in Achievements.data["classes_done"], "final com o Guerreiro conta a classe")
+	_ok(not Achievements.is_unlocked("ach_no_flask"), "\"Sede de Cinzas\" não libera depois de usar o Frasco (%d usos)" % int(Game.state["stats"].get("flask_used", 0)))
+	# Novo Jogo+: níveis de 40 a 60 e +60% de dano
+	Game.state["ng_plus"] = 1
+	Achievements.check("ng_plus")
+	_ok(Achievements.is_unlocked("ach_ng_plus"), "\"Mais uma Vez\" no Novo Jogo+")
+	_ok(Game.ng_level(1) == 40 and Game.ng_level(10) == 44 and Game.ng_level(50) == 60, "NG+: níveis 1/10/50 viram %d/%d/%d" % [Game.ng_level(1), Game.ng_level(10), Game.ng_level(50)])
+	var pl: Player = Game.player
+	var sp := pl.global_position + pl.forward_flat() * 8.0
+	sp.y = Game.world.height_at(sp.x, sp.z)
+	var e: Enemy = Game.world.spawn_enemy("goblin_raider", Game.ng_level(2), sp)
+	var night_m := float(DB.enemies["goblin_raider"].get("night", {}).get("damage_mult", 1.15)) if Game.is_night() else 1.0
+	_ok(e != null and absf(e.dmg_mult - 1.6 * night_m) < 0.01 and e.level == 40, "NG+: goblin no nível %d com dano ×%.2f" % [e.level if e else 0, e.dmg_mult if e else 0.0])
+	if e != null:
+		e.queue_free()
+	Game.state["ng_plus"] = 0
+	_ok(Game.ng_level(10) == 10, "fora do NG+ o nível não muda")
+	await _frames(5)
+
+
+func _on_ability_used(aid: String) -> void:
+	used.append(aid)
+
+
+func _on_damage_dealt(info: Dictionary) -> void:
+	var a: Variant = info.get("attacker")
+	if a == null or not is_instance_valid(a):
+		return
+	if a == Game.player or (a as Object).get("minion_owner") == Game.player:
+		dealt += float(info.get("amount", 0.0))
+
+
+## Novo jogo com a classe, todas as habilidades no grau 5 e cada uma usada contra goblins.
+func _test_class(cls: String) -> void:
+	main.start_new_game(cls, "Teste", "bearer", {})
+	await _frames(2)
+	var ok: bool = await _until(_loaded.bind("brumavale"), 6000)
+	_ok(ok and str(Game.state["player"]["class_id"]) == cls, "novo jogo: " + cls)
+	if not ok:
+		return
+	var pl: Player = Game.player
+	await _frames(30)
+	pl.god = true
+	for aid in pl.abil.slots:
+		Game.state["player"]["abilities"][aid] = 5
+	Game.recompute()
+	# leva o jogador para fora da vila (algumas supremas não valem em lugar seguro)
+	var far := pl.global_position + pl.forward_flat() * 30.0
+	far.y = Game.world.height_at(far.x, far.z) + 0.3
+	pl.teleport(far)
+	await _frames(20)
+	print(Debug.run("spawn goblin_raider 1 3"))
+	await _frames(30)
+	used.clear()
+	dealt = 0.0
+	for i in range(pl.abil.slots.size()):
+		var aid: String = pl.abil.slots[i]
+		pl.abil.cd[aid] = 0.0
+		pl.abil.charges[aid] = 2
+		if pl.res:
+			pl.res.value = pl.res.max_v
+		_face_nearest(pl)
+		var before := dealt
+		Input.action_press("ability_%d" % (i + 1))
+		for k in range(40):
+			_face_nearest(pl)
+			await get_tree().process_frame
+		Input.action_release("ability_%d" % (i + 1))
+		await _frames(100)
+		print("  %s: dano %.0f" % [aid, dealt - before])
+	for i in range(4):
+		_face_nearest(pl)
+		Input.action_press("attack")
+		await _frames(5 if cls != "archer" else 50)
+		Input.action_release("attack")
+		await _frames(30)
+	await _shot("20_classe_" + cls)
+	_ok(used.size() >= 4, "%s usou %d de 5 habilidades: %s" % [cls, used.size(), ", ".join(used)])
+	_ok(dealt > 0.0, "%s causou dano (%.0f)" % [cls, dealt])
+	print(Debug.run("kill"))
+	await _frames(20)
+
+
+func _face_nearest(pl: Player) -> void:
+	var best: Enemy = null
+	var bd := 999.0
+	for e in get_tree().get_nodes_in_group("enemy"):
+		var en := e as Enemy
+		if en == null or en.dead or en.faction != "enemy":
+			continue
+		var d := en.global_position.distance_to(pl.global_position)
+		if d < bd:
+			bd = d
+			best = en
+	if best == null:
+		return
+	var to := best.global_position - pl.global_position
+	pl.rotation.y = atan2(-to.x, -to.z)
+	# mira no peito do alvo
+	var d3: Vector3 = best.aim_point() - pl.eye()
+	pl.pitch = atan2(d3.y, Vector2(d3.x, d3.z).length())
+	pl.head.rotation.x = pl.pitch

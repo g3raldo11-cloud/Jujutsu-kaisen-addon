@@ -535,7 +535,7 @@ static func tooltip(it: Dictionary, compare: Dictionary = {}) -> Array:
 		return lines
 	var r: String = str(it.get("rarity", "common"))
 	lines.append([display_name(it), rarity_color(r)])
-	var sub := "%s · %s %s · iNv %d" % [rarity_name(r), T.t("item.tier"), tier_name(int(it.get("tier", 1))), int(it.get("ilvl", 1))]
+	var sub := "%s · %s %s · %s" % [rarity_name(r), T.t("item.tier"), tier_name(int(it.get("tier", 1))), T.t("item.ilvl", [int(it.get("ilvl", 1))])]
 	if it.get("kind", "") == "accessory":
 		sub = rarity_name(r)
 	lines.append([sub, dim])

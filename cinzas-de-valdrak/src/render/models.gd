@@ -123,7 +123,7 @@ static func _biped(desc: Dictionary) -> Dictionary:
 	if desc.get("chains", false):
 		for i in range(0, tw, 2):
 			tor.put(i, th - 2 - (i % 4) / 2, -1, Color("#4A4850"))
-	if desc.get("backpack", "") == "bombs":
+	if str(desc.get("backpack", "")) == "bombs":
 		tor.box(1, 2, td, tw - 2, th - 2, td + 2, Color("#4B3A2C"))
 		tor.ellipsoid(tw / 2.0, th - 1.0, td + 2.0, 1.5, 1.5, 1.5, Color("#1E1A22"))
 	if desc.get("wraps", false):
@@ -149,8 +149,9 @@ static func _biped(desc: Dictionary) -> Dictionary:
 		sleeve = skin
 	arm.box(0, 0, 0, aw - 1, ah - 1, aw - 1, sleeve, 0.06)
 	arm.box(0, 0, 0, aw - 1, 2, aw - 1, skin if armor != "plate" else metal.darkened(0.2))
-	if desc.get("pauldrons", "") != "" or armor == "plate":
-		var pc := Color("#6A6670") if desc.get("pauldrons", "") == "stone" else trim
+	var pauld := str(desc.get("pauldrons", ""))
+	if (pauld != "" and pauld != "false") or armor == "plate":
+		var pc := Color("#6A6670") if pauld == "stone" else trim
 		arm.box(-1, ah - 3, -1, aw, ah, aw, pc, 0.06)
 	if desc.get("big_arms", false):
 		arm.box(-1, 3, -1, aw, 6, aw, skin.darkened(0.08))
@@ -547,8 +548,9 @@ static func weapon_fp(type_id: String, tier: int, rarity: String = "common") -> 
 			v.ellipsoid(0, 6, 0, 5, 5, 5, Color("#6FA8C9"), 0.1)
 			v.box(-2, 0, -2, 2, 1, 2, gold)
 		"shield_small", "shield_medium", "shield_tower":
-			var hw := 9 if type_id == "shield_small" else (12 if type_id == "shield_medium" else 14)
-			var hh := 9 if type_id == "shield_small" else (14 if type_id == "shield_medium" else 24)
+			# tamanho de primeira pessoa: menor que o real para não cobrir metade da tela
+			var hw := 6 if type_id == "shield_small" else (8 if type_id == "shield_medium" else 10)
+			var hh := 6 if type_id == "shield_small" else (10 if type_id == "shield_medium" else 16)
 			v.box(-hw, -hh, 0, hw, hh, 1, wood.lightened(0.05) if tier < 3 else metal.darkened(0.15), 0.08)
 			v.box(-hw, -hh, -1, hw, -hh, -1, metal)
 			v.box(-hw, hh, -1, hw, hh, -1, metal)

@@ -111,6 +111,9 @@ uniform vec4 deep : source_color = vec4(0.12, 0.16, 0.18, 1.0);
 uniform vec4 shallow : source_color = vec4(0.25, 0.32, 0.3, 1.0);
 uniform vec4 glow : source_color = vec4(0.0);
 uniform float speed = 1.0;
+uniform sampler2D refl_tex : source_color, filter_nearest;
+uniform float refl_on = 0.0;
+uniform float refl_flip = 0.0;
 varying vec3 wpos;
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -123,9 +126,41 @@ void fragment() {
 	float band = floor((w * 0.5 + 1.5) * 1.5) / 4.0;
 	ALBEDO = mix(deep.rgb, shallow.rgb, clamp(band, 0.0, 1.0));
 	EMISSION = glow.rgb * (0.6 + 0.4 * band);
+	if (refl_on > 0.5) {
+		// reflexo do corpo do jogador: imagem da câmera de reflexo, com ondulação em degraus de pixel.
+		// É luz que vem do corpo, não da superfície: entra como emissão e não escurece na sombra.
+		vec2 uv = SCREEN_UV;
+		if (refl_flip > 0.5) { uv.y = 1.0 - uv.y; }
+		uv.x += (band - 0.5) * 2.0 / g_res.x;
+		vec4 r = texture(refl_tex, uv);
+		float k = r.a * 0.7;
+		ALBEDO *= 1.0 - k;
+		EMISSION += (r.rgb * 0.85 + deep.rgb * 0.15) * k;
+	}
 	ROUGHNESS = 1.0;
 }
 %s
+"""
+
+## Corpo espelhado do jogador, desenhado só na câmera de reflexo (2.9): sem luz, escurecido e
+## cortado acima da linha d'água (a parte do corpo que estaria submersa não reflete). Só as faces
+## externas: a escala negativa do espelho inverte a ordem dos vértices e o Godot compensa isso.
+const REFLECT := """
+shader_type spatial;
+render_mode unshaded, cull_back, depth_draw_opaque;
+%s
+uniform vec4 tint : source_color = vec4(0.62, 0.66, 0.7, 1.0);
+uniform float clip_y = 0.0;
+varying vec3 wpos;
+void vertex() {
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	POSITION = snap_pos(PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0));
+}
+void fragment() {
+	if (wpos.y > clip_y) { discard; }
+	if (COLOR.a < 0.5) { discard; }
+	ALBEDO = COLOR.rgb * tint.rgb;
+}
 """
 
 ## Casca de contorno colorido (elites, Maculados, alvo travado).
@@ -268,6 +303,7 @@ uniform float reduce_fx = 0.0;
 uniform int palette_mode = 0;
 uniform float dark = 0.0;
 uniform float holy = 0.0;
+global uniform vec2 g_res;
 void fragment() {
 	vec2 uv = UV;
 	float mk = clamp((macula - 0.5) * 2.0, 0.0, 1.0) * (1.0 - reduce_fx);
@@ -304,7 +340,9 @@ void fragment() {
 		c = (c - 0.5) * 1.25 + 0.5;
 	}
 	c = floor(c * levels + 0.5) / levels;
-	vec2 q = (uv - 0.5) * vec2(1.0, 0.85);
+	// vinheta em degraus, medida na grade de pixels do mundo (as bordas também ficam pixeladas)
+	vec2 pu = (floor(uv * g_res) + 0.5) / max(g_res, vec2(1.0));
+	vec2 q = (pu - 0.5) * vec2(1.0, 0.85);
 	float r = length(q);
 	float vg = floor(smoothstep(0.42, 0.9, r) * 4.0) / 4.0;
 	c *= 1.0 - vg * vignette;
@@ -339,6 +377,8 @@ static func shader(name: String) -> Shader:
 			code = WATER % [COMMON, LIGHT3]
 		"shell":
 			code = SHELL % COMMON
+		"reflect":
+			code = REFLECT % COMMON
 		"unshaded":
 			code = UNSHADED % COMMON
 		"post":

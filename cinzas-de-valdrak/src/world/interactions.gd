@@ -99,7 +99,7 @@ static func rest(lid: String) -> void:
 		return
 	pl.heal_full()
 	pl.add_macula(-1000.0, true)
-	Game.state["flask"]["charges"] = int(Game.state["flask"]["max"])
+	Game.state["flask"]["charges"] = Game.flask_max()
 	Game.w()["last_lantern"] = lid
 	Game.w()["last_lantern_region"] = Game.region_id()
 	if Game.world and Game.world.has_method("respawn_enemies"):
