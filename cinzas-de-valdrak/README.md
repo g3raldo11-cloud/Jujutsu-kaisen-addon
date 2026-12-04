@@ -7,7 +7,13 @@ fonte da verdade: números, fórmulas, textos, inimigos, chefes, missões e iten
 - 6 classes (Guerreiro, Mago, Arqueiro, Ladino, Clérigo, Necromante), cada uma com 5 habilidades de
   5 graus, recurso próprio e árvore de talentos de 3 ramos (40 pontos).
 - Brumavale e mais 6 regiões, com dia e noite, clima, Lanternas, segredos, notas e 6 chefes.
-- 4 atos (17 missões principais), 16 missões secundárias, quadro de contratos e 3 finais.
+- Regiões de 448 × 448 m cercadas por uma cordilheira que não se escala (não há mais borda com
+  vazio); cada saída fica num vale da montanha, no fim de uma estrada.
+- Mais monstros: encontros em maior número, 13 acampamentos (com chefe, baú de guerra e estandarte),
+  patrulhas que andam pelas estradas e grupos que surgem longe da vista quando há poucos inimigos
+  por perto.
+- 4 atos (17 missões principais), 36 missões secundárias (13 de acampamento, 8 do Quadro de
+  Contratos e a do Marco Antigo de Brumavale), contratos que se renovam a cada descanso e 3 finais.
 - Itens com 6 raridades, afixos, maldições, lendários e únicos; 20 artefatos com Poder, Preço e
   Despertar; criação com 4 profissões; Novo Jogo+, modo Brasa Única e conquistas.
 - Render em baixa resolução (480 × 270 por padrão) ampliado sem filtro, paleta, contorno de 1 pixel,
@@ -17,6 +23,8 @@ O estado de cada parte do documento, os critérios de aceite e o que falta estã
 [PROGRESS.md](PROGRESS.md).
 
 ![Bosque dos Enforcados](docs/screenshots/06_hanged_woods.png)
+
+![Acampamento de goblins no anel externo do Bosque](docs/screenshots/13_acampamento.png)
 
 ## Como rodar
 
@@ -101,20 +109,26 @@ python3 tools/check_data.py
 ```
 
 - **check**: compila todos os scripts (`CHECK_DONE erros=0`).
-- **smoke** (cerca de 30 s): menu, novo jogo, movimento, olhar (mouse pela janela, suavização e
+- **smoke** (cerca de 45 s): menu, novo jogo, movimento, olhar (mouse pela janela, suavização e
   setas), combate, poderes dos artefatos, Frasco e fôlego, todas as telas, salvar e carregar,
   conquistas, pergaminhos de receita e Novo Jogo+, as 7 regiões de dia e de noite (com o tempo de
-  carregamento e o orçamento de IA) e as 6 classes usando as 5 habilidades (`SMOKE_DONE falhas=0`).
+  carregamento e o orçamento de IA), o mapa grande (cordilheira alta em toda a borda, barreira
+  invisível, nada de escalar a montanha, acampamento com a missão inteira, patrulhas, grupos que
+  surgem longe e somem quando ficam longe, missão do quadro e o Marco Antigo) e as 6 classes usando
+  as 5 habilidades (`SMOKE_DONE falhas=0`).
 - **balance** (cerca de 3 s): os testes da seção 19.7. Fórmulas com os valores do documento (XP,
   escala dos inimigos, limites suaves, derivados, defesa e dano, escala de arma), as builds de
   referência A2–A4D, a simulação de tempo para matar de cada classe contra cada inimigo e chefe, a
   sobrevivência a um golpe e as 1.140 combinações de 3 artefatos (`BALANCE_DONE falhas=0`).
 - **check_data.py** (Python 3, sem dependências): confere as referências entre os arquivos de
-  `data/` — inimigos, chefes, elites, NPCs, itens, notas, Lanternas, locais, missões, receitas e
-  pontos de entrada citados por missões, regiões e recompensas (`DATA_DONE problemas=0`).
+  `data/` — inimigos, chefes, elites, NPCs, itens, notas, Lanternas, locais, acampamentos, missões,
+  receitas e pontos de entrada citados por missões, regiões e recompensas — e o mapa: conteúdo dentro
+  da área de jogo, saídas no vale antes da barreira e acampamentos longe de estradas, saídas, vilas e
+  outros locais (`DATA_DONE problemas=0`).
 
 Com uma tela (ou `xvfb-run`), `-- shots dir=<pasta>` no teste de fumaça grava capturas como as de
-`docs/screenshots/`.
+`docs/screenshots/`. `res://tests/world_shots.tscn -- dir=<pasta>` grava só as do mapa grande
+(cordilheira, vales das saídas, acampamentos e o mapa da tela).
 
 ## Estrutura
 
@@ -137,8 +151,8 @@ cinzas-de-valdrak/
 │   └── ui/                HUD, gerenciador de telas e as 28 telas do jogo
 ├── assets/                fontes (OFL), efeitos sonoros e amostras de instrumentos gerados
 ├── tools/                 gen_audio.py (gera os sons; Python + numpy) e check_data.py (confere os dados)
-├── tests/                 check, smoke e balance
-└── docs/screenshots/      capturas do teste de fumaça
+├── tests/                 check, smoke, balance e world_shots (capturas do mapa grande)
+└── docs/screenshots/      capturas do teste de fumaça e do world_shots
 ```
 
 ### Dados (`data/`)

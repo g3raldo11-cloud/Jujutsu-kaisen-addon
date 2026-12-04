@@ -1,6 +1,6 @@
 {
- "_doc": "Secoes 3.5-3.10. Mapa de 256 m por regiao (x,z em metros; -z = norte). Simplificacao documentada no README.",
- "size": 256,
+ "_doc": "Secoes 3.5-3.10. Mapa de 448 m por regiao (x,z em metros; -z = norte). A area de jogo vai ate cerca de 170 m do centro; depois dela sobe uma cordilheira que nao se escala, com um vale em cada saida. Acampamentos (camps) ficam no anel externo. Simplificacao documentada no README.",
+ "size": 448,
  "regions": [
   {
    "id": "brumavale",
@@ -55,10 +55,10 @@
     ],
     "from_hanged_woods": [
      0,
-     -118
+     -176
     ],
     "from_greenmire_marsh": [
-     118,
+     176,
      0
     ],
     "default": [
@@ -71,7 +71,7 @@
      "to": "hanged_woods",
      "pos": [
       0,
-      -126
+      -190
      ],
      "spawn": "from_brumavale",
      "requires_flag": "gate_open"
@@ -79,7 +79,7 @@
     {
      "to": "greenmire_marsh",
      "pos": [
-      126,
+      190,
       0
      ],
      "spawn": "from_brumavale",
@@ -115,6 +115,10 @@
      [
       0,
       -126
+     ],
+     [
+      0,
+      -190
      ]
     ],
     [
@@ -128,6 +132,10 @@
      ],
      [
       126,
+      0
+     ],
+     [
+      190,
       0
      ]
     ]
@@ -362,6 +370,28 @@
      "r": 14,
      "kind": "road",
      "level_bonus": 0
+    },
+    {
+     "id": "br_scavenger_camp",
+     "kind": "camp",
+     "pos": [
+      128,
+      -128
+     ],
+     "r": 28,
+     "level_bonus": 0,
+     "name": "Acampamento dos Saqueadores"
+    },
+    {
+     "id": "br_old_waymark",
+     "kind": "waymark",
+     "pos": [
+      -136,
+      -60
+     ],
+     "r": 14,
+     "level_bonus": 0,
+     "name": "Marco Antigo"
     }
    ],
    "tutorial": {
@@ -448,7 +478,76 @@
    ],
    "resource_nodes": 18,
    "encounters": 0,
-   "chests": 3
+   "chests": 3,
+   "camps": [
+    {
+     "id": "br_scavenger_camp",
+     "name": "Acampamento dos Saqueadores",
+     "pos": [
+      128,
+      -128
+     ],
+     "r": 13,
+     "style": "goblin",
+     "tents": 3,
+     "enemies": [
+      [
+       "goblin_raider",
+       3
+      ],
+      [
+       "goblin_archer",
+       1
+      ]
+     ],
+     "leader": {
+      "enemy": "goblin_raider",
+      "name": "Snikk, o Rato-Rei",
+      "level_bonus": 1
+     },
+     "chest": "wood"
+    }
+   ],
+   "interactables": [
+    {
+     "id": "br_waymark",
+     "kind": "waymark",
+     "pos": [
+      -136,
+      -60
+     ]
+    }
+   ],
+   "quest_items": [
+    [
+     "qi_waystone",
+     [
+      -148,
+      120
+     ]
+    ],
+    [
+     "qi_waystone",
+     [
+      146,
+      132
+     ]
+    ],
+    [
+     "qi_waystone",
+     [
+      150,
+      -40
+     ]
+    ],
+    [
+     "qi_waystone",
+     [
+      -40,
+      -148
+     ]
+    ]
+   ]
   },
   {
    "id": "hanged_woods",
@@ -492,8 +591,8 @@
     "river": {
      "points": [
       [
-       -128,
-       -38
+       -212,
+       -36
       ],
       [
        -60,
@@ -508,8 +607,8 @@
        -44
       ],
       [
-       128,
-       -40
+       212,
+       -42
       ]
      ],
      "width": 9,
@@ -520,11 +619,11 @@
    "spawns": {
     "from_brumavale": [
      0,
-     118
+     176
     ],
     "from_black_iron_mines": [
-     -112,
-     -104
+     -176,
+     -110
     ],
     "default": [
      0,
@@ -536,14 +635,14 @@
      "to": "brumavale",
      "pos": [
       0,
-      127
+      190
      ],
      "spawn": "from_hanged_woods"
     },
     {
      "to": "black_iron_mines",
      "pos": [
-      -126,
+      -190,
       -110
      ],
      "spawn": "from_hanged_woods",
@@ -552,6 +651,10 @@
    ],
    "roads": [
     [
+     [
+      0,
+      190
+     ],
      [
       0,
       127
@@ -632,6 +735,10 @@
      ],
      [
       -126,
+      -110
+     ],
+     [
+      -190,
       -110
      ]
     ]
@@ -786,6 +893,28 @@
      "kind": "goblin_camp",
      "level_bonus": 4,
      "boss": "grizzik"
+    },
+    {
+     "id": "hw_poachers_camp",
+     "kind": "camp",
+     "pos": [
+      138,
+      112
+     ],
+     "r": 30,
+     "level_bonus": 1,
+     "name": "Acampamento dos Caçadores Goblins"
+    },
+    {
+     "id": "hw_wolf_hollow",
+     "kind": "camp",
+     "pos": [
+      -140,
+      52
+     ],
+     "r": 28,
+     "level_bonus": 1,
+     "name": "Covil da Velha Presa"
     }
    ],
    "boss": {
@@ -1000,6 +1129,62 @@
    "field_bench": [
     10,
     96
+   ],
+   "camps": [
+    {
+     "id": "hw_poachers_camp",
+     "name": "Acampamento dos Caçadores Goblins",
+     "pos": [
+      138,
+      112
+     ],
+     "r": 15,
+     "style": "goblin",
+     "tents": 4,
+     "enemies": [
+      [
+       "goblin_raider",
+       2
+      ],
+      [
+       "goblin_archer",
+       2
+      ],
+      [
+       "goblin_spearman",
+       1
+      ]
+     ],
+     "leader": {
+      "enemy": "goblin_wolf_rider",
+      "name": "Grenk Dente-Lascado",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    },
+    {
+     "id": "hw_wolf_hollow",
+     "name": "Covil da Velha Presa",
+     "pos": [
+      -140,
+      52
+     ],
+     "r": 13,
+     "style": "beast",
+     "tents": 3,
+     "enemies": [
+      [
+       "maculate_wolf",
+       4
+      ]
+     ],
+     "leader": {
+      "enemy": "maculate_wolf",
+      "name": "Velha Presa",
+      "level_bonus": 2
+     },
+     "chest": "wood"
+    }
    ]
   },
   {
@@ -1044,12 +1229,12 @@
    },
    "spawns": {
     "from_brumavale": [
-     -118,
+     -176,
      0
     ],
     "from_saint_aurelia_ruins": [
-     112,
-     112
+     120,
+     176
     ],
     "default": [
      -110,
@@ -1060,7 +1245,7 @@
     {
      "to": "brumavale",
      "pos": [
-      -127,
+      -190,
       0
      ],
      "spawn": "from_greenmire_marsh"
@@ -1069,7 +1254,7 @@
      "to": "saint_aurelia_ruins",
      "pos": [
       120,
-      122
+      190
      ],
      "spawn": "from_greenmire_marsh",
      "requires_flag": "marsh_done"
@@ -1077,6 +1262,10 @@
    ],
    "roads": [
     [
+     [
+      -190,
+      0
+     ],
      [
       -127,
       0
@@ -1132,6 +1321,10 @@
      [
       120,
       122
+     ],
+     [
+      120,
+      190
      ]
     ],
     [
@@ -1273,6 +1466,28 @@
      "r": 14,
      "kind": "bells",
      "level_bonus": 2
+    },
+    {
+     "id": "gm_mudscale_camp",
+     "kind": "camp",
+     "pos": [
+      -132,
+      -128
+     ],
+     "r": 30,
+     "level_bonus": 1,
+     "name": "Acampamento Escama-de-Lodo"
+    },
+    {
+     "id": "gm_drowned_shrine",
+     "kind": "camp",
+     "pos": [
+      142,
+      -48
+     ],
+     "r": 29,
+     "level_bonus": 1,
+     "name": "Santuário dos Afogados"
     }
    ],
    "boss": {
@@ -1511,7 +1726,63 @@
     -96,
     18
    ],
-   "night_encounters": true
+   "night_encounters": true,
+   "camps": [
+    {
+     "id": "gm_mudscale_camp",
+     "name": "Acampamento Escama-de-Lodo",
+     "pos": [
+      -132,
+      -128
+     ],
+     "r": 15,
+     "style": "goblin",
+     "tents": 4,
+     "enemies": [
+      [
+       "goblin_raider",
+       2
+      ],
+      [
+       "goblin_spearman",
+       2
+      ],
+      [
+       "goblin_shaman",
+       1
+      ]
+     ],
+     "leader": {
+      "enemy": "goblin_shaman",
+      "name": "Borra-Verde",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    },
+    {
+     "id": "gm_drowned_shrine",
+     "name": "Santuário dos Afogados",
+     "pos": [
+      142,
+      -48
+     ],
+     "r": 14,
+     "style": "undead",
+     "tents": 3,
+     "enemies": [
+      [
+       "drowned",
+       4
+      ]
+     ],
+     "leader": {
+      "enemy": "drowned",
+      "name": "O Inchado",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    }
+   ]
   },
   {
    "id": "black_iron_mines",
@@ -1554,8 +1825,8 @@
     "lava": {
      "points": [
       [
-       -128,
-       20
+       -166,
+       22
       ],
       [
        -60,
@@ -1571,16 +1842,16 @@
    },
    "spawns": {
     "from_hanged_woods": [
-     112,
-     104
+     176,
+     112
     ],
     "from_saint_aurelia_ruins": [
-     -112,
+     -176,
      70
     ],
     "from_gorthak_fortress": [
-     -100,
-     -112
+     -104,
+     -176
     ],
     "default": [
      108,
@@ -1591,7 +1862,7 @@
     {
      "to": "hanged_woods",
      "pos": [
-      124,
+      190,
       112
      ],
      "spawn": "from_black_iron_mines"
@@ -1599,7 +1870,7 @@
     {
      "to": "saint_aurelia_ruins",
      "pos": [
-      -124,
+      -190,
       70
      ],
      "spawn": "from_black_iron_mines",
@@ -1609,7 +1880,7 @@
      "to": "gorthak_fortress",
      "pos": [
       -104,
-      -124
+      -190
      ],
      "spawn": "from_black_iron_mines",
      "requires_flag": "ruins_done"
@@ -1617,6 +1888,10 @@
    ],
    "roads": [
     [
+     [
+      190,
+      112
+     ],
      [
       124,
       112
@@ -1664,6 +1939,10 @@
      [
       -124,
       70
+     ],
+     [
+      -190,
+      70
      ]
     ],
     [
@@ -1684,6 +1963,10 @@
      [
       -104,
       -124
+     ],
+     [
+      -104,
+      -190
      ]
     ]
    ],
@@ -1828,6 +2111,28 @@
      "r": 14,
      "kind": "collapsed",
      "level_bonus": 4
+    },
+    {
+     "id": "bm_deep_dig",
+     "kind": "camp",
+     "pos": [
+      140,
+      -122
+     ],
+     "r": 30,
+     "level_bonus": 1,
+     "name": "Escavação Funda"
+    },
+    {
+     "id": "bm_ogre_den",
+     "kind": "camp",
+     "pos": [
+      -128,
+      142
+     ],
+     "r": 31,
+     "level_bonus": 1,
+     "name": "Toca dos Ogros Mineiros"
     }
    ],
    "boss": {
@@ -2014,6 +2319,70 @@
    "field_bench": [
     96,
     104
+   ],
+   "camps": [
+    {
+     "id": "bm_deep_dig",
+     "name": "Escavação Funda",
+     "pos": [
+      140,
+      -122
+     ],
+     "r": 15,
+     "style": "goblin",
+     "tents": 3,
+     "enemies": [
+      [
+       "goblin_sapper",
+       2
+      ],
+      [
+       "goblin_spearman",
+       2
+      ],
+      [
+       "goblin_raider",
+       1
+      ]
+     ],
+     "leader": {
+      "enemy": "goblin_sapper",
+      "name": "Capataz Pólvora",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    },
+    {
+     "id": "bm_ogre_den",
+     "name": "Toca dos Ogros Mineiros",
+     "pos": [
+      -128,
+      142
+     ],
+     "r": 16,
+     "style": "ogre",
+     "tents": 3,
+     "enemies": [
+      [
+       "ogre_armored",
+       1
+      ],
+      [
+       "ogre_thrower",
+       1
+      ],
+      [
+       "goblin_raider",
+       2
+      ]
+     ],
+     "leader": {
+      "enemy": "ogre_armored",
+      "name": "Mão-de-Bigorna",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    }
    ]
   },
   {
@@ -2057,16 +2426,16 @@
    },
    "spawns": {
     "from_greenmire_marsh": [
-     -110,
-     -110
+     -124,
+     -176
     ],
     "from_black_iron_mines": [
-     -112,
+     -176,
      80
     ],
     "from_gorthak_fortress": [
-     100,
-     -112
+     104,
+     -176
     ],
     "default": [
      -104,
@@ -2078,14 +2447,14 @@
      "to": "greenmire_marsh",
      "pos": [
       -124,
-      -124
+      -190
      ],
      "spawn": "from_saint_aurelia_ruins"
     },
     {
      "to": "black_iron_mines",
      "pos": [
-      -124,
+      -190,
       80
      ],
      "spawn": "from_saint_aurelia_ruins"
@@ -2094,7 +2463,7 @@
      "to": "gorthak_fortress",
      "pos": [
       104,
-      -125
+      -190
      ],
      "spawn": "from_saint_aurelia_ruins",
      "requires_flag": "ruins_done"
@@ -2102,6 +2471,10 @@
    ],
    "roads": [
     [
+     [
+      -124,
+      -190
+     ],
      [
       -124,
       -124
@@ -2153,6 +2526,10 @@
      [
       -124,
       80
+     ],
+     [
+      -190,
+      80
      ]
     ],
     [
@@ -2167,6 +2544,10 @@
      [
       104,
       -125
+     ],
+     [
+      104,
+      -190
      ]
     ]
    ],
@@ -2298,6 +2679,28 @@
      "r": 10,
      "kind": "tower",
      "level_bonus": 3
+    },
+    {
+     "id": "sa_fallen_pilgrims",
+     "kind": "camp",
+     "pos": [
+      140,
+      118
+     ],
+     "r": 30,
+     "level_bonus": 1,
+     "name": "Acampamento dos Peregrinos Caídos"
+    },
+    {
+     "id": "sa_hollow_vigil",
+     "kind": "camp",
+     "pos": [
+      -142,
+      -14
+     ],
+     "r": 29,
+     "level_bonus": 1,
+     "name": "Vigília dos Ocos"
     }
    ],
    "boss": {
@@ -2519,6 +2922,58 @@
    "field_bench": [
     -100,
     -98
+   ],
+   "camps": [
+    {
+     "id": "sa_fallen_pilgrims",
+     "name": "Acampamento dos Peregrinos Caídos",
+     "pos": [
+      140,
+      118
+     ],
+     "r": 15,
+     "style": "cult",
+     "tents": 4,
+     "enemies": [
+      [
+       "rift_cultist",
+       3
+      ],
+      [
+       "drowned",
+       1
+      ]
+     ],
+     "leader": {
+      "enemy": "rift_cultist",
+      "name": "Diaconisa Cinzenta",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    },
+    {
+     "id": "sa_hollow_vigil",
+     "name": "Vigília dos Ocos",
+     "pos": [
+      -142,
+      -14
+     ],
+     "r": 14,
+     "style": "undead",
+     "tents": 3,
+     "enemies": [
+      [
+       "hollow_knight",
+       3
+      ]
+     ],
+     "leader": {
+      "enemy": "hollow_knight",
+      "name": "Sir Odric, o Vazio",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    }
    ]
   },
   {
@@ -2564,15 +3019,15 @@
    "spawns": {
     "from_saint_aurelia_ruins": [
      64,
-     118
+     176
     ],
     "from_black_iron_mines": [
      -64,
-     118
+     176
     ],
     "from_the_rift": [
      0,
-     -110
+     -176
     ],
     "default": [
      60,
@@ -2584,7 +3039,7 @@
      "to": "saint_aurelia_ruins",
      "pos": [
       64,
-      126
+      190
      ],
      "spawn": "from_gorthak_fortress"
     },
@@ -2592,7 +3047,7 @@
      "to": "black_iron_mines",
      "pos": [
       -64,
-      126
+      190
      ],
      "spawn": "from_gorthak_fortress"
     },
@@ -2600,7 +3055,7 @@
      "to": "the_rift",
      "pos": [
       0,
-      -126
+      -190
      ],
      "spawn": "from_gorthak_fortress",
      "requires_flag": "rift_bridge_open"
@@ -2608,6 +3063,10 @@
    ],
    "roads": [
     [
+     [
+      64,
+      190
+     ],
      [
       64,
       126
@@ -2631,9 +3090,17 @@
      [
       0,
       -126
+     ],
+     [
+      0,
+      -190
      ]
     ],
     [
+     [
+      -64,
+      190
+     ],
      [
       -64,
       126
@@ -2701,11 +3168,11 @@
    "walls": [
     {
      "from": [
-      -100,
+      -212,
       60
      ],
      "to": [
-      100,
+      212,
       60
      ],
      "height": 9,
@@ -2866,6 +3333,28 @@
      "r": 10,
      "kind": "exit",
      "level_bonus": 0
+    },
+    {
+     "id": "gf_scout_camp",
+     "kind": "camp",
+     "pos": [
+      -140,
+      128
+     ],
+     "r": 30,
+     "level_bonus": 1,
+     "name": "Acampamento dos Batedores"
+    },
+    {
+     "id": "gf_north_slaughter",
+     "kind": "camp",
+     "pos": [
+      140,
+      -122
+     ],
+     "r": 31,
+     "level_bonus": 1,
+     "name": "Matadouro do Norte"
     }
    ],
    "boss": {
@@ -3122,6 +3611,66 @@
    "field_bench": [
     56,
     106
+   ],
+   "camps": [
+    {
+     "id": "gf_scout_camp",
+     "name": "Acampamento dos Batedores",
+     "pos": [
+      -140,
+      128
+     ],
+     "r": 15,
+     "style": "ogre",
+     "tents": 3,
+     "enemies": [
+      [
+       "ogre_thrower",
+       2
+      ],
+      [
+       "goblin_archer",
+       2
+      ]
+     ],
+     "leader": {
+      "enemy": "ogre_brute",
+      "name": "Quebra-Escudos",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    },
+    {
+     "id": "gf_north_slaughter",
+     "name": "Matadouro do Norte",
+     "pos": [
+      140,
+      -122
+     ],
+     "r": 16,
+     "style": "ogre",
+     "tents": 4,
+     "enemies": [
+      [
+       "ogre_butcher",
+       1
+      ],
+      [
+       "ogre_brute",
+       1
+      ],
+      [
+       "goblin_raider",
+       2
+      ]
+     ],
+     "leader": {
+      "enemy": "ogre_totemic",
+      "name": "Totem Rachado",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    }
    ]
   },
   {
@@ -3219,12 +3768,26 @@
       -92
      ],
      "r": 26
+    },
+    {
+     "pos": [
+      -126,
+      124
+     ],
+     "r": 26
+    },
+    {
+     "pos": [
+      130,
+      -104
+     ],
+     "r": 26
     }
    ],
    "spawns": {
     "from_gorthak_fortress": [
      0,
-     112
+     176
     ],
     "default": [
      0,
@@ -3236,13 +3799,17 @@
      "to": "gorthak_fortress",
      "pos": [
       0,
-      127
+      190
      ],
      "spawn": "from_the_rift"
     }
    ],
    "roads": [
     [
+     [
+      0,
+      190
+     ],
      [
       0,
       127
@@ -3288,6 +3855,34 @@
      [
       10,
       -60
+     ]
+    ],
+    [
+     [
+      0,
+      96
+     ],
+     [
+      -60,
+      112
+     ],
+     [
+      -126,
+      124
+     ]
+    ],
+    [
+     [
+      70,
+      -10
+     ],
+     [
+      112,
+      -52
+     ],
+     [
+      130,
+      -104
      ]
     ]
    ],
@@ -3373,6 +3968,28 @@
      "kind": "rift_heart",
      "level_bonus": 3,
      "boss": "rift_herald"
+    },
+    {
+     "id": "rf_cult_circle",
+     "kind": "camp",
+     "pos": [
+      -126,
+      124
+     ],
+     "r": 29,
+     "level_bonus": 1,
+     "name": "Círculo do Arauto"
+    },
+    {
+     "id": "rf_ogre_shelf",
+     "kind": "camp",
+     "pos": [
+      130,
+      -104
+     ],
+     "r": 29,
+     "level_bonus": 1,
+     "name": "Plataforma dos Ogros"
     }
    ],
    "boss": {
@@ -3485,7 +4102,63 @@
    ],
    "resource_nodes": 30,
    "encounters": 12,
-   "chests": 6
+   "chests": 6,
+   "camps": [
+    {
+     "id": "rf_cult_circle",
+     "name": "Círculo do Arauto",
+     "pos": [
+      -126,
+      124
+     ],
+     "r": 14,
+     "style": "cult",
+     "tents": 3,
+     "enemies": [
+      [
+       "rift_cultist",
+       3
+      ],
+      [
+       "hollow_knight",
+       1
+      ]
+     ],
+     "leader": {
+      "enemy": "rift_cultist",
+      "name": "Voz do Arauto",
+      "level_bonus": 2
+     },
+     "chest": "maculate"
+    },
+    {
+     "id": "rf_ogre_shelf",
+     "name": "Plataforma dos Ogros",
+     "pos": [
+      130,
+      -104
+     ],
+     "r": 14,
+     "style": "rift",
+     "tents": 3,
+     "enemies": [
+      [
+       "ogre_brute",
+       2
+      ],
+      [
+       "ogre_totemic",
+       1
+      ]
+     ],
+     "leader": {
+      "enemy": "ogre_brute",
+      "name": "Colosso da Fenda",
+      "level_bonus": 2
+     },
+     "chest": "iron"
+    }
+   ]
   }
  ]
 }

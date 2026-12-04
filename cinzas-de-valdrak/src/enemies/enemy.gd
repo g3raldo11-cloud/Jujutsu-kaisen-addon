@@ -108,6 +108,10 @@ var _fear_checked := false
 var _footstep_t := 0.0
 var _anim_lock := 0.0
 var full_ai := true             # orçamento de IA (19.6): a região decide quem pensa por completo
+var _patrol: Array = []          # patrulha: pontos da estrada (vai e volta)
+var _patrol_i := 0
+var _patrol_dir := 1
+var _patrol_off := Vector3.ZERO
 var _lod_acc := 0.0
 
 
@@ -150,6 +154,16 @@ func setup(eid: String, lv: int, o: Dictionary = {}) -> void:
 	_build_body()
 	home = global_position
 	_last_pos = global_position
+	_patrol = o.get("patrol", [])
+	_patrol_off = o.get("patrol_off", Vector3.ZERO)
+	if not _patrol.is_empty():
+		var bd := INF
+		for i in range(_patrol.size()):
+			var dd := (_patrol[i] as Vector3).distance_squared_to(global_position)
+			if dd < bd:
+				bd = dd
+				_patrol_i = i
+		_patrol_dir = 1 if randf() < 0.5 else -1
 	add_to_group("enemy" if faction == "enemy" else "minion")
 	display_name = _make_name()
 	if opts.get("alerted", false):
@@ -692,6 +706,8 @@ func _hide_icon() -> void:
 func _think(delta: float) -> Vector3:
 	match ai_state:
 		"idle":
+			if not _patrol.is_empty():
+				return _patrol_step(delta)
 			return _wander(delta)
 		"eating":
 			rig.play("sit")
@@ -739,6 +755,21 @@ func _think(delta: float) -> Vector3:
 				ai_state = "combat"
 			return _away_from(target) * run_speed
 	return Vector3.ZERO
+
+
+## Patrulha pelas estradas: anda de ponto em ponto e volta ao chegar no fim do caminho.
+## O ponto atual vira a "casa", para onde o inimigo volta depois de perder o jogador.
+func _patrol_step(delta: float) -> Vector3:
+	var p: Vector3 = (_patrol[_patrol_i] as Vector3) + _patrol_off
+	if flat_dist(p) < 1.5:
+		home = p
+		var ni := _patrol_i + _patrol_dir
+		if ni < 0 or ni >= _patrol.size():
+			_patrol_dir = -_patrol_dir
+			ni = _patrol_i + _patrol_dir
+		_patrol_i = clampi(ni, 0, _patrol.size() - 1)
+		return Vector3.ZERO
+	return _move_to(p, walk_speed * 0.7, delta)
 
 
 func _enter_search(p: Vector3) -> void:

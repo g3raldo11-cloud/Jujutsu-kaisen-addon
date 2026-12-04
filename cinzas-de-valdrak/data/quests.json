@@ -987,7 +987,10 @@
       1
      ]
     ]
-   }
+   },
+   "requires": [
+    "q_closed_gates"
+   ]
   },
   {
    "id": "sq_mad_alchemist",
@@ -1134,7 +1137,10 @@
       1
      ]
     ]
-   }
+   },
+   "requires": [
+    "q_two_paths"
+   ]
   },
   {
    "id": "sq_last_mass",
@@ -1458,6 +1464,872 @@
      ]
     ]
    }
+  },
+  {
+   "id": "sq_camp_scavengers",
+   "act": 1,
+   "kind": "side",
+   "name": "Os Saqueadores da Colina",
+   "giver": null,
+   "region": "brumavale",
+   "level": 3,
+   "desc": "Goblins montaram um acampamento nos arredores de Brumavale e roubam quem passa.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Acampamento dos Saqueadores.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "br_scavenger_camp"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "br_scavenger_camp"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "br_scavenger_camp_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 300,
+    "gold": 80,
+    "items": [
+     [
+      "potion_health_minor",
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sq_camp_poachers",
+   "act": 1,
+   "kind": "side",
+   "name": "Caçadores de Gente",
+   "giver": null,
+   "region": "hanged_woods",
+   "level": 9,
+   "desc": "Goblins caçadores armaram tendas na mata do sudeste e levam viajantes como presa.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Acampamento dos Caçadores Goblins.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "hw_poachers_camp"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "hw_poachers_camp"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "hw_poachers_camp_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 800,
+    "gold": 220,
+    "gear": {
+     "tier": 1,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_wolf_hollow",
+   "act": 1,
+   "kind": "side",
+   "name": "A Velha Presa",
+   "giver": null,
+   "region": "hanged_woods",
+   "level": 10,
+   "desc": "Um covil de lobos maculados no oeste do bosque, guardado por uma loba enorme.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Covil da Velha Presa.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "hw_wolf_hollow"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "hw_wolf_hollow"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "hw_wolf_hollow_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 900,
+    "gold": 240,
+    "gear": {
+     "tier": 1,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_mudscale",
+   "act": 2,
+   "kind": "side",
+   "name": "Clã Escama-de-Lodo",
+   "giver": null,
+   "region": "greenmire_marsh",
+   "level": 18,
+   "desc": "Um clã goblin ergueu tendas sobre a lama do noroeste do pântano.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Acampamento Escama-de-Lodo.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "gm_mudscale_camp"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "gm_mudscale_camp"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "gm_mudscale_camp_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 1600,
+    "gold": 450,
+    "gear": {
+     "tier": 2,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_drowned_shrine",
+   "act": 2,
+   "kind": "side",
+   "name": "O Santuário dos Afogados",
+   "giver": null,
+   "region": "greenmire_marsh",
+   "level": 18,
+   "desc": "Os afogados se juntam em volta de um santuário esquecido no leste do pântano.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Santuário dos Afogados.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "gm_drowned_shrine"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "gm_drowned_shrine"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "gm_drowned_shrine_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 1600,
+    "gold": 450,
+    "gear": {
+     "tier": 2,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_deep_dig",
+   "act": 2,
+   "kind": "side",
+   "name": "A Escavação Funda",
+   "giver": null,
+   "region": "black_iron_mines",
+   "level": 26,
+   "desc": "Sapadores goblins cavam uma galeria nova no nordeste das minas, cheia de pólvora.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Escavação Funda.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "bm_deep_dig"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "bm_deep_dig"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "bm_deep_dig_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 2300,
+    "gold": 650,
+    "gear": {
+     "tier": 3,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_ogre_den",
+   "act": 2,
+   "kind": "side",
+   "name": "Ogros nas Galerias",
+   "giver": null,
+   "region": "black_iron_mines",
+   "level": 26,
+   "desc": "Ogros mineiros tomaram uma caverna do sudoeste e não deixam ninguém passar.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Toca dos Ogros Mineiros.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "bm_ogre_den"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "bm_ogre_den"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "bm_ogre_den_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 2300,
+    "gold": 650,
+    "gear": {
+     "tier": 3,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_fallen_pilgrims",
+   "act": 2,
+   "kind": "side",
+   "name": "Peregrinos Caídos",
+   "giver": null,
+   "region": "saint_aurelia_ruins",
+   "level": 33,
+   "desc": "Cultistas acampam entre os túmulos do sudeste, fingindo ser peregrinos.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Acampamento dos Peregrinos Caídos.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "sa_fallen_pilgrims"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "sa_fallen_pilgrims"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "sa_fallen_pilgrims_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 3000,
+    "gold": 850,
+    "gear": {
+     "tier": 4,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_hollow_vigil",
+   "act": 2,
+   "kind": "side",
+   "name": "A Vigília dos Ocos",
+   "giver": null,
+   "region": "saint_aurelia_ruins",
+   "level": 33,
+   "desc": "Cavaleiros ocos ainda montam guarda num posto em ruínas a oeste da catedral.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Vigília dos Ocos.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "sa_hollow_vigil"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "sa_hollow_vigil"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "sa_hollow_vigil_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 3000,
+    "gold": 850,
+    "gear": {
+     "tier": 4,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_scouts",
+   "act": 3,
+   "kind": "side",
+   "name": "Os Batedores de Gor'Thak",
+   "giver": null,
+   "region": "gorthak_fortress",
+   "level": 43,
+   "desc": "Ogros batedores vigiam a encosta do sudoeste antes da muralha.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Acampamento dos Batedores.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "gf_scout_camp"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "gf_scout_camp"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "gf_scout_camp_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 3900,
+    "gold": 1100,
+    "gear": {
+     "tier": 5,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_north_slaughter",
+   "act": 3,
+   "kind": "side",
+   "name": "O Matadouro do Norte",
+   "giver": null,
+   "region": "gorthak_fortress",
+   "level": 43,
+   "desc": "Um matadouro de ogros no nordeste da fortaleza, longe dos olhos do chefe.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Matadouro do Norte.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "gf_north_slaughter"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "gf_north_slaughter"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "gf_north_slaughter_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 3900,
+    "gold": 1100,
+    "gear": {
+     "tier": 5,
+     "rarity": "epic"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_cult_circle",
+   "act": 4,
+   "kind": "side",
+   "name": "O Círculo do Arauto",
+   "giver": null,
+   "region": "the_rift",
+   "level": 51,
+   "desc": "Numa ilha do sudoeste da Fenda, cultistas cantam para o Arauto.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Círculo do Arauto.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "rf_cult_circle"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "rf_cult_circle"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "rf_cult_circle_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 4600,
+    "gold": 1400,
+    "gear": {
+     "tier": 5,
+     "rarity": "epic"
+    }
+   }
+  },
+  {
+   "id": "sq_camp_ogre_shelf",
+   "act": 4,
+   "kind": "side",
+   "name": "A Plataforma dos Ogros",
+   "giver": null,
+   "region": "the_rift",
+   "level": 51,
+   "desc": "Ogros tomados pela Mácula vivem numa ilha do nordeste da Fenda.",
+   "stages": [
+    {
+     "text": "Encontre o lugar: Plataforma dos Ogros.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "rf_ogre_shelf"
+      }
+     ]
+    },
+    {
+     "text": "Derrote todos os inimigos do acampamento.",
+     "objectives": [
+      {
+       "type": "clear_camp",
+       "camp": "rf_ogre_shelf"
+      }
+     ]
+    },
+    {
+     "text": "Queime o estandarte do acampamento.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "rf_ogre_shelf_banner"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 4600,
+    "gold": 1400,
+    "gear": {
+     "tier": 5,
+     "rarity": "epic"
+    }
+   }
+  },
+  {
+   "id": "sq_waystones",
+   "act": 1,
+   "kind": "side",
+   "name": "As Pedras do Caminho",
+   "giver": null,
+   "region": "brumavale",
+   "level": 3,
+   "desc": "O Marco Antigo de Brumavale perdeu as pedras que apontavam as estradas. Elas foram parar nos arredores.",
+   "stages": [
+    {
+     "text": "Encontre o Marco Antigo, a oeste de Brumavale.",
+     "objectives": [
+      {
+       "type": "discover",
+       "location": "br_old_waymark"
+      }
+     ]
+    },
+    {
+     "text": "Ache as 4 Pedras do Caminho nos arredores de Brumavale.",
+     "objectives": [
+      {
+       "type": "collect",
+       "item": "qi_waystone",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "text": "Devolva as pedras ao Marco Antigo.",
+     "objectives": [
+      {
+       "type": "interact",
+       "target": "br_waymark",
+       "consume": [
+        [
+         "qi_waystone",
+         4
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 350,
+    "gold": 120,
+    "gear": {
+     "tier": 1,
+     "rarity": "rare"
+    }
+   }
+  },
+  {
+   "id": "sq_board_wolves",
+   "act": 1,
+   "kind": "side",
+   "name": "Lobos na Estrada do Rei",
+   "giver": "board",
+   "region": "hanged_woods",
+   "level": 6,
+   "desc": "Lobos maculados atacam quem passa pela Estrada do Rei, no Bosque dos Enforcados.",
+   "stages": [
+    {
+     "text": "Derrote os inimigos pedidos no contrato.",
+     "objectives": [
+      {
+       "type": "kill",
+       "enemy": "maculate_wolf",
+       "count": 8
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 600,
+    "gold": 150,
+    "gear": {
+     "tier": 1,
+     "rarity": "rare"
+    }
+   },
+   "requires": [
+    "q_closed_gates"
+   ]
+  },
+  {
+   "id": "sq_board_drowned",
+   "act": 2,
+   "kind": "side",
+   "name": "Os Que Voltam da Água",
+   "giver": "board",
+   "region": "greenmire_marsh",
+   "level": 15,
+   "desc": "Os afogados do Pântano Verdelodo saem da água à noite. O quadro paga para que voltem ao fundo.",
+   "stages": [
+    {
+     "text": "Derrote os inimigos pedidos no contrato.",
+     "objectives": [
+      {
+       "type": "kill",
+       "enemy": "drowned",
+       "count": 8
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 1400,
+    "gold": 380,
+    "gear": {
+     "tier": 2,
+     "rarity": "rare"
+    }
+   },
+   "requires": [
+    "q_two_paths"
+   ]
+  },
+  {
+   "id": "sq_board_spiders",
+   "act": 2,
+   "kind": "side",
+   "name": "Teias nas Galerias",
+   "giver": "board",
+   "region": "black_iron_mines",
+   "level": 20,
+   "desc": "As aranhas tecelãs fecharam as galerias das Minas de Ferro Negro com teia.",
+   "stages": [
+    {
+     "text": "Derrote os inimigos pedidos no contrato.",
+     "objectives": [
+      {
+       "type": "kill",
+       "enemy": "weaver_spider",
+       "count": 6
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 1800,
+    "gold": 500,
+    "gear": {
+     "tier": 2,
+     "rarity": "rare"
+    }
+   },
+   "requires": [
+    "q_two_paths"
+   ]
+  },
+  {
+   "id": "sq_board_knights",
+   "act": 2,
+   "kind": "side",
+   "name": "Armaduras Vazias",
+   "giver": "board",
+   "region": "saint_aurelia_ruins",
+   "level": 28,
+   "desc": "Armaduras sem ninguém dentro ainda patrulham as Ruínas de Santa Aurélia.",
+   "stages": [
+    {
+     "text": "Derrote os inimigos pedidos no contrato.",
+     "objectives": [
+      {
+       "type": "kill",
+       "enemy": "hollow_knight",
+       "count": 6
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 2600,
+    "gold": 700,
+    "gear": {
+     "tier": 3,
+     "rarity": "rare"
+    }
+   },
+   "requires_any": [
+    "marsh_done",
+    "mines_done"
+   ]
+  },
+  {
+   "id": "sq_board_ogres",
+   "act": 3,
+   "kind": "side",
+   "name": "Cabeças de Ogro",
+   "giver": "board",
+   "region": "gorthak_fortress",
+   "level": 36,
+   "desc": "Cada ogro brutamontes a menos é uma aldeia a mais de pé. O quadro paga bem.",
+   "stages": [
+    {
+     "text": "Derrote os inimigos pedidos no contrato.",
+     "objectives": [
+      {
+       "type": "kill",
+       "enemy": "ogre_brute",
+       "count": 5
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 3400,
+    "gold": 950,
+    "gear": {
+     "tier": 4,
+     "rarity": "rare"
+    }
+   },
+   "requires": [
+    "q_silent_cathedral"
+   ]
+  },
+  {
+   "id": "sq_board_cultists",
+   "act": 4,
+   "kind": "side",
+   "name": "Silêncio na Fenda",
+   "giver": "board",
+   "region": "the_rift",
+   "level": 45,
+   "desc": "Os cultistas da Fenda chamam o Arauto sem parar. Cale quantos puder.",
+   "stages": [
+    {
+     "text": "Derrote os inimigos pedidos no contrato.",
+     "objectives": [
+      {
+       "type": "kill",
+       "enemy": "rift_cultist",
+       "count": 8
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 4200,
+    "gold": 1300,
+    "gear": {
+     "tier": 5,
+     "rarity": "epic"
+    }
+   },
+   "requires": [
+    "q_last_vigil"
+   ]
   }
  ]
 }

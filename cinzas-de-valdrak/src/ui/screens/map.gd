@@ -5,7 +5,7 @@
 class_name MapScreen
 extends UIScreen
 
-const PX := 128                      # pixels da imagem por lado (2 m por pixel)
+const M_PER_PX := 2.0                # metros por pixel da imagem do mapa
 const SYMBOLS := ["circle", "cross", "triangle", "square", "star", "bang"]
 const MAX_MARKERS := 20
 const FILTERS := ["lanterns", "stations", "merchants", "bosses", "exits", "secrets", "areas", "markers", "quest"]
@@ -115,12 +115,15 @@ static func map_texture(rid: String) -> ImageTexture:
 		ter = Terrain.new()
 		ter.build_heights(r)
 		own = true
+	var N := ter.n
+	var PX := N - 1
+	var half := ter.half
 	var img := Image.create(PX, PX, false, Image.FORMAT_RGBA8)
 	var paper := Color("#B9A27A")
 	var paper2 := Color("#A8916A")
 	var ink := Color("#3A2A1E")
 	var water := Color("#7A8A86")
-	var N := Terrain.N
+	var rock := Color("#6E5A44")
 	var hmin := 1e9
 	var hmax := -1e9
 	for i in range(ter.h.size()):
@@ -140,8 +143,15 @@ static func map_texture(rid: String) -> ImageTexture:
 			# grão do papel
 			if rng.randf() < 0.08:
 				c = c.darkened(0.06)
-			# curvas de nível a cada 4 m
-			if floori(hv / 4.0) != floori(hr / 4.0) or floori(hv / 4.0) != floori(hd / 4.0):
+			# cordilheira da borda: tinta escura com hachuras; curvas de nível a cada 4 m no resto
+			var mt := ter.mountain_t(px * M_PER_PX - half, py * M_PER_PX - half)
+			if mt > 0.0:
+				c = c.lerp(rock, clampf(0.35 + mt * 0.6, 0.0, 0.9)).lightened(maxf(shade, 0.0) * 0.6)
+				if (px + py * 2) % 5 == 0 and mt > 0.25:
+					c = c.lerp(ink, 0.45)
+				if floori(hv / 12.0) != floori(hr / 12.0) or floori(hv / 12.0) != floori(hd / 12.0):
+					c = c.lerp(ink, 0.3)
+			elif floori(hv / 4.0) != floori(hr / 4.0) or floori(hv / 4.0) != floori(hd / 4.0):
 				c = c.lerp(ink, 0.35)
 			if hv < ter.water_level:
 				c = water.lerp(paper, 0.25)
@@ -160,7 +170,7 @@ static func map_texture(rid: String) -> ImageTexture:
 				if s % 3 == 2:
 					continue
 				var p := a.lerp(b, float(s) / steps)
-				_ink(img, p, ink.lerp(paper, 0.25))
+				_ink(img, p, ink.lerp(paper, 0.25), half)
 	# rio
 	for j in range(ter.river.size() - 1):
 		var a2: Vector2 = ter.river[j]
@@ -169,14 +179,14 @@ static func map_texture(rid: String) -> ImageTexture:
 		for s in range(steps2):
 			var p2 := a2.lerp(b2, float(s) / steps2)
 			for w in range(-1, 2):
-				_ink(img, p2 + Vector2(w * 1.5, 0), Color("#5A6E72"))
+				_ink(img, p2 + Vector2(w * 1.5, 0), Color("#5A6E72"), half)
 	# lava
 	for j in range(ter.lava.size() - 1):
 		var a3: Vector2 = ter.lava[j]
 		var b3: Vector2 = ter.lava[j + 1]
 		var steps3 := int(a3.distance_to(b3) / 1.5) + 1
 		for s in range(steps3):
-			_ink(img, a3.lerp(b3, float(s) / steps3), Color("#A0401A"))
+			_ink(img, a3.lerp(b3, float(s) / steps3), Color("#A0401A"), half)
 	# moldura gasta
 	for i in range(PX):
 		for e in [0, PX - 1]:
@@ -189,10 +199,10 @@ static func map_texture(rid: String) -> ImageTexture:
 	return tex
 
 
-static func _ink(img: Image, p: Vector2, c: Color) -> void:
-	var x := int((p.x + 128.0) / 2.0)
-	var y := int((p.y + 128.0) / 2.0)
-	if x >= 0 and y >= 0 and x < PX and y < PX:
+static func _ink(img: Image, p: Vector2, c: Color, half: float) -> void:
+	var x := int((p.x + half) / M_PER_PX)
+	var y := int((p.y + half) / M_PER_PX)
+	if x >= 0 and y >= 0 and x < img.get_width() and y < img.get_height():
 		img.set_pixel(x, y, c)
 
 
@@ -289,6 +299,7 @@ class MapView:
 	var rid := ""
 	var icons: Array = []        # [{pos: Vector2 (mundo), kind, name, lid?, lit?}]
 	var hover := -1
+	var half := 128.0            # metade do lado da região (m)
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_STOP
@@ -296,6 +307,7 @@ class MapView:
 
 	func set_region(r: String) -> void:
 		rid = r
+		half = Terrain.region_size(DB.regions.get(r, {})) * 0.5
 		tex = MapScreen.map_texture(r)
 		_collect()
 		queue_redraw()
@@ -347,20 +359,21 @@ class MapView:
 					icons.append({"pos": Vector2(it.global_position.x, it.global_position.z), "kind": "chests", "name": T.t("map.chest")})
 
 	func w2v(p: Vector2) -> Vector2:
-		return (p + Vector2(128, 128)) / 256.0 * size
+		return (p + Vector2(half, half)) / (half * 2.0) * size
 
 	func v2w(p: Vector2) -> Vector2:
-		return p / size * 256.0 - Vector2(128, 128)
+		return p / size * (half * 2.0) - Vector2(half, half)
 
 	func _draw() -> void:
 		if tex == null:
 			return
 		draw_texture_rect(tex, Rect2(Vector2.ZERO, size), false)
 		# névoa de guerra (células de 16 m)
-		var cell := size.x / 16.0
+		var cell := size.x * 16.0 / (half * 2.0)
 		var fog := Color("#211A14")
-		for cz in range(-8, 8):
-			for cx in range(-8, 8):
+		var nc := ceili(half / 16.0)
+		for cz in range(-nc, nc):
+			for cx in range(-nc, nc):
 				var center := Vector2(cx * 16 + 8, cz * 16 + 8)
 				if not _revealed(center):
 					var r := Rect2(w2v(Vector2(cx * 16, cz * 16)), Vector2(cell, cell))

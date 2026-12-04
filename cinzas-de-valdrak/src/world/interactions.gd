@@ -414,6 +414,40 @@ static func _quest(it: Interactable, _pl: Node) -> void:
 		"arena":
 			Events.notify.emit(T.t("world.arena_gate"), "info")
 			QuestSys.try_interact_objective(tid)
+		"banner":
+			# estandarte de acampamento: só dá para queimar depois de limpar o acampamento
+			if Game.w()["interacted"].has(key):
+				return
+			var cid := str(it.data.get("camp", ""))
+			if Game.world and Game.world.has_method("camp_active") and Game.world.camp_active(cid):
+				Events.notify.emit(T.t("world.banner_guarded"), "bad")
+				return
+			Game.w()["interacted"][key] = true
+			FX.burst(it.global_position + Vector3(0, 1.6, 0), "fire", 22, 0.12, 2.5)
+			FX.flash_light(it.global_position + Vector3(0, 1.5, 0), Color("#FF9030"), 8.0, 0.6)
+			Audio.play("fire_ignite", it.global_position)
+			if it.visual:
+				it.visual.visible = false
+			Events.notify.emit(T.t("world.banner_burned"), "good")
+			QuestSys.try_interact_objective(tid)
+			it.enabled = false
+		"waymark":
+			# marco antigo: recebe as pedras do caminho
+			if Game.w()["interacted"].has(key):
+				Events.notify.emit(T.t("world.waymark_done"), "info")
+				return
+			if not QuestSys.interact_wanted(tid):
+				Events.notify.emit(T.t("world.waymark"), "info")
+				return
+			var err4 := QuestSys.try_interact_objective(tid)
+			if err4 != "":
+				Events.notify.emit(err4, "bad")
+				return
+			Game.w()["interacted"][key] = true
+			FX.flash_light(it.global_position + Vector3(0, 1.5, 0), Color("#9FC8FF"), 12.0, 1.2)
+			FX.burst(it.global_position + Vector3(0, 1.2, 0), "spark", 20, 0.1, 2.0)
+			Audio.play("lantern_light", it.global_position)
+			Events.notify.emit(T.t("world.waymark_restored"), "good")
 		_:
 			var err3 := QuestSys.try_interact_objective(tid)
 			if err3 != "":

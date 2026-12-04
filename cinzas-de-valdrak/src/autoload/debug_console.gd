@@ -254,8 +254,9 @@ func run(line: String) -> String:
 			var mr: Dictionary = Game.w()["map_reveal"]
 			if not mr.has(rid):
 				mr[rid] = {}
-			for x in range(-8, 8):
-				for z in range(-8, 8):
+			var nc := ceili(Terrain.region_size(DB.regions.get(rid, {})) / 32.0)
+			for x in range(-nc, nc):
+				for z in range(-nc, nc):
 					mr[rid]["%d_%d" % [x, z]] = true
 			return "Mapa revelado: " + rid
 		"save":

@@ -1,5 +1,7 @@
 ## Região do mundo (seção 3): monta terreno, céu, água, vilarejo, Lanternas, saídas, NPCs, notas,
-## segredos, baús, recursos, destrutíveis, quebra-cabeças, cenário espalhado, navegação e inimigos.
+## segredos, baús, recursos, destrutíveis, quebra-cabeças, acampamentos, cenário espalhado,
+## navegação e inimigos (encontros, acampamentos, patrulhas nas estradas e grupos que surgem longe
+## da vista do jogador). A borda é uma cordilheira com uma barreira invisível na encosta.
 ## Também responde consultas (altura, alvos de missão, luz de Lanterna) e cuida de regras locais
 ## (Mácula da Fenda, queda no vazio, lava, descoberta de locais, arena do chefe).
 class_name Region
@@ -34,6 +36,11 @@ var _bells_progress: Array = []
 var ember_echo: Node3D
 var indoor := false
 var water_mesh: MeshInstance3D
+var camps := {}                  # id -> {pos: Vector3, r: float, def: Dictionary}
+var scatter_nodes: Array = []    # blocos de MultiMesh do cenário (alcance de visão)
+var _nav_off := -127.0
+var _nav_cells := 128
+var _dir_t := 0.0
 
 
 func is_indoor() -> bool:
@@ -80,6 +87,7 @@ func build(rid: String, pv: PixelView) -> void:
 	terrain.name = "Terrain"
 	terrain.build(data)
 	add_child(terrain)
+	_build_border()
 	await get_tree().process_frame
 	sky = SkySystem.new()
 	sky.name = "Sky"
@@ -93,6 +101,7 @@ func build(rid: String, pv: PixelView) -> void:
 	_build_lanterns()
 	_build_exits()
 	_build_points()
+	_build_camps()
 	_build_npcs()
 	await get_tree().process_frame
 	_build_scatter()
@@ -100,6 +109,8 @@ func build(rid: String, pv: PixelView) -> void:
 	_build_nav()
 	_spawn_enemies()
 	_build_ember_echo()
+	Events.enemy_killed.connect(_on_enemy_killed)
+	Events.settings_changed.connect(_apply_view_range)
 	await get_tree().process_frame
 
 
@@ -117,7 +128,40 @@ func _free_at(p: Vector2, r: float) -> bool:
 		return false
 	if terrain.height_at(p.x, p.y) < terrain.water_level + 0.2:
 		return false
-	return absf(p.x) < 120.0 and absf(p.y) < 120.0
+	var ph := terrain.play_half()
+	return absf(p.x) < ph and absf(p.y) < ph
+
+
+## Quanto a área de jogo cresceu em relação ao mapa antigo de 256 m (para manter a densidade).
+func _area_scale() -> float:
+	return pow((terrain.play_half() - 2.0) / 115.0, 2.0)
+
+
+# =============================================================== borda
+## Barreira invisível dentro da encosta da cordilheira: ninguém passa para além do mapa.
+func _build_border() -> void:
+	var b := terrain.barrier_half()
+	var length := terrain.half * 2.0 + 8.0
+	for i in range(4):
+		var along_x := i < 2
+		var sgn := -1.0 if i % 2 == 0 else 1.0
+		var sb := StaticBody3D.new()
+		sb.name = "Border%d" % i
+		sb.collision_layer = 1
+		sb.collision_mask = 0
+		sb.set_meta("surface", "border")
+		var cs := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(length, 400.0, 2.0) if along_x else Vector3(2.0, 400.0, length)
+		cs.shape = box
+		sb.add_child(cs)
+		sb.position = Vector3(0, 0, sgn * (b + 1.0)) if along_x else Vector3(sgn * (b + 1.0), 0, 0)
+		add_child(sb)
+
+
+## A cordilheira da borda não se escala: o jogador não se agarra em beiradas nela.
+func climb_blocked(p: Vector3) -> bool:
+	return terrain != null and terrain.mountain_t(p.x, p.z) > 0.0
 
 
 func _build_water() -> void:
@@ -125,9 +169,9 @@ func _build_water() -> void:
 	if terrain.water_level > -50.0:
 		water_mesh = MeshInstance3D.new()
 		var pm := PlaneMesh.new()
-		pm.size = Vector2(256, 256)
-		pm.subdivide_width = 32
-		pm.subdivide_depth = 32
+		pm.size = Vector2(terrain.half * 2.0, terrain.half * 2.0)
+		pm.subdivide_width = 48
+		pm.subdivide_depth = 48
 		water_mesh.mesh = pm
 		var m := ShaderMaterial.new()
 		m.shader = Shaders.shader("water")
@@ -167,7 +211,7 @@ func _build_water() -> void:
 	if ter.get("islands", false):
 		var mi := MeshInstance3D.new()
 		var pm2 := PlaneMesh.new()
-		pm2.size = Vector2(600, 600)
+		pm2.size = Vector2(terrain.half * 2.0 + 300.0, terrain.half * 2.0 + 300.0)
 		mi.mesh = pm2
 		mi.material_override = Shaders.glow_mat(Color("#1A0A22"))
 		mi.position.y = -45.0
@@ -406,6 +450,12 @@ func _build_exits() -> void:
 		_add_it(it)
 		exits.append(it)
 		_block(Vector2(p.x, p.z), 6.0)
+		var d := terrain.outward(Vector2(p.x, p.z))
+		if d != Vector2.ZERO:
+			for k in range(3):
+				var side := Vector2(-d.y, d.x) * (k - 1) * 3.2
+				var rp := Vector2(p.x, p.z) + d * 8.0 + side
+				Buildings.static_prop(props, "rock_pile", ground(rp.x, rp.y), rng.randf() * TAU, 2.0, 2.4, 3.0, k)
 
 
 func exit_toward(rid: String) -> Variant:
@@ -494,7 +544,7 @@ func _build_points() -> void:
 			_add_it(it3)
 	# baús espalhados
 	var tier := int(DB.loot_tables.get("region_tier", {}).get(id, 1))
-	for i in range(int(data.get("chests", 0))):
+	for i in range(int(round(int(data.get("chests", 0)) * DB.cfgf("world.chest_scale", 1.0)))):
 		var p2 := _random_free(4.0, 30)
 		if p2 == Vector2.INF:
 			continue
@@ -505,7 +555,7 @@ func _build_points() -> void:
 		_make_chest("%s_c%d" % [id, i], ground(p2.x, p2.y), kind)
 	# recursos
 	var res: Array = data.get("resources", [])
-	for i in range(int(data.get("resource_nodes", 0))):
+	for i in range(int(round(int(data.get("resource_nodes", 0)) * DB.cfgf("world.resource_scale", 1.0)))):
 		if res.is_empty():
 			break
 		var p3 := _random_free(1.5, 20)
@@ -564,8 +614,8 @@ func _build_points() -> void:
 		var k2 := str(x.get("kind", ""))
 		var it6 := Interactable.make("quest", str(x["id"]), T.t("prompt.interact." + k2) if T.table.has("prompt.interact." + k2) else T.t("prompt.interact"), {"key": key4, "kind": k2}, 0.9, 1.6)
 		it6.position = gpos(x["pos"])
-		var mesh2: String = str({"candles": "candles", "cage": "cage", "king_body": "king_body"}.get(k2, "crate"))
-		it6.set_visual(Models.prop_mesh(str(mesh2)), null, 1.6 if k2 == "cage" else 1.0)
+		var mesh2: String = str({"candles": "candles", "cage": "cage", "king_body": "king_body", "banner": "banner", "waymark": "grave"}.get(k2, "crate"))
+		it6.set_visual(Models.prop_mesh(str(mesh2)), null, 1.6 if k2 in ["cage", "waymark"] else 1.0)
 		if Game.w()["interacted"].has(key4):
 			it6.enabled = false
 			if k2 == "cage":
@@ -616,8 +666,9 @@ func _make_chest(key: String, p: Vector3, kind: String, secret: bool = false) ->
 
 
 func _random_free(r: float, tries: int) -> Vector2:
+	var ph := terrain.play_half() - 2.0
 	for i in range(tries):
-		var p := Vector2(rng.randf_range(-115, 115), rng.randf_range(-115, 115))
+		var p := Vector2(rng.randf_range(-ph, ph), rng.randf_range(-ph, ph))
 		if _free_at(p, r):
 			return p
 	return Vector2.INF
@@ -658,7 +709,8 @@ func _build_scatter() -> void:
 	var kind := str(ter.get("tree_kind", "dead"))
 	if ter.get("snow", false):
 		kind = "snow" if kind == "dead" else kind
-	var n_trees := int(float(ter.get("trees", 0.0)) * 520.0)
+	var area_k := _area_scale()
+	var n_trees := int(float(ter.get("trees", 0.0)) * 520.0 * area_k)
 	var variants := 4
 	var per_var: Array = []
 	for i in range(variants):
@@ -684,7 +736,7 @@ func _build_scatter() -> void:
 		_block(p, 1.0)
 	for v in range(variants):
 		_multimesh("tree_" + ("dead_pine" if kind == "dead_pine" else kind), v, per_var[v], 0.0, true)
-	var n_rocks := int(float(ter.get("rocks", 0.0)) * 380.0)
+	var n_rocks := int(float(ter.get("rocks", 0.0)) * 380.0 * area_k)
 	var rocks: Array = [[], [], []]
 	for i in range(n_rocks):
 		var p := _random_free(1.0, 4)
@@ -702,12 +754,24 @@ func _build_scatter() -> void:
 			sb.add_child(cs)
 			props.add_child(sb)
 		_block(p, 0.6 * s)
+	# pedras grandes no pé da cordilheira
+	var foot := terrain.half - terrain.mtn_band
+	for i in range(int(terrain.half * 0.6)):
+		var t := rng.randf_range(-terrain.half, terrain.half)
+		var e := foot + rng.randf_range(-1.0, 7.0)
+		var side := rng.randi() % 4
+		var fp := Vector2(t, -e) if side == 0 else (Vector2(t, e) if side == 1 else (Vector2(-e, t) if side == 2 else Vector2(e, t)))
+		if terrain.is_hole(fp.x, fp.y) or terrain.road_dist(fp) < 6.0:
+			continue
+		var s2 := rng.randf_range(1.6, 3.6)
+		rocks[i % 3].append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s2, s2 * rng.randf_range(0.8, 1.4), s2)), ground(fp.x, fp.y) - Vector3(0, 0.3 * s2, 0)))
 	for v in range(3):
 		_multimesh("rock", v, rocks[v], 0.0, true)
-	var n_grass := int(float(ter.get("grass", 0.0)) * 2600.0 * clamp(Settings.gf("graphics", "particles"), 0.3, 1.5))
+	var n_grass := int(float(ter.get("grass", 0.0)) * 2600.0 * area_k * clamp(Settings.gf("graphics", "particles"), 0.3, 1.5))
 	var grass: Array = [[], []]
+	var gh := terrain.play_half()
 	for i in range(n_grass):
-		var p := Vector2(rng.randf_range(-120, 120), rng.randf_range(-120, 120))
+		var p := Vector2(rng.randf_range(-gh, gh), rng.randf_range(-gh, gh))
 		if terrain.grass_density_at(p.x, p.y) < 0.5 or terrain.road_dist(p) < 3.0 or terrain.is_hole(p.x, p.y):
 			continue
 		if height_at(p.x, p.y) < terrain.water_level + 0.1:
@@ -716,7 +780,7 @@ func _build_scatter() -> void:
 		grass[i % 2].append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s, s)), ground(p.x, p.y)))
 	for v in range(2):
 		_multimesh("grass", v, grass[v], 1.0, false)
-	var n_cr := int(float(ter.get("crystals", 0.0)) * 300.0)
+	var n_cr := int(float(ter.get("crystals", 0.0)) * 300.0 * area_k)
 	var crs: Array = [[], []]
 	for i in range(n_cr):
 		var p := _random_free(1.0, 4)
@@ -727,11 +791,11 @@ func _build_scatter() -> void:
 	for v in range(2):
 		_multimesh("crystal", v, crs[v], 0.0, false, true)
 	if n_cr > 0:
-		for i in range(8):
+		for i in range(int(8 * area_k)):
 			var p := _random_free(1.0, 4)
 			if p != Vector2.INF:
 				_fire_light(ground(p.x, p.y) + Vector3(0, 1, 0), Color("#C2307A"), 10.0)
-	var n_ruins := int(float(ter.get("ruins", 0.0)) * 90.0)
+	var n_ruins := int(float(ter.get("ruins", 0.0)) * 90.0 * area_k)
 	for i in range(n_ruins):
 		var p := _random_free(3.0, 4)
 		if p != Vector2.INF:
@@ -739,7 +803,7 @@ func _build_scatter() -> void:
 			_block(p, 3.0)
 	# narrativa ambiental: cenas pequenas (fogueiras apagadas, carroças, ossos, forcas, túmulos)
 	var scene_props := ["campfire", "bones", "cart", "grave", "barrel", "crate", "banner", "gallows", "cross", "totem"]
-	for i in range(12):
+	for i in range(int(12 * area_k)):
 		var p := _random_free(3.0, 6)
 		if p == Vector2.INF:
 			continue
@@ -754,33 +818,62 @@ func _build_scatter() -> void:
 			_fire_light(gpos(a["pos"]) + Vector3(0, 2.5, 0), Color("#E0A050"), 12.0)
 
 
+## Instâncias agrupadas em blocos (64 m): cada bloco some além do alcance de visão, para o mapa
+## maior não custar mais para desenhar.
 func _multimesh(mesh_name: String, variant: int, xs: Array, wind: float, shadows: bool, glow: bool = false) -> void:
 	if xs.is_empty():
 		return
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = Models.prop_mesh(mesh_name, variant)
-	mm.instance_count = xs.size()
-	for i in range(xs.size()):
-		mm.set_instance_transform(i, xs[i])
-	var mmi := MultiMeshInstance3D.new()
-	mmi.multimesh = mm
-	mmi.material_override = Shaders.glow_mat(Color(1, 1, 1)) if glow else Shaders.world_mat(Color.WHITE, null, wind)
-	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	props.add_child(mmi)
+	var tile := DB.cfgf("world.scatter_tile_m", 64.0)
+	var groups := {}
+	for t in xs:
+		var o: Vector3 = (t as Transform3D).origin
+		var key := Vector2i(floori(o.x / tile), floori(o.z / tile))
+		if not groups.has(key):
+			groups[key] = []
+		groups[key].append(t)
+	var mesh := Models.prop_mesh(mesh_name, variant)
+	var mat: Material = Shaders.glow_mat(Color(1, 1, 1)) if glow else Shaders.world_mat(Color.WHITE, null, wind)
+	for key in groups.keys():
+		var lst: Array = groups[key]
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = mesh
+		mm.instance_count = lst.size()
+		for i in range(lst.size()):
+			mm.set_instance_transform(i, lst[i])
+		var mmi := MultiMeshInstance3D.new()
+		mmi.multimesh = mm
+		mmi.material_override = mat
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mmi.set_meta("small", mesh_name == "grass")
+		props.add_child(mmi)
+		scatter_nodes.append(mmi)
+	_apply_view_range()
+
+
+## Alcance de visão dos blocos de cenário (a grama some antes; o resto, perto da névoa).
+func _apply_view_range() -> void:
+	var vd := float(Settings.g("graphics", "view_distance", 140.0))
+	var half_tile := DB.cfgf("world.scatter_tile_m", 64.0) * 0.75
+	for mmi in scatter_nodes:
+		if is_instance_valid(mmi):
+			var gi := mmi as GeometryInstance3D
+			gi.visibility_range_end = (minf(vd, 70.0) if bool(gi.get_meta("small", false)) else vd + 20.0) + half_tile
 
 
 # =============================================================== navegação
 func _build_nav() -> void:
-	nav.region = Rect2i(0, 0, 128, 128)
+	_nav_cells = int(terrain.half)
+	_nav_off = -(terrain.half - 1.0)
+	nav.region = Rect2i(0, 0, _nav_cells, _nav_cells)
 	nav.cell_size = Vector2(2, 2)
-	nav.offset = Vector2(-127, -127)
+	nav.offset = Vector2(_nav_off, _nav_off)
 	nav.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	nav.update()
-	for z in range(128):
-		for x in range(128):
-			var p := Vector2(x * 2 - 127, z * 2 - 127)
-			var solid := terrain.is_hole(p.x, p.y) or height_at(p.x, p.y) < terrain.water_level - 1.2
+	for z in range(_nav_cells):
+		for x in range(_nav_cells):
+			var p := Vector2(x * 2 + _nav_off, z * 2 + _nav_off)
+			var solid := terrain.is_hole(p.x, p.y) or height_at(p.x, p.y) < terrain.water_level - 1.2 or terrain.mountain_t(p.x, p.y) > 0.15
 			if not solid:
 				var n := terrain.normal_at(p.x, p.y)
 				solid = n.y < 0.6
@@ -792,15 +885,15 @@ func _build_nav() -> void:
 		if br > 2.5 and br < 15.0:
 			for dz in range(-int(br / 2), int(br / 2) + 1):
 				for dx in range(-int(br / 2), int(br / 2) + 1):
-					var c := Vector2i(int((bp.x + 127) / 2) + dx, int((bp.y + 127) / 2) + dz)
+					var c := Vector2i(int((bp.x - _nav_off) / 2) + dx, int((bp.y - _nav_off) / 2) + dz)
 					if nav.is_in_boundsv(c) and Vector2(dx, dz).length() * 2.0 < br * 0.6:
 						nav.set_point_solid(c, true)
 
 
 func nav_path(from: Vector3, to: Vector3) -> PackedVector3Array:
 	var out := PackedVector3Array()
-	var a := Vector2i(clamp(int((from.x + 127) / 2), 0, 127), clamp(int((from.z + 127) / 2), 0, 127))
-	var b := Vector2i(clamp(int((to.x + 127) / 2), 0, 127), clamp(int((to.z + 127) / 2), 0, 127))
+	var a := Vector2i(clampi(int((from.x - _nav_off) / 2), 0, _nav_cells - 1), clampi(int((from.z - _nav_off) / 2), 0, _nav_cells - 1))
+	var b := Vector2i(clampi(int((to.x - _nav_off) / 2), 0, _nav_cells - 1), clampi(int((to.z - _nav_off) / 2), 0, _nav_cells - 1))
 	if nav.is_point_solid(a) or nav.is_point_solid(b):
 		return out
 	var pts := nav.get_point_path(a, b, true)
@@ -828,12 +921,14 @@ func _spawn_enemies() -> void:
 	var spacing: Array = DB.raw.get("enemies", {}).get("ai", {}).get("encounter_spacing_m", [40, 70])
 	var placed: Array = []
 	var spawn_p := v2(data.get("spawns", {}).get("default", [0, 0]))
-	var count := int(data.get("encounters", 0))
+	var scale := DB.cfgf("world.population.encounter_scale", 1.0)
+	var day_count := int(round(int(data.get("encounters", 0)) * scale))
+	var count := day_count
 	if night and nights.size() > 0:
-		count += 3
+		count += int(round(3 * scale))
 	for i in range(count):
 		var group: Array
-		if i >= int(data.get("encounters", 0)) and nights.size() > 0:
+		if i >= day_count and nights.size() > 0:
 			group = nights[rng.randi() % nights.size()]
 		elif encs.size() > 0:
 			group = encs[rng.randi() % encs.size()]
@@ -851,6 +946,9 @@ func _spawn_enemies() -> void:
 					break
 			if data.has("safe_zone") and c.distance_to(v2(data["safe_zone"]["center"])) < float(data["safe_zone"]["r"]) + 15.0:
 				ok = false
+			for cd in data.get("camps", []):
+				if c.distance_to(v2(cd["pos"])) < float(cd.get("r", 16)) + 25.0:
+					ok = false
 			if ok:
 				p = c
 				break
@@ -870,6 +968,8 @@ func _spawn_enemies() -> void:
 				if rng.randf() < float(DB.raw.get("enemies", {}).get("elites", {}).get("random_chance", 0.06)):
 					opts["random_elite"] = true
 				spawn_enemy(str(pair[0]), lv, ground(p.x + off.x, p.y + off.y), opts)
+	_spawn_camps()
+	_spawn_patrols()
 	# elites fixos
 	for e in data.get("elites", []):
 		var eid := str(e["id"])
@@ -900,6 +1000,217 @@ func _spawn_enemies() -> void:
 	# arena de ossos (Gor'Thak) e chefes ficam para gatilhos
 
 
+# =============================================================== acampamentos
+## Acampamentos de monstros (fogueira, tendas, estandarte, baú de guerra) nos cantos do mapa.
+func _build_camps() -> void:
+	for c in data.get("camps", []):
+		var cid := str(c["id"])
+		var cp := v2(c["pos"])
+		var r := float(c.get("r", 16))
+		var center := ground(cp.x, cp.y)
+		camps[cid] = {"pos": center, "r": r, "def": c}
+		var style := str(c.get("style", "goblin"))
+		var purple := style in ["rift", "cult"]
+		Buildings.static_prop(props, "campfire", center, 0.0, 1.0)
+		_fire_light(center + Vector3(0, 1.2, 0), Color("#C2307A") if purple else Color("#FF9030"), 11.0)
+		_block(cp, 3.0)
+		var tents := int(c.get("tents", 3))
+		for i in range(tents):
+			var a := TAU * (i + 0.3) / tents
+			var tp := cp + Vector2(cos(a), sin(a)) * r * 0.6
+			match style:
+				"undead":
+					Buildings.ruin(props, ground(tp.x, tp.y), rng)
+				"beast", "rift":
+					Buildings.static_prop(props, "rock_big", ground(tp.x, tp.y), a, rng.randf_range(1.0, 1.5), 1.5, 2.5, i % 3)
+				_:
+					Buildings.tent(props, ground(tp.x, tp.y), -a + PI * 0.5, i % 2)
+			_block(tp, 3.0)
+		var deco: Array = {"goblin": ["totem", "bones", "crate", "barrel"], "ogre": ["bones", "cage", "crate", "barrel"],
+			"cult": ["candles", "cult_altar", "crate", "bones"], "rift": ["candles", "crystal", "bones", "cult_altar"],
+			"undead": ["grave", "cross", "bones", "candles"], "beast": ["bones", "corpse", "bones", "rock"]}.get(style, ["bones", "crate"])
+		for i in range(5):
+			var a2 := rng.randf() * TAU
+			var dp := cp + Vector2(cos(a2), sin(a2)) * rng.randf_range(3.5, r * 0.85)
+			if not _free_at(dp, 1.0):
+				continue
+			var pn: String = deco[i % deco.size()]
+			Buildings.static_prop(props, pn, ground(dp.x, dp.y), rng.randf() * TAU, 1.0, 0.6 if pn in ["crate", "barrel", "cage", "cult_altar"] else 0.0, 1.0)
+			_block(dp, 1.5)
+		_make_chest("camp_" + cid, ground(cp.x + r * 0.25, cp.y - r * 0.3), str(c.get("chest", "iron")))
+		# estandarte do acampamento: queimá-lo depois de limpar o lugar (missão do acampamento)
+		var bkey := "%s_banner" % cid
+		var bp := cp + Vector2(-r * 0.3, r * 0.2)
+		var itb := Interactable.make("quest", bkey, T.t("prompt.interact.banner"), {"key": bkey, "kind": "banner", "camp": cid}, 0.9, 2.2)
+		itb.position = ground(bp.x, bp.y)
+		itb.set_visual(Models.prop_mesh("banner"), null, 1.3)
+		if Game.w()["interacted"].has(bkey):
+			itb.enabled = false
+			itb.visual.visible = false
+		_add_it(itb)
+		_block(bp, 1.5)
+
+
+## Inimigos dos acampamentos (marcados "camp:<id>"); o chefe do acampamento é um elite.
+func _spawn_camps() -> void:
+	for c in data.get("camps", []):
+		var cid := str(c["id"])
+		var cp := v2(c["pos"])
+		var r := float(c.get("r", 16))
+		var lv := _depth_level(cp)
+		var tag := "camp:" + cid
+		var j := 0
+		for pair in c.get("enemies", []):
+			for k in range(int(pair[1])):
+				var uid := "camp_%s_%d" % [cid, j]
+				j += 1
+				if Game.w()["dead"].has(uid):
+					continue
+				var a := rng.randf() * TAU
+				var off := Vector2(cos(a), sin(a)) * rng.randf_range(2.5, r * 0.6)
+				spawn_enemy(str(pair[0]), lv, ground(cp.x + off.x, cp.y + off.y), {"uid": uid, "tag": tag})
+		var ld: Dictionary = c.get("leader", {})
+		if not ld.is_empty() and not Game.w()["dead"].has("camp_%s_leader" % cid):
+			spawn_enemy(str(ld.get("enemy", "goblin_raider")), lv + int(ld.get("level_bonus", 2)), ground(cp.x + 1.5, cp.y + 1.5),
+				{"uid": "camp_%s_leader" % cid, "tag": tag, "name": str(ld.get("name", "")), "random_elite": true})
+
+
+## Um acampamento fica limpo quando morre o último inimigo dele.
+func _on_enemy_killed(enemy: Node, _killer: Node) -> void:
+	if enemy == null or not is_instance_valid(enemy) or enemy.get("quest_tag") == null:
+		return
+	var tag := str(enemy.get("quest_tag"))
+	if not tag.begins_with("camp:"):
+		return
+	for e in enemies_root.get_children():
+		if e != enemy and e is Enemy and not e.dead and e.quest_tag == tag:
+			return
+	camp_cleared(tag.substr(5))
+
+
+func camp_cleared(cid: String) -> void:
+	if not camps.has(cid):
+		return
+	var st: Dictionary = Game.w().get("camps", {})
+	if st.has(cid):
+		return
+	st[cid] = int(Game.w().get("day", 1))
+	Game.w()["camps"] = st
+	var done: Dictionary = Game.w().get("camps_done", {})
+	var first := not done.has(cid)
+	done[cid] = true
+	Game.w()["camps_done"] = done
+	Game.gain_xp(DB.cfgf("xp.clear_camp_per_level", 30.0) * level_max * (1.0 if first else 0.35), "camp")
+	Events.notify.emit(T.t("world.camp_cleared", [str(camps[cid]["def"].get("name", cid))]), "good")
+	Audio.ui("ui_confirm")
+	QuestSys.progress("clear_camp", {"camp": cid})
+
+
+## Acampamento ainda ocupado?
+func camp_active(cid: String) -> bool:
+	return not Game.w().get("camps", {}).has(cid)
+
+
+# =============================================================== patrulhas
+## Grupos que andam pelas estradas, para quem viaja encontrar inimigos pelo caminho.
+func _spawn_patrols() -> void:
+	var encs: Array = DB.raw.get("enemies", {}).get("encounters", {}).get(id, [])
+	var roads: Array = terrain.roads
+	if encs.is_empty() or roads.is_empty():
+		return
+	var n := int(DB.cfgf("world.population.patrols", 2))
+	if Game.is_night():
+		n += int(DB.cfgf("world.population.patrols_night", 1))
+	var spawn_p := v2(data.get("spawns", {}).get("default", [0, 0]))
+	for i in range(n):
+		var path := _patrol_path(roads[(i + rng.randi()) % roads.size()])
+		if path.size() < 4:
+			continue
+		var start: Vector3 = path[rng.randi() % path.size()]
+		if Vector2(start.x, start.z).distance_to(spawn_p) < 40.0:
+			start = path[0] if Vector2(path[0].x, path[0].z).distance_to(spawn_p) > Vector2(path[-1].x, path[-1].z).distance_to(spawn_p) else path[-1]
+		var group: Array = encs[rng.randi() % encs.size()]
+		var lv := _depth_level(Vector2(start.x, start.z))
+		var j := 0
+		for pair in group:
+			for k in range(int(pair[1])):
+				var uid := "pat_%s_%d_%d" % [id, i, j]
+				j += 1
+				if Game.w()["dead"].has(uid):
+					continue
+				var off := Vector3(rng.randf_range(-2.5, 2.5), 0, rng.randf_range(-2.5, 2.5))
+				spawn_enemy(str(pair[0]), lv, start + off, {"uid": uid, "patrol": path, "patrol_off": off})
+
+
+## Pontos a cada 6 m de uma estrada, só o maior trecho andável (sem água, buraco, montanha ou vila).
+func _patrol_path(road: Array) -> Array:
+	var best: Array = []
+	var cur: Array = []
+	for i in range(road.size() - 1):
+		var a: Vector2 = road[i]
+		var b: Vector2 = road[i + 1]
+		var steps := maxi(1, int(a.distance_to(b) / 6.0))
+		for s in range(steps):
+			var p := a.lerp(b, float(s) / steps)
+			var ok := not terrain.is_hole(p.x, p.y) and height_at(p.x, p.y) > terrain.water_level + 0.3 and terrain.mountain_t(p.x, p.y) <= 0.0
+			if ok and data.has("safe_zone") and p.distance_to(v2(data["safe_zone"]["center"])) < float(data["safe_zone"]["r"]) + 12.0:
+				ok = false
+			if ok:
+				cur.append(ground(p.x, p.y))
+			else:
+				if cur.size() > best.size():
+					best = cur
+				cur = []
+	if cur.size() > best.size():
+		best = cur
+	return best
+
+
+# =============================================================== mais monstros pelo mapa
+## Quando há poucos inimigos perto do jogador, surge um grupo longe da vista dele (atrás, a 70–115 m),
+## fora da vila e da luz das Lanternas. Esses grupos não são salvos e somem quando ficam longe.
+func _director(pp: Vector3) -> void:
+	var cfgp: Dictionary = DB.cfg("world.population", {})
+	if in_safe_zone(pp) or (boss_node != null and is_instance_valid(boss_node) and bool(boss_node.get("engaged"))):
+		return
+	var pool: Array = (DB.raw.get("enemies", {}).get("encounters", {}).get(id, []) as Array).duplicate()
+	if Game.is_night():
+		pool.append_array(DB.raw.get("enemies", {}).get("night_encounters", {}).get(id, []))
+	if pool.is_empty():
+		return
+	var near_r := float(cfgp.get("director_near_r", 110.0))
+	var near := 0
+	var total := 0
+	for e in enemies_root.get_children():
+		if e is Enemy and not e.dead and e.faction == "enemy" and not (e is Boss):
+			total += 1
+			if e.global_position.distance_to(pp) < near_r:
+				near += 1
+	var target := int(cfgp.get("director_target_night" if Game.is_night() else "director_target_day", 9))
+	if near >= target or total >= int(cfgp.get("max_alive", 160)):
+		return
+	var fwd: Vector3 = Game.player.forward_flat() if Game.player and Game.player.has_method("forward_flat") else Vector3.FORWARD
+	for t in range(24):
+		var a := rng.randf() * TAU
+		var dist := rng.randf_range(float(cfgp.get("director_min_dist", 70.0)), float(cfgp.get("director_max_dist", 115.0)))
+		var c := Vector2(pp.x, pp.z) + Vector2(cos(a), sin(a)) * dist
+		if not _free_at(c, 3.0):
+			continue
+		var c3 := ground(c.x, c.y)
+		if fwd.dot((c3 - pp).normalized()) > 0.3 or in_lantern_light(c3, 25.0):
+			continue
+		if data.has("safe_zone") and c.distance_to(v2(data["safe_zone"]["center"])) < float(data["safe_zone"]["r"]) + 20.0:
+			continue
+		var group: Array = pool[rng.randi() % pool.size()]
+		var lv := _depth_level(c)
+		var night := Game.is_night()
+		for pair in group:
+			for k in range(int(pair[1])):
+				var off := Vector2(rng.randf_range(-4, 4), rng.randf_range(-4, 4))
+				spawn_enemy(str(pair[0]), lv, ground(c.x + off.x, c.y + off.y), {"dyn": true, "maculate": lv >= 8 and rng.randf() < (0.08 if night else 0.03)})
+		return
+
+
 func spawn_enemy(eid: String, lv: int, p: Vector3, opts: Dictionary = {}) -> Node:
 	if not DB.enemies.has(eid):
 		return null
@@ -928,8 +1239,21 @@ func any_alert_near(p: Vector3, r: float) -> bool:
 ## Descanso: inimigos comuns reaparecem (registros "enc_" e "sp_" são limpos).
 func respawn_enemies() -> void:
 	for k in Game.w()["dead"].keys():
-		if str(k).begins_with("enc_") or str(k).begins_with("tut_"):
+		if str(k).begins_with("enc_") or str(k).begins_with("tut_") or str(k).begins_with("pat_"):
 			Game.w()["dead"].erase(k)
+	# acampamentos: os ocupados se completam; os limpos voltam a ser ocupados depois de alguns dias
+	var st: Dictionary = Game.w().get("camps", {})
+	var days := int(DB.cfgf("world.population.camp_respawn_days", 2))
+	for rid in DB.regions.keys():
+		for c in DB.regions[rid].get("camps", []):
+			var cid := str(c["id"])
+			if st.has(cid):
+				if int(Game.w().get("day", 1)) - int(st[cid]) < days:
+					continue
+				st.erase(cid)
+			for k2 in Game.w()["dead"].keys():
+				if str(k2).begins_with("camp_%s_" % cid):
+					Game.w()["dead"].erase(k2)
 	for e in enemies_root.get_children():
 		if e.has_method("is_boss") and e.is_boss():
 			continue
@@ -1010,9 +1334,15 @@ func find_target(o: Dictionary) -> Variant:
 				if str(a["id"]) == str(o.get("location", "")):
 					return gpos(a["pos"])
 		"collect":
+			var best3: Variant = null
+			var bd3 := 1e9
 			for it2 in interactables:
-				if is_instance_valid(it2) and it2.kind == "pickup" and str(it2.id).begins_with(str(o.get("item", "?"))):
-					return it2.global_position
+				if is_instance_valid(it2) and it2.kind == "pickup" and it2.enabled and str(it2.id).begins_with(str(o.get("item", "?"))):
+					var d4: float = it2.global_position.distance_to(_ppos())
+					if d4 < bd3:
+						bd3 = d4
+						best3 = it2.global_position
+			return best3
 		"kill_boss":
 			if data.has("boss") and str(data["boss"]["id"]) == str(o.get("boss", "")):
 				return gpos(data["boss"]["arena"])
@@ -1036,24 +1366,39 @@ func find_target(o: Dictionary) -> Variant:
 			for a2 in data.get("areas", []):
 				if str(a2.get("kind", "")) == "arena":
 					return gpos(a2["pos"])
+		"clear_camp":
+			var cid := str(o.get("camp", ""))
+			if camps.has(cid):
+				return camps[cid]["pos"]
 	return null
 
 
 ## Orçamento de IA (19.6): no máximo 20 inimigos com a IA completa, primeiro os atentos ao jogador e
 ## depois os mais próximos; inimigos calmos a mais de 60 m usam a IA simplificada. Chefes e servos
-## sempre pensam por completo.
+## sempre pensam por completo. Também esconde quem está além da distância de visão, tira os grupos
+## soltos que ficaram longe e dá por morto quem caiu no vazio da Fenda.
 func _ai_budget(pp: Vector3) -> void:
 	var cap := int(DB.cfgf("enemies.max_full_ai", 20))
 	var far := DB.cfgf("enemies.simple_ai_distance", 60.0)
 	var ranked: Array = []
+	var vis := float(Settings.g("graphics", "view_distance", 140.0)) + 15.0
+	var despawn := DB.cfgf("world.population.despawn_dist", 175.0)
 	for e in enemies_root.get_children():
 		if not (e is Enemy) or e.dead:
+			continue
+		if e.global_position.y < -40.0 and not (e is Boss):
+			e.die(Game.player)
 			continue
 		if e is Boss or e is Minion or e.faction != "enemy":
 			e.set_full_ai(true)
 			continue
 		var d: float = e.global_position.distance_to(pp)
 		var engaged: bool = e.is_engaged()
+		if not engaged and d > despawn and bool(e.opts.get("dyn", false)):
+			e.queue_free()
+			continue
+		if not e.hidden:
+			e.visible = d < vis or engaged
 		if not engaged and d > far:
 			e.set_full_ai(false)
 			continue
@@ -1105,6 +1450,10 @@ func _process(delta: float) -> void:
 		_check_reach(pp)
 		_update_gates()
 		_ai_budget(pp)
+		_dir_t += 0.5
+		if _dir_t >= DB.cfgf("world.population.director_interval_s", 20.0):
+			_dir_t = 0.0
+			_director(pp)
 
 
 func _check_discovery(pp: Vector3) -> void:

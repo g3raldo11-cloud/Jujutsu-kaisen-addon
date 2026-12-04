@@ -173,6 +173,7 @@
    }
   ],
   "discover_location": 50,
+  "clear_camp_per_level": 30,
   "light_lantern": 100,
   "craft_first_time": 30,
   "read_note": 15,
@@ -630,10 +631,32 @@
   "version": 1
  },
  "world": {
-  "region_size_m": 256,
+  "_doc": "Mapa de 448 m por região: a área de jogo vai até ~170 m do centro e a borda é uma cordilheira (border) com uma barreira invisível na encosta. population: encontros a mais, patrulhas nas estradas e grupos que surgem longe da vista do jogador quando há poucos inimigos por perto.",
+  "region_size_m": 448,
   "fast_travel_alert_radius": 30,
   "corpse_time_s": 30,
-  "arrow_stick_s": 30
+  "arrow_stick_s": 30,
+  "border": {
+   "band_m": 46,
+   "height_m": 58
+  },
+  "scatter_tile_m": 64,
+  "chest_scale": 1.5,
+  "resource_scale": 1.8,
+  "population": {
+   "encounter_scale": 1.7,
+   "patrols": 2,
+   "patrols_night": 1,
+   "director_interval_s": 20,
+   "director_near_r": 110,
+   "director_target_day": 9,
+   "director_target_night": 13,
+   "director_min_dist": 70,
+   "director_max_dist": 115,
+   "despawn_dist": 175,
+   "max_alive": 160,
+   "camp_respawn_days": 2
+  }
  },
  "economy": {
   "sell_pct": 0.25,

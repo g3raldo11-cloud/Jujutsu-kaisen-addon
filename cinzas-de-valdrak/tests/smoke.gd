@@ -1,6 +1,8 @@
 ## Teste de fumaça do jogo rodando: menu → novo jogo em Brumavale → movimento, combate e inimigos →
 ## poderes de artefato → Frasco, comida e fôlego → telas do jogo → salvar e carregar → conquistas e
-## Novo Jogo+ → as sete regiões, de dia e de noite → as seis classes. Termina com "SMOKE_DONE falhas=N".
+## Novo Jogo+ → as sete regiões, de dia e de noite → mapa grande (cordilheira e barreira da borda,
+## acampamentos, patrulhas, grupos que surgem longe da vista, missões do quadro e do Marco Antigo)
+## → as seis classes. Termina com "SMOKE_DONE falhas=N".
 ##   godot --headless --fixed-fps 60 --path . res://tests/smoke.tscn
 ## Com uma tela (xvfb-run, por exemplo), "-- shots dir=<pasta>" também grava capturas.
 extends Node
@@ -155,6 +157,7 @@ func _run() -> void:
 		var full: int = Game.world.full_ai_count()
 		_ok(full <= int(DB.cfgf("enemies.max_full_ai", 20)), "orçamento de IA em %s" % rid)
 		print("  inimigos em %s: %d (com IA completa: %d)" % [rid, enemies, full])
+	await _test_world()
 	# orçamento de partículas (19.6): uma explosão pedida com 2.000 não passa de 300
 	var lp := FX.live_particles
 	FX.burst(Game.player.global_position + Vector3(0, 1, 0), "spark", 2000)
@@ -166,6 +169,156 @@ func _run() -> void:
 		await _test_class(cls)
 	print("SMOKE_DONE falhas=", fails)
 	get_tree().quit(1 if fails > 0 else 0)
+
+
+## Mapa grande: 448 m de lado, cordilheira alta em toda a borda (menos no vale das saídas), barreira
+## invisível na encosta, nada de escalar a montanha, acampamentos com missão (descobrir → limpar →
+## queimar o estandarte), patrulhas nas estradas, grupos que surgem longe e somem quando ficam longe,
+## missões do quadro e o Marco Antigo de Brumavale.
+func _test_world() -> void:
+	Game.travel("hanged_woods", "default")
+	await _frames(2)
+	_ok(await _until(_loaded.bind("hanged_woods"), 9000), "Bosque para o teste do mapa grande")
+	var w: Region = Game.world
+	var ter: Terrain = w.terrain
+	var pl: Player = Game.player
+	pl.god = true
+	Game.w()["time"] = 11.0
+	_ok(is_equal_approx(ter.half, 224.0), "região com 448 m de lado (%.0f m)" % (ter.half * 2.0))
+	# cordilheira: alta em toda a volta do mapa
+	var low := 0
+	var samples := 0
+	for i in range(64):
+		var t := -ter.half + 4.0 + i * (ter.half * 2.0 - 8.0) / 63.0
+		for p in [Vector2(t, -ter.half + 2.0), Vector2(t, ter.half - 2.0), Vector2(-ter.half + 2.0, t), Vector2(ter.half - 2.0, t)]:
+			samples += 1
+			if ter.height_at(p.x, p.y) < 25.0:
+				low += 1
+	_ok(low == 0, "borda de montanha alta em toda a volta (%d de %d pontos baixos)" % [low, samples])
+	_ok(ter.height_at(0, 186) < ter.height_at(30, 186) - 4.0, "vale na cordilheira atrás da saída (%.1f m contra %.1f m)" % [ter.height_at(0, 186), ter.height_at(30, 186)])
+	_ok(w.climb_blocked(Vector3(0, 0, 200)) and not w.climb_blocked(Vector3(0, 0, 100)), "não dá para se agarrar na cordilheira")
+	# barreira invisível: um raio bem acima das montanhas bate nela antes do fim do mapa
+	var space := pl.get_world_3d().direct_space_state
+	var hits := 0
+	for dir in [Vector3(1, 0, 0), Vector3(-1, 0, 0), Vector3(0, 0, 1), Vector3(0, 0, -1)]:
+		var from: Vector3 = dir * 150.0 + Vector3(0, 120, 0)
+		var r := space.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + dir * 120.0, 1))
+		if not r.is_empty() and (r["position"] as Vector3).dot(dir) < ter.barrier_half() + 2.0:
+			hits += 1
+	_ok(hits == 4, "barreira invisível nos 4 lados (%d)" % hits)
+	# andar para fora: o jogador para antes do fim do mapa e não cai no vazio
+	pl.teleport(w.ground(150, 60) + Vector3(0, 0.5, 0))
+	pl.rotation.y = -PI * 0.5
+	await _frames(5)
+	Input.action_press("sprint")
+	Input.action_press("move_forward")
+	await _frames(720)
+	Input.action_release("move_forward")
+	Input.action_release("sprint")
+	await _frames(10)
+	var pp := pl.global_position
+	_ok(maxf(absf(pp.x), absf(pp.z)) < ter.barrier_half() + 1.0 and pp.y > -10.0, "o jogador não sai do mapa andando (x=%.0f, y=%.0f)" % [pp.x, pp.y])
+	await _shot("15_cordilheira")
+	# acampamentos
+	_ok(w.camps.size() == 2, "acampamentos no Bosque (%d)" % w.camps.size())
+	var cid := "hw_poachers_camp"
+	var camp_en: Array = []
+	var patrols := 0
+	for e in get_tree().get_nodes_in_group("enemy"):
+		var en := e as Enemy
+		if en == null or en.dead:
+			continue
+		if en.quest_tag == "camp:" + cid:
+			camp_en.append(en)
+		if not en._patrol.is_empty():
+			patrols += 1
+	_ok(camp_en.size() == 6, "inimigos e chefe no acampamento (%d)" % camp_en.size())
+	_ok(patrols > 0, "patrulhas nas estradas (%d inimigos)" % patrols)
+	var cp: Vector3 = w.camps[cid]["pos"]
+	pl.teleport(w.ground(cp.x + 20.0, cp.z) + Vector3(0, 0.5, 0))
+	await _frames(60)
+	await _shot("16_acampamento")
+	_ok(QuestSys.is_active("sq_camp_poachers") and QuestSys.stage("sq_camp_poachers") == 1, "descobrir o acampamento inicia a missão dele")
+	for en in camp_en:
+		en.die(pl)
+	await _frames(5)
+	_ok(not w.camp_active(cid) and QuestSys.stage("sq_camp_poachers") == 2, "limpar o acampamento avança a missão")
+	var banner: Interactable = null
+	for it in w.interactables:
+		if is_instance_valid(it) and it.id == cid + "_banner":
+			banner = it
+	_ok(banner != null, "estandarte do acampamento")
+	if banner:
+		Interactions.run(banner, pl)
+	await _frames(5)
+	_ok(QuestSys.is_done("sq_camp_poachers"), "queimar o estandarte conclui a missão do acampamento")
+	# grupos que surgem longe da vista quando há poucos inimigos por perto
+	for e in get_tree().get_nodes_in_group("enemy"):
+		if e is Enemy and not e.dead and e.global_position.distance_to(pl.global_position) < 130.0:
+			e.die(null, true)
+	await _frames(3)
+	var dyn: Array = []
+	for i in range(8):
+		w._director(pl.global_position)
+		await _frames(2)
+		for e in get_tree().get_nodes_in_group("enemy"):
+			if e is Enemy and not e.dead and bool(e.opts.get("dyn", false)) and not dyn.has(e):
+				dyn.append(e)
+		if dyn.size() > 0:
+			break
+	var dmin := 1e9
+	for e in dyn:
+		dmin = minf(dmin, e.global_position.distance_to(pl.global_position))
+	_ok(dyn.size() > 0 and dmin > 55.0, "grupo surge longe do jogador (%d inimigos, o mais perto a %.0f m)" % [dyn.size(), dmin])
+	pl.teleport(w.ground(-150, -150) + Vector3(0, 0.5, 0))
+	await _frames(3)
+	w._ai_budget(pl.global_position)
+	await _frames(3)
+	var left := 0
+	for e in dyn:
+		if is_instance_valid(e):
+			left += 1
+	_ok(left == 0, "grupos soltos somem quando ficam longe (%d restam)" % left)
+	# mapa da tela segue o tamanho da região
+	MapScreen.clear_cache()
+	var tex := MapScreen.map_texture("hanged_woods")
+	_ok(tex != null and tex.get_width() == ter.n - 1, "mapa da tela com o tamanho novo (%d px)" % (tex.get_width() if tex else 0))
+	# quadro: as missões do quadro aparecem quando a região delas está aberta
+	Game.state["quests"]["q_closed_gates"] = {"s": "done", "stage": 0, "p": {}}
+	var bs: Variant = main.screens.open("board", {})
+	await _frames(6)
+	var listed := false
+	if bs != null:
+		for c in bs.list.get_children():
+			for l in c.find_children("*", "Label", true, false):
+				if (l as Label).text.begins_with(T.field("quest", DB.quests["sq_board_wolves"], "name")):
+					listed = true
+	_ok(listed, "missão do quadro oferecida no Quadro de Contratos")
+	main.screens.close_all()
+	QuestSys.start("sq_board_wolves")
+	for i in range(8):
+		QuestSys.progress("kill", {"enemy": "maculate_wolf", "tag": ""})
+	_ok(QuestSys.is_done("sq_board_wolves"), "missão do quadro concluída ao caçar os lobos")
+	# Brumavale: Marco Antigo e as 4 Pedras do Caminho
+	Game.travel("brumavale", "default")
+	await _frames(2)
+	_ok(await _until(_loaded.bind("brumavale"), 9000), "Brumavale para o Marco Antigo")
+	w = Game.world
+	pl = Game.player
+	pl.god = true
+	pl.teleport(w.ground(-136, -48) + Vector3(0, 0.5, 0))
+	await _frames(60)
+	_ok(QuestSys.is_active("sq_waystones") and QuestSys.stage("sq_waystones") == 1, "descobrir o Marco Antigo inicia a missão")
+	for it in w.interactables.duplicate():
+		if is_instance_valid(it) and it.kind == "pickup" and it.id == "qi_waystone":
+			Interactions.run(it, pl)
+			await _frames(2)
+	_ok(QuestSys.stage("sq_waystones") == 2, "as 4 Pedras do Caminho recolhidas (%d)" % Game.inv.count("qi_waystone"))
+	for it in w.interactables:
+		if is_instance_valid(it) and it.id == "br_waymark":
+			Interactions.run(it, pl)
+	await _frames(5)
+	_ok(QuestSys.is_done("sq_waystones") and Game.inv.count("qi_waystone") == 0, "as pedras voltam ao Marco Antigo")
 
 
 ## Olhar (4.1): o movimento do mouse entra pela janela, como o que vem do sistema, e gira a câmera

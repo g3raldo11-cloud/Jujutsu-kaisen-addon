@@ -1,4 +1,5 @@
-## Quadro de Contratos da praça de Brumavale: 3 ofertas (caçada, coleta ou elite) da região do nível
+## Quadro de Contratos da praça de Brumavale: missões do quadro (caçadas maiores, com recompensa
+## em equipamento) e 3 ofertas (caçada, coleta ou elite) da região do nível
 ## do jogador, renovadas a cada descanso numa Lanterna. Aceitar, ver o progresso e receber a recompensa
 ## (moedas, XP e às vezes um bônus: tintura, runa ou receita). Os contratos aceitos também aparecem no
 ## Diário (aba Contratos), que usa as funções estáticas daqui.
@@ -24,6 +25,15 @@ func refresh() -> void:
 	if list == null:
 		return
 	UI.clear(list)
+	# missões do quadro (doador "board"), oferecidas quando os requisitos estão prontos
+	var qids: Array = []
+	for qid in DB.quests.keys():
+		var d: Dictionary = DB.quests[qid]
+		if str(d.get("giver", "")) == "board" and (QuestSys.is_active(str(qid)) or QuestSys.available(str(qid))):
+			qids.append(str(qid))
+	qids.sort_custom(func(a, b): return int(DB.quests[a].get("level", 1)) < int(DB.quests[b].get("level", 1)))
+	for qid in qids:
+		_quest_card(qid, DB.quests[qid])
 	var bs: Array = Game.state.get("bounties", [])
 	var order: Array = []
 	for i in range(bs.size()):
@@ -32,7 +42,7 @@ func refresh() -> void:
 	for i in range(bs.size()):
 		if not bool(bs[i].get("accepted", false)):
 			order.append(i)
-	if order.is_empty():
+	if order.is_empty() and qids.is_empty():
 		UI.wrap_label(list, T.t("board.empty"), UI.BODY, UI.DIM, 490)
 		return
 	for i in order:
@@ -65,7 +75,41 @@ func _card(i: int, b: Dictionary) -> void:
 		UI.label(bv, T.t("board.in_progress"), UI.SMALL, UI.TEXT2, "small")
 
 
+## Cartão de uma missão do quadro: aceitar inicia a missão (ela segue pelo Diário).
+func _quest_card(qid: String, d: Dictionary) -> void:
+	var p := UI.panel(list, "dark", 5)
+	var h := UI.hbox(p, 8)
+	var v := UI.vbox(h, 1)
+	UI.grow(v)
+	var active := QuestSys.is_active(qid)
+	UI.label(v, T.t("board.quest_title", [T.field("quest", d, "name"), int(d.get("level", 1))]), UI.BODY + 1, UI.EMBER if active else UI.TEXT)
+	UI.wrap_label(v, T.field("quest", d, "desc"), UI.SMALL, UI.TEXT2, 360)
+	UI.label(v, quest_reward(d.get("rewards", {})), UI.SMALL, UI.GOLD, "small")
+	var bv := UI.vbox(h, 2)
+	bv.alignment = BoxContainer.ALIGNMENT_CENTER
+	if active:
+		UI.label(bv, T.t("board.in_progress"), UI.SMALL, UI.TEXT2, "small")
+	else:
+		UI.button(bv, T.t("board.accept"), func():
+			QuestSys.start(qid)
+			refresh())
+
+
 # =============================================================== textos (também usados pelo Diário)
+## Recompensa de uma missão, em uma linha.
+static func quest_reward(r: Dictionary) -> String:
+	var parts := PackedStringArray()
+	if r.has("gold"):
+		parts.append(T.t("board.r_gold", [T.num(float(r["gold"]))]))
+	if r.has("xp"):
+		parts.append(T.t("board.r_xp", [T.num(float(r["xp"]))]))
+	if r.has("gear"):
+		parts.append(T.t("board.r_gear." + str((r["gear"] as Dictionary).get("rarity", "rare"))))
+	for pair in r.get("items", []):
+		parts.append(DB.item_name(str(pair[0])))
+	return T.t("board.r_prefix", [", ".join(parts)])
+
+
 static func target_name(b: Dictionary) -> String:
 	var tg := str(b.get("target", ""))
 	match str(b.get("kind", "")):

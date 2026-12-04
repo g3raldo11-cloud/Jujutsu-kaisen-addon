@@ -1105,6 +1105,11 @@
    "name": "Espada de Varlan",
    "desc": "A espada longa do capitão Varlan, ainda com o brasão da Ordem Branca.",
    "stack": 1
+  },
+  {
+   "id": "qi_waystone",
+   "name": "Pedra do Caminho",
+   "desc": "Uma pedra gravada com uma seta e o nome de uma estrada. Parece pertencer a algum marco antigo."
   }
  ]
 }

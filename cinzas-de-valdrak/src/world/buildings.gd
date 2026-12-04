@@ -188,10 +188,16 @@ static func wall(parent: Node3D, terrain: Terrain, a: Vector2, b: Vector2, heigh
 		var p := a + dir * (i + 0.5) * (len / steps)
 		if gate_at != null and p.distance_to(gate_at) < 5.0:
 			continue
+		# na encosta o trecho desce até o ponto mais baixo do chão sob ele (sem frestas por baixo)
+		var seg := len / steps
 		var y := terrain.height_at(p.x, p.y)
-		_box(root, Vector3(len / steps + 0.1, height, 2.5), Vector3(p.x, y + height * 0.5 - 1.0, p.y), Tex.surface("brick", Color("#6A6A70")), Color.WHITE, true, -atan2(dir.y, dir.x))
+		var ya := terrain.height_at(p.x - dir.x * seg * 0.5, p.y - dir.y * seg * 0.5)
+		var yb := terrain.height_at(p.x + dir.x * seg * 0.5, p.y + dir.y * seg * 0.5)
+		var lo := minf(y, minf(ya, yb)) - 1.0
+		var top := maxf(y, maxf(ya, yb)) + height - 1.0
+		_box(root, Vector3(seg + 0.1, top - lo, 2.5), Vector3(p.x, (lo + top) * 0.5, p.y), Tex.surface("brick", Color("#6A6A70")), Color.WHITE, true, -atan2(dir.y, dir.x))
 		if i % 2 == 0:
-			_box(root, Vector3(1.2, 1.0, 2.7), Vector3(p.x, y + height - 0.5, p.y), Tex.surface("brick", Color("#5A5A60")), Color.WHITE, false, -atan2(dir.y, dir.x))
+			_box(root, Vector3(1.2, 1.0, 2.7), Vector3(p.x, top + 0.5, p.y), Tex.surface("brick", Color("#5A5A60")), Color.WHITE, false, -atan2(dir.y, dir.x))
 	return root
 
 

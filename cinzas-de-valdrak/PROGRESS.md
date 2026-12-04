@@ -9,7 +9,7 @@ do documento de design (seção 20) e traz os resultados dos testes da seção 1
 |---|---|
 | `check` — todos os scripts compilam | 0 erros |
 | `tools/check_data.py` — referências entre os arquivos de dados | 0 problemas |
-| `smoke` — o jogo rodando sem tela, do menu às 7 regiões e às 6 classes | 100 verificações, 0 falhas, 0 erros de script (cerca de 30 s) |
+| `smoke` — o jogo rodando sem tela, do menu às 7 regiões, ao mapa grande e às 6 classes | 123 verificações, 0 falhas, 0 erros de script (cerca de 45 s) |
 | `balance` — fórmulas e balanceamento (19.7) | 262 verificações, 0 falhas |
 
 As capturas de `docs/screenshots/` saíram do mesmo teste de fumaça numa tela virtual, com
@@ -20,6 +20,29 @@ mouse pela janela, como o sistema faz (também numa tela virtual, com o cursor p
 duração da campanha, a sensação dos golpes e a dificuldade real só se confirmam com testes de jogo
 (a 19.7 pede 3 sessões por ato).
 
+**Depois do primeiro teste de jogo** o mapa cresceu e ganhou conteúdo, a pedido de quem jogou (o
+mapa parecia pequeno e vazio, e dava para cair no vazio da borda):
+
+- cada região tem agora 448 × 448 m (eram 256 × 256 m); o centro de cada região continua igual, e o
+  anel novo em volta dele traz acampamentos, recursos, baús e encontros;
+- a borda é uma cordilheira íngreme com uma barreira invisível na encosta: não dá para escalar
+  (nem se agarrar em beiradas) nem cair para fora do mapa; cada saída fica num vale da montanha, no
+  fim de uma estrada, com pedras fechando o vale atrás da placa;
+- mais monstros: 1,7 vez mais encontros, 13 acampamentos com chefe (elite com nome), baú de guerra e
+  estandarte, 2 a 3 patrulhas por região andando pelas estradas, e grupos que surgem longe da vista
+  do jogador (atrás dele, a 70–115 m, fora da vila e da luz das Lanternas) quando há menos de 9
+  inimigos por perto (13 à noite); esses grupos somem quando ficam a mais de 175 m. Os acampamentos
+  limpos voltam a ser ocupados 2 dias depois, num descanso;
+- 20 missões novas: uma por acampamento (descobrir → limpar → queimar o estandarte), 6 caçadas no
+  Quadro de Contratos (uma por região) e "As Pedras do Caminho", em Brumavale. O quadro agora oferece
+  as missões dele (antes, "Caçada ao Alfa" e "Fagulha" nunca começavam), e as recompensas podem dar
+  moedas;
+- o mapa da tela, a navegação dos inimigos e o cenário seguem o tamanho novo; o cenário é dividido em
+  blocos de 64 m que somem além da distância de visão, e os inimigos longe da vista ficam invisíveis.
+
+Nada disso foi jogado ainda: densidade de inimigos, distâncias e recompensas são um primeiro ajuste
+(todos os números estão em `world` de `data/balance_config.json`).
+
 Legenda: ✅ feito e verificado por teste · 🟡 feito, mas só se confirma jogando (ou verificado em
 parte) · ❌ não medido.
 
@@ -28,7 +51,8 @@ parte) · ❌ não medido.
 Conteúdo: câmera em primeira pessoa e movimentação da seção 4; pipeline pixel 3D com contorno de
 1 pixel, paleta e pós-processamento; Guerreiro com ataques básicos, bloqueio, aparar e as
 5 habilidades; Goblin Saqueador, Goblin Arqueiro e Ogro Acorrentado com IA completa; atributos,
-derivados, XP e níveis; e o Bosque dos Enforcados inteiro (256 × 256 m) no lugar da área de teste. ✅
+derivados, XP e níveis; e o Bosque dos Enforcados inteiro (448 × 448 m, com a cordilheira da borda)
+no lugar da área de teste. ✅
 
 | Critério de aceite | Estado | Observação |
 |---|---|---|
@@ -166,7 +190,10 @@ O que a tabela mostra:
   nem animação). O console mostra a contagem com `fps`.
 - No máximo 300 partículas por sistema e 5.000 ao mesmo tempo; sistemas de partículas, números de
   dano e textos flutuantes são reaproveitados.
-- Árvores, pedras, grama e ruínas em MultiMesh; corte pela distância de visão (opção) e neblina.
+- Árvores, pedras, grama e ruínas em MultiMesh, em blocos de 64 m que somem além da distância de
+  visão (a grama antes, a 70 m); inimigos longe da vista ficam invisíveis; neblina.
+- População: no máximo 160 inimigos vivos por região contando os grupos que surgem perto do jogador;
+  no Bosque são cerca de 130 à noite (os testes mostram de 54 a 129 por região).
 - Cada região é carregada inteira de uma vez, sem telas de carregamento dentro dela.
 - Não medido: FPS no hardware mínimo e no recomendado e chamadas de desenho por quadro.
 

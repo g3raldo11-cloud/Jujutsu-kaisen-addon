@@ -2,9 +2,11 @@
 """Confere as referências entre os arquivos de data/ (e os ids citados no código).
 
 Procura ids que não existem: inimigos, chefes, elites, NPCs, itens, notas, Lanternas, locais,
-missões, receitas, regiões e pontos de entrada usados por missões, regiões e recompensas, e ids
-com prefixo conhecido (q_, sq_, note_, art_, leg_, ln_, qi_, ach_, unique_, scroll_r_) em
-qualquer valor dos dados ou texto entre aspas do código.
+acampamentos, missões, receitas, regiões e pontos de entrada usados por missões, regiões e
+recompensas, e ids com prefixo conhecido (q_, sq_, note_, art_, leg_, ln_, qi_, ach_, unique_,
+scroll_r_) em qualquer valor dos dados ou texto entre aspas do código. Confere também o mapa:
+conteúdo dentro da área de jogo (antes da cordilheira da borda), saídas antes da barreira
+invisível e acampamentos longe de estradas, saídas e outros locais.
 
     python3 tools/check_data.py        (da pasta cinzas-de-valdrak; só usa a biblioteca padrão)
 
@@ -57,7 +59,9 @@ for content in D.values():
         for key in ('quest_items', 'uniques'):
             items |= ids(content.get(key))
 lanterns, areas, interactables, destroyables, puzzles, secrets = set(), set(), set(), set(), set(), set()
+camps = set()
 for r in regions:
+    camps |= ids(r.get('camps', []))
     lanterns |= ids(r.get('lanterns', []))
     areas |= ids(r.get('areas', []))
     interactables |= ids(r.get('interactables', []))
@@ -128,7 +132,10 @@ for q in quests['quests']:
                 need(o['region'] in region_ids, '%s: região %s' % (tag, o['region']))
                 need(quoted(o['spot'], all_code) or all_data.count('"%s"' % o['spot']) > 1, '%s: ponto %s' % (tag, o['spot']))
             elif t == 'interact':
-                need(o['target'] in interactables or quoted(o['target'], all_code) or all_data.count('"%s"' % o['target']) > 1, '%s: alvo %s' % (tag, o['target']))
+                banner = o['target'].endswith('_banner') and o['target'][:-7] in camps
+                need(banner or o['target'] in interactables or quoted(o['target'], all_code) or all_data.count('"%s"' % o['target']) > 1, '%s: alvo %s' % (tag, o['target']))
+            elif t == 'clear_camp':
+                need(o['camp'] in camps, '%s: acampamento %s' % (tag, o['camp']))
             elif t == 'destroy':
                 need(o['target'] in destroyables or quoted(o['target'], all_code), '%s: alvo %s' % (tag, o['target']))
             elif t == 'puzzle':
@@ -164,6 +171,82 @@ for r in regions:
                 need(rw['artifact'] in artifact_ids, '%s: artefato do segredo %s' % (rid, rw['artifact']))
             for it in rw.get('items', []):
                 need(is_item(it[0]), '%s: item do segredo %s' % (rid, it[0]))
+
+# ------------------------------------------------------------------ mapa: borda, saídas e acampamentos
+cfg_world = D['balance_config']['world']
+HALF = D['regions']['size'] / 2.0
+BAND = cfg_world['border']['band_m']
+PLAY = HALF - BAND - 8.0           # Terrain.play_half()
+BARRIER = HALF - BAND * 0.45       # Terrain.barrier_half()
+chest_kinds = set(D['loot_tables']['chests'].keys())
+
+
+def edge(p):
+    return max(abs(p[0]), abs(p[1]))
+
+
+def seg_dist(p, a, b):
+    ax, az, bx, bz = a[0], a[1], b[0], b[1]
+    dx, dz = bx - ax, bz - az
+    ll = dx * dx + dz * dz
+    t = 0.0 if ll == 0 else max(0.0, min(1.0, ((p[0] - ax) * dx + (p[1] - az) * dz) / ll))
+    cx, cz = ax + dx * t, az + dz * t
+    return ((p[0] - cx) ** 2 + (p[1] - cz) ** 2) ** 0.5
+
+
+def dist(a, b):
+    return ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5
+
+
+for r in regions:
+    rid = r['id']
+    exit_spawns = set()
+    for ex in r.get('exits', []):
+        need(edge(ex['pos']) < BARRIER - 4, '%s: saída para %s além da barreira da borda' % (rid, ex['to']))
+        need(edge(ex['pos']) > PLAY, '%s: saída para %s longe da borda (deve ficar no vale da cordilheira)' % (rid, ex['to']))
+    for other in regions:
+        for ex in other.get('exits', []):
+            if ex['to'] == rid:
+                exit_spawns.add(ex['spawn'])
+    for k, p in r.get('spawns', {}).items():
+        lim = BARRIER - 8 if k in exit_spawns else PLAY
+        need(edge(p) <= lim, '%s: ponto de chegada %s fora da área de jogo' % (rid, k))
+    spots = []
+    for key in ('lanterns', 'areas', 'secrets', 'interactables', 'elites', 'special_enemies'):
+        for x in r.get(key, []):
+            spots.append(('%s %s' % (key, x.get('id', x.get('enemy', '?'))), x['pos']))
+    for key in ('notes', 'quest_items', 'echoes'):
+        for x in r.get(key, []):
+            spots.append(('%s %s' % (key, x[0]), x[1]))
+    if 'field_bench' in r:
+        fb = r['field_bench']
+        spots.append(('field_bench', fb['pos'] if isinstance(fb, dict) else fb))
+    for what, p in spots:
+        need(edge(p) <= PLAY, '%s: %s em %s fica na cordilheira (fora da área de jogo)' % (rid, what, p))
+    area_ids = {a['id'] for a in r.get('areas', [])}
+    for c in r.get('camps', []):
+        cid = c['id']
+        need(cid in area_ids, '%s: acampamento %s sem área (é a área que inicia a missão)' % (rid, cid))
+        need(edge(c['pos']) + c['r'] <= PLAY, '%s: acampamento %s encosta na cordilheira' % (rid, cid))
+        for pair in c.get('enemies', []):
+            need(pair[0] in enemy_ids, '%s: inimigo %s do acampamento %s' % (rid, pair[0], cid))
+        need(c.get('leader', {}).get('enemy', 'goblin_raider') in enemy_ids, '%s: chefe do acampamento %s' % (rid, cid))
+        need(c.get('chest', 'iron') in chest_kinds, '%s: baú %s do acampamento %s' % (rid, c.get('chest'), cid))
+        for i, road in enumerate(r.get('roads', [])):
+            d = min(seg_dist(c['pos'], road[j], road[j + 1]) for j in range(len(road) - 1))
+            need(d > c['r'] + 6 or rid == 'the_rift', '%s: acampamento %s em cima da estrada %d' % (rid, cid, i))
+        for ex in r.get('exits', []):
+            need(dist(c['pos'], ex['pos']) > c['r'] + 40, '%s: acampamento %s perto da saída para %s' % (rid, cid, ex['to']))
+        for a in r.get('areas', []):
+            if a['id'] != cid:
+                need(dist(c['pos'], a['pos']) > c['r'] + a.get('r', 10), '%s: acampamento %s em cima do local %s' % (rid, cid, a['id']))
+        for l in r.get('lanterns', []):
+            need(dist(c['pos'], l['pos']) > c['r'] + 25, '%s: acampamento %s perto da Lanterna %s' % (rid, cid, l['id']))
+        if 'safe_zone' in r:
+            sz = r['safe_zone']
+            need(dist(c['pos'], sz['center']) > c['r'] + sz['r'] + 40, '%s: acampamento %s perto da vila' % (rid, cid))
+        if r.get('islands'):
+            need(any(dist(c['pos'], isl['pos']) + c['r'] <= isl['r'] for isl in r['islands']), '%s: acampamento %s fora das ilhas' % (rid, cid))
 
 # ------------------------------------------------------------------ ids com prefixo conhecido
 FAMILIES = [('sq_', quest_ids), ('q_', quest_ids), ('note_', note_ids), ('art_', artifact_ids),

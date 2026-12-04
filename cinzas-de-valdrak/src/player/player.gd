@@ -697,8 +697,12 @@ func _try_mantle() -> void:
 	var r3 := space.intersect_ray(q3)
 	if r3.is_empty():
 		return
+	var to_p := (r3["position"] as Vector3) + Vector3(0, 0.05, 0)
+	# a cordilheira da borda do mapa não se escala
+	if Game.world and Game.world.has_method("climb_blocked") and Game.world.climb_blocked(to_p):
+		return
 	mantle_from = global_position
-	mantle_to = (r3["position"] as Vector3) + Vector3(0, 0.05, 0)
+	mantle_to = to_p
 	mantle_t = 0.0
 	velocity = Vector3.ZERO
 	Audio.play("climb", global_position, -6.0)

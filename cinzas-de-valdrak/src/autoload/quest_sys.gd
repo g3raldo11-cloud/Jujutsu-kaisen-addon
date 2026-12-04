@@ -208,6 +208,8 @@ func _recheck(qid: String) -> void:
 				v = 1 if Game.w()["dead"].has(str(o.get("elite", ""))) else 0
 			"discover":
 				v = 1 if Game.w()["discovered"].has(o.get("location", "")) else 0
+			"clear_camp":
+				v = 1 if Game.w().get("camps_done", {}).has(o.get("camp", "")) else 0
 		if v >= 0 and v != objective_progress(qid, i):
 			q()[qid]["p"][str(i)] = v
 			changed = true
@@ -275,6 +277,9 @@ func complete(qid: String) -> void:
 func _give_rewards(r: Dictionary) -> void:
 	if r.has("xp"):
 		Game.gain_xp(float(r["xp"]), "quest")
+	if r.has("gold"):
+		Game.inv.add_gold(int(r["gold"]))
+		Audio.play("gold")
 	for pair in r.get("items", []):
 		Game.inv.add(str(pair[0]), int(pair[1]))
 	for f in r.get("flags", []):
@@ -331,7 +336,7 @@ func progress(kind: String, data: Dictionary, amount: int = 1) -> void:
 			var o: Dictionary = objs[i]
 			if not _matches(o, kind, data):
 				continue
-			if kind in ["collect", "artifacts", "notes", "echoes", "light_lanterns", "light_lantern", "kill_boss", "kill_elite", "discover"]:
+			if kind in ["collect", "artifacts", "notes", "echoes", "light_lanterns", "light_lantern", "kill_boss", "kill_elite", "discover", "clear_camp"]:
 				hit = true
 				continue
 			var cur := objective_progress(qid, i)
@@ -368,6 +373,8 @@ func _matches(o: Dictionary, kind: String, data: Dictionary) -> bool:
 			return str(o.get("lantern", "")) == str(data.get("lantern", ""))
 		"discover":
 			return str(o.get("location", "")) == str(data.get("location", ""))
+		"clear_camp":
+			return str(o.get("camp", "")) == str(data.get("camp", ""))
 		"kill_boss":
 			return str(o.get("boss", "")) == str(data.get("boss", ""))
 		"kill_elite":
