@@ -13,7 +13,7 @@ const ROWS := {
 		["brightness", "float", 0.5, 1.5, 0.05, true], ["gamma", "float", 0.7, 1.5, 0.05, true]],
 	"camera": [["fov", "float", 70.0, 110.0, 1.0, false], ["head_bob", "float", 0.0, 1.0, 0.05, true],
 		["shake", "float", 0.0, 1.0, 0.05, true], ["strafe_tilt", "bool"]],
-	"controls": [["mouse_sens", "float", 0.2, 6.0, 0.1, false], ["invert_y", "bool"], ["pad_sens_x", "float", 0.5, 6.0, 0.1, false],
+	"controls": [["mouse_sens", "float", 0.1, 10.0, 0.1, false], ["invert_y", "bool"], ["mouse_smoothing", "bool"], ["pad_sens_x", "float", 0.5, 6.0, 0.1, false],
 		["pad_sens_y", "float", 0.5, 6.0, 0.1, false], ["deadzone", "float", 0.05, 0.4, 0.01, true], ["vibration", "bool"],
 		["aim_assist", "float", 0.0, 1.0, 0.05, true], ["lock_on", "bool"], ["toggle_sprint", "bool"], ["toggle_crouch", "bool"],
 		["toggle_aim", "bool"], ["toggle_block", "bool"], ["dodge_scheme", "opt", ["space", "alt"]]],

@@ -41,7 +41,7 @@ controle):
 | Ação | Tecla | Ação | Tecla |
 |---|---|---|---|
 | Andar | W A S D | Habilidades 1–5 | Q, F, Z, X, V |
-| Olhar | mouse | Cinto (itens rápidos) | 1–4, roda do mouse |
+| Olhar | mouse ou setas | Cinto (itens rápidos) | 1–4, roda do mouse |
 | Atacar (segurar: ataque forte / tensionar arco) | botão esquerdo | Travar alvo | botão do meio |
 | Bloquear, aparar ou mirar | botão direito | Recarregar / tipo de flecha | R |
 | Correr | Shift | Trocar conjunto de armas | H |
@@ -54,7 +54,8 @@ controle):
 | Captura de tela | F12 | Console de depuração | F1 ou ` |
 
 Em **Opções** há o esquema alternativo de esquiva (Alt), alternar em vez de segurar para as ações
-de segurar, sensibilidade, inverter eixo, assistência de mira e todas as opções de acessibilidade.
+de segurar, sensibilidade e suavização do mouse, inverter eixo, assistência de mira e todas as opções
+de acessibilidade.
 
 ## Console de depuração
 
@@ -100,10 +101,10 @@ python3 tools/check_data.py
 ```
 
 - **check**: compila todos os scripts (`CHECK_DONE erros=0`).
-- **smoke** (cerca de 30 s): menu, novo jogo, movimento, combate, poderes dos artefatos, Frasco e
-  fôlego, todas as telas, salvar e carregar, conquistas, pergaminhos de receita e Novo Jogo+, as 7
-  regiões de dia e de noite (com o tempo de carregamento e o orçamento de IA) e as 6 classes usando
-  as 5 habilidades (`SMOKE_DONE falhas=0`).
+- **smoke** (cerca de 30 s): menu, novo jogo, movimento, olhar (mouse pela janela, suavização e
+  setas), combate, poderes dos artefatos, Frasco e fôlego, todas as telas, salvar e carregar,
+  conquistas, pergaminhos de receita e Novo Jogo+, as 7 regiões de dia e de noite (com o tempo de
+  carregamento e o orçamento de IA) e as 6 classes usando as 5 habilidades (`SMOKE_DONE falhas=0`).
 - **balance** (cerca de 3 s): os testes da seção 19.7. Fórmulas com os valores do documento (XP,
   escala dos inimigos, limites suaves, derivados, defesa e dano, escala de arma), as builds de
   referência A2–A4D, a simulação de tempo para matar de cada classe contra cada inimigo e chefe, a

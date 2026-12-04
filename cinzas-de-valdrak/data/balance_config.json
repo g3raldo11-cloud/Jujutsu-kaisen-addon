@@ -256,6 +256,8 @@
   "fov_max": 110,
   "viewmodel_fov": 60,
   "pitch_limit_deg": 85,
+  "mouse_look_rad": 0.0013,
+  "mouse_smoothing_rate": 20.0,
   "head_bob": {
    "walk": [
     0.03,

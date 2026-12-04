@@ -9,12 +9,16 @@ do documento de design (seção 20) e traz os resultados dos testes da seção 1
 |---|---|
 | `check` — todos os scripts compilam | 0 erros |
 | `tools/check_data.py` — referências entre os arquivos de dados | 0 problemas |
-| `smoke` — o jogo rodando sem tela, do menu às 7 regiões e às 6 classes | 97 verificações, 0 falhas, 0 erros de script (cerca de 30 s) |
+| `smoke` — o jogo rodando sem tela, do menu às 7 regiões e às 6 classes | 100 verificações, 0 falhas, 0 erros de script (cerca de 30 s) |
 | `balance` — fórmulas e balanceamento (19.7) | 262 verificações, 0 falhas |
 
 As capturas de `docs/screenshots/` saíram do mesmo teste de fumaça numa tela virtual, com
-renderização por software. **Ninguém jogou o jogo ainda**: a duração da campanha, a sensação dos
-golpes e a dificuldade real só se confirmam com testes de jogo (a 19.7 pede 3 sessões por ato).
+renderização por software. **Quase nada foi jogado ainda.** O primeiro teste de jogo, no Windows,
+achou a câmera parada: o mouse não girava a visão, porque o jogador fica no SubViewport do mundo,
+que não recebia os eventos do mouse. Foi corrigido, e o teste de fumaça agora manda o movimento do
+mouse pela janela, como o sistema faz (também numa tela virtual, com o cursor preso de verdade). A
+duração da campanha, a sensação dos golpes e a dificuldade real só se confirmam com testes de jogo
+(a 19.7 pede 3 sessões por ato).
 
 Legenda: ✅ feito e verificado por teste · 🟡 feito, mas só se confirma jogando (ou verificado em
 parte) · ❌ não medido.

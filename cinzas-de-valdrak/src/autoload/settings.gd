@@ -12,7 +12,7 @@ const DEFAULTS := {
 	},
 	"camera": {"fov": 90.0, "head_bob": 1.0, "shake": 1.0, "strafe_tilt": true},
 	"controls": {
-		"mouse_sens": 2.0, "invert_y": false, "pad_sens_x": 2.5, "pad_sens_y": 2.0, "deadzone": 0.15,
+		"mouse_sens": 2.0, "invert_y": false, "mouse_smoothing": false, "pad_sens_x": 2.5, "pad_sens_y": 2.0, "deadzone": 0.15,
 		"vibration": true, "aim_assist": 0.4, "lock_on": true, "toggle_sprint": false, "toggle_crouch": true,
 		"toggle_aim": false, "toggle_block": false, "dodge_scheme": "space", "bindings": {},
 	},

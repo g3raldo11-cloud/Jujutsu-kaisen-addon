@@ -150,10 +150,11 @@ func _apply_playing() -> void:
 	var main: Node = Game.main
 	var loading := main != null and "loading" in main and bool(main.loading)
 	var alive: bool = Game.player != null and is_instance_valid(Game.player) and not Game.player.dead
-	Game.playing = stack.is_empty() and Game.in_game and Game.world != null and not loading and alive and _resume_frames <= 0
+	var console := Debug.is_open()
+	Game.playing = stack.is_empty() and Game.in_game and Game.world != null and not loading and alive and _resume_frames <= 0 and not console
 	if DisplayServer.get_name() == "headless":
 		return
-	if stack.is_empty() and Game.in_game and not loading:
+	if stack.is_empty() and Game.in_game and not loading and not console:
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:

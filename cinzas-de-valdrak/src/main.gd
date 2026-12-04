@@ -405,6 +405,14 @@ func _on_rested(_lid: String) -> void:
 
 
 # =============================================================== teclas globais
+## O mundo é desenhado num SubViewport que não recebe eventos de entrada: o movimento do mouse que
+## chega à janela vai daqui para o jogador (teclado e controle são lidos direto do Input).
+func _input(e: InputEvent) -> void:
+	var pl := Game.player as Player
+	if e is InputEventMouseMotion and pl != null and is_instance_valid(pl):
+		pl.mouse_look(e as InputEventMouseMotion)
+
+
 func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed("screenshot") and not e.is_echo():
 		_screenshot()

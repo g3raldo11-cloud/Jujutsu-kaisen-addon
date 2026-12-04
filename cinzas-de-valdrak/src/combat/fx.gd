@@ -74,10 +74,12 @@ static func burst(pos: Vector3, kind: String, amount: int = 12, size: float = 0.
 	p.global_position = pos
 	p.restart()
 	live_particles += n
+	# guarda só o id: se a região for descarregada antes do fim, o nó já foi liberado com ela
+	var pid := p.get_instance_id()
 	var t := r.get_tree().create_timer(p.lifetime + 0.3)
 	t.timeout.connect(func():
 		live_particles = maxi(0, live_particles - n)
-		_release(_burst_pool, p))
+		_release(_burst_pool, instance_from_id(pid)))
 
 
 ## Tira um nó do pool (descartando os que já foram liberados com a região) e o põe sob "r".

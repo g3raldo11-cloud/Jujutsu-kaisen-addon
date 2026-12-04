@@ -13,10 +13,10 @@ const DEFAULT := {
 	"move_back": [[K, KEY_S], [A, JOY_AXIS_LEFT_Y, 1.0]],
 	"move_left": [[K, KEY_A], [A, JOY_AXIS_LEFT_X, -1.0]],
 	"move_right": [[K, KEY_D], [A, JOY_AXIS_LEFT_X, 1.0]],
-	"look_up": [[A, JOY_AXIS_RIGHT_Y, -1.0]],
-	"look_down": [[A, JOY_AXIS_RIGHT_Y, 1.0]],
-	"look_left": [[A, JOY_AXIS_RIGHT_X, -1.0]],
-	"look_right": [[A, JOY_AXIS_RIGHT_X, 1.0]],
+	"look_up": [[K, KEY_UP], [A, JOY_AXIS_RIGHT_Y, -1.0]],
+	"look_down": [[K, KEY_DOWN], [A, JOY_AXIS_RIGHT_Y, 1.0]],
+	"look_left": [[K, KEY_LEFT], [A, JOY_AXIS_RIGHT_X, -1.0]],
+	"look_right": [[K, KEY_RIGHT], [A, JOY_AXIS_RIGHT_X, 1.0]],
 	"attack": [[M, MOUSE_BUTTON_LEFT], [A, JOY_AXIS_TRIGGER_RIGHT, 1.0]],
 	"block": [[M, MOUSE_BUTTON_RIGHT], [A, JOY_AXIS_TRIGGER_LEFT, 1.0]],
 	"sprint": [[K, KEY_SHIFT], [J, JOY_BUTTON_LEFT_STICK]],
@@ -59,7 +59,7 @@ const DEFAULT := {
 
 ## Ações que podem ser remapeadas pela tela de opções (o nome de cada uma é o texto "action.<id>").
 const REBINDABLE := [
-	"move_forward", "move_back", "move_left", "move_right", "attack", "block", "sprint", "dodge",
+	"move_forward", "move_back", "move_left", "move_right", "look_up", "look_down", "look_left", "look_right", "attack", "block", "sprint", "dodge",
 	"jump", "crouch", "crouch_hold", "interact", "reload", "ability_1", "ability_2", "ability_3",
 	"ability_4", "ability_5", "belt_1", "belt_2", "belt_3", "belt_4", "lock_on", "throw_stone",
 	"torch", "swap_weapons", "inventory", "skills", "character", "map", "journal",

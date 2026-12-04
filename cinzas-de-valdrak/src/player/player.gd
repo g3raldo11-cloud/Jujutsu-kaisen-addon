@@ -61,6 +61,7 @@ var tilt := 0.0
 var fov_extra := 0.0
 var fov_target_extra := 0.0
 var pitch := 0.0
+var _look_pending := Vector2.ZERO   # giro do mouse ainda por aplicar (suavização)
 var yaw_v := 0.0
 var lock_target: Node3D = null
 var interact_target: Interactable = null
@@ -374,15 +375,37 @@ func has_buff(id: String) -> bool:
 
 
 # =============================================================== entrada
-func _unhandled_input(event: InputEvent) -> void:
+## Olhar com o mouse (4.1). O jogador fica dentro do SubViewport de baixa resolução, que não recebe
+## eventos de entrada: main.gd repassa para cá o movimento do mouse que chega à janela.
+## screen_relative não muda com o tamanho da janela nem com a escala da interface.
+func mouse_look(mm: InputEventMouseMotion) -> void:
 	if dead or not input_enabled or not Game.playing:
 		return
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		var mm := event as InputEventMouseMotion
-		var sens := float(Settings.g("controls", "mouse_sens", 2.0)) * 0.0022
-		if combat and combat.aiming_zoom():
-			sens *= 0.6
-		_look(-mm.relative.x * sens, -mm.relative.y * sens * (-1.0 if Settings.gb("controls", "invert_y") else 1.0))
+	# só com o cursor preso (sem tela, nos testes, não há cursor para prender)
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and DisplayServer.get_name() != "headless":
+		return
+	var sens := float(Settings.g("controls", "mouse_sens", 2.0)) * DB.cfgf("player.mouse_look_rad", 0.0013)
+	if combat and combat.aiming_zoom():
+		sens *= 0.6
+	var d := Vector2(-mm.screen_relative.x, -mm.screen_relative.y * (-1.0 if Settings.gb("controls", "invert_y") else 1.0)) * sens
+	if Settings.gb("controls", "mouse_smoothing"):
+		_look_pending += d
+	else:
+		_look(d.x, d.y)
+
+
+## Suavização do mouse (4.1, desligada por padrão): o giro acumulado entra aos poucos, quadro a quadro.
+func _process(delta: float) -> void:
+	if _look_pending == Vector2.ZERO:
+		return
+	if dead or not Game.playing:
+		_look_pending = Vector2.ZERO
+		return
+	var step := _look_pending * (1.0 - exp(-DB.cfgf("player.mouse_smoothing_rate", 20.0) * delta))
+	if _look_pending.length() < 0.0005:
+		step = _look_pending
+	_look_pending -= step
+	_look(step.x, step.y)
 
 
 func _look(dyaw: float, dpitch: float) -> void:

@@ -87,6 +87,11 @@ func _input(e: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 
 
+## Console aberto: o jogo para de ler os comandos e o cursor fica solto.
+func is_open() -> bool:
+	return root != null and root.visible
+
+
 func toggle() -> void:
 	root.visible = not root.visible
 	if root.visible:

@@ -84,6 +84,7 @@ func _run() -> void:
 	Input.action_release("move_forward")
 	await _frames(5)
 	_ok(pl.global_position.distance_to(p0) > 0.5, "o jogador anda (%.1f m)" % pl.global_position.distance_to(p0))
+	await _test_look(pl)
 	# combate contra goblins gerados
 	pl.god = true
 	print(Debug.run("spawn goblin_raider 1 2"))
@@ -165,6 +166,64 @@ func _run() -> void:
 		await _test_class(cls)
 	print("SMOKE_DONE falhas=", fails)
 	get_tree().quit(1 if fails > 0 else 0)
+
+
+## Olhar (4.1): o movimento do mouse entra pela janela, como o que vem do sistema, e gira a câmera
+## (o jogador fica dentro do SubViewport do mundo, que não recebe eventos por conta própria); com a
+## suavização ligada o giro chega aos poucos; as setas também giram.
+func _test_look(pl: Player) -> void:
+	var k := float(Settings.g("controls", "mouse_sens", 2.0)) * DB.cfgf("player.mouse_look_rad", 0.0013)
+	var yaw0 := pl.rotation.y
+	var pitch0 := pl.pitch
+	get_tree().root.push_input(_motion(Vector2(-100, -30)))
+	await _frames(2)
+	var dyaw := angle_difference(yaw0, pl.rotation.y)
+	var dpitch := pl.pitch - pitch0
+	_ok(absf(dyaw - 100.0 * k) < 0.005 and absf(dpitch - 30.0 * k) < 0.005,
+		"o mouse gira a câmera (%.3f e %.3f rad; esperado %.3f e %.3f)" % [dyaw, dpitch, 100.0 * k, 30.0 * k])
+	# suavização (sem passar por Settings.set_v, que avisaria a interface e as conquistas)
+	var controls: Dictionary = Settings.data["controls"]
+	var had: Variant = controls.get("mouse_smoothing")
+	controls["mouse_smoothing"] = true
+	yaw0 = pl.rotation.y
+	get_tree().root.push_input(_motion(Vector2(100, 0)))
+	await _frames(1)
+	var first := angle_difference(pl.rotation.y, yaw0)
+	await _frames(60)
+	var total := angle_difference(pl.rotation.y, yaw0)
+	if had == null:
+		controls.erase("mouse_smoothing")
+	else:
+		controls["mouse_smoothing"] = had
+	_ok(first > 0.0 and first < 100.0 * k * 0.8 and absf(total - 100.0 * k) < 0.005,
+		"suavização do mouse (%.3f rad no 1º quadro, %.3f no fim)" % [first, total])
+	# setas (evento de tecla de verdade, pelo mapa de controles)
+	yaw0 = pl.rotation.y
+	Input.parse_input_event(_key(KEY_RIGHT, true))
+	Input.flush_buffered_events()
+	await _frames(20)
+	Input.parse_input_event(_key(KEY_RIGHT, false))
+	Input.flush_buffered_events()
+	await _frames(2)
+	var turned := angle_difference(pl.rotation.y, yaw0)
+	_ok(turned > 0.2, "a seta para a direita gira a câmera (%.2f rad)" % turned)
+
+
+func _motion(rel: Vector2) -> InputEventMouseMotion:
+	var mm := InputEventMouseMotion.new()
+	mm.relative = rel
+	mm.screen_relative = rel
+	mm.position = Vector2(320, 180)
+	mm.global_position = Vector2(320, 180)
+	return mm
+
+
+func _key(code: Key, pressed: bool) -> InputEventKey:
+	var e := InputEventKey.new()
+	e.physical_keycode = code
+	e.keycode = code
+	e.pressed = pressed
+	return e
 
 
 func _test_artifacts(pl: Player) -> void:
